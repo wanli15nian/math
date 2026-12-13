@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第一课 · 计数探索 Counting</title>
+<style>
+:root{color-scheme:light;--ink:#213c40;--muted:#70807e;--accent:#187d72;--paper:#faf9f5}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif}button,select{font:inherit;color:inherit}button{cursor:pointer;background:transparent;border:1px solid #ccd7d2;border-radius:8px;padding:10px 18px}button:hover{background:#e9efea}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cc9850;outline-offset:4px}button:disabled{opacity:.3;cursor:default}header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid #e0e5df;font-size:14px;letter-spacing:1px}header div{display:flex;gap:12px}.brand{font-weight:bold}main{max-width:1120px;margin:auto;padding:28px 48px 32px;min-height:calc(100dvh - 154px)}.eyebrow{color:var(--accent);font-size:15px;letter-spacing:3px;margin:0 0 22px}h1{font-size:clamp(34px,4vw,60px);font-weight:500;line-height:1.3;margin:0 0 30px}h2{font-size:30px;font-weight:500}p{line-height:1.85;margin:16px 0}.question{font-size:clamp(22px,2.5vw,31px)}.question p{margin:18px 0}.blank{display:inline-block;width:100px;border-bottom:2px solid var(--ink);margin:0 10px;height:1em}.sub{color:var(--muted);font-size:16px}.hero{padding-top:9vh}.hero h1{font-size:clamp(48px,6vw,78px)}.english{font-size:30px;color:var(--muted);letter-spacing:3px}.line{width:70px;height:4px;background:var(--accent);margin:30px 0}footer{position:sticky;bottom:0;background:var(--paper);border-top:1px solid #dfe5de;width:100%;padding:17px 5vw;display:flex;align-items:center;justify-content:space-between;gap:12px}footer div{display:flex;gap:12px;align-items:center}select{max-width:210px;background:transparent;padding:8px;border:1px solid #ccd7d2;border-radius:6px}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.3;margin:0 7px}.frac span:first-child{border-bottom:1.5px solid;padding:0 9px 3px}.frac span:last-child{padding-top:3px}.math{font-family:Georgia,"Microsoft YaHei",serif;font-size:1.12em}.grid{display:grid;grid-template-columns:repeat(3,64px);width:max-content;border-top:2px solid;border-left:2px solid;margin:25px 0}.grid span{height:64px;border-right:2px solid;border-bottom:2px solid}.tree{width:100%;height:clamp(210px,43vh,400px);max-height:400px;display:block}.tree text{font-size:20px;fill:var(--ink)}.tree path{stroke:#95afa5;stroke-width:2;fill:none}.tree rect{fill:#edf2eb;stroke:#c7d7ca}.guide{font-size:19px;max-width:900px}.guide details{border-top:1px solid #dbe2dc;padding:16px 0}.guide summary{cursor:pointer;font-weight:bold}.guide details p{padding:0 15px}.guide h2{margin-top:35px}.gate{position:fixed;inset:0;background:#213c4066;display:grid;place-items:center;z-index:2}.gate[hidden]{display:none}.box{background:var(--paper);padding:35px;max-width:480px;margin:20px;border-radius:14px}.progress{position:fixed;bottom:0;left:0;height:3px;background:var(--accent)}@media(max-width:650px){header{padding:0 20px}.brand{font-size:12px}main{padding:24px}footer{padding:12px 16px}footer .sub{display:none}button{padding:9px 12px}select{max-width:140px}.tree text{font-size:22px}}@media print{header,footer,.gate,.progress{display:none}main{padding:0}.guide details> *{display:block}}
+
+    header { flex-wrap:wrap; height:auto; min-height:66px; gap:8px; }
+    header nav, header div { flex-wrap:wrap; gap:8px; }
+    .entry { display:inline-flex; align-items:center; white-space:nowrap; vertical-align:middle; margin:0 .18em; }
+    .entry input { width:4.1em; max-width:65vw; padding:.1em .2em; border:1px solid #93aca5; border-bottom:2px solid #527970; border-radius:5px; background:#fff; color:var(--ink); font:inherit; line-height:1.3; text-align:center; }
+    .entry input:focus { outline:3px solid #86c2b6; outline-offset:2px; }
+    .entry .symbolic { width:8em; }
+    .entry b { font-size:.74em; margin-left:3px; }
+    .right { color:#12654e; }
+    .wrong { color:#a83d22; }
+    .pending { color:#74571b; }
+    .entry input.right { border-color:#2b8269; background:#eff9f4; }
+    .entry input.wrong { border-color:#ae4a32; background:#fff4f1; }
+    .entry input.pending { border-color:#997731; }
+    body { height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+    main { min-height:0; width:100%; overflow:auto; margin:0 auto; }
+    footer { position:static; }
+    .marking { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:28px; font-size:17px; }
+    .marking button { background:#176b60; border-color:#176b60; color:white; font-weight:500; }
+    .marking button:hover:not(:disabled) { background:#10584e; }
+    .answer-note { font-size:16px; color:#526861; }
+    @media(max-width:650px) {
+      header { padding:10px 14px; }
+      header button { padding:7px 9px; font-size:14px; }
+      footer { flex-wrap:wrap; }
+      main { min-width:0; }
+      .entry input { width:3.4em; }
+      .entry .symbolic { width:7em; }
+    }
+
+</style>
+<header><span class="brand">数学探索 / 第一课</span><div><button id="home">封面</button><button id="parent">老师入口</button></div></header>
+<main id="page"></main><footer><div><button id="prev" aria-label="上一页">← 上一页</button><button id="next" aria-label="下一页">下一页 →</button></div><div><span class="sub">← → 翻页</span><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><div class="progress" id="progress"></div>
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="box"><h2 id="gateTitle">老师教学指导</h2><p>这里包含参考答案和分级提示。屏幕教学时，请先让学生移开视线。</p><button id="cancel">返回题目</button> <button id="enter">进入老师指导</button></div></div>
+<script>
+const B='<span class="blank" aria-label="填空"></span>',f=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const questions=[["有红、黄、蓝3支不同颜色的笔。","从中选出2支，一共有<span class=\"blank\" aria-label=\"填空\"></span>种不同的选法。"],["用1、2、3、4、5这五个数字组成两位数，数字可以重复使用。","一共可以组成<span class=\"blank\" aria-label=\"填空\"></span>个不同的两位数。"],["用1、2、3、4、5这五个数字组成两位数，每个数字最多使用一次。","一共可以组成<span class=\"blank\" aria-label=\"填空\"></span>个不同的两位数。"],["书架的第一层有4本不同的语文书，第二层有5本不同的数学书，第三层有6本不同的体育书。","（1）从书架上任取一本书，有<span class=\"blank\" aria-label=\"填空\"></span>种取法。","（2）从每层书架上各取一本书，有<span class=\"blank\" aria-label=\"填空\"></span>种取法。"],["某公园有4个门，从一个门进入，从另一个门出去，共有<span class=\"blank\" aria-label=\"填空\"></span>种不同的走法。"],["如图，从 <i>A</i> 城到 <i>B</i> 城有3条路；从 <i>B</i> 城到 <i>D</i> 城有4条路；从 <i>A</i> 城到 <i>C</i> 城有4条路，从 <i>C</i> 城到 <i>D</i> 城有5条路。","<div><svg viewBox=\"0 0 760 240\" role=\"img\" aria-label=\"城市路线图：A到B有3条路，B到D有4条路，A到C有4条路，C到D有5条路\" style=\"display:block;width:100%;max-height:220px;margin:12px auto\"><g fill=\"none\" stroke=\"#95afa5\" stroke-width=\"3\"><path d=\"M90 120 L380 38 L670 120 L380 202 Z\"/></g><g fill=\"#faf9f5\"><rect x=\"185\" y=\"52\" width=\"100\" height=\"36\"/><rect x=\"480\" y=\"52\" width=\"100\" height=\"36\"/><rect x=\"185\" y=\"153\" width=\"100\" height=\"36\"/><rect x=\"480\" y=\"153\" width=\"100\" height=\"36\"/></g><g fill=\"#213c40\" font-size=\"24\" text-anchor=\"middle\"><text x=\"235\" y=\"78\">3条路</text><text x=\"530\" y=\"78\">4条路</text><text x=\"235\" y=\"179\">4条路</text><text x=\"530\" y=\"179\">5条路</text></g><g fill=\"#edf2eb\" stroke=\"#187d72\" stroke-width=\"2\"><circle cx=\"90\" cy=\"120\" r=\"27\"/><circle cx=\"380\" cy=\"38\" r=\"27\"/><circle cx=\"670\" cy=\"120\" r=\"27\"/><circle cx=\"380\" cy=\"202\" r=\"27\"/></g><g fill=\"#213c40\" font-family=\"Georgia,serif\" font-style=\"italic\" font-size=\"28\" text-anchor=\"middle\"><text x=\"90\" y=\"130\">A</text><text x=\"380\" y=\"48\">B</text><text x=\"670\" y=\"130\">D</text><text x=\"380\" y=\"212\">C</text></g></svg></div>","某旅客从 <i>A</i> 城经过 <i>B</i> 城或 <i>C</i> 城到达 <i>D</i> 城，共有<span class=\"blank\" aria-label=\"填空\"></span>条不同的路线。"],["将4封不同的信投入3个不同的信箱，共有<span class=\"blank\" aria-label=\"填空\"></span>种投法。"],["有6名同学报名参加3个不同的智力竞赛项目。","（1）每个项目恰好安排一人，每人最多参加一个项目，共有<span class=\"blank\" aria-label=\"填空\"></span>种报名方案。","（2）每个项目恰好安排一人，每人可以参加多个项目，共有<span class=\"blank\" aria-label=\"填空\"></span>种报名方案。","（3）每人恰好参加一个项目，每个项目的人数不限，共有<span class=\"blank\" aria-label=\"填空\"></span>种报名方案。"],["从0、1、2、3、4、5这六个数字中，任取两个不同的数字相加，其和为偶数的不同取法共有<span class=\"blank\" aria-label=\"填空\"></span>种。"],["在所有两位正整数中：","（1）个位数字大于十位数字的两位数共有<span class=\"blank\" aria-label=\"填空\"></span>个。","（2）个位数字不小于十位数字的两位数共有<span class=\"blank\" aria-label=\"填空\"></span>个。"],["某班联欢会原定的6个节目已经排好顺序，现增加3个不同的新节目。","在保持原有6个节目相对顺序不变的条件下，将新节目插入节目单，共有<span class=\"blank\" aria-label=\"填空\"></span>种不同的安排方式。"],["若一个四位数的各位数字之和为6，则称其为“六合数”，例如2013。","首位为2的“六合数”共有<span class=\"blank\" aria-label=\"填空\"></span>个。"],["将下图9个方格中的6个涂成黑色，使每行、每列都恰好有两个黑色方格。","<div class=\"grid\" role=\"img\" aria-label=\"三行三列的九个空白方格\"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>","不同的涂色方式共有<span class=\"blank\" aria-label=\"填空\"></span>种。"],["从集合 {1, 2, 3, 4, 5, 6, 7, 8, 9, 10} 中选出5个不同的数，使其中任意两个数之和都不等于11。","满足条件的选法共有<span class=\"blank\" aria-label=\"填空\"></span>种。"]];
+const answers=[["3","可以选红和黄、红和蓝、黄和蓝，共3种。选取的先后顺序不影响结果。","先选红笔，另一支可以选什么颜色？","含红笔的选法数完后，还有哪种选法不含红笔？"],["25","十位可选1、2、3、4、5，选好十位后，个位仍有5种选择，共5 × 5 = 25个。","先让十位是1，可以写出哪些两位数？","分别让十位是1、2、3、4、5，检查每组是否有遗漏。"],["20","十位有5种选择，个位要与十位不同，剩4种，共5 × 4 = 20个。也可从上一题的25个数中去掉11、22、33、44、55。","和上一题相比，哪一个条件变了？","上一题中的哪些两位数现在不能用了？"],["15；120","任取一本：4 + 5 + 6 = 15。每层各取一本：4 × 5 × 6 = 120。","两问各要取几本书？","第一问把三层的选择合起来；第二问先固定第一层的一本，再看后两层。"],["12","入口有4种选择。每个入口对应3个不同的出口，4 × 3 = 12。","进门和出门能是同一个门吗？","固定从A门进，可以从哪几个门出？再换入口。"],["32","经过B城有3 × 4条路线，经过C城有4 × 5条路线。不同路线共有3 × 4 + 4 × 5 = 32（条）。","一条完整路线会经过哪个中间城市？","分别数经过B城和经过C城的路线，再合起来。"],["81","按固定顺序处理4封信，每封信有3个信箱可选：3 × 3 × 3 × 3 = 81。信箱可以空着。","一封信放好后，下一封还有哪些选择？","把信编号为1、2、3、4，逐封考虑。"],["120；216；729","（1）按项目依次选人：6 × 5 × 4 = 120。（2）每个项目都有6人可选：6 × 6 × 6 = 216。（3）按学生依次选项目：3 × 3 × 3 × 3 × 3 × 3 = 729。","每一问，是给项目选人，还是给每个人选项目？","逐步选择后，下一步的选择数量会不会减少？第三问共有6步。"],["6","两偶或两奇。偶数对：{0,2}、{0,4}、{2,4}；奇数对：{1,3}、{1,5}、{3,5}，共6种。","什么样的两个数相加会得到偶数？","分别列出两偶、两奇的数字对。交换先后算同一种。"],["36；45","十位从1到9，第一问分别有8、7、6、5、4、3、2、1、0种，共36。第二问多出11、22、…、99这9个，共45。","先固定十位，个位能选什么？","第一问按十位从1到9依次计数；第二问多出了哪些数字相等的数？"],["504","把新节目命名为A、B、C，按此顺序插入。依次有7、8、9个位置，共7 × 8 × 9 = 504。逆序移除C、B、A可唯一还原插入过程，因此没有重复。","先只插入一个新节目，可以放在哪些位置？","插入A后共有7个节目；再插入B、C时，空位数如何变化？新节目之间可以相邻。"],["15","后三位数字之和为4。百位取0、1、2、3、4时，十位和个位分别有5、4、3、2、1种，共15。零可以出现在后三位。","首位为2以后，后三位数字之和是多少？","固定百位为0、1、2、3、4，分别数十位、个位。"],["6","每行每列恰有一个白格。第一行白格有3列可选，第二行须换列，有2种，第三行仅剩1列：3 × 2 × 1 = 6。","除了涂黑的格子，还能观察哪些格子？","每行每列各留下几个白格？先确定第一行白格所在的列。"],["32","把数配成{1,10}、{2,9}、{3,8}、{4,7}、{5,6}。每对至多选1个；要选满5个，就须每对恰选1个。因此2 × 2 × 2 × 2 × 2 = 32。","哪些数字不能同时被选中？","把和为11的数配成5对。要选满5个，每一对必须选几个？"]];
+function tree(){const park=true;let groups=['A','B','C','D'];let s=`<svg class="tree" viewBox="0 0 950 ${park?490:380}" role="img" aria-label="从四个入口分别连向其余三个出口的树状图">`;let H=park?490:380;groups.forEach((g,i)=>{let y=(i+.5)*H/groups.length; s+=`<path d="M90 ${H/2} L300 ${y}"/><rect x="300" y="${y-23}" width="150" height="46" rx="8"/><text x="375" y="${y+7}" text-anchor="middle">${g}${park?'门进':''}</text>`;let leaves=groups.filter(v=>v!==g);leaves.forEach((v,j)=>{let z=y+(j-1)*(park?34:49);s+=`<path d="M450 ${y} L660 ${z}"/><text x="680" y="${z+7}">${v}${park?'门出':''}</text>`})});return s+`<text x="30" y="${H/2+7}">起点</text></svg>`}
+const pages=[{label:'封面',html:'<div class="hero"><p class="eyebrow">LESSON 01</p><h1>计数探索</h1><div class="english">Counting</div><div class="line"></div><p class="sub">从一个问题出发，数清每一种可能。</p><p class="sub">14道题 · 先独立思考，再交流</p><button onclick="move(1)">开始探索 →</button></div>'} ];
+questions.forEach((q,i)=>{pages.push({label:`第${i+1}题`,q:i,html:`<p class="eyebrow">COUNTING / ${String(i+1).padStart(2,'0')}</p><h1>第${i+1}题</h1><div class="question">${q.map(t=>t.startsWith('<div')?t:`<p>${t}</p>`).join('')}</div>`});if(i===4)pages.push({label:'第5题 · 树状图',html:'<p class="eyebrow">一种可选的思考方式</p><h1>从哪个门进，从哪个门出</h1>'+tree(true)+'<p class="sub">将四个门记为A、B、C、D。一条完整路径代表一种走法。<br>这叫树状图（Tree Diagram），可以用它整理，也可以用自己的方式。</p>'})});
+pages.push({label:'本课结束',html:'<div class="hero"><p class="eyebrow">LESSON 01 / 完成</p><h1>今天的探索到这里。</h1><div class="line"></div><p class="question">选一道题，说说你是怎样想的。</p><p class="sub">可以回到任意一题，继续检查自己的过程。</p></div>'});
+let index=0,parentMode=false,studentIndex=0;const page=document.querySelector('#page'),jump=document.querySelector('#jump'),gate=document.querySelector('#gate');
+function options(){jump.innerHTML=(parentMode?[{label:'教学指导'},...questions.map((_,i)=>({label:`第${i+1}题指导`}))]:pages).map((v,i)=>`<option value="${i}">${v.label}</option>`).join('')}
+function guide(){if(index===0)return '<p class="eyebrow">仅供老师阅读</p><h1>让学生先发现规律</h1><div class="guide"><p>让学生的大脑无负担地转起来：把注意力留给计数思考，避免因不熟悉其他数学知识而受阻。先独立尝试，允许画图、列举和修改；需要时再逐级给提示。</p><h2>怎样安排这14题</h2><p>第1—3题是预热题：先从3支笔中选2支，再用数字组成两位数，最后改变能否重复使用数字的条件。让学生通过几次独立完成建立成就感，不计时、不急着讲规则。</p><p>第4—8题探索相加与相乘、系统列举、拆分路线、连续选择和条件变化。第8题重点比较“给项目选人”和“给每个人选项目”。</p><p>第9—11题巩固计数直觉；第12—14题留足思考时间，不主动提示方法。</p><h2>树状图怎样用</h2><p>第5题先独立思考，再翻到树状图页。这是一种可选的整理方式，后续不要求画图，也不提示方法。</p><h2>最后再归纳</h2><p>什么时候相加？什么时候相乘？怎样保证没有重复和遗漏？换一个观察对象会不会更容易？</p><p>学生说明白后，再介绍分类加法计数原理（Addition Principle）、分步乘法计数原理（Multiplication Principle）和树状图（Tree Diagram）的名称，不要求背诵定义。</p><h2>完成标准</h2><p>学生能独立组织计数过程，解释相加或相乘的理由，并说明为什么不重不漏。可分几次完成。</p><details><summary>内容依据</summary><p>依据此前确定的题目文本修订。第1—3题为本次新增的预热题；第4—14题依次对应原第1、2、3、4、5、7、8、9、13、14、15题。保留原题数学条件，参考答案与提示按新编号同步整理。未逐页复核原教材PDF。</p></details></div>';
+let a=answers[index-1];return `<p class="eyebrow">老师指导 / 第${index}题</p><h1>第${index}题</h1><div class="guide"><p class="sub">先听学生说明思路。需要时，再逐级给提示。</p><details><summary>一级提示 · 观察条件</summary><p>${a[2]}</p></details><details><summary>二级提示 · 推进一步</summary><p>${a[3]}</p></details><details><summary>参考答案与讲解</summary><p><strong>${a[0]}</strong></p><p>${a[1]}</p></details></div>`}
+
+// Each row lists the expected entries for a question, in reading order.
+const gradingKey = [[3],[25],[20],[15,120],[12],[32],[81],[120,216,729],[6],[36,45],[504],[15],[6],[32]];
+const work = gradingKey.map(row => ({values: row.map(() => ''), checked: false}));
+
+function normalize(value) {
+  return value.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, power => '^' + power.normalize('NFKC'))
+    .normalize('NFKC').replace(/[−–]/g, '-').replace(/[×·⋅]/g, '*').trim();
+}
+// Match a product of numbers and powers of a and b, in any factor order.
+function monomial(text) {
+  if (/\d\s+\d/.test(text)) return null;
+  const expr = text.replace(/\s+/g, '').replace(/\*\*/g, '^').replace(/^\+/, '');
+  const token = /(\d+|[ab])(?:\^(\d+))?/y;
+  let pos = 0, coefficient = 1, a = 0, b = 0;
+  while (pos < expr.length) {
+    token.lastIndex = pos;
+    const part = token.exec(expr);
+    if (!part) return null;
+    const power = Number(part[2] ?? 1);
+    if (power > 12) return null;
+    if (part[1] === 'a') a += power;
+    else if (part[1] === 'b') b += power;
+    else coefficient *= Number(part[1]) ** power;
+    pos = token.lastIndex;
+    if (expr[pos] === '*' && ++pos === expr.length) return null;
+  }
+  return [coefficient, a, b].join(',');
+}
+function evaluateEntry(value, key) {
+  const text = normalize(value);
+  if (!text) return 'pending';
+  let correct;
+  if (typeof key === 'number') {
+    correct = /^[+-]?\d+(?:\.0+)?$/.test(text) && Number(text) === key;
+  } else if (/^\d+$/.test(key)) {
+    correct = text === key;
+  } else {
+    correct = monomial(text) === monomial(key);
+  }
+  return correct ? 'right' : 'wrong';
+}
+function marksFor(i) {
+  return gradingKey[i].map((key, j) => evaluateEntry(work[i].values[j], key));
+}
+function statusFor(i) {
+  const marks = marksFor(i);
+  if (marks.includes('pending')) return 'pending';
+  return marks.includes('wrong') ? 'wrong' : 'right';
+}
+const labels = {right:'正确', wrong:'再试试', pending:'未填写'};
+function setupAnswers(questionIndex, inTeacherMode) {
+
+  if (inTeacherMode || questionIndex < 0) return;
+  const record = work[questionIndex];
+  const blanks = Array.from(page.querySelectorAll('.blank'));
+  const actions = document.createElement('div');
+  actions.className = 'marking';
+  actions.innerHTML = '<button type="button">检查本题</button><span role="status"></span>';
+  const feedback = actions.querySelector('span');
+  const inputs = blanks.map((blank, j) => {
+    const field = document.createElement('label');
+    field.className = 'entry';
+    field.innerHTML = '<input type="text" maxlength="48" autocomplete="off" spellcheck="false"><b aria-hidden="true"></b>';
+    const input = field.querySelector('input');
+    const key = gradingKey[questionIndex][j];
+    input.setAttribute('aria-label', '第' + (questionIndex+1) + '题第' + (j+1) + '空');
+    input.value = record.values[j];
+    if (typeof key === 'string' && /[ab]/.test(key)) input.classList.add('symbolic');
+    else if (key >= 0) input.inputMode = 'numeric';
+    input.addEventListener('input', () => {
+      record.values[j] = input.value;
+      record.checked = false;
+      showFeedback();
+    });
+    input.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' || event.isComposing) return;
+      event.preventDefault();
+      if (inputs[j+1]) inputs[j+1].focus();
+      else checkQuestion();
+    });
+    blank.replaceWith(field);
+    return input;
+  });
+  function showFeedback() {
+    const marks = marksFor(questionIndex);
+    const messages = [];
+    inputs.forEach((input,j) => {
+      const mark = record.checked ? marks[j] : '';
+      input.classList.remove('right','wrong','pending');
+      if (mark) input.classList.add(mark);
+      input.setAttribute('aria-invalid', String(mark === 'wrong'));
+      input.nextElementSibling.textContent = {right:'✓',wrong:'×',pending:'?'}[mark] || '';
+      input.nextElementSibling.className = mark;
+      if (mark && mark !== 'right') messages.push((inputs.length > 1 ? '第' + (j+1) + '空' : '') + labels[mark]);
+    });
+    feedback.textContent = record.checked ? messages.join('，') || '回答正确' : '';
+    feedback.className = statusFor(questionIndex);
+  }
+  function checkQuestion() {
+    record.checked = true;
+    showFeedback();
+  }
+  if (inputs.some(input => input.classList.contains('symbolic'))) {
+    const note = document.createElement('p');
+    note.className = 'answer-note';
+    note.textContent = '用 ^ 输入指数，例如 3a²b 可写作 3a^2b。';
+    page.append(note);
+  }
+  page.append(actions);
+  actions.querySelector('button').addEventListener('click', checkQuestion);
+  showFeedback();
+}
+
+
+function render(){page.scrollTop=0;page.innerHTML=parentMode?guide():pages[index].html;setupAnswers(pages[index]?.q ?? -1, parentMode);let total=parentMode?questions.length+1:pages.length;jump.value=index;document.querySelector('#count').textContent=`${index+1} / ${total}`;document.querySelector('#prev').disabled=index===0;document.querySelector('#next').disabled=index===total-1;document.querySelector('#parent').textContent=parentMode?'返回学生页':'老师入口';document.querySelector('#progress').style.width=`${(index+1)/total*100}%`;window.scrollTo(0,0)}
+function move(d){index=Math.max(0,Math.min((parentMode?questions.length+1:pages.length)-1,index+d));render()}
+document.querySelector('#prev').onclick=()=>move(-1);document.querySelector('#next').onclick=()=>move(1);jump.onchange=()=>{index=+jump.value;render()};document.querySelector('#home').onclick=()=>{index=0;render()};document.querySelector('#parent').onclick=()=>{if(parentMode){parentMode=false;index=studentIndex;options();render()}else{gate.hidden=false;document.querySelector('#cancel').focus()}};
+function closeGate(){gate.hidden=true;document.querySelector('#parent').focus()}document.querySelector('#cancel').onclick=closeGate;document.querySelector('#enter').onclick=()=>{studentIndex=index;parentMode=true;index=0;closeGate();options();render()};
+document.addEventListener('keydown',e=>{if(!gate.hidden){if(e.key==='Escape')closeGate();if(e.key==='Tab'){e.preventDefault();(document.activeElement.id==='cancel'?document.querySelector('#enter'):document.querySelector('#cancel')).focus()}return}if(/SELECT|INPUT|TEXTAREA/.test(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'){e.preventDefault();move(1)}if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}});options();render();
+</script></html>
+
+
