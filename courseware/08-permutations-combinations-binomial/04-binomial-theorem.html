@@ -89,8 +89,8 @@
     const blank = '<span class="blank" aria-label="填空"></span>';
     const questions = [
   {
-    "text": "(a + b)(a + b) 展开后，含 ab 的两项合并起来是 ___。",
-    "answer": "2ab。左边取a、右边取b得到ab。交换两次选取，也得到ab。",
+    "text": "(a + b)(a + b) 展开并合并同类项后，ab 的系数是 ___。",
+    "answer": "2。左边取 a、右边取 b，得到 ab。左边取 b、右边取 a，也得到 ab。两项合并为 2ab，所以系数是 2。",
     "hints": [
       "从每个括号里各取一个字母。",
       "哪两种选法会得到一个a和一个b？"
@@ -199,7 +199,7 @@
 
 
 // Each row lists the expected entries for a question, in reading order.
-const gradingKey = [["2ab"],[3],[6],[4,6,4],["2","7"],["3","6"],["01"],["76"]];
+const gradingKey = [[2],[3],[6],[4,6,4],["2","7"],["3","6"],["01"],["76"]];
 const work = gradingKey.map(row => ({values: row.map(() => ''), checked: false}));
 
 function normalize(value) {
