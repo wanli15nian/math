@@ -1,3 +1,4 @@
-# 第三方资料只留在本机，不公开
-reference/
+# 超过 GitHub 单文件 100 MB 上限
+reference/math_lessons.zip
+# 来源不明的模拟卷，只留在本机
 exam/2023深国交入学A1数学全真模拟测试.pdf
