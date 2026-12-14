@@ -71,7 +71,11 @@
       .entry .symbolic { width:7em; }
     }
 
-.keyList {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 18px}.keyList p{margin:3px 0}.copy{font-size:clamp(20px,2.3vw,28px)}.entry input{width:4.6em} .marking button{scroll-margin-bottom:110px} main{overflow-wrap:anywhere} @media (min-width: 800px) and (max-height: 820px) { main {padding-block:18px} .copy h1 {font-size:40px;margin-bottom:10px} .copy p {line-height:1.55;margin:8px 0} .marking {margin-top:14px} .copy {font-size:clamp(21px, 3.3vh, 26px)} } </style>
+.keyList {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 18px}.keyList p{margin:3px 0}.copy{font-size:clamp(20px,2.3vw,28px)}.entry input{width:4.6em} .marking button{scroll-margin-bottom:110px} main{overflow-wrap:anywhere} @media (min-width: 800px) and (max-height: 820px) { main {padding-block:18px} .copy h1 {font-size:40px;margin-bottom:10px} .copy p {line-height:1.55;margin:8px 0} .marking {margin-top:14px} .copy {font-size:clamp(21px, 3.3vh, 26px)} }
+    .guide .prompt {padding:8px 16px;border-left:3px solid var(--accent);background:#edf3ef;margin-bottom:18px}
+    .keyList p {overflow-wrap:normal}
+    @media(max-width:650px){footer button,select{font-size:14px;padding:7px 9px} header strong{font-size:14px}}
+  </style>
 </head>
 <body>
   <header><strong>第8章 · 复杂题卷</strong><nav aria-label="课件入口"><button id="home">封面</button><button id="teacher">老师入口</button></nav></header>
@@ -159,15 +163,160 @@
       "求x²项时，分别看2和−x²能乘上什么。"
     ],
     "source": "第3讲《高效演练分层突破》PDF 第4页，综合4"
+  },
+  {
+    "text": "用 0、1、2、3、4、5 组成没有重复数字的五位数。其中大于 40000 的偶数共有 ___ 个。",
+    "answer": "<strong>120</strong><br>万位为 4，个位有 0、2 两种。万位为 5，个位有 0、2、4 三种。中间三位有 4 × 3 × 2 种，共 5 × 24 = 120 个。",
+    "hints": [
+      "万位能填哪些数？",
+      "万位是 4 或 5 时，允许的个位数各有哪些？"
+    ],
+    "source": "第1讲《分类加法计数原理与分步乘法计数原理》考点三例 5（1）"
+  },
+  {
+    "text": "用 6 种颜色给下图的六块区域涂色。每块涂一种颜色，有公共边的两块颜色必须不同。共有 ___ 种涂法。<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 308 158\" width=\"300\" style=\"display:block;max-width:100%;height:auto;margin:12px auto\" role=\"img\" aria-label=\"1、2 在上下两侧，左侧为 3、4，右侧为 5、6，两圆内部各为一块。\"><g fill=\"none\" stroke=\"#23645e\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><path d=\"M0 0H300V150H0ZM0 0L85 75L0 150M300 0L215 75L300 150M85 75H215\"/><circle fill=\"white\" cx=\"85\" cy=\"75\" r=\"36\"/><circle fill=\"white\" cx=\"215\" cy=\"75\" r=\"36\"/></g><g font-size=\"20\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" fill=\"#183f3b\"><text x=\"150\" y=\"39\">1</text><text x=\"150\" y=\"125\">2</text><text x=\"23\" y=\"82\">3</text><text x=\"85\" y=\"82\">4</text><text x=\"215\" y=\"82\">5</text><text x=\"277\" y=\"82\">6</text></g></svg>",
+    "answer": "<strong>4320</strong><br>1、2 有 6 × 5 种。3、4 要避开前两色且互异，有 4 × 3 种。5、6 同样有 4 × 3 种。共 4320 种。",
+    "hints": [
+      "哪两块区域与其余四块都有公共边？",
+      "涂完 1、2 后，左边的 3、4 与右边的 5、6 互相影响吗？"
+    ],
+    "source": "第1讲《高效演练分层突破》综合1"
+  },
+  {
+    "text": "四棱锥的顶点为 S，底面四个顶点依次为 A、B、C、D。给这 5 个点各涂一种颜色，每条棱的两端必须异色。有 5 种颜色可用，共有 ___ 种涂法。",
+    "answer": "<strong>420</strong><br>S、A、B 有 5 × 4 × 3 种。C 与 A 同色时 D 有 3 种。不同色时 C 有 2 种，D 有 2 种。共 60 × (3 + 2 × 2) = 420 种。",
+    "hints": [
+      "给 S、A、B 涂色时，依次有几种选择？",
+      "C 和 A 可以同色。这个选择会怎样影响 D？"
+    ],
+    "source": "第1讲《高效演练分层突破》综合6"
+  },
+  {
+    "text": "把六首不同的诗 A、B、C、D、E、F 排成朗诵顺序。A 必须紧挨在 B 前面。C 和 D 不能相邻，而且都不能排在最后。共有 ___ 种排法。",
+    "answer": "<strong>36</strong><br>AB、E、F 有 3! 种排法。排除末尾后有 3 个空隙。C、D 依次选两个不同的空隙，共 6 × 3 × 2 = 36 种。",
+    "hints": [
+      "把 A、B 看成一组，先和 E、F 排好。",
+      "哪些空隙能放 C 和 D？它们能放在同一处吗？"
+    ],
+    "source": "第2讲《高效演练分层突破》基础2"
+  },
+  {
+    "text": "从物理、化学、生物、政治、历史、地理、技术中选 3 门。物理和化学至少选一门，物理和历史不能同时选。共有 ___ 种选法。",
+    "answer": "<strong>20</strong><br>全部有 C(7,3) = 35 种。物理、化学都不选的有 10 种，物理、历史同选的有 5 种。两类不重叠，剩 20 种。",
+    "hints": [
+      "哪些名单不符合第一条？哪些不符合第二条？",
+      "这两类不合要求的名单有重叠吗？"
+    ],
+    "source": "第2讲《高效演练分层突破》基础9（取原题的双重限制）"
+  },
+  {
+    "text": "有 6 台原装电脑和 5 台组装电脑，每台都有不同编号。选出 5 台，要求两类各至少选 2 台，共有 ___ 种选法。",
+    "answer": "<strong>350</strong><br>选 2 台原装的有 C(6,2) × C(5,3) = 150 种。选 3 台原装的有 C(6,3) × C(5,2) = 200 种。合计 350 种。",
+    "hints": [
+      "原装电脑最多选几台？",
+      "按原装电脑的台数分开数。"
+    ],
+    "source": "第2讲《排列与组合》易错纠偏 1"
+  },
+  {
+    "text": "35 种商品中有 15 种是假货。从中抽查 3 种。<br>恰有 2 种假货，有 ___ 种选法。<br>至少有 2 种假货，有 ___ 种选法。<br>至多有 2 种假货，有 ___ 种选法。",
+    "answer": "<strong>2100，2555，6090</strong><br>恰有两种为 C(15,2) × 20 = 2100。全是假货为 C(15,3) = 455。至少两种为 2100 + 455 = 2555，至多两种为 C(35,3) − 455 = 6090。",
+    "hints": [
+      "全是假货的选法有多少种？",
+      "至少两种包括哪些情况？至多两种只排除了哪一种情况？"
+    ],
+    "source": "第2讲《排列与组合》考点二例 2（3）至（5）"
+  },
+  {
+    "text": "从 0、2 中选一个数字，再从 1、3、5 中选两个不同的数字。将选出的三个数字排成三位奇数，共能得到 ___ 个不同的数。",
+    "answer": "<strong>18</strong><br>0 只能在十位，有 3 × 2 = 6 个数。2 可在百位或十位，有 2 × 3 × 2 = 12 个数。共 18 个。",
+    "hints": [
+      "选到 0 时，它只能放在哪一位？",
+      "如果选的是 2，它能放在哪几位？"
+    ],
+    "source": "第2讲《排列与组合》考点三跟踪练习 2"
+  },
+  {
+    "text": "10 件不同的产品中有 4 件次品。逐件检测，每件只测一次。第 5 次才检出第一件次品，第 10 次检出最后一件次品。共有 ___ 种检测顺序。",
+    "answer": "<strong>103680</strong><br>前四件有 6 × 5 × 4 × 3 种顺序。第 5、10 件从四件次品中依次选。剩下四件任排，共 360 × 4 × 3 × 4! = 103680 种。",
+    "hints": [
+      "前四件只能从哪几件中选？",
+      "选好第 5 件和第 10 件后，剩下的四件还能任意排列吗？"
+    ],
+    "source": "第2讲《高效演练分层突破》综合6（1）"
+  },
+  {
+    "text": "展开 (3x² − 2/x)⁵。<br>在 x、1/x²、x⁴、1/x⁴ 这四种幂中，有 ___ 种在展开式中的系数不为 0。",
+    "answer": "<strong>3</strong><br>指数依次为 10、7、4、1、−2、−5。题中的 1、−2、4 出现，−4 没有出现。",
+    "hints": [
+      "全选 3x² 时，指数是多少？",
+      "每把一个 3x² 换成 −2/x，指数减少多少？"
+    ],
+    "source": "第3讲《高效演练分层突破》基础3（改为统计项数）"
+  },
+  {
+    "text": "(x² + 2)(1/x − 1)⁵ 的展开式中，常数项为 ___。",
+    "answer": "<strong>-12</strong><br>常数项为 2 × (−1)⁵ + C(5,2) × (−1)³ = −2 − 10 = −12。",
+    "hints": [
+      "前面取 2 时，后面要取哪一项？",
+      "前面取 x² 时，后面要选几次 1/x？"
+    ],
+    "source": "第3讲《高效演练分层突破》基础7"
+  },
+  {
+    "text": "在 (x² − a)(x + 1/x)¹⁰ 的展开式中，x⁶ 的系数是 30。则 a = ___。",
+    "answer": "<strong>2</strong><br>x⁴、x⁶ 的系数分别为 C(10,3) = 120 和 C(10,2) = 45。由 120 − 45a = 30 得 a = 2。",
+    "hints": [
+      "第一个括号的两项分别要配哪种幂？",
+      "在后面的十个括号中，选几次 1/x 能得到 x⁴ 或 x⁶？"
+    ],
+    "source": "第3讲《高效演练分层突破》基础10"
+  },
+  {
+    "text": "(x − 1)(ax + 1)⁶ 展开后，x² 的系数为 0。已知 a > 0，则 a = ___。<br>可填分数或小数。",
+    "answer": "<strong>2/5</strong><br>所求系数为 6a − 15a²。令它等于 0，舍去 a = 0，得 a = 2/5。",
+    "hints": [
+      "第一个括号取 x 或 −1 时，分别要配哪一项？",
+      "后一个括号展开后，x 和 x² 的系数各是多少？"
+    ],
+    "source": "第3讲《二项式定理》考点一例 2（2）"
+  },
+  {
+    "text": "(x − 1/x)(2x − 1)⁶ 的展开式中，x³ 的系数为 ___。",
+    "answer": "<strong>-180</strong><br>所求为 C(6,2) × 2² − C(6,4) × 2⁴ = 60 − 240 = −180。",
+    "hints": [
+      "x 要配什么幂？−1/x 要配什么幂？",
+      "留意 2x 中的 2 也要乘相应的次数。"
+    ],
+    "source": "第3讲《二项式定理》考点一跟踪练习 2"
+  },
+  {
+    "text": "把 (y − 2/x²)⁶ 按 y 的降幂展开。<br>二项式系数最大的是第 ___ 项。<br>把每项写成数字与字母幂的乘积，数字系数最大的是第 ___ 项，该系数为 ___。",
+    "answer": "<strong>4，5，240</strong><br>C(6,3) 最大，对应第 4 项。第 1、3、5、7 项的数字系数依次为 1、60、240、64，其余为负。最大的是第 5 项。",
+    "hints": [
+      "二项式系数只看组合数。实际系数还要乘哪个因子？",
+      "实际系数有正有负，只需比较取偶数次 −2 的那些项。"
+    ],
+    "source": "第3讲《二项式定理》考点三例 5"
+  },
+  {
+    "text": "记 (1 − 2x)⁷ = a₀ + a₁x + … + a₇x⁷。<br>除常数项外的系数之和为 ___。<br>奇次项系数之和为 ___。<br>偶次项系数之和（含常数项）为 ___。<br>所有系数的绝对值之和为 ___。",
+    "answer": "<strong>-2，-1094，1093，2187</strong><br>全部系数和为 −1，去掉常数项 1 得 −2。偶次和减奇次和为 3⁷ = 2187，联立得奇次和 −1094、偶次和 1093。绝对值之和为 2187。",
+    "hints": [
+      "先算 x = 1、−1、0 时的值。",
+      "奇次项系数都是负数。绝对值之和等于哪两部分的差？"
+    ],
+    "source": "第3讲《高效演练分层突破》综合5"
   }
 ];
     const questionPages = questions.map(({text}, index) => ({title: "第" + (index + 1) + "题", body: "<p>" + text.replaceAll("___", blank) + "</p>"}));
-    const cover = {"title":"复杂题卷","body":"<p class=\"english\">排列、组合与二项式定理</p><p>共8题，全部填空。填好后按回车或点击“检查本题”。</p><button class=\"primary\" id=\"start\">开始答题 →</button>"};
+    const cover = {"title":"复杂题卷","body":"<p class=\"english\">排列、组合与二项式定理</p><p>共24题，全部填空。填好后按回车或点击“检查本题”。</p><button class=\"primary\" id=\"start\">开始答题 →</button>"};
     const studentPages = [cover, ...questionPages];
-    const guide = {"title":"老师指导","body":"<p>先请学生用自己的话说出要数的对象，再逐条核对限制。符号较多时，先认清每个符号代表的量。</p><h2>参考答案</h2><div class=\"keyList\"><p>第1题　<strong>960</strong></p><p>第2题　<strong>16</strong></p><p>第3题　<strong>30</strong></p><p>第4题　<strong>36</strong></p><p>第5题　<strong>48，36，144，24</strong></p><p>第6题　<strong>19682</strong></p><p>第7题　<strong>63</strong></p><p>第8题　<strong>2，23</strong></p></div><p class=\"note\">各题均按原题条件整理为填空。题号菜单可查看分级提示、解析与原题出处。</p>"};
-    const teacherPages = [guide, ...questions.map(({answer, hints, source}, index) => ({
+    const guide = {"title":"老师指导","body":"<p>先请学生用自己的话说出要数的对象，再逐条核对限制。符号较多时，先认清每个符号代表的量。</p><h2>参考答案</h2><div class=\"keyList\"><p>第1题　<strong>960</strong></p><p>第2题　<strong>16</strong></p><p>第3题　<strong>30</strong></p><p>第4题　<strong>36</strong></p><p>第5题　<strong>48，36，144，24</strong></p><p>第6题　<strong>19682</strong></p><p>第7题　<strong>63</strong></p><p>第8题　<strong>2，23</strong></p><p>第9题　<strong>120</strong></p><p>第10题　<strong>4320</strong></p><p>第11题　<strong>420</strong></p><p>第12题　<strong>36</strong></p><p>第13题　<strong>20</strong></p><p>第14题　<strong>350</strong></p><p>第15题　<strong>2100，2555，6090</strong></p><p>第16题　<strong>18</strong></p><p>第17题　<strong>103680</strong></p><p>第18题　<strong>3</strong></p><p>第19题　<strong>-12</strong></p><p>第20题　<strong>2</strong></p><p>第21题　<strong>2/5</strong></p><p>第22题　<strong>-180</strong></p><p>第23题　<strong>4，5，240</strong></p><p>第24题　<strong>-2，-1094，1093，2187</strong></p></div><p class=\"note\">题号菜单可查看分级提示、解析与原题出处。</p>"};
+    const teacherPages = [guide, ...questions.map(({text, answer, hints, source}, index) => ({
       title: `第${index + 1}题指导`,
-      body: `<details><summary>一级提示</summary><p>${hints[0]}</p></details>
+      body: `<p class="prompt">${text.replaceAll("___", "＿＿")}</p>
+        <details><summary>一级提示</summary><p>${hints[0]}</p></details>
         <details><summary>二级提示</summary><p>${hints[1]}</p></details>
         <details><summary>参考答案与解析</summary><p>${answer}</p></details>
         <p class="note">题目来源：${source}。</p>`
@@ -186,7 +335,7 @@
 
 
 // Each row lists the expected entries for a question, in reading order.
-const gradingKey = [[960],[16],[30],[36],[48,36,144,24],[19682],[63],[2,23]];
+const gradingKey = [[960],[16],[30],[36],[48,36,144,24],[19682],[63],[2,23],[120],[4320],[420],[36],[20],[350],[2100,2555,6090],[18],[103680],[3],[-12],[2],[0.4],[-180],[4,5,240],[-2,-1094,1093,2187]];
 const work = gradingKey.map(row => ({values: row.map(() => ''), checked: false}));
 
 function normalize(value) {
@@ -196,7 +345,21 @@ function normalize(value) {
 function evaluateEntry(value, key) {
   const text = normalize(value);
   if (!text) return "pending";
-  return /^[+-]?\d+(?:\.0+)?$/.test(text) && Number(text) === key ? "right" : "wrong";
+  const fraction = /^([+-]?\d+)\s*\/\s*([+-]?\d+)$/.exec(text);
+  const decimal = /^([+-]?)(\d*)\.(\d+)$/.exec(text);
+  let top, bottom;
+  if (fraction) {
+    top = BigInt(fraction[1]);
+    bottom = BigInt(fraction[2]);
+  } else if (decimal) {
+    top = BigInt(decimal[1] + decimal[2] + decimal[3]);
+    bottom = 10n ** BigInt(decimal[3].length);
+  } else if (/^[+-]?\d+$/.test(text)) {
+    top = BigInt(text);
+    bottom = 1n;
+  } else return "wrong";
+  const [whole, digits = ''] = String(key).split('.');
+  return bottom !== 0n && top * 10n ** BigInt(digits.length) === BigInt(whole + digits) * bottom ? "right" : "wrong";
 }
 function marksFor(i) {
   return gradingKey[i].map((key, j) => evaluateEntry(work[i].values[j], key));
@@ -225,7 +388,7 @@ function setupAnswers(questionIndex, inTeacherMode) {
     input.setAttribute('aria-label', '第' + (questionIndex+1) + '题第' + (j+1) + '空');
     input.value = record.values[j];
     if (typeof key === 'string' && /[ab]/.test(key)) input.classList.add('symbolic');
-    else if (key >= 0) input.inputMode = 'numeric';
+    else if (Number.isInteger(key) && key >= 0) input.inputMode = 'numeric';
     input.addEventListener('input', () => {
       record.values[j] = input.value;
       record.checked = false;
@@ -308,7 +471,7 @@ function setupAnswers(questionIndex, inTeacherMode) {
     gate.addEventListener('close', () => {
       if (gate.returnValue === 'enter') {
         studentIndex = index;
-        showMode(teacherPages, 0);
+        showMode(teacherPages, studentIndex);
       }
     });
     document.addEventListener('keydown', event => {

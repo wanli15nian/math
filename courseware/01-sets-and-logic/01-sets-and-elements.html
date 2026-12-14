@@ -210,21 +210,21 @@
     const blank = '<span class="blank" aria-label="填空"></span>';
     const questions = [
   {
-    "text": "接力队 A = {安, 乐, 宁}。<br>乐 ___ A，青 ___ A。",
+    "text": "B 是小于 10 的所有正奇数组成的集合。<br>请填 ∈ 或 ∉。<br>7 ___ B，11 ___ B。",
     "keys": [
       "∈",
       "∉"
     ],
     "hints": [
-      "先看看乐的名字在哪里。",
-      "分别读成“属于”或“不属于”。"
+      "小于 10 的正奇数有哪些？",
+      "把它们列出来，找一找 7 和 11。"
     ],
-    "answer": "乐在名单里，青不在。乐 ∈ A，青 ∉ A。",
+    "answer": "B = {1, 3, 5, 7, 9}，所以 7 ∈ B，11 ∉ B。",
     "source": "本章新增题",
     "prior": ""
   },
   {
-    "text": "把数字 2、5、2、7、5 放进一个集合。<br>这个集合有 ___ 个元素。",
+    "text": "用 2、5、2、7、5 这五个数写成一个集合。<br>这个集合有 ___ 个元素。",
     "keys": [
       "3"
     ],
@@ -293,37 +293,57 @@
   {
     "kind": "定义",
     "title": "什么是集合？",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Set</span></div><h1>什么是集合？</h1><p>运动会接力队的名单上有安、乐、宁。看一眼名单，就能确定小青在不在队里。</p><div class=\"formula\">把范围说清楚，能判断一个对象在不在其中，这样的一组对象叫作<strong>集合</strong>。</div><p>“跑得很快的同学”还缺一个标准。改成“百米用时少于 15 秒的同学”，就能判断了。</p>"
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Set</span></div><h1>什么是集合？</h1><p><strong>这所学校的所有在校学生</strong>（学生集合）<br><strong>这学期学校开设的所有课程</strong>（课程集合）<br><strong>这家图书馆收藏的所有图书</strong>（图书集合）<br><strong>英语的 26 个字母</strong>（字母集合）<br><strong>掷一枚普通骰子可能出现的所有点数</strong>（点数集合）<br><strong>所有奇数</strong>（奇数集）</p><div class=\"formula\" style=\"text-align:center\">把一些确定的对象看成一个整体，就得到一个<strong>集合</strong>。</div>"
   },
   {
     "kind": "定义",
     "title": "什么是元素？",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Element</span></div><h1>什么是元素？</h1><p>把接力队记作 A。名单写成 A = {安, 乐, 宁}。</p><div class=\"formula\">集合里的每个对象叫作它的<strong>元素</strong>。安 ∈ A 读作“安属于 A”，青 ∉ A 读作“青不属于 A”。</div><p>用花括号把元素逐个写出来，叫作<strong>列举法</strong>。</p>"
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Element</span></div><h1>什么是元素？</h1><p><strong>每一名在校学生</strong>都是学生集合中的一个元素。</p><p><strong>数学这门课</strong>是课程集合中的一个元素。</p><div class=\"formula\">集合里的每一个对象都叫作这个集合的<strong>元素</strong>。</div>"
   },
   {
-    "kind": "命题",
-    "title": "名单换了顺序，队伍变了吗？",
-    "body": "<div class=\"labelrow\"><span class=\"type claim\">命题</span><span lang=\"en\">Equality of sets</span></div><h1>名单换了顺序，队伍变了吗？</h1><p>安、乐、宁换个顺序站，还是原来的三个人。多念一遍安的名字，也没有增加队员。</p><div class=\"formula\">两个集合的元素完全相同，两个集合就相等。顺序不影响集合，重复出现的元素只算一次。</div><p>{安, 乐, 宁} = {宁, 安, 乐}。</p>"
+    "kind": "定义",
+    "title": "点数属于这个集合吗？",
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Membership</span></div><h1>掷一次骰子，可能出现几点？</h1><p>普通骰子有六个面。把所有可能的点数写在花括号里。</p><svg viewBox=\"0 0 352 52\" style=\"display:block;width:min(100%,352px);margin:16px 0\" role=\"img\" aria-label=\"骰子的六个面分别有一到六个点\"><g transform=\"translate(0 0)\"><rect x=\"1\" y=\"1\" width=\"50\" height=\"50\" rx=\"9\" fill=\"white\" stroke=\"#8db2aa\" stroke-width=\"1.5\"/><circle cx=\"26\" cy=\"26\" r=\"4.4\" fill=\"#12685d\"/></g><g transform=\"translate(60 0)\"><rect x=\"1\" y=\"1\" width=\"50\" height=\"50\" rx=\"9\" fill=\"white\" stroke=\"#8db2aa\" stroke-width=\"1.5\"/><circle cx=\"13\" cy=\"13\" r=\"4.4\" fill=\"#12685d\"/><circle cx=\"39\" cy=\"39\" r=\"4.4\" fill=\"#12685d\"/></g><g transform=\"translate(120 0)\"><rect x=\"1\" y=\"1\" width=\"50\" height=\"50\" rx=\"9\" fill=\"white\" stroke=\"#8db2aa\" stroke-width=\"1.5\"/><circle cx=\"13\" cy=\"13\" r=\"4.4\" fill=\"#12685d\"/><circle cx=\"26\" cy=\"26\" r=\"4.4\" fill=\"#12685d\"/><circle cx=\"39\" cy=\"39\" r=\"4.4\" fill=\"#12685d\"/></g><g transform=\"translate(180 0)\"><rect x=\"1\" y=\"1\" width=\"50\" height=\"50\" rx=\"9\" fill=\"white\" stroke=\"#8db2aa\" stroke-width=\"1.5\"/><circle cx=\"13\" cy=\"13\" r=\"4.4\" fill=\"#12685d\"/><circle cx=\"39\" cy=\"13\" r=\"4.4\" fill=\"#12685d\"/><circle cx=\"13\" cy=\"39\" r=\"4.4\" fill=\"#12685d\"/><circle cx=\"39\" cy=\"39\" r=\"4.4\" fill=\"#12685d\"/></g><g transform=\"translate(240 0)\"><rect x=\"1\" y=\"1\" width=\"50\" height=\"50\" rx=\"9\" fill=\"white\" stroke=\"#8db2aa\" stroke-width=\"1.5\"/><circle cx=\"13\" cy=\"13\" r=\"4.4\" fill=\"#12685d\"/><circle cx=\"39\" cy=\"13\" r=\"4.4\" fill=\"#12685d\"/><circle cx=\"26\" cy=\"26\" r=\"4.4\" fill=\"#12685d\"/><circle cx=\"13\" cy=\"39\" r=\"4.4\" fill=\"#12685d\"/><circle cx=\"39\" cy=\"39\" r=\"4.4\" fill=\"#12685d\"/></g><g transform=\"translate(300 0)\"><rect x=\"1\" y=\"1\" width=\"50\" height=\"50\" rx=\"9\" fill=\"white\" stroke=\"#8db2aa\" stroke-width=\"1.5\"/><circle cx=\"13\" cy=\"13\" r=\"4.4\" fill=\"#12685d\"/><circle cx=\"39\" cy=\"13\" r=\"4.4\" fill=\"#12685d\"/><circle cx=\"13\" cy=\"26\" r=\"4.4\" fill=\"#12685d\"/><circle cx=\"39\" cy=\"26\" r=\"4.4\" fill=\"#12685d\"/><circle cx=\"13\" cy=\"39\" r=\"4.4\" fill=\"#12685d\"/><circle cx=\"39\" cy=\"39\" r=\"4.4\" fill=\"#12685d\"/></g></svg><p>用 A 表示这个集合，<strong>A = {1, 2, 3, 4, 5, 6}</strong>。</p><div class=\"formula\">能掷出 4 点，写作 <strong>4 ∈ A</strong>，读作“4 属于 A”。<br>掷不出 7 点，写作 <strong>7 ∉ A</strong>，读作“7 不属于 A”。</div>"
+  },
+  {
+    "kind": "例子",
+    "title": "奇数写不完，也能组成集合吗？",
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">例子</span><span lang=\"en\">Odd numbers</span></div><h1>奇数写不完，也能组成集合吗？</h1><p>所有奇数组成的集合可以这样写。</p><div class=\"formula\"><strong>{…, −5, −3, −1, 1, 3, 5, …}</strong></div><p>101 是奇数，它在这个集合里。100 是偶数，它不在。</p><p>即使不能把奇数全部写完，我们也能判断一个数是不是奇数。</p>"
+  },
+  {
+    "kind": "性质",
+    "title": "确定性",
+    "body": "<div class=\"labelrow\"><span class=\"type claim\">性质</span><span>集合元素的三个特征　1 / 3</span></div><h1>确定性</h1><p>“我们学校个子高的学生”包括身高 165 厘米的小林吗？</p><p>有人觉得他高，有人觉得他不高。“高”到底从多少厘米算起？</p><p>把条件说清楚，选出<strong>本校身高至少 165 厘米的学生</strong>。<br>现在可以确定，小林在这个集合里。</p><div class=\"formula\"><strong>确定性</strong>　给定一个对象，它是否属于这个集合，有明确的答案。</div>"
+  },
+  {
+    "kind": "性质",
+    "title": "互异性",
+    "body": "<div class=\"labelrow\"><span class=\"type claim\">性质</span><span>集合元素的三个特征　2 / 3</span></div><h1>互异性</h1><p>星期一有数学课，星期二也有数学课。</p><p>统计这周上了几节数学课，这两节都要算。<br>如果问这周上了<strong>哪些课</strong>，数学要写两次吗？</p><p>在这周上过的课程组成的集合里，“数学”只写一次。</p><div class=\"formula\"><strong>互异性</strong>　集合里的元素各不相同。同一个元素只算一次。</div>"
+  },
+  {
+    "kind": "性质",
+    "title": "无序性",
+    "body": "<div class=\"labelrow\"><span class=\"type claim\">性质</span><span>集合元素的三个特征　3 / 3</span></div><h1>无序性</h1><p>上午的三节课调换了顺序。</p><p>调课前　语文 → 数学 → 音乐<br>调课后　音乐 → 语文 → 数学</p><p>上课的先后变了，上的还是这三门课。</p><div class=\"formula\"><strong>无序性</strong>　只要元素相同，顺序怎么换都是同一个集合。<br>{语文, 数学, 音乐} = {音乐, 语文, 数学}</div>"
   },
   {
     "kind": "练习后归纳",
-    "title": "怎样认出同一个集合？",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>怎样认出同一个集合？</h1><p class=\"ask\">第 2、3 题中，你关心数字的顺序吗？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>只要检查两边的元素是否完全一样。调换位置或重复写同一个数，集合都不变。</p></details></div>"
+    "title": "集合的三个特征",
+    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>集合的三个特征</h1><p class=\"ask\">第 1 题中，哪条条件能帮你判断 11 是否属于 B？<br>第 2 题中，第二次出现的 2 要再算一次吗？<br>第 3 题中，把 9 写到最前面会改变集合吗？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p><strong>确定性</strong>　条件说清楚，就能判断一个数是否属于集合。<br><strong>互异性</strong>　相同的数只算一次。<br><strong>无序性</strong>　调换顺序，集合不变。</p></details></div>"
   },
   {
     "kind": "定义",
-    "title": "这些数分别属于哪些集合？",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Number sets</span></div><h1>这些数分别属于哪些集合？</h1><p>教室里可以有 0 人，气温可以是 −3 ℃，半杯水可以写作 1/2 杯。不同的数能描述不同的量。</p><div class=\"formula\">ℕ 是自然数集，本课包括 0。ℕ* 是正整数集。<br>ℤ 是整数集，包括负整数、0 和正整数。<br>ℚ 是有理数集，收集能写成两个整数之比的数，分母不能为 0。<br>ℝ 是实数集，包含数轴上的所有数。</div><p>例如 −3 ∈ ℤ，1/2 ∉ ℤ，1/2 ∈ ℚ。</p>"
+    "title": "常见的数集怎么读？",
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Number sets</span></div><h1>常见的数集怎么读？</h1><p>把所有整数放在一起，就是整数集，记作 <strong>ℤ</strong>。</p><table><tr><th scope=\"row\">ℕ　自然数</th><td>0，1，2，3，…</td></tr><tr><th scope=\"row\">ℕ*　正整数</th><td>1，2，3，…</td></tr><tr><th scope=\"row\">ℤ　整数</th><td>…，−2，−1，0，1，2，…</td></tr><tr><th scope=\"row\">ℚ　有理数</th><td>能写成 a/b 的数。a、b 是整数，b ≠ 0</td></tr><tr><th scope=\"row\">ℝ　实数</th><td>数轴上所有的数</td></tr></table><p>例如，−3 是整数，1/2 是有理数。</p>"
   },
   {
     "kind": "定义",
-    "title": "怎样用一句话写出集合？",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Set-builder notation</span></div><h1>怎样用一句话写出集合？</h1><p>把 1 到 5 中的偶数写成 {2, 4}。也可以只写出入选条件。</p><div class=\"formula\">A = {x ∈ ℤ | 1 ≤ x ≤ 5，且 x 是偶数}。<br>竖线左边说收集什么，右边说要满足什么条件。这叫作<strong>描述法</strong>。</div><p>“且”表示两个要求都要满足。这两种写法表示同一个集合。</p>"
+    "title": "怎样用条件写出集合？",
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Set-builder notation</span></div><h1>怎样用条件写出集合？</h1><p>掷一枚普通骰子，所有可能的点数组成集合 A。</p><div class=\"formula\"><strong>列举法</strong>　把可能的点数一一写出来。<br>A = {1, 2, 3, 4, 5, 6}<br><strong>描述法</strong>　写出这些数都满足的条件。<br>A = {x ∈ ℤ | 1 ≤ x ≤ 6}</div><p>竖线左边说 x 是整数，右边说 x 从 1 到 6，包括 1 和 6。</p>"
   },
   {
     "kind": "练习后归纳",
     "title": "花括号里要写谁？",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>花括号里要写谁？</h1><p class=\"ask\">最后一题中，x 和 x² + 1 哪个才是 B 的元素？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>竖线右边规定 x 可以从哪里取，左边的表达式决定最后放进集合的东西。不同的 x 也可能得到同一个结果。</p></details></div>"
+    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>花括号里要写谁？</h1><p class=\"ask\">最后一题中，x 和 x² + 1 哪个才是 B 的元素？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>从 A 里挑一个 x，算出 x² + 1。放进 B 的是算出来的数。同一个结果只写一次。</p></details></div>"
   }
 ];
     function questionText(text) {
@@ -338,10 +358,10 @@
   "body": "<p class=\"lesson\">第 1 章　集合与简易逻辑　/　1.1、1.2</p><h1>集合与元素</h1><p class=\"english\" lang=\"en\">Sets and Elements</p><button class=\"primary\" id=\"start\">开始学习 →</button>",
   "art": ""
 };
-    const studentPages = [cover, lessonPages[0], lessonPages[1], lessonPages[2], questionPages[0], questionPages[1], questionPages[2], lessonPages[3], lessonPages[4], lessonPages[5], questionPages[3], questionPages[4], questionPages[5], lessonPages[6]];
+    const studentPages = [cover, ...lessonPages.slice(0, 7), ...questionPages.slice(0, 3), ...lessonPages.slice(7, 10), ...questionPages.slice(3), lessonPages[10]];
     const guide = {
   "title": "老师教学指导",
-  "body": "<p class=\"term\">考纲 1.1、1.2　Sets and Elements</p><h2>学习目标</h2><p>能判断归属，能读写列举式和描述式。</p><h2>已有基础</h2><p>会读整数和简单的不等式。</p><h2>课堂安排</h2><p>把班级名单和“跑得很快的人”放在一起，让学生说说后者缺了什么标准。先读懂符号，再写集合。每组题后先让学生说自己的发现，必要时再展开参考思路。</p><h2>常见误区</h2><p>反复写同一个数不会增加元素。注意分清自变量和最后收集的值。</p><h2>课后讨论与完成标准</h2><p>给出一个新集合，请学生既列出成员，又说出共同条件。</p>"
+  "body": "<p class=\"term\">考纲 1.1、1.2　Sets and Elements</p><h2>学习目标</h2><p>能举例说明确定性、互异性、无序性，能判断归属，能读写列举式和描述式。</p><h2>已有基础</h2><p>会读整数和简单的不等式。</p><h2>课堂安排</h2><p>请学生从定义页任选两个集合，分别举出一个元素。再问“掷骰子能掷出 7 点吗”“奇数写不完，怎么知道 101 在不在里面”。讲三个特征时，分别追问“多高算高”“两节数学课算几门课”“调课后少了哪门课”。每组题后先让学生说自己的发现，必要时再展开参考思路。</p><h2>常见误区</h2><p>反复写同一个数不会增加元素。注意分清自变量和最后收集的值。</p><h2>课后讨论与完成标准</h2><p>请学生举出一个生活中的集合，说明哪些对象属于它，再举一个不属于它的例子。</p>"
 };
     const teacherPages = [guide, ...questions.map(({text, answer, hints, source, prior}, i) => ({
       title:'第' + (i+1) + '题指导',

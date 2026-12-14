@@ -293,23 +293,23 @@
     const lessonPages = [
   {
     "kind": "定义",
-    "title": "我们在讨论哪些人？",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Universal set</span></div><h1>我们在讨论哪些人？</h1><p>运动会只统计本班的学生。即使别班也有人参加，他们也不在这次统计里。</p><div class=\"formula\">当前讨论范围内所有对象组成的集合，叫作<strong>全集</strong>，常记作 U。</div><p>只统计本班时，U 是本班学生的集合。改为全校统计，U 也随之改变。</p>"
+    "title": "什么是全集？",
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Universal set</span></div><h1>什么是全集？</h1><p>统计本班的运动会报名情况。哪怕有人没报名，也要把他算进全班人数。</p><div class=\"formula\">这次要考虑的全体成员组成<strong>全集</strong>，记作 U。</div><p>只统计本班，U 就是全班同学。统计全校，U 就是全校同学。</p>"
   },
   {
     "kind": "定义",
     "title": "什么是子集？",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Subset</span></div><h1>什么是子集？</h1><p>接力队 A 的每一位队员都在本班名单 U 里。</p><div class=\"formula\">A 的每个元素都属于 B，就说 A 是 B 的<strong>子集</strong>，记作 A ⊆ B。</div><p>如果 B 中还有 A 没有的元素，A 就是 B 的<strong>真子集</strong>，记作 A ⊊ B。</p>"
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Subset</span></div><h1>什么是子集？</h1><p>接力队 A = {安, 乐, 宁}，全班 B = {安, 乐, 宁, 青}。</p><p>接力队的三个人，在全班名单上都找得到。</p><div class=\"formula\">A 里的每个成员都在 B 里，A 就是 B 的<strong>子集</strong>。写作 A ⊆ B。</div><p>B 还多了一个青，所以 A 也是 B 的<strong>真子集</strong>。写作 A ⊊ B。</p>"
   },
   {
     "kind": "定义",
-    "title": "一个人都没有，也算集合吗？",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Empty set</span></div><h1>一个人都没有，也算集合吗？</h1><p>今天全班都准时到校。“今天迟到的同学”这张名单上一个名字也没有。</p><div class=\"formula\">不含任何元素的集合叫作<strong>空集</strong>，记作 ∅。</div><p>∅ 里没有元素。{0} 里有一个元素，就是数 0。</p>"
+    "title": "名单上一个人都没有呢？",
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Empty set</span></div><h1>名单上一个人都没有呢？</h1><p>今天全班都准时到校，迟到名单是空的。</p><div class=\"formula\">一个元素也没有的集合，叫作<strong>空集</strong>，记作 ∅。</div><p>∅ 里什么也没有。<br>{0} 里有一个数，就是 0。</p>"
   },
   {
     "kind": "命题",
     "title": "空集是谁的子集？",
-    "body": "<div class=\"labelrow\"><span class=\"type claim\">命题</span><span lang=\"en\">Subsets of a set</span></div><h1>空集是谁的子集？</h1><p>如果有一名队员不在本班名单上，接力队就不全是本班的人。空名单里能找出这样一名队员吗？</p><div class=\"formula\">空集里找不到任何一个落在 A 外面的元素。所以对任何集合 A，都有 ∅ ⊆ A。</div><p>A 中的元素当然都在 A 中，所以 A ⊆ A。</p>"
+    "body": "<div class=\"labelrow\"><span class=\"type claim\">命题</span><span lang=\"en\">Subsets of a set</span></div><h1>空集是谁的子集？</h1><p>如果要说明 B 不是 A 的子集，就得在 B 里找出一个不在 A 里的元素。</p><p>如果 B 是空集，里面一个元素也没有，当然找不出这样的例子。</p><div class=\"formula\">空集是每个集合的子集。　∅ ⊆ A</div><p>每个集合也是自己的子集。　A ⊆ A</p>"
   },
   {
     "kind": "练习后归纳",

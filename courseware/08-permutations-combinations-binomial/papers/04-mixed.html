@@ -71,7 +71,11 @@
       .entry .symbolic { width:7em; }
     }
 
-.keyList {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 18px}.keyList p{margin:3px 0}.copy{font-size:clamp(20px,2.3vw,28px)}.entry input{width:4.6em} .marking button{scroll-margin-bottom:110px} main{overflow-wrap:anywhere} @media (min-width: 800px) and (max-height: 820px) { main {padding-block:18px} .copy h1 {font-size:40px;margin-bottom:10px} .copy p {line-height:1.55;margin:8px 0} .marking {margin-top:14px} .copy {font-size:clamp(21px, 3.3vh, 26px)} } </style>
+.keyList {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 18px}.keyList p{margin:3px 0}.copy{font-size:clamp(20px,2.3vw,28px)}.entry input{width:4.6em} .marking button{scroll-margin-bottom:110px} main{overflow-wrap:anywhere} @media (min-width: 800px) and (max-height: 820px) { main {padding-block:18px} .copy h1 {font-size:40px;margin-bottom:10px} .copy p {line-height:1.55;margin:8px 0} .marking {margin-top:14px} .copy {font-size:clamp(21px, 3.3vh, 26px)} }
+    .guide .prompt {padding:8px 16px;border-left:3px solid var(--accent);background:#edf3ef;margin-bottom:18px}
+    .keyList p {overflow-wrap:normal}
+    @media(max-width:650px){footer button,select{font-size:14px;padding:7px 9px} header strong{font-size:14px}}
+  </style>
 </head>
 <body>
   <header><strong>第8章 · 综合题卷</strong><nav aria-label="课件入口"><button id="home">封面</button><button id="teacher">老师入口</button></nav></header>
@@ -159,15 +163,160 @@
       "从2开始，把2的连续正整数次幂相加，什么时候达到62？"
     ],
     "source": "第3讲《二项式定理》PDF 第4页，系数和与对数第1题"
+  },
+  {
+    "text": "点 P(x, y) 的横坐标取自 {1, −2, 3}，纵坐标取自 {−4, 5, 6, −7}。落在第一或第二象限的点共有 ___ 个。",
+    "answer": "<strong>6</strong><br>y 只能取 5 或 6，x 三个数都可用，共 3 × 2 = 6 个点。",
+    "hints": [
+      "这两个象限的纵坐标有什么共同点？",
+      "横坐标有 0 吗？纵坐标有几个正数？"
+    ],
+    "source": "第1讲《分类加法计数原理与分步乘法计数原理》教材衍化 3"
+  },
+  {
+    "text": "直线 x/a + y/b = 1 中，a 取自 {1, 3, 5, 7}，b 取自 {2, 4, 6, 8}。这条直线与两坐标轴围成的三角形面积至少为 10。这样的直线有 ___ 条。",
+    "answer": "<strong>7</strong><br>面积为 ab/2，故 ab ≥ 20。a 为 1、3、5、7 时，b 分别有 0、1、3、3 种取值，共 7 条。",
+    "hints": [
+      "直线与两坐标轴交在哪里？",
+      "用 a、b 表示面积，逐个检查 a 的取值。"
+    ],
+    "source": "第1讲《高效演练分层突破》基础8"
+  },
+  {
+    "text": "a、b 分别从 {−1, 0, 1, 2} 中取值，可以相同。使方程 ax² + 2x + b = 0 有实数解的有序数对 (a, b) 共有 ___ 个。",
+    "answer": "<strong>13</strong><br>a = 0 时都有解。a ≠ 0 时要求 4 − 4ab ≥ 0。16 对中只有 (1, 2)、(2, 1)、(2, 2) 不符合，剩 13 对。",
+    "hints": [
+      "a = 0 时，方程还有解吗？",
+      "a ≠ 0 时，哪些数对会使判别式小于 0？"
+    ],
+    "source": "第1讲《高效演练分层突破》基础11"
+  },
+  {
+    "text": "a、b、c 分别从 {−3, −2, −1, 0, 1, 2} 中取值，可以重复。函数 y = ax² + bx + c 中，有 ___ 个不同的二次函数，其中开口向上的有 ___ 个。",
+    "answer": "<strong>180，72</strong><br>a ≠ 0 时有 5 × 6 × 6 = 180 个。开口向上时 a 只能是 1 或 2，故有 2 × 6 × 6 = 72 个。",
+    "hints": [
+      "成为二次函数对 a 有什么要求？",
+      "哪些 a 能让抛物线开口向上？"
+    ],
+    "source": "第1讲《高效演练分层突破》综合5"
+  },
+  {
+    "text": "正方体的每个面都有两条对角线。从这 12 条面对角线中选两条，它们所成的角为 60° 的共有 ___ 对。两条直线不相交时，可先平移使它们相交。",
+    "answer": "<strong>48</strong><br>同面及对面的对角线只会平行或垂直。四个侧面的 8 条对角线都可以与它成 60° 角，因为平移到合适的顶点后可构成等边三角形。每对数了两次，共 12 × 8 ÷ 2 = 48 对。",
+    "hints": [
+      "固定顶面的一条对角线，底面有没有与它成 60° 的对角线？",
+      "把侧面的对角线平移到与选定的对角线共用端点，观察三条等长的面对角线。"
+    ],
+    "source": "第2讲《高效演练分层突破》综合3"
+  },
+  {
+    "text": "(√2 / x² − x⁴)³ 的展开式中，常数项为 ___。",
+    "answer": "<strong>-6</strong><br>取两次 √2 / x²，一次 −x⁴，得到 C(3,1) × (√2)² × (−1) = −6。",
+    "hints": [
+      "两个部分中 x 的指数各是多少？",
+      "几个 −2 与几个 4 相加等于 0？"
+    ],
+    "source": "第3讲《高效演练分层突破》基础1"
+  },
+  {
+    "text": "(x + 3/√x)ⁿ 展开后，各项系数之和是二项式系数之和的 32 倍。则 x² 的系数是 ___。",
+    "answer": "<strong>90</strong><br>4ⁿ/2ⁿ = 32，故 n = 5。选 r 次第二项，指数为 5 − 3r/2。令它等于 2，得 r = 2，系数 C(5,2) × 3² = 90。",
+    "hints": [
+      "代入 x = 1 得到哪个和？",
+      "比较 4ⁿ 和 2ⁿ。每选一次 3/√x，x 的指数会减少多少？"
+    ],
+    "source": "第3讲《高效演练分层突破》基础4"
+  },
+  {
+    "text": "把 1 + (1 + x) + (1 + x)² + … + (1 + x)⁹ 展开并合并同类项。所有系数之和是 ___。",
+    "answer": "<strong>1023</strong><br>令 x = 1，得到 1 + 2 + … + 2⁹。这个等比数列的和是 2¹⁰ − 1 = 1023。",
+    "hints": [
+      "令 x 等于几可以把所有系数加起来？",
+      "从 1 加到 2⁹，共有几项？"
+    ],
+    "source": "第3讲《高效演练分层突破》基础5（取 n = 9）"
+  },
+  {
+    "text": "n 是正整数。(√x + 1/∛x)ⁿ 展开后的各项系数之和大于 8 且小于 32。则 n = ___，系数最大的项为 ___ × ∛x。",
+    "answer": "<strong>4，6</strong><br>8 < 2ⁿ < 32，故 n = 4。最大系数 C(4,2) = 6，对应 (√x)²(1/∛x)² = ∛x。",
+    "hints": [
+      "先令 x = 1，找出 n。",
+      "两部分的数字系数都是 1，哪个组合数最大？"
+    ],
+    "source": "第3讲《高效演练分层突破》基础6"
+  },
+  {
+    "text": "在 (x√y − y√x)⁴ 的展开式中，x³y³ 的系数为 ___。",
+    "answer": "<strong>6</strong><br>令 4 − r/2 = 3，得 r = 2，此时 y 的指数也为 3。系数为 C(4,2) × (−1)² = 6。",
+    "hints": [
+      "两个部分中 x 的指数分别是多少？",
+      "选 r 次第二部分，x 的指数为 4 − r/2。"
+    ],
+    "source": "第3讲《高效演练分层突破》基础13"
+  },
+  {
+    "text": "整数 a 满足 0 ≤ a < 13，且 51²⁰¹⁸ + a 能被 13 整除。则 a = ___。",
+    "answer": "<strong>12</strong><br>凡含 52 的项都能被 13 整除，剩下 (−1)²⁰¹⁸ = 1。要让 1 + a 是 13 的倍数，只能取 12。",
+    "hints": [
+      "离 51 最近的 13 的倍数是多少？",
+      "写成 (52 − 1)²⁰¹⁸，哪些项一定能被 13 整除？"
+    ],
+    "source": "第3讲《高效演练分层突破》综合2"
+  },
+  {
+    "text": "在 (x − 1/(2√x))⁵ 的展开式中，x² 的系数为 ___。<br>可填分数或小数。",
+    "answer": "<strong>5/2</strong><br>5 − 3r/2 = 2，得 r = 2。系数为 C(5,2) × (−1/2)² = 5/2。",
+    "hints": [
+      "第二项中 x 的指数是几？",
+      "每选一次第二项，指数从原来的总数减少 3/2。"
+    ],
+    "source": "第3讲《二项式定理》考点一例 1（1）"
+  },
+  {
+    "text": "(ax² + 1/√x)⁵ 的展开式中，常数项是 −10。则 a = ___。",
+    "answer": "<strong>-2</strong><br>取一次 ax² 和四次 1/√x，常数项为 5a。所以 5a = −10，得 a = −2。",
+    "hints": [
+      "要使总指数为 0，选一次 x² 需要配几次 1/√x？",
+      "哪一个括号取 ax² 有几种选法？"
+    ],
+    "source": "第3讲《二项式定理》考点一例 1（2）"
+  },
+  {
+    "text": "把 (∛x − 1/(2∛x))¹⁰ 按 x 的降幂展开。x 的指数为整数的项，依次是第 ___、第 ___、第 ___ 项。",
+    "answer": "<strong>3，6，9</strong><br>指数为 (10 − 2r)/3。0 到 10 中只有 r = 2、5、8 符合。项号比 r 多 1，故为第 3、6、9 项。",
+    "hints": [
+      "把立方根改写成分数指数。",
+      "取 r 次第二项时，10 − 2r 必须是几的倍数？"
+    ],
+    "source": "第3讲《二项式定理》考点一跟踪练习 3"
+  },
+  {
+    "text": "在 (x/2 − 1/∛x)ⁿ 按 x 降幂排列的展开式中，只有第 5 项的二项式系数最大。展开式的常数项是 ___。",
+    "answer": "<strong>7</strong><br>第 5 项是唯一的中间项，故 n = 8。取 6 次第二项时指数为 0，常数项是 C(8,6) × (1/2)² = 7。",
+    "hints": [
+      "最大的二项式系数只有一个，它在什么位置？",
+      "确定 n 后，令 n − 4r/3 = 0。"
+    ],
+    "source": "第3讲《二项式定理》考点三跟踪练习"
+  },
+  {
+    "text": "(√x + 1/(2∜x))ⁿ 按 x 的降幂展开，前三项的系数成等差数列。<br>n = ___，x 的指数为整数的共有 ___ 项，最大的系数是 ___。",
+    "answer": "<strong>8，3，7</strong><br>由 n = 1 + n(n − 1)/8 得 n = 8 或 1。至少有三项，舍去 1。指数 4 − 3r/4 在 r = 0、4、8 时为整数。系数 C(8,r)/2ʳ 从 1、4、7、7 开始，此后递减，最大为 7。",
+    "hints": [
+      "前三项系数为 1、n/2、C(n,2)/4。中间一项的两倍是多少？",
+      "确定 n 后，分别列出指数和系数。两项可以并列最大。"
+    ],
+    "source": "第3讲《高效演练分层突破》综合6"
   }
 ];
     const questionPages = questions.map(({text}, index) => ({title: "第" + (index + 1) + "题", body: "<p>" + text.replaceAll("___", blank) + "</p>"}));
-    const cover = {"title":"综合题卷","body":"<p class=\"english\">排列、组合与二项式定理</p><p>共8题，全部填空。填好后按回车或点击“检查本题”。</p><button class=\"primary\" id=\"start\">开始答题 →</button>"};
+    const cover = {"title":"综合题卷","body":"<p class=\"english\">排列、组合与二项式定理</p><p>共24题，全部填空。填好后按回车或点击“检查本题”。</p><button class=\"primary\" id=\"start\">开始答题 →</button>"};
     const studentPages = [cover, ...questionPages];
-    const guide = {"title":"老师指导","body":"<p>本卷涉及几何、整除、集合、函数、等比数列、根式与对数。先确认学生掌握题中用到的其他知识，再观察他如何组织计数。</p><h2>参考答案</h2><div class=\"keyList\"><p>第1题　<strong>42</strong></p><p>第2题　<strong>100，216</strong></p><p>第3题　<strong>14</strong></p><p>第4题　<strong>18，6</strong></p><p>第5题　<strong>8</strong></p><p>第6题　<strong>325</strong></p><p>第7题　<strong>16，5</strong></p><p>第8题　<strong>2</strong></p></div><p class=\"note\">各题均按原题条件整理为填空。题号菜单可查看分级提示、解析与原题出处。</p>"};
-    const teacherPages = [guide, ...questions.map(({answer, hints, source}, index) => ({
+    const guide = {"title":"老师指导","body":"<p>本卷涉及几何、整除、集合、函数、等比数列、根式与对数。先确认学生掌握题中用到的其他知识，再观察他如何组织计数。</p><h2>参考答案</h2><div class=\"keyList\"><p>第1题　<strong>42</strong></p><p>第2题　<strong>100，216</strong></p><p>第3题　<strong>14</strong></p><p>第4题　<strong>18，6</strong></p><p>第5题　<strong>8</strong></p><p>第6题　<strong>325</strong></p><p>第7题　<strong>16，5</strong></p><p>第8题　<strong>2</strong></p><p>第9题　<strong>6</strong></p><p>第10题　<strong>7</strong></p><p>第11题　<strong>13</strong></p><p>第12题　<strong>180，72</strong></p><p>第13题　<strong>48</strong></p><p>第14题　<strong>-6</strong></p><p>第15题　<strong>90</strong></p><p>第16题　<strong>1023</strong></p><p>第17题　<strong>4，6</strong></p><p>第18题　<strong>6</strong></p><p>第19题　<strong>12</strong></p><p>第20题　<strong>5/2</strong></p><p>第21题　<strong>-2</strong></p><p>第22题　<strong>3，6，9</strong></p><p>第23题　<strong>7</strong></p><p>第24题　<strong>8，3，7</strong></p></div><p class=\"note\">题号菜单可查看分级提示、解析与原题出处。</p>"};
+    const teacherPages = [guide, ...questions.map(({text, answer, hints, source}, index) => ({
       title: `第${index + 1}题指导`,
-      body: `<details><summary>一级提示</summary><p>${hints[0]}</p></details>
+      body: `<p class="prompt">${text.replaceAll("___", "＿＿")}</p>
+        <details><summary>一级提示</summary><p>${hints[0]}</p></details>
         <details><summary>二级提示</summary><p>${hints[1]}</p></details>
         <details><summary>参考答案与解析</summary><p>${answer}</p></details>
         <p class="note">题目来源：${source}。</p>`
@@ -186,7 +335,7 @@
 
 
 // Each row lists the expected entries for a question, in reading order.
-const gradingKey = [[42],[100,216],[14],[18,6],[8],[325],[16,5],[2]];
+const gradingKey = [[42],[100,216],[14],[18,6],[8],[325],[16,5],[2],[6],[7],[13],[180,72],[48],[-6],[90],[1023],[4,6],[6],[12],[2.5],[-2],[3,6,9],[7],[8,3,7]];
 const work = gradingKey.map(row => ({values: row.map(() => ''), checked: false}));
 
 function normalize(value) {
@@ -196,7 +345,21 @@ function normalize(value) {
 function evaluateEntry(value, key) {
   const text = normalize(value);
   if (!text) return "pending";
-  return /^[+-]?\d+(?:\.0+)?$/.test(text) && Number(text) === key ? "right" : "wrong";
+  const fraction = /^([+-]?\d+)\s*\/\s*([+-]?\d+)$/.exec(text);
+  const decimal = /^([+-]?)(\d*)\.(\d+)$/.exec(text);
+  let top, bottom;
+  if (fraction) {
+    top = BigInt(fraction[1]);
+    bottom = BigInt(fraction[2]);
+  } else if (decimal) {
+    top = BigInt(decimal[1] + decimal[2] + decimal[3]);
+    bottom = 10n ** BigInt(decimal[3].length);
+  } else if (/^[+-]?\d+$/.test(text)) {
+    top = BigInt(text);
+    bottom = 1n;
+  } else return "wrong";
+  const [whole, digits = ''] = String(key).split('.');
+  return bottom !== 0n && top * 10n ** BigInt(digits.length) === BigInt(whole + digits) * bottom ? "right" : "wrong";
 }
 function marksFor(i) {
   return gradingKey[i].map((key, j) => evaluateEntry(work[i].values[j], key));
@@ -225,7 +388,7 @@ function setupAnswers(questionIndex, inTeacherMode) {
     input.setAttribute('aria-label', '第' + (questionIndex+1) + '题第' + (j+1) + '空');
     input.value = record.values[j];
     if (typeof key === 'string' && /[ab]/.test(key)) input.classList.add('symbolic');
-    else if (key >= 0) input.inputMode = 'numeric';
+    else if (Number.isInteger(key) && key >= 0) input.inputMode = 'numeric';
     input.addEventListener('input', () => {
       record.values[j] = input.value;
       record.checked = false;
@@ -308,7 +471,7 @@ function setupAnswers(questionIndex, inTeacherMode) {
     gate.addEventListener('close', () => {
       if (gate.returnValue === 'enter') {
         studentIndex = index;
-        showMode(teacherPages, 0);
+        showMode(teacherPages, studentIndex);
       }
     });
     document.addEventListener('keydown', event => {

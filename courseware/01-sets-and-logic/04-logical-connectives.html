@@ -295,12 +295,12 @@
   {
     "kind": "定义",
     "title": "什么是命题？",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Proposition</span></div><h1>什么是命题？</h1><p>“一个星期有七天”是真的。“一个星期有八天”是假的。“今天星期几？”是一个问题。</p><div class=\"formula\">能够判断真假的陈述句叫作<strong>命题</strong>。真命题和假命题都是命题。</div><p>用 p、q 这样的小写字母来代表命题。</p>"
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Proposition</span></div><h1>什么是命题？</h1><p>“一星期有七天。”这句话是真的。<br>“一星期有八天。”这句话是假的。</p><div class=\"formula\">能判断真假的陈述句叫作<strong>命题</strong>。上面两句都是命题。</div><p>“今天星期几？”是在提问，谈不上真假。</p>"
   },
   {
     "kind": "定义",
     "title": "“非”是什么意思？",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Negation</span></div><h1>“非”是什么意思？</h1><p>若 p 是“今天下雨”，那么“今天没有下雨”正好把 p 的意思否定了。</p><div class=\"formula\">“非 p”记作 ¬p，叫作 p 的<strong>否定</strong>。p 真时 ¬p 假，p 假时 ¬p 真。</div><p>“分数大于 80”的否定是“分数小于或等于 80”。刚好 80 也要包括。</p>"
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Negation</span></div><h1>“非”是什么意思？</h1><p>小青说“今天下雨了”。小宁说“今天没下雨”。</p><div class=\"formula\">这两句话一真一假，意思正好相反。后一句是前一句的<strong>否定</strong>。<br>原来的话记作 p，否定记作 ¬p，读作“非 p”。</div><p>“分数超过 80”的否定是“分数不超过 80”。刚好 80 也算没超过。</p>"
   },
   {
     "kind": "练习后归纳",
@@ -310,7 +310,7 @@
   {
     "kind": "定义",
     "title": "“且”和“或”有什么不同？",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Conjunction and disjunction</span></div><h1>“且”和“或”有什么不同？</h1><p>小青拿到了阅读章和运动章。要求“两枚章都有”，她符合。要求“至少有一枚”，她也符合。</p><div class=\"formula\">p ∧ q 读作“p 且 q”，两件事都成立才为真。<br>p ∨ q 读作“p 或 q”，至少一件成立就为真。</div><p>“且”“或”“非”都是逻辑联结词。</p>"
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Conjunction and disjunction</span></div><h1>“且”和“或”有什么不同？</h1><p>小青有阅读章，没拿到运动章。她能领奖吗？</p><div class=\"formula\">有阅读章<strong>且</strong>有运动章，两枚都要有。她不能领。<br>有阅读章<strong>或</strong>有运动章，有一枚就够。她能领。</div><p>如果两枚都有，两种要求都满足。</p><p>“且”“或”“非”叫作逻辑联结词。<br>p 且 q 写作 p ∧ q。　p 或 q 写作 p ∨ q。</p>"
   },
   {
     "kind": "练习后归纳",
@@ -319,8 +319,8 @@
   },
   {
     "kind": "命题",
-    "title": "否定一句含“且”或“或”的话",
-    "body": "<div class=\"labelrow\"><span class=\"type claim\">命题</span><span lang=\"en\">De Morgan’s laws</span></div><h1>否定一句含“且”或“或”的话</h1><p>两项没有全部完成，就有至少一项没完成。连一项也没完成，两项就都没完成。</p><div class=\"formula\">¬(p ∧ q) 与 (¬p) ∨ (¬q) 意思相同。<br>¬(p ∨ q) 与 (¬p) ∧ (¬q) 意思相同。</div><p>前一句排除“两件都真”，后一句排除“至少一件真”。</p>"
+    "title": "“没全做”和“全没做”一样吗？",
+    "body": "<div class=\"labelrow\"><span class=\"type claim\">命题</span><span lang=\"en\">De Morgan’s laws</span></div><h1>“没全做”和“全没做”一样吗？</h1><p>有两项任务，做了一项。你可以说“没全做”，但不能说“全没做”。</p><div class=\"formula\">没全做，至少有一项没做。<br>全没做，两项都没做。</div><p>用 p、q 表示两项任务各自完成了。<br>¬(p ∧ q) 等同于 ¬p ∨ ¬q。<br>¬(p ∨ q) 等同于 ¬p ∧ ¬q。</p>"
   }
 ];
     function questionText(text) {
@@ -338,7 +338,7 @@
     const studentPages = [cover, lessonPages[0], lessonPages[1], questionPages[0], questionPages[1], questionPages[2], lessonPages[2], lessonPages[3], questionPages[3], questionPages[4], questionPages[5], lessonPages[4], lessonPages[5]];
     const guide = {
   "title": "老师教学指导",
-  "body": "<p class=\"term\">考纲 1.6　Propositions and Logical Connectives</p><h2>学习目标</h2><p>能判断命题的真假，能用日常语言解释且、或、非。</p><h2>已有基础</h2><p>能用日常语言判断一句话的真假。</p><h2>课堂安排</h2><p>让学生比较一句陈述和一句请求。讲“或”时，专门问两件事都成立算不算。考纲 1.6 没有单独指定讲义，本课按考纲补写。每组题后先让学生说自己的发现，必要时再展开参考思路。</p><h2>常见误区</h2><p>“或”允许两个条件同时成立。检查否定时不要漏掉等号。</p><h2>课后讨论与完成标准</h2><p>能举一个例子说明“并非都成立”和“都不成立”的不同。</p>"
+  "body": "<p class=\"term\">考纲 1.6　Propositions and Logical Connectives</p><h2>学习目标</h2><p>能判断命题的真假，能用日常语言解释且、或、非。</p><h2>已有基础</h2><p>能用日常语言判断一句话的真假。</p><h2>课堂安排</h2><p>让学生比较一句陈述和一个问题。讲“或”时，专门问两件事都成立算不算。考纲 1.6 没有单独指定讲义，本课按考纲补写。每组题后先让学生说自己的发现，必要时再展开参考思路。</p><h2>常见误区</h2><p>“或”允许两个条件同时成立。检查否定时不要漏掉等号。</p><h2>课后讨论与完成标准</h2><p>能举一个例子说明“并非都成立”和“都不成立”的不同。</p>"
 };
     const teacherPages = [guide, ...questions.map(({text, answer, hints, source, prior}, i) => ({
       title:'第' + (i+1) + '题指导',
