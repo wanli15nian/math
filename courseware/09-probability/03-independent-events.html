@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9.4 · 独立事件</title>
+  <style>
+    :root { color-scheme: light; --paper:#faf9f5; --ink:#213c40; --accent:#187d72; --muted:#536764; --line:#dbe2dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100dvh; display:grid; grid-template-rows:auto 1fr auto; background:var(--paper); color:var(--ink); font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+    header, footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 5vw; }
+    header { border-bottom:1px solid var(--line); }
+    footer { position:sticky; bottom:0; border-top:1px solid var(--line); background:var(--paper); }
+    nav, .controls { display:flex; align-items:center; gap:10px; }
+    button, select { color:inherit; font:inherit; background:var(--paper); border:1px solid #bdcdc6; border-radius:8px; padding:8px 12px; }
+    button, summary, select { cursor:pointer; }
+    button:hover:not(:disabled), .primary { background:#e6f0e8; }
+    button:disabled { cursor:default; opacity:.42; }
+    :focus-visible { outline:3px solid #ae6b29; outline-offset:3px; }
+    main { width:min(100%,1120px); margin:auto; padding:clamp(24px,5vw,64px); }
+    main:focus { outline:none; }
+    h1 { margin:0 0 18px; font-weight:550; line-height:1.23; font-size:clamp(34px,5vw,64px); }
+    h2 { margin:24px 0 8px; font-size:1.15em; }
+    p { margin:12px 0; line-height:1.75; }
+    .lesson { color:var(--accent); font-size:15px; margin-bottom:14px; }
+    .english, .note { color:var(--muted); }
+    .english { font-size:clamp(19px,3vw,29px); }
+    .copy { max-width:900px; font-size:clamp(20px,2.6vw,29px); }
+    .guide { max-width:840px; font-size:clamp(17px,2vw,20px); }
+    .blank { display:inline-block; width:85px; margin:0 .28em; height:1em; border-bottom:2px solid currentColor; }
+    .formula { margin:16px 0; padding:12px 16px; border-left:4px solid var(--accent); background:#ecf2eb; overflow-wrap:anywhere; }
+    .frac { display:inline-flex; vertical-align:middle; flex-direction:column; text-align:center; line-height:1.15; margin:.1em .25em; }
+    .frac span:first-child { border-bottom:1px solid; padding:0 .3em .13em; }
+    .frac span:last-child { padding-top:.13em; }
+    .counter { white-space:nowrap; font-variant-numeric:tabular-nums; }
+    select { max-width:210px; }
+    details { border-top:1px solid var(--line); padding:14px 0; }
+    summary { font-weight:600; }
+    dialog { max-width:min(90vw,460px); padding:25px; border:1px solid var(--line); border-radius:12px; background:var(--paper); color:var(--ink); }
+    dialog h2 { margin-top:0; }
+    dialog::backdrop { background:#213c4066; }
+    @media(max-width:620px) { header,footer { padding:10px 12px; } footer { flex-wrap:wrap; } .controls { gap:7px; } select { max-width:145px; } }
+
+    header { flex-wrap:wrap; height:auto; min-height:66px; gap:8px; }
+    header nav, header div { flex-wrap:wrap; gap:8px; }
+    .entry { display:inline-flex; align-items:center; white-space:nowrap; vertical-align:middle; margin:0 .18em; }
+    .entry input { width:4.1em; max-width:65vw; padding:.1em .2em; border:1px solid #93aca5; border-bottom:2px solid #527970; border-radius:5px; background:#fff; color:var(--ink); font:inherit; line-height:1.3; text-align:center; }
+    .entry input:focus { outline:3px solid #86c2b6; outline-offset:2px; }
+    .entry b { font-size:.74em; margin-left:3px; }
+    .right { color:#12654e; }
+    .wrong { color:#a83d22; }
+    .pending { color:#74571b; }
+    .entry input.right { border-color:#2b8269; background:#eff9f4; }
+    .entry input.wrong { border-color:#ae4a32; background:#fff4f1; }
+    .entry input.pending { border-color:#997731; }
+    .marking { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:28px; font-size:17px; }
+    .marking button { background:#176b60; border-color:#176b60; color:white; font-weight:500; }
+    .marking button:hover:not(:disabled) { background:#10584e; }
+    .answer-note { font-size:16px; color:#526861; }
+    @media(max-width:650px) {
+      header { padding:10px 14px; }
+      header button { padding:7px 9px; font-size:14px; }
+      footer { flex-wrap:wrap; }
+      main { min-width:0; }
+      .entry input { width:3.4em; }
+    }
+
+    :root { --accent:#126b60; --paper:#fbfaf6; --ink:#193c3b; }
+    main { width:min(100%,1110px); padding:clamp(22px,4vh,52px) clamp(20px,5vw,60px); min-width:0; }
+    header strong {font-weight:600;font-size:17px;}
+    header strong span {color:var(--accent);margin-right:12px}
+    footer {z-index:2}
+    h1 {font-size:clamp(30px,4vw,51px); font-weight:650; letter-spacing:-.025em; text-wrap:balance}
+    .copy {max-width:none; font-size:clamp(21px,2.35vw,30px); line-height:1.6;}
+    .copy:has(.term), .copy:has(.formula) {font-size:clamp(18px,2vw,25px)}
+    .copy:has(.formula) h1 {font-size:clamp(27px,3.4vw,43px)}
+    .copy p {line-height:1.72;text-wrap:pretty}
+    .copy strong {color:var(--accent)}
+    .formula {padding:12px 18px; line-height:1.6; border-radius:0 8px 8px 0;}
+    .term,.guide .note {font-size:clamp(15px,1.5vw,19px);color:var(--muted)}
+    .tokens {display:flex; flex-wrap:wrap; gap:.5em;margin:.8em 0}
+    .tokens span {display:inline-grid; min-width:2.25em; min-height:2.2em; padding:.25em .6em;place-items:center;border:1px solid #c6d5cd;border-radius:8px;background:white}
+    .tokens span.hit,td.hit {background:#176b60; color:white; border-color:#176b60;font-weight:bold}
+    .split {display:grid; grid-template-columns:minmax(0,1fr) 1fr;align-items:center;gap:5vw}
+    table {border-spacing:3px;width:100%;max-width:780px; font-size:clamp(16px,2vw,24px);font-variant-numeric:tabular-nums;text-align:center;margin:.45em 0;line-height:1.4;}
+    caption {text-align:left;padding-bottom:.35em; color:var(--muted);font-size:.88em}
+    caption:empty {display:none}
+    th,td {padding:.4em .22em;border-radius:5px;}
+    td {background:#e7eeea}
+    th {background:#f3e9d9;color:#72401d;font-weight:600}
+    .split th:first-child {background:#f5e6df;color:#973828}
+    .split tr:first-child th:not(:first-child) {background:#e0eaf3;color:#254b7b}
+    .entry input {width:5.3em; font-variant-numeric:tabular-nums}
+    .marking {margin-top:22px}
+    .guide {max-width:940px;}
+    .guide h1 {font-size:clamp(28px,3.3vw,40px)}
+    .guide h2 {margin:16px 0 4px;color:var(--accent)}
+    .guide p {line-height:1.55;margin:.4em 0}
+    .guide .prompt {padding:12px 18px;border-left:3px solid #acbfb8;margin-bottom:22px;}
+    .guide .prompt table {font-size:1em}
+    .cover {display:grid;grid-template-columns:1fr min(24vw,248px); gap:4vw;align-items:center}
+    .cover h1 {font-size:clamp(36px,4.6vw,60px); margin-bottom:10px;}
+    .cover .primary {margin-top:28px;padding:13px 24px;font-size:20px;background:var(--accent);color:white;border:0}
+    .cover .primary:hover {background:#0a5148}
+    .cover .english {font-size:clamp(17px,2vw,24px); margin:0}
+    .cover .lesson {font-size:17px;letter-spacing:.08em;margin-bottom:22px;}
+    .cover svg {width:100%}
+    @media(max-width:720px) {
+      .split {grid-template-columns:1fr;gap:2px}
+      .cover {display:flex;flex-direction:column-reverse;align-items:start;}
+      .cover svg {width:115px}
+      .tokens {gap:.32em}
+      .tokens span {padding:.16em .4em;min-width:1.9em}
+      table {font-size:clamp(13px,3.95vw,19px);border-spacing:2px}
+      .split table {max-width:370px}
+      .entry input {width:4.7em}
+      header strong {font-size:14px}
+      header strong span {margin-right:6px}
+      .copy {font-size:20px}
+      .copy .term {font-size:14px}
+      .copy .formula {padding:10px}
+      footer {gap:8px}
+      footer button,select {font-size:14px;padding:7px 8px}
+    }
+    @media(max-height:700px) and (min-width:721px) {
+      main {padding-block:14px}
+      .copy:has(.formula) {font-size:21px}
+      .copy:has(.formula) h1 {font-size:34px;margin-bottom:10px}
+      th,td {padding-block:.28em}
+      .copy p,.formula {margin-block:8px}
+    }
+
+    .labelrow {display:flex;align-items:center;gap:14px;margin-bottom:15px;font-size:clamp(15px,1.65vw,20px);color:var(--muted)}
+    .type {display:inline-block;flex:none;color:white;border-radius:6px;padding:5px 17px;font-size:clamp(19px,2vw,25px);letter-spacing:.12em;font-weight:700}
+    .meaning {background:#096758}
+    .claim {background:#884419}
+    .copy:has(.claim) .formula {background:#f7edde;border-color:#a75726}
+    .copy:has(.labelrow),.copy:has(.reflection){font-size:clamp(19px,2vw,25px)}
+    .copy .cue {font-size:.88em;color:#46605d;margin-top:16px}
+    .tickets,.wheel,.bar {display:flex;align-items:center;gap:8px;margin:10px 0}
+    .tickets b {font-size:.87em;margin-right:.5em}
+    .tickets span,.wheel span {display:block;padding:.25em 0;font-size:.87em;font-weight:600;text-align:center;border-radius:5px;width:min(16%,104px)}
+    .tickets span {border:1px dashed #a79576}
+    .tickets .win {background:#fae4b9;color:#673a0a;border-color:#ae7235}
+    .tickets .empty,.wheel .c3 {background:white;border:1px solid #c4d1ca;color:#506264}
+    .wheel .c1 {background:#a03a36;color:#fff}
+    .wheel .c2 {background:#27608a;color:#fff}
+    .bar {gap:0;max-width:670px;border-radius:6px;overflow:hidden}
+    .bar span {text-align:center;padding:.42em;background:#166858;color:white;width:40%}
+    .bar span+span {background:#e1ece6;color:var(--ink);width:60%}
+    .topic {font-weight:600;font-size:18px;color:#546967;margin-bottom:12px}
+    .reflection .ask {font-size:1.08em;line-height:1.55}
+    .reflection details {border:none;padding:0}
+    .reflection summary {width:fit-content;color:#166454;font-size:clamp(16px,1.6vw,20px);padding:7px 12px;background:#e5eee8;border-radius:7px;}
+    .reflection details[open] summary {margin-bottom:12px}
+    .reflection details[open] summary span {display:none}
+    .reflection details[open] summary::after {content:'收起参考思路'}
+    .copy:has(.reflection details[open]) {font-size:clamp(17px,1.75vw,23px)}
+    .copy:has(.reflection) h1 {font-size:clamp(27px,3.1vw,41px)}
+    .reflection details[open] table {font-size:clamp(16px,1.55vw,21px)}
+    .reflection details[open] th,.reflection details[open] td {padding-block:.21em}
+    .reflection:has(details[open]) .topic {display:none}
+    .reflection:has(details[open]) h1 {margin-bottom:4px}
+    .reflection:has(details[open]) p {margin:.35em 0}
+    @media(max-height:760px) and (min-width:721px) {
+      .copy:has(.labelrow) {font-size:22px}
+      .copy:has(.labelrow) h1 {font-size:36px;margin-bottom:10px}
+      .copy:has(.labelrow) p {margin-block:8px}
+      .reflection:has(details[open]) {font-size:20px}
+    }
+    @media(max-width:720px) {
+      .labelrow {gap:9px;line-height:1.35}
+      .type {padding:6px 11px}
+      .tickets,.wheel {gap:4px}
+      .tickets b {margin-right:.15em}
+      .tickets span {width:19%;font-size:16px}
+      .bar {font-size:17px}
+      .reflection details[open] table {font-size:15px}
+    }
+
+  </style>
+</head>
+<body>
+  <header><strong><span>概率</span> 第 03 课</strong><nav aria-label="课件入口"><button id="home">封面</button><button id="teacher">老师入口</button></nav></header>
+  <main id="page" tabindex="-1"></main>
+  <footer>
+    <nav aria-label="翻页"><button id="prev" aria-label="上一页">← 上一页</button><button id="next" aria-label="下一页">下一页 →</button></nav>
+    <div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" class="counter" aria-live="polite"></span></div>
+  </footer>
+  <dialog id="teacherGate" aria-labelledby="gateTitle">
+    <h2 id="gateTitle">老师教学指导</h2>
+    <p>这里有参考答案和分级提示。请在需要时单独查看。</p>
+    <form method="dialog"><button value="cancel" autofocus>返回</button> <button class="primary" value="enter">进入老师指导</button></form>
+  </dialog>
+  <script>
+    const blank = '<span class="blank" aria-label="填空"></span>';
+    const questions = [
+  {
+    "text": "抛一枚均匀硬币，同时掷一枚均匀的六面骰子，两者互不影响。<br>硬币是正面，且骰子是 6 点的概率是 ___。",
+    "keys": [
+      "1/12"
+    ],
+    "hints": [
+      "写出硬币和骰子可能出现的搭配。",
+      "硬币的每一面都能配几个点数？"
+    ],
+    "answer": "共有 2 × 6 = 12 种等可能搭配。正面与 6 点只占 1 种，概率为 1/12。",
+    "source": "本课新增题"
+  },
+  {
+    "text": "抛一枚均匀硬币，同时掷一枚均匀的六面骰子，两者互不影响。<br>硬币是正面，且骰子点数大于 4 的概率是 ___。",
+    "keys": [
+      "1/6"
+    ],
+    "hints": [
+      "在所有搭配中，先只看正面。",
+      "正面这一行里，有几个点数大于 4？"
+    ],
+    "answer": "12 种搭配中，正面配 5 和正面配 6 符合要求，概率为 2/12 = 1/6。",
+    "source": "本课新增题"
+  },
+  {
+    "text": "袋里有 2 个红球、1 个白球。每次随机摸出 1 个球。第一次摸完后放回，充分摇匀再摸。<br>两次都摸到红球的概率是 ___。",
+    "keys": [
+      "4/9"
+    ],
+    "hints": [
+      "第一次摸红球的概率是多少？",
+      "放回摇匀后，第二次摸红球的概率变了吗？"
+    ],
+    "answer": "每次摸红球的概率都是 2/3，两次结果独立。概率为 2/3 × 2/3 = 4/9。",
+    "source": "本课新增题"
+  },
+  {
+    "text": "袋里有 2 个红球、1 个白球。每次随机摸出 1 个球。第一次摸完后不放回，再摸一次。<br>两次都摸到红球的概率是 ___。",
+    "keys": [
+      "1/3"
+    ],
+    "hints": [
+      "把两个红球分别记作红甲、红乙。",
+      "按顺序列出两次摸球的所有搭配，不能重复用同一个球。"
+    ],
+    "answer": "三球中依次摸两球共有 3 × 2 = 6 种等可能顺序。红甲红乙、红乙红甲都符合，概率为 2/6 = 1/3。",
+    "source": "本课新增题"
+  },
+  {
+    "text": "甲、乙各试跳一次，成功的概率分别是 0.7 和 0.6，两人的结果相互独立。<br>两人都成功的概率是 ___。",
+    "keys": [
+      "0.42"
+    ],
+    "hints": [
+      "甲成功会改变乙成功的概率吗？",
+      "两人都成功，需要哪两件事同时发生？"
+    ],
+    "answer": "两人独立，两人都成功的概率为 0.7 × 0.6 = 0.42。",
+    "source": "练习册 10-6《高效演练》，综合题组第 4 题（跳高）改编"
+  },
+  {
+    "text": "甲、乙各试跳一次，成功的概率分别是 0.7 和 0.6，两人的结果相互独立。<br>至少一人成功的概率是 ___。",
+    "keys": [
+      "0.88"
+    ],
+    "hints": [
+      "两人都成功算不算至少一人成功？",
+      "只有哪一种情况不符合？"
+    ],
+    "answer": "两人都失败的概率为 0.3 × 0.4 = 0.12。至少一人成功的概率为 1 − 0.12 = 0.88。",
+    "source": "练习册 10-6《高效演练》，跳高题第 1 问（原题，精简表达）"
+  },
+  {
+    "text": "乒乓球比赛打到 10 平，先领先 2 分的一方获胜。接下来两球，甲得分的概率依次为 0.5 和 0.4，各球结果独立。<br>恰好再打两球就结束的概率是 ___。",
+    "keys": [
+      "0.5"
+    ],
+    "hints": [
+      "怎样才能在两球后领先 2 分？",
+      "分别考虑甲连得两分和乙连得两分。"
+    ],
+    "answer": "甲连得两分的概率为 0.5 × 0.4 = 0.2，乙连得两分的概率为 0.5 × 0.6 = 0.3。两种结果互斥，合计 0.5。",
+    "source": "讲义 10-6《二项分布及其应用》，考点二乒乓球题第 1 问改编"
+  },
+  {
+    "text": "投篮 3 次，至少投中 2 次就通过测试。每次投中的概率都是 0.6，三次结果相互独立。<br>通过测试的概率是 ___。",
+    "keys": [
+      "0.648"
+    ],
+    "hints": [
+      "把所有能通过的投篮顺序写出来。",
+      "恰好投中两次时，没中的那一次可能排在第几次？"
+    ],
+    "answer": "三次全中的概率为 0.6³ = 0.216。恰好中两次有 3 种顺序，每种概率为 0.6 × 0.6 × 0.4 = 0.144。总概率为 0.216 + 3 × 0.144 = 0.648。",
+    "source": "练习册 10-6《高效演练》，基础题组第 6 题（原题）"
+  }
+];
+    const lessonPages = [
+  {
+    "kind": "定义",
+    "title": "什么是独立事件？",
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Independent events</span></div><h1>什么是独立事件？</h1><p>你和同桌各抛一枚均匀的硬币。同桌的硬币先落地，正面朝上。</p><p>这条消息能帮你猜中自己的硬币吗？你的硬币正面朝上的机会仍是 1/2。</p><div class=\"formula\">知道一件事发生了，另一件事发生的概率<strong>没有改变</strong>，这两个事件就相互独立。</div><p class=\"cue\">两枚硬币可以同时正面朝上。独立和互斥有什么不同？</p>"
+  },
+  {
+    "kind": "定理",
+    "title": "独立事件的概率",
+    "body": "<div class=\"labelrow\"><span class=\"type claim\">定理</span><span lang=\"en\">Multiplication rule for independent events</span></div><h1>独立事件的概率</h1><div class=\"split\"><table><caption>两枚硬币的四种结果</caption><tr><th scope=\"row\">同桌 ＼ 你</th><th scope=\"col\">正面</th><th scope=\"col\">反面</th></tr><tr><th scope=\"row\">正面</th><td class=\"hit\">正正</td><td>正反</td></tr><tr><th scope=\"row\">反面</th><td>反正</td><td>反反</td></tr></table><div><p>同桌抛出正面占一半。在这一半里，你抛出正面仍占一半。</p><p>两人都是正面的机会，正好是一半的一半。</p></div></div><div class=\"formula\">A、B 相互独立时，P(A 且 B) = P(A) × P(B)。</div><p>所以两人都抛出正面的概率是 1/2 × 1/2 = 1/4。</p>"
+  },
+  {
+    "kind": "练习后归纳",
+    "title": "两道题里，什么变了？",
+    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>两道题里，什么变了？</h1><p class=\"ask\">说说你是怎样得到这两个概率的。哪一件事的机会变了？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><div class=\"split\"><table><caption>12 种等可能的搭配</caption><tr><th scope=\"row\">点数</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th></tr><tr><th scope=\"row\">正面</th><td>1</td><td>2</td><td>3</td><td>4</td><td class=\"hit\">5</td><td class=\"hit\">6</td></tr><tr><th scope=\"row\">反面</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr></table><p>正面占一半。在正面这一行，6 点占 1 格，大于 4 的点数占 2 格。所以第二题的概率是第一题的两倍。</p></div></details></div>"
+  },
+  {
+    "kind": "练习后归纳",
+    "title": "放不放回，差别在哪里？",
+    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>放不放回，差别在哪里？</h1><p class=\"ask\">两次摸球的机会发生了什么变化？你怎么知道的？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>假设第一次摸到红球，再看袋里还剩什么。</p><table><caption></caption><tr><th scope=\"row\">摸法</th><th scope=\"col\">袋里的球</th><th scope=\"col\">再摸红球的概率</th></tr><tr><th scope=\"row\">放回</th><td>红　红　白</td><td>2/3</td></tr><tr><th scope=\"row\">不放回</th><td>红　白</td><td class=\"hit\">1/2</td></tr></table><p>不放回时，第一次摸到红球，第二次摸红球的机会就变小了。</p><div class=\"formula\">这两次摸红球不独立，不能直接用 2/3 × 2/3。</div></details></div>"
+  },
+  {
+    "kind": "练习后归纳",
+    "title": "你的算式中，哪些地方用了加法或乘法？",
+    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>你的算式中，哪些地方用了加法或乘法？</h1><p class=\"ask\">挑一道题，说说每一步对应什么事件。你怎么判断这样算是对的？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>用“失”表示没投中。能通过测试的顺序一共有四种。</p><div class=\"tokens\"><span class=\"hit\">中中失</span><span>中失中</span><span>失中中</span><span>中中中</span></div><p>看一种顺序。三次投篮相互独立，所以“中中失”的概率是 0.6 × 0.6 × 0.4。</p><p>再看四种顺序。这四种顺序互斥，所以把四种概率相加。</p><div class=\"formula\">独立的事都要发生，用乘法。互斥的情况合起来，用加法。</div></details></div>"
+  }
+];
+    function questionText(text) {
+      return text.startsWith('<table') ? text : '<p>' + text + '</p>';
+    }
+    const questionPages = questions.map(({text}, i) => ({
+      title:'第' + (i+1) + '题',
+      body:questionText(text.replaceAll('___', blank))
+    }));
+    const cover = {
+  "title": "独立事件",
+  "body": "<p class=\"lesson\">第 9 章　概率　/　9.4</p><h1>独立事件</h1><p class=\"english\" lang=\"en\">Independent Events</p><button class=\"primary\" id=\"start\">开始学习 →</button>",
+  "art": "<svg viewBox=\"0 0 192 192\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"16\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"16\" cy=\"48\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"16\" cy=\"80\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"16\" cy=\"112\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"16\" cy=\"144\" r=\"12\" fill=\"#126b60\"/><circle cx=\"16\" cy=\"176\" r=\"12\" fill=\"#126b60\"/><circle cx=\"48\" cy=\"16\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"48\" cy=\"48\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"48\" cy=\"80\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"48\" cy=\"112\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"48\" cy=\"144\" r=\"12\" fill=\"#126b60\"/><circle cx=\"48\" cy=\"176\" r=\"12\" fill=\"#126b60\"/><circle cx=\"80\" cy=\"16\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"80\" cy=\"48\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"80\" cy=\"80\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"80\" cy=\"112\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"80\" cy=\"144\" r=\"12\" fill=\"#126b60\"/><circle cx=\"80\" cy=\"176\" r=\"12\" fill=\"#126b60\"/><circle cx=\"112\" cy=\"16\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"112\" cy=\"48\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"112\" cy=\"80\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"112\" cy=\"112\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"112\" cy=\"144\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"112\" cy=\"176\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"144\" cy=\"16\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"48\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"80\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"112\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"144\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"144\" cy=\"176\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"176\" cy=\"16\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"48\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"80\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"112\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"144\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"176\" cy=\"176\" r=\"10\" fill=\"#d8b47b\"/></svg>"
+};
+    const studentPages = [cover, lessonPages[0], lessonPages[1], questionPages[0], questionPages[1], lessonPages[2], questionPages[2], questionPages[3], lessonPages[3], questionPages[4], questionPages[5], questionPages[6], questionPages[7], lessonPages[4]];
+    const guide = {
+  "title": "老师教学指导",
+  "body": "<p class=\"term\">考纲 9.4　Independent Events</p><h2>学习目标</h2><p>能说明何时可以相乘，并能把“至少一个”和“恰好一个”拆成清楚的情况。</p><h2>已有基础</h2><p>会列举结果，会把互斥情况的概率相加，会求对立事件的概率。</p><h2>课堂安排</h2><p>先问学生同桌抛出正面能不能帮自己猜中结果。请学生说出独立与互斥的不同，再看两枚硬币的表格。第 3、4 题先让学生自己比较。第 5 至 8 题让学生分别解释每一步的理由。每组练习结束时先听学生讲。请他说出为什么这样想，换个条件是否还成立。等学生讲完，再按需展开参考思路。</p><h2>常见误区</h2><p>互斥看能否同时发生，独立看概率会不会改变。不要仅凭“或”“且”决定运算。</p><h2>课后讨论</h2><p>抛两次均匀硬币，第一次正面与第二次正面能同时发生吗？它们独立吗？换成同一次的正面与反面呢？</p><h2>完成标准</h2><p>学生能独立回答“一件事发生，另一件事的概率变吗？”，并能举一个新例子说明理由。</p><p class=\"note\">用下方菜单选择题目，查看分级提示、解析和出处。</p>"
+};
+    const teacherPages = [guide, ...questions.map(({text, answer, hints, source}, i) => ({
+      title:'第' + (i+1) + '题指导',
+      body:'<div class="prompt">' + questionText(text.replaceAll('___','____')) + '</div>' +
+        '<details><summary>一级提示</summary><p>' + hints[0] + '</p></details>' +
+        '<details><summary>二级提示</summary><p>' + hints[1] + '</p></details>' +
+        '<details><summary>参考答案与解析</summary><p>' + answer + '</p></details>' +
+        '<p class="note">题目来源　' + source + '。</p>'
+    }))];
+
+    const page = document.querySelector('#page');
+    const jump = document.querySelector('#jump');
+    const prev = document.querySelector('#prev');
+    const next = document.querySelector('#next');
+    const home = document.querySelector('#home');
+    const teacher = document.querySelector('#teacher');
+    const gate = document.querySelector('#teacherGate');
+    let pages = studentPages;
+    let index = 0;
+    let studentIndex = 0;
+
+    const work = questions.map(q => ({values:q.keys.map(() => ''), checked:false}));
+
+    // Compare rational numbers exactly, including decimal and percentage input.
+    function rational(input) {
+      const raw = input.normalize('NFKC').trim().replace(/[⁄∕÷]/g, '/')
+        .replace(/^(\d+)\s*分之\s*(\d+)$/, '$2/$1');
+      const pair = /^(\d+)\s*\/\s*(\d+)$/.exec(raw);
+      if (pair) return BigInt(pair[2]) ? [BigInt(pair[1]), BigInt(pair[2])] : null;
+      const decimal = /^(\d+(?:\.\d*)?|\.\d+)\s*(%?)$/.exec(raw);
+      if (!decimal) return null;
+      const [whole, digits=''] = decimal[1].split('.');
+      return [BigInt(whole + digits), 10n ** BigInt(digits.length) * (decimal[2] ? 100n : 1n)];
+    }
+    function evaluateEntry(value, key) {
+      if (!value.trim()) return 'pending';
+      const entered = rational(value);
+      const [n,d] = rational(key);
+      return entered && entered[0] * d === n * entered[1] ? 'right' : 'wrong';
+    }
+    function marksFor(i) {
+      return questions[i].keys.map((key,j) => evaluateEntry(work[i].values[j],key));
+    }
+    function statusFor(i) {
+      const marks = marksFor(i);
+      if (marks.includes('pending')) return 'pending';
+      return marks.includes('wrong') ? 'wrong' : 'right';
+    }
+    const labels = {right:'正确', wrong:'再试试', pending:'未填写'};
+
+    function setupAnswers(questionIndex, inTeacherMode) {
+
+      if (inTeacherMode || questionIndex < 0) return;
+      const record = work[questionIndex];
+      const blanks = Array.from(page.querySelectorAll('.blank'));
+      const actions = document.createElement('div');
+      actions.className = 'marking';
+      actions.innerHTML = '<button type="button">检查本题</button><span role="status"></span>';
+      const feedback = actions.querySelector('span');
+      const inputs = blanks.map((blank, j) => {
+        const field = document.createElement('label');
+        field.className = 'entry';
+        field.innerHTML = '<input type="text" maxlength="48" autocomplete="off" spellcheck="false"><b aria-hidden="true"></b>';
+        const input = field.querySelector('input');
+        input.setAttribute('aria-label', '第' + (questionIndex+1) + '题第' + (j+1) + '空');
+        input.value = record.values[j];
+        input.setAttribute("autocapitalize","off");
+        input.addEventListener('input', () => {
+          record.values[j] = input.value;
+          record.checked = false;
+          showFeedback();
+        });
+        input.addEventListener('keydown', event => {
+          if (event.key !== 'Enter' || event.isComposing) return;
+          event.preventDefault();
+          if (inputs[j+1]) inputs[j+1].focus();
+          else checkQuestion();
+        });
+        blank.replaceWith(field);
+        return input;
+      });
+      function showFeedback() {
+        const marks = marksFor(questionIndex);
+        const messages = [];
+        inputs.forEach((input,j) => {
+          const mark = record.checked ? marks[j] : '';
+          input.classList.remove('right','wrong','pending');
+          if (mark) input.classList.add(mark);
+          input.setAttribute('aria-invalid', String(mark === 'wrong'));
+          input.nextElementSibling.textContent = {right:'✓',wrong:'×',pending:'?'}[mark] || '';
+          input.nextElementSibling.className = mark;
+          if (mark && mark !== 'right') messages.push((inputs.length > 1 ? '第' + (j+1) + '空' : '') + labels[mark]);
+        });
+        feedback.textContent = record.checked ? messages.join('，') || '回答正确' : '';
+        feedback.className = statusFor(questionIndex);
+      }
+      function checkQuestion() {
+        record.checked = true;
+        showFeedback();
+      }
+      const note = document.createElement('p');
+      note.className = 'answer-note';
+      note.textContent = questions[questionIndex].keys.every(key => /^\d+$/.test(key)) ? '请填整数。' : '可填分数、小数或百分数。除不尽时，请用 / 写分数。';
+      page.append(actions, note);
+      actions.querySelector('button').addEventListener('click', checkQuestion);
+      showFeedback();
+    }
+
+
+    function render(focus = true) {
+      const {title, body} = pages[index];
+      if (pages[index] === cover) page.innerHTML = '<section class="cover"><div>' + body + '</div>' + cover.art + '</section>';
+      else if (pages[index].kind) page.innerHTML = '<section class="copy">' + body + '</section>';
+      else page.innerHTML = `<section class="${pages === teacherPages ? 'guide' : 'copy'}"><h1>${title}</h1>${body}</section>`;
+      const number = /^第(\d+)题$/.exec(title);
+      setupAnswers(number ? Number(number[1]) - 1 : -1, pages === teacherPages);
+      jump.value = String(index);
+      document.querySelector('#count').textContent = `${index + 1} / ${pages.length}`;
+      prev.disabled = index === 0;
+      next.disabled = index === pages.length - 1;
+      document.querySelector('#start')?.addEventListener('click', () => goTo(1));
+      if (focus) page.focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+
+    function goTo(target) {
+      index = Math.min(pages.length - 1, Math.max(0, target));
+      render();
+    }
+
+    function showMode(mode, target, focus = true) {
+      pages = mode;
+      const isTeacher = mode === teacherPages;
+      teacher.textContent = isTeacher ? '返回学生页' : '老师入口';
+      home.textContent = isTeacher ? '教学指导' : '封面';
+      jump.replaceChildren(...mode.map(({title}, i) => new Option(i === 0 && !isTeacher ? '封面' : mode[i].kind ? mode[i].kind + ' · ' + title : title, String(i))));
+      index = target;
+      render(focus);
+    }
+
+    prev.addEventListener('click', () => goTo(index - 1));
+    next.addEventListener('click', () => goTo(index + 1));
+    home.addEventListener('click', () => goTo(0));
+    jump.addEventListener('change', () => goTo(Number(jump.value)));
+    teacher.addEventListener('click', () => {
+      if (pages === teacherPages) showMode(studentPages, studentIndex);
+      else {
+        gate.returnValue = '';
+        gate.showModal();
+      }
+    });
+    gate.addEventListener('close', () => {
+      if (gate.returnValue === 'enter') {
+        studentIndex = index;
+        const q = questionPages.indexOf(studentPages[studentIndex]);
+        showMode(teacherPages, q + 1);
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.target.tagName === 'INPUT' || gate.open || event.altKey || event.ctrlKey || event.metaKey || event.target === jump) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(index + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+    showMode(studentPages, 0, false);
+  </script>
+</body>
+</html>

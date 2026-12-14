@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9.1、9.2 · 概率与等可能的结果</title>
+  <style>
+    :root { color-scheme: light; --paper:#faf9f5; --ink:#213c40; --accent:#187d72; --muted:#536764; --line:#dbe2dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100dvh; display:grid; grid-template-rows:auto 1fr auto; background:var(--paper); color:var(--ink); font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+    header, footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 5vw; }
+    header { border-bottom:1px solid var(--line); }
+    footer { position:sticky; bottom:0; border-top:1px solid var(--line); background:var(--paper); }
+    nav, .controls { display:flex; align-items:center; gap:10px; }
+    button, select { color:inherit; font:inherit; background:var(--paper); border:1px solid #bdcdc6; border-radius:8px; padding:8px 12px; }
+    button, summary, select { cursor:pointer; }
+    button:hover:not(:disabled), .primary { background:#e6f0e8; }
+    button:disabled { cursor:default; opacity:.42; }
+    :focus-visible { outline:3px solid #ae6b29; outline-offset:3px; }
+    main { width:min(100%,1120px); margin:auto; padding:clamp(24px,5vw,64px); }
+    main:focus { outline:none; }
+    h1 { margin:0 0 18px; font-weight:550; line-height:1.23; font-size:clamp(34px,5vw,64px); }
+    h2 { margin:24px 0 8px; font-size:1.15em; }
+    p { margin:12px 0; line-height:1.75; }
+    .lesson { color:var(--accent); font-size:15px; margin-bottom:14px; }
+    .english, .note { color:var(--muted); }
+    .english { font-size:clamp(19px,3vw,29px); }
+    .copy { max-width:900px; font-size:clamp(20px,2.6vw,29px); }
+    .guide { max-width:840px; font-size:clamp(17px,2vw,20px); }
+    .blank { display:inline-block; width:85px; margin:0 .28em; height:1em; border-bottom:2px solid currentColor; }
+    .formula { margin:16px 0; padding:12px 16px; border-left:4px solid var(--accent); background:#ecf2eb; overflow-wrap:anywhere; }
+    .frac { display:inline-flex; vertical-align:middle; flex-direction:column; text-align:center; line-height:1.15; margin:.1em .25em; }
+    .frac span:first-child { border-bottom:1px solid; padding:0 .3em .13em; }
+    .frac span:last-child { padding-top:.13em; }
+    .counter { white-space:nowrap; font-variant-numeric:tabular-nums; }
+    select { max-width:210px; }
+    details { border-top:1px solid var(--line); padding:14px 0; }
+    summary { font-weight:600; }
+    dialog { max-width:min(90vw,460px); padding:25px; border:1px solid var(--line); border-radius:12px; background:var(--paper); color:var(--ink); }
+    dialog h2 { margin-top:0; }
+    dialog::backdrop { background:#213c4066; }
+    @media(max-width:620px) { header,footer { padding:10px 12px; } footer { flex-wrap:wrap; } .controls { gap:7px; } select { max-width:145px; } }
+
+    header { flex-wrap:wrap; height:auto; min-height:66px; gap:8px; }
+    header nav, header div { flex-wrap:wrap; gap:8px; }
+    .entry { display:inline-flex; align-items:center; white-space:nowrap; vertical-align:middle; margin:0 .18em; }
+    .entry input { width:4.1em; max-width:65vw; padding:.1em .2em; border:1px solid #93aca5; border-bottom:2px solid #527970; border-radius:5px; background:#fff; color:var(--ink); font:inherit; line-height:1.3; text-align:center; }
+    .entry input:focus { outline:3px solid #86c2b6; outline-offset:2px; }
+    .entry b { font-size:.74em; margin-left:3px; }
+    .right { color:#12654e; }
+    .wrong { color:#a83d22; }
+    .pending { color:#74571b; }
+    .entry input.right { border-color:#2b8269; background:#eff9f4; }
+    .entry input.wrong { border-color:#ae4a32; background:#fff4f1; }
+    .entry input.pending { border-color:#997731; }
+    .marking { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:28px; font-size:17px; }
+    .marking button { background:#176b60; border-color:#176b60; color:white; font-weight:500; }
+    .marking button:hover:not(:disabled) { background:#10584e; }
+    .answer-note { font-size:16px; color:#526861; }
+    @media(max-width:650px) {
+      header { padding:10px 14px; }
+      header button { padding:7px 9px; font-size:14px; }
+      footer { flex-wrap:wrap; }
+      main { min-width:0; }
+      .entry input { width:3.4em; }
+    }
+
+    :root { --accent:#126b60; --paper:#fbfaf6; --ink:#193c3b; }
+    main { width:min(100%,1110px); padding:clamp(22px,4vh,52px) clamp(20px,5vw,60px); min-width:0; }
+    header strong {font-weight:600;font-size:17px;}
+    header strong span {color:var(--accent);margin-right:12px}
+    footer {z-index:2}
+    h1 {font-size:clamp(30px,4vw,51px); font-weight:650; letter-spacing:-.025em; text-wrap:balance}
+    .copy {max-width:none; font-size:clamp(21px,2.35vw,30px); line-height:1.6;}
+    .copy:has(.term), .copy:has(.formula) {font-size:clamp(18px,2vw,25px)}
+    .copy:has(.formula) h1 {font-size:clamp(27px,3.4vw,43px)}
+    .copy p {line-height:1.72;text-wrap:pretty}
+    .copy strong {color:var(--accent)}
+    .formula {padding:12px 18px; line-height:1.6; border-radius:0 8px 8px 0;}
+    .term,.guide .note {font-size:clamp(15px,1.5vw,19px);color:var(--muted)}
+    .tokens {display:flex; flex-wrap:wrap; gap:.5em;margin:.8em 0}
+    .tokens span {display:inline-grid; min-width:2.25em; min-height:2.2em; padding:.25em .6em;place-items:center;border:1px solid #c6d5cd;border-radius:8px;background:white}
+    .tokens span.hit,td.hit {background:#176b60; color:white; border-color:#176b60;font-weight:bold}
+    .split {display:grid; grid-template-columns:minmax(0,1fr) 1fr;align-items:center;gap:5vw}
+    table {border-spacing:3px;width:100%;max-width:780px; font-size:clamp(16px,2vw,24px);font-variant-numeric:tabular-nums;text-align:center;margin:.45em 0;line-height:1.4;}
+    caption {text-align:left;padding-bottom:.35em; color:var(--muted);font-size:.88em}
+    caption:empty {display:none}
+    th,td {padding:.4em .22em;border-radius:5px;}
+    td {background:#e7eeea}
+    th {background:#f3e9d9;color:#72401d;font-weight:600}
+    .split th:first-child {background:#f5e6df;color:#973828}
+    .split tr:first-child th:not(:first-child) {background:#e0eaf3;color:#254b7b}
+    .entry input {width:5.3em; font-variant-numeric:tabular-nums}
+    .marking {margin-top:22px}
+    .guide {max-width:940px;}
+    .guide h1 {font-size:clamp(28px,3.3vw,40px)}
+    .guide h2 {margin:16px 0 4px;color:var(--accent)}
+    .guide p {line-height:1.55;margin:.4em 0}
+    .guide .prompt {padding:12px 18px;border-left:3px solid #acbfb8;margin-bottom:22px;}
+    .guide .prompt table {font-size:1em}
+    .cover {display:grid;grid-template-columns:1fr min(24vw,248px); gap:4vw;align-items:center}
+    .cover h1 {font-size:clamp(36px,4.6vw,60px); margin-bottom:10px;}
+    .cover .primary {margin-top:28px;padding:13px 24px;font-size:20px;background:var(--accent);color:white;border:0}
+    .cover .primary:hover {background:#0a5148}
+    .cover .english {font-size:clamp(17px,2vw,24px); margin:0}
+    .cover .lesson {font-size:17px;letter-spacing:.08em;margin-bottom:22px;}
+    .cover svg {width:100%}
+    @media(max-width:720px) {
+      .split {grid-template-columns:1fr;gap:2px}
+      .cover {display:flex;flex-direction:column-reverse;align-items:start;}
+      .cover svg {width:115px}
+      .tokens {gap:.32em}
+      .tokens span {padding:.16em .4em;min-width:1.9em}
+      table {font-size:clamp(13px,3.95vw,19px);border-spacing:2px}
+      .split table {max-width:370px}
+      .entry input {width:4.7em}
+      header strong {font-size:14px}
+      header strong span {margin-right:6px}
+      .copy {font-size:20px}
+      .copy .term {font-size:14px}
+      .copy .formula {padding:10px}
+      footer {gap:8px}
+      footer button,select {font-size:14px;padding:7px 8px}
+    }
+    @media(max-height:700px) and (min-width:721px) {
+      main {padding-block:14px}
+      .copy:has(.formula) {font-size:21px}
+      .copy:has(.formula) h1 {font-size:34px;margin-bottom:10px}
+      th,td {padding-block:.28em}
+      .copy p,.formula {margin-block:8px}
+    }
+
+    .labelrow {display:flex;align-items:center;gap:14px;margin-bottom:15px;font-size:clamp(15px,1.65vw,20px);color:var(--muted)}
+    .type {display:inline-block;flex:none;color:white;border-radius:6px;padding:5px 17px;font-size:clamp(19px,2vw,25px);letter-spacing:.12em;font-weight:700}
+    .meaning {background:#096758}
+    .claim {background:#884419}
+    .copy:has(.claim) .formula {background:#f7edde;border-color:#a75726}
+    .copy:has(.labelrow),.copy:has(.reflection){font-size:clamp(19px,2vw,25px)}
+    .copy .cue {font-size:.88em;color:#46605d;margin-top:16px}
+    .tickets,.wheel,.bar {display:flex;align-items:center;gap:8px;margin:10px 0}
+    .tickets b {font-size:.87em;margin-right:.5em}
+    .tickets span,.wheel span {display:block;padding:.25em 0;font-size:.87em;font-weight:600;text-align:center;border-radius:5px;width:min(16%,104px)}
+    .tickets span {border:1px dashed #a79576}
+    .tickets .win {background:#fae4b9;color:#673a0a;border-color:#ae7235}
+    .tickets .empty,.wheel .c3 {background:white;border:1px solid #c4d1ca;color:#506264}
+    .wheel .c1 {background:#a03a36;color:#fff}
+    .wheel .c2 {background:#27608a;color:#fff}
+    .bar {gap:0;max-width:670px;border-radius:6px;overflow:hidden}
+    .bar span {text-align:center;padding:.42em;background:#166858;color:white;width:40%}
+    .bar span+span {background:#e1ece6;color:var(--ink);width:60%}
+    .topic {font-weight:600;font-size:18px;color:#546967;margin-bottom:12px}
+    .reflection .ask {font-size:1.08em;line-height:1.55}
+    .reflection details {border:none;padding:0}
+    .reflection summary {width:fit-content;color:#166454;font-size:clamp(16px,1.6vw,20px);padding:7px 12px;background:#e5eee8;border-radius:7px;}
+    .reflection details[open] summary {margin-bottom:12px}
+    .reflection details[open] summary span {display:none}
+    .reflection details[open] summary::after {content:'收起参考思路'}
+    .copy:has(.reflection details[open]) {font-size:clamp(17px,1.75vw,23px)}
+    .copy:has(.reflection) h1 {font-size:clamp(27px,3.1vw,41px)}
+    .reflection details[open] table {font-size:clamp(16px,1.55vw,21px)}
+    .reflection details[open] th,.reflection details[open] td {padding-block:.21em}
+    .reflection:has(details[open]) .topic {display:none}
+    .reflection:has(details[open]) h1 {margin-bottom:4px}
+    .reflection:has(details[open]) p {margin:.35em 0}
+    @media(max-height:760px) and (min-width:721px) {
+      .copy:has(.labelrow) {font-size:22px}
+      .copy:has(.labelrow) h1 {font-size:36px;margin-bottom:10px}
+      .copy:has(.labelrow) p {margin-block:8px}
+      .reflection:has(details[open]) {font-size:20px}
+    }
+    @media(max-width:720px) {
+      .labelrow {gap:9px;line-height:1.35}
+      .type {padding:6px 11px}
+      .tickets,.wheel {gap:4px}
+      .tickets b {margin-right:.15em}
+      .tickets span {width:19%;font-size:16px}
+      .bar {font-size:17px}
+      .reflection details[open] table {font-size:15px}
+    }
+
+  </style>
+</head>
+<body>
+  <header><strong><span>概率</span> 第 01 课</strong><nav aria-label="课件入口"><button id="home">封面</button><button id="teacher">老师入口</button></nav></header>
+  <main id="page" tabindex="-1"></main>
+  <footer>
+    <nav aria-label="翻页"><button id="prev" aria-label="上一页">← 上一页</button><button id="next" aria-label="下一页">下一页 →</button></nav>
+    <div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" class="counter" aria-live="polite"></span></div>
+  </footer>
+  <dialog id="teacherGate" aria-labelledby="gateTitle">
+    <h2 id="gateTitle">老师教学指导</h2>
+    <p>这里有参考答案和分级提示。请在需要时单独查看。</p>
+    <form method="dialog"><button value="cancel" autofocus>返回</button> <button class="primary" value="enter">进入老师指导</button></form>
+  </dialog>
+  <script>
+    const blank = '<span class="blank" aria-label="填空"></span>';
+    const questions = [
+  {
+    "text": "掷一枚六面骰子，1 到 6 各点出现的机会相同。这样的骰子叫均匀骰子。<br>掷出 6 点的概率是 ___。",
+    "keys": [
+      "1/6"
+    ],
+    "hints": [
+      "哪几个点数可能朝上？",
+      "这几个点数的机会相同，其中几个符合要求？"
+    ],
+    "answer": "6 个点数机会相同，只有 6 点符合，概率为 1/6。",
+    "source": "本课新增题"
+  },
+  {
+    "text": "掷一枚均匀的六面骰子。<br>掷出偶数的概率是 ___。",
+    "keys": [
+      "1/2"
+    ],
+    "hints": [
+      "把六个点数写下来。",
+      "圈出其中的偶数，数一数圈了几个。"
+    ],
+    "answer": "2、4、6 共占 6 个点数中的 3 个，概率为 3/6 = 1/2。",
+    "source": "本课新增题"
+  },
+  {
+    "text": "掷一枚均匀的六面骰子。<br>点数小于 5 的概率是 ___。",
+    "keys": [
+      "2/3"
+    ],
+    "hints": [
+      "5 本身符合条件吗？",
+      "从 1 开始列出比 5 小的点数。"
+    ],
+    "answer": "符合的点数是 1、2、3、4，概率为 4/6 = 2/3。",
+    "source": "讲义 10-4《随机事件的概率与古典概型》，掷骰子题改编"
+  },
+  {
+    "text": "同时掷一红一蓝两枚均匀的六面骰子，两枚骰子互不影响。<br>点数和为 2 的概率是 ___。",
+    "keys": [
+      "1/36"
+    ],
+    "hints": [
+      "如果红骰是 1，蓝骰可能是几？",
+      "先数所有的红蓝搭配，再找和为 2 的搭配。"
+    ],
+    "answer": "红骰有 6 种结果，每种都能配上蓝骰的 6 种结果。36 种搭配中只有 (1, 1) 符合，概率为 1/36。",
+    "source": "依据考纲 9.1 双骰示例新增"
+  },
+  {
+    "text": "同时掷一红一蓝两枚均匀的六面骰子，两枚骰子互不影响。<br>点数和为 7 的概率是 ___。",
+    "keys": [
+      "1/6"
+    ],
+    "hints": [
+      "红骰是 1 时，蓝骰要是几？换成 2 呢？",
+      "按红骰从 1 到 6 的顺序列一遍。"
+    ],
+    "answer": "(1, 6)、(2, 5)、(3, 4)、(4, 3)、(5, 2)、(6, 1) 共 6 种，概率为 6/36 = 1/6。",
+    "source": "依据考纲 9.1 双骰示例新增"
+  },
+  {
+    "text": "同时掷一红一蓝两枚均匀的六面骰子，两枚骰子互不影响。<br>红骰的点数大于蓝骰的概率是 ___。",
+    "keys": [
+      "5/12"
+    ],
+    "hints": [
+      "先找出两个点数相等的格子。",
+      "交换两枚骰子的点数，红大于蓝会变成什么？"
+    ],
+    "answer": "6 格相等。其余 30 格中，交换红蓝就能把红大与蓝大一一配对。红大占 15 格，概率为 15/36 = 5/12。",
+    "source": "本课新增题"
+  },
+  {
+    "text": "抛三枚均匀的硬币，各枚硬币的结果互不影响。<br>三枚全是正面的概率是 ___。<br>至少两枚是反面的概率是 ___。",
+    "keys": [
+      "1/8",
+      "1/2"
+    ],
+    "hints": [
+      "按顺序记录三枚硬币各自朝上的一面。",
+      "至少两枚反面，包含恰好两枚和三枚反面。"
+    ],
+    "answer": "共有 2 × 2 × 2 = 8 种等可能结果。正正正占 1 种。反反正、反正反、正反反、反反反占 4 种。两空分别为 1/8、1/2。",
+    "source": "练习册 10-4《高效演练》，基础题组第 7 题（原题，补明均匀和独立）"
+  },
+  {
+    "text": "从小王、小张、小刘、小李中随机选两人同行，每一对被选中的机会相同。<br>一共有 ___ 种选法。",
+    "keys": [
+      "6"
+    ],
+    "hints": [
+      "先写出小王和谁能配成一对。",
+      "换小张时，不再写已经出现过的组合。"
+    ],
+    "answer": "小王可配另外 3 人，小张还可配 2 人，小刘还可配 1 人，共 3 + 2 + 1 = 6 种。",
+    "source": "讲义 10-4《随机事件的概率与古典概型》，考点三地铁体验票题改编（热身）"
+  },
+  {
+    "text": "从小王、小张、小刘、小李中随机选两人同行，每一对被选中的机会相同。<br>恰好选到小王和小李的概率是 ___。",
+    "keys": [
+      "1/6"
+    ],
+    "hints": [
+      "小王和小李交换先后，同行的人变了吗？",
+      "6 对中符合的是哪一对？"
+    ],
+    "answer": "每一对机会相同，小王和小李这一对占 1/6。",
+    "source": "讲义 10-4《随机事件的概率与古典概型》，考点三地铁体验票题改编（热身）"
+  },
+  {
+    "text": "从小王、小张、小刘、小李中随机选两人同行，每一对被选中的机会相同。<br>小王和小李中，至多一人被选中的概率是 ___。",
+    "keys": [
+      "5/6"
+    ],
+    "hints": [
+      "两人都没选中，符合要求吗？",
+      "哪一对不符合要求？"
+    ],
+    "answer": "只有小王和小李都被选中时不符合要求。其余 5 对都符合，概率为 5/6。",
+    "source": "讲义 10-4《随机事件的概率与古典概型》，考点三地铁体验票题改编"
+  },
+  {
+    "text": "从小王、小张、小刘、小李中随机选出一名队长和一名副队长，不能兼任，每种安排机会相同。<br>小王当队长、小李当副队长的概率是 ___。",
+    "keys": [
+      "1/12"
+    ],
+    "hints": [
+      "队长有几种人选？队长选好后呢？",
+      "交换两人的职务，还符合要求吗？"
+    ],
+    "answer": "队长有 4 种人选，副队长还剩 3 种，共 12 种安排。职务指定后只有 1 种符合，概率为 1/12。",
+    "source": "本课新增题"
+  },
+  {
+    "text": "从小王、小张、小刘、小李中随机选出一名队长和一名副队长，不能兼任，每种安排机会相同。<br>小王和小李都当选的概率是 ___。",
+    "keys": [
+      "1/6"
+    ],
+    "hints": [
+      "这次限定谁当队长了吗？",
+      "写出两种分工，分母仍按不同职务来数。"
+    ],
+    "answer": "王任队长、李任副队长，或两人交换职务，都符合。12 种安排中占 2 种，概率为 2/12 = 1/6。",
+    "source": "本课新增题"
+  },
+  {
+    "text": "5 名同学随机排成一排，每种排法机会相同。<br>小王和小李相邻的概率是 ___。",
+    "keys": [
+      "2/5"
+    ],
+    "hints": [
+      "把小王和小李看成一个整体。",
+      "这个整体与另外三人有多少种排法？整体内部呢？"
+    ],
+    "answer": "所有排法有 5! 种。两人相邻时，4 个整体有 4! 种排法，两人内部还有 2 种顺序。概率为 2 × 4! / 5! = 2/5。",
+    "source": "本课新增题"
+  },
+  {
+    "text": "3 名老师和 3 名学生随机分到三个社区，每个社区去 2 人。所有分法机会相同。<br>每个社区恰好分到一名老师和一名学生的概率是 ___。",
+    "keys": [
+      "2/5"
+    ],
+    "hints": [
+      "把每个社区的两个位置画出来，只看老师坐在哪三个位置。",
+      "6 个位置任选 3 个给老师。要满足条件，每个社区可以选几个位置中的一个？"
+    ],
+    "answer": "设每个社区有两个固定座位，六人随机入座。每种社区分法都对应同样多的座次。老师占的位置有 C(6, 3) = 20 种。每个社区二选一，有 2 × 2 × 2 = 8 种。概率为 8/20 = 2/5。",
+    "source": "讲义 10-4《随机事件的概率与古典概型》，考点三师生分组题（单选改填空）"
+  },
+  {
+    "text": "5 张票中有 3 张中奖。5 个人依次随机抽票，每人一张，不放回。抽完全部中奖票就停止。<br>恰好在第 4 人抽完时停止的概率是 ___。",
+    "keys": [
+      "3/10"
+    ],
+    "hints": [
+      "先想象把五张票按抽取顺序摆好。",
+      "最后一张中奖票在第 4 位，另两张可以放在哪里？"
+    ],
+    "answer": "3 张中奖票的位置共有 C(5, 3) = 10 种。第 4 位必须中奖，第 5 位不能中奖；前 3 位中选 2 位中奖，有 3 种。概率为 3/10。",
+    "source": "练习册 10-4《高效演练》，基础题组第 3 题（单选改填空）"
+  }
+];
+    const lessonPages = [
+  {
+    "kind": "定义",
+    "title": "什么是概率？",
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Probability</span></div><h1>什么是概率？</h1><p>想摸到中奖签，只能闭着眼睛摸一张。你会选哪一袋？</p><div class=\"tickets\"><b>甲袋</b><span class=\"win\">中奖</span><span class=\"empty\">无奖</span><span class=\"empty\">无奖</span><span class=\"empty\">无奖</span></div><div class=\"tickets\"><b>乙袋</b><span class=\"win\">中奖</span><span class=\"win\">中奖</span><span class=\"win\">中奖</span><span class=\"empty\">无奖</span></div><p>乙袋更容易中奖，但也可能摸到无奖的签。</p><div class=\"formula\">一件事有多大可能发生，可以用一个数来表示。这个数叫作<strong>概率</strong>。</div>"
+  },
+  {
+    "kind": "定义",
+    "title": "什么是事件？",
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Event</span></div><h1>什么是事件？</h1><p>摸一张签，我们关心的可能是“有没有中奖”。</p><div class=\"tickets\"><b>乙袋</b><span class=\"win\">中奖</span><span class=\"win\">中奖</span><span class=\"win\">中奖</span><span class=\"empty\">无奖</span></div><div class=\"formula\">像“摸到中奖签”这样，试一次就能判断有没有发生的事，叫作<strong>事件</strong>。</div><p>把“摸到中奖签”记作 A，P(A) 就表示中奖的概率。</p><p class=\"cue\">换一个你关心的事件，试着说一说。</p>"
+  },
+  {
+    "kind": "定义",
+    "title": "什么叫等可能？",
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Equally likely outcomes</span></div><h1>什么叫等可能？</h1><p>四张签形状、大小都一样，充分混匀后随机摸一张。</p><div class=\"tickets\"><b>乙袋</b><span class=\"win\">中奖</span><span class=\"win\">中奖</span><span class=\"win\">中奖</span><span class=\"empty\">无奖</span></div><div class=\"formula\">每一张被摸到的机会都一样，就说这四种结果<strong>等可能</strong>。</div><p>中奖和无奖呢？有三张能中奖，只有一张无奖。两件事的机会可不一样。</p>"
+  },
+  {
+    "kind": "命题",
+    "title": "机会一样时，概率是多少？",
+    "body": "<div class=\"labelrow\"><span class=\"type claim\">命题</span><span lang=\"en\">Equally likely outcomes</span></div><h1>机会一样时，概率是多少？</h1><p>概率在 0 和 1 之间，越大越可能发生。在这里，0 表示不可能，1 表示一定发生。</p><div class=\"tickets\"><b>乙袋</b><span class=\"win\">中奖</span><span class=\"win\">中奖</span><span class=\"win\">中奖</span><span class=\"empty\">无奖</span></div><p>总共的机会是 1，四张签平分，每张占 1/4。三张都能中奖，中奖的概率就是 3/4。</p><div class=\"formula\">如果有 n 种等可能的结果，其中 m 种使事件 A 发生，那么 P(A) = <span class=\"frac\"><span>m</span><span>n</span></span>。</div>"
+  },
+  {
+    "kind": "练习后归纳",
+    "title": "三个分数各在说什么？",
+    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>三个分数各在说什么？</h1><p class=\"ask\">第 1 至 3 题里，骰子没变，为什么答案变了？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><div class=\"tokens\"><span class=\"hit\">1</span><span class=\"hit\">2</span><span class=\"hit\">3</span><span class=\"hit\">4</span><span>5</span><span>6</span></div><p>六个点数的机会一样。掷出 6、掷出偶数、掷出小于 5 的数，分别占 1 格、3 格、4 格。</p><p>用 6 作分母，分子就是符合条件的格数。</p></details></div>"
+  },
+  {
+    "kind": "练习后归纳",
+    "title": "为什么点数和为 7 更常见？",
+    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>为什么点数和为 7 更常见？</h1><p class=\"ask\">你把什么算作一种结果？两枚骰子交换点数，有什么变化？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><div class=\"split\"><table><caption>每行对应红骰，每列对应蓝骰，格内是和</caption><tr><th scope=\"row\">＋</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th></tr><tr><th scope=\"row\">1</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td class=\"hit\">7</td></tr><tr><th scope=\"row\">2</th><td>3</td><td>4</td><td>5</td><td>6</td><td class=\"hit\">7</td><td>8</td></tr><tr><th scope=\"row\">3</th><td>4</td><td>5</td><td>6</td><td class=\"hit\">7</td><td>8</td><td>9</td></tr><tr><th scope=\"row\">4</th><td>5</td><td>6</td><td class=\"hit\">7</td><td>8</td><td>9</td><td>10</td></tr><tr><th scope=\"row\">5</th><td>6</td><td class=\"hit\">7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr><tr><th scope=\"row\">6</th><td class=\"hit\">7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr></table><div><p>每格代表一种红蓝搭配。36 格的机会相同。</p><p>和为 2 只占 <strong>1 格</strong>，和为 7 占 <strong>6 格</strong>。</p><div class=\"formula\">每种搭配的机会相同。<br>哪个和占的格数多，哪个和就更常见。</div></div></div></details></div>"
+  },
+  {
+    "kind": "练习后归纳",
+    "title": "怎样知道自己没有漏掉结果？",
+    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>怎样知道自己没有漏掉结果？</h1><p class=\"ask\">讲讲你怎样记录骰子和硬币的结果。同学能看出你有没有漏掉哪一种吗？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>给三枚硬币排好顺序，先固定第一枚，再列后两枚。</p><div class=\"tokens\"><span>正正正</span><span>正正反</span><span>正反正</span><span class=\"hit\">正反反</span></div><div class=\"tokens\"><span>反正正</span><span class=\"hit\">反正反</span><span class=\"hit\">反反正</span><span class=\"hit\">反反反</span></div><p>每行 4 种，一共 8 种。至少两枚反面的结果有 4 种。</p><div class=\"formula\">按固定顺序记录，每种结果恰好写一次。</div></details></div>"
+  },
+  {
+    "kind": "练习后归纳",
+    "title": "交换两个人，结果变了吗？",
+    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>交换两个人，结果变了吗？</h1><p class=\"ask\">第 8 至 10 题中，你把小王和小李算了几次？为什么？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>王和李同行，李和王同行，选中的都是同两个人。</p><div class=\"tokens\"><span>王张</span><span>王刘</span><span class=\"hit\">王李</span><span>张刘</span><span>张李</span><span>刘李</span></div><p>从 4 人中选 2 人，共有 C(4, 2) = 6 对。指定的两人只占其中 1 对。</p><div class=\"formula\">交换顺序，结果不变。用<strong>组合</strong>数选法。</div><p class=\"term\">组合 · Combination</p></details></div>"
+  },
+  {
+    "kind": "练习后归纳",
+    "title": "哪一次交换会改变结果？",
+    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>哪一次交换会改变结果？</h1><p class=\"ask\">比较同行、分配职务和排队。你是怎样决定要不要区分顺序的？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>交换队长和副队长，分工就变了。每一对人都有两种分工。</p><div class=\"tokens\"><span>王任队长、李任副队长</span><span>李任队长、王任副队长</span></div><div class=\"formula\">两人都当选的概率 = <span class=\"frac\"><span>2 种分工</span><span>4 × 3 种安排</span></span> = <span class=\"frac\"><span>1</span><span>6</span></span></div><p>职务或位置有区别时，用<strong>排列</strong>。分母按顺序数，分子也要按顺序数。</p><p class=\"term\">排列 · Permutation</p></details></div>"
+  },
+  {
+    "kind": "练习后归纳",
+    "title": "哪些信息可以省去？",
+    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>哪些信息可以省去？</h1><p class=\"ask\">分组和抽奖时，你记录了什么？为什么这样记录就够了？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>分组时，只记老师坐哪三个位置。抽奖时，只记中奖票排在哪三位。</p><div class=\"tokens\"><span class=\"hit\">①</span><span>②</span><span class=\"hit\">③</span><span class=\"hit\">④</span><span>⑤</span></div><p>例如第 1、3、4 人中奖，抽到第 4 人就停止。</p><div class=\"formula\">第 4 位固定中奖，另两张在前 3 位。概率为 <span class=\"frac\"><span>C(3, 2)</span><span>C(5, 3)</span></span> = <span class=\"frac\"><span>3</span><span>10</span></span></div><p>只保留影响结果的信息，再检查各种情况是否等可能。</p></details></div>"
+  }
+];
+    function questionText(text) {
+      return text.startsWith('<table') ? text : '<p>' + text + '</p>';
+    }
+    const questionPages = questions.map(({text}, i) => ({
+      title:'第' + (i+1) + '题',
+      body:questionText(text.replaceAll('___', blank))
+    }));
+    const cover = {
+  "title": "概率与等可能的结果",
+  "body": "<p class=\"lesson\">第 9 章　概率　/　9.1、9.2</p><h1>概率与等可能的结果</h1><p class=\"english\" lang=\"en\">Probability and Equally Likely Outcomes</p><button class=\"primary\" id=\"start\">开始学习 →</button>",
+  "art": "<svg viewBox=\"0 0 192 192\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"16\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"16\" cy=\"48\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"16\" cy=\"80\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"16\" cy=\"112\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"16\" cy=\"144\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"16\" cy=\"176\" r=\"12\" fill=\"#126b60\"/><circle cx=\"48\" cy=\"16\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"48\" cy=\"48\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"48\" cy=\"80\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"48\" cy=\"112\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"48\" cy=\"144\" r=\"12\" fill=\"#126b60\"/><circle cx=\"48\" cy=\"176\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"80\" cy=\"16\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"80\" cy=\"48\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"80\" cy=\"80\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"80\" cy=\"112\" r=\"12\" fill=\"#126b60\"/><circle cx=\"80\" cy=\"144\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"80\" cy=\"176\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"112\" cy=\"16\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"112\" cy=\"48\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"112\" cy=\"80\" r=\"12\" fill=\"#126b60\"/><circle cx=\"112\" cy=\"112\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"112\" cy=\"144\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"112\" cy=\"176\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"16\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"48\" r=\"12\" fill=\"#126b60\"/><circle cx=\"144\" cy=\"80\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"112\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"144\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"176\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"16\" r=\"12\" fill=\"#126b60\"/><circle cx=\"176\" cy=\"48\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"80\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"112\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"144\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"176\" r=\"10\" fill=\"#dce6df\"/></svg>"
+};
+    const studentPages = [cover, lessonPages[0], lessonPages[1], lessonPages[2], lessonPages[3], questionPages[0], questionPages[1], questionPages[2], lessonPages[4], questionPages[3], questionPages[4], lessonPages[5], questionPages[5], questionPages[6], lessonPages[6], questionPages[7], questionPages[8], questionPages[9], lessonPages[7], questionPages[10], questionPages[11], questionPages[12], lessonPages[8], questionPages[13], questionPages[14], lessonPages[9]];
+    const guide = {
+  "title": "老师教学指导",
+  "body": "<p class=\"term\">考纲 9.1、9.2　Probability and Equally Likely Outcomes</p><h2>学习目标</h2><p>能说出概率表示什么，能判断哪些结果等可能，并能解释计算中的两个数分别代表什么。</p><h2>已有基础</h2><p>能用分数表示一部分占整体的多少。后半课用到第 8 章的排列和组合。</p><h2>课堂安排</h2><p>先让学生选一袋签，说说选它的理由。请他解释为什么两袋都可能抽中，中奖的机会却不同。讲清事件、等可能和概率的关系后再开始练习。第 7 题后可停下来休息。第 8 题起让学生自行决定怎样记录结果，先不说用排列还是组合。每组练习结束时先听学生讲。请他说出为什么这样想，换个条件是否还成立。等学生讲完，再按需展开参考思路。</p><h2>常见误区</h2><p>能列出几个结果，不代表它们机会相同。问学生为什么“中奖或没中”不能直接算成各一半。</p><h2>课后讨论</h2><p>小王和小李都当选，为什么有人算出 1/6，有人算出 2/12？他们各自把什么算作一种结果？</p><h2>完成标准</h2><p>学生能独立回答“一件事有多大可能发生？”，并能举一个新例子说明理由。</p><p class=\"note\">用下方菜单选择题目，查看分级提示、解析和出处。</p>"
+};
+    const teacherPages = [guide, ...questions.map(({text, answer, hints, source}, i) => ({
+      title:'第' + (i+1) + '题指导',
+      body:'<div class="prompt">' + questionText(text.replaceAll('___','____')) + '</div>' +
+        '<details><summary>一级提示</summary><p>' + hints[0] + '</p></details>' +
+        '<details><summary>二级提示</summary><p>' + hints[1] + '</p></details>' +
+        '<details><summary>参考答案与解析</summary><p>' + answer + '</p></details>' +
+        '<p class="note">题目来源　' + source + '。</p>'
+    }))];
+
+    const page = document.querySelector('#page');
+    const jump = document.querySelector('#jump');
+    const prev = document.querySelector('#prev');
+    const next = document.querySelector('#next');
+    const home = document.querySelector('#home');
+    const teacher = document.querySelector('#teacher');
+    const gate = document.querySelector('#teacherGate');
+    let pages = studentPages;
+    let index = 0;
+    let studentIndex = 0;
+
+    const work = questions.map(q => ({values:q.keys.map(() => ''), checked:false}));
+
+    // Compare rational numbers exactly, including decimal and percentage input.
+    function rational(input) {
+      const raw = input.normalize('NFKC').trim().replace(/[⁄∕÷]/g, '/')
+        .replace(/^(\d+)\s*分之\s*(\d+)$/, '$2/$1');
+      const pair = /^(\d+)\s*\/\s*(\d+)$/.exec(raw);
+      if (pair) return BigInt(pair[2]) ? [BigInt(pair[1]), BigInt(pair[2])] : null;
+      const decimal = /^(\d+(?:\.\d*)?|\.\d+)\s*(%?)$/.exec(raw);
+      if (!decimal) return null;
+      const [whole, digits=''] = decimal[1].split('.');
+      return [BigInt(whole + digits), 10n ** BigInt(digits.length) * (decimal[2] ? 100n : 1n)];
+    }
+    function evaluateEntry(value, key) {
+      if (!value.trim()) return 'pending';
+      const entered = rational(value);
+      const [n,d] = rational(key);
+      return entered && entered[0] * d === n * entered[1] ? 'right' : 'wrong';
+    }
+    function marksFor(i) {
+      return questions[i].keys.map((key,j) => evaluateEntry(work[i].values[j],key));
+    }
+    function statusFor(i) {
+      const marks = marksFor(i);
+      if (marks.includes('pending')) return 'pending';
+      return marks.includes('wrong') ? 'wrong' : 'right';
+    }
+    const labels = {right:'正确', wrong:'再试试', pending:'未填写'};
+
+    function setupAnswers(questionIndex, inTeacherMode) {
+
+      if (inTeacherMode || questionIndex < 0) return;
+      const record = work[questionIndex];
+      const blanks = Array.from(page.querySelectorAll('.blank'));
+      const actions = document.createElement('div');
+      actions.className = 'marking';
+      actions.innerHTML = '<button type="button">检查本题</button><span role="status"></span>';
+      const feedback = actions.querySelector('span');
+      const inputs = blanks.map((blank, j) => {
+        const field = document.createElement('label');
+        field.className = 'entry';
+        field.innerHTML = '<input type="text" maxlength="48" autocomplete="off" spellcheck="false"><b aria-hidden="true"></b>';
+        const input = field.querySelector('input');
+        input.setAttribute('aria-label', '第' + (questionIndex+1) + '题第' + (j+1) + '空');
+        input.value = record.values[j];
+        input.setAttribute("autocapitalize","off");
+        input.addEventListener('input', () => {
+          record.values[j] = input.value;
+          record.checked = false;
+          showFeedback();
+        });
+        input.addEventListener('keydown', event => {
+          if (event.key !== 'Enter' || event.isComposing) return;
+          event.preventDefault();
+          if (inputs[j+1]) inputs[j+1].focus();
+          else checkQuestion();
+        });
+        blank.replaceWith(field);
+        return input;
+      });
+      function showFeedback() {
+        const marks = marksFor(questionIndex);
+        const messages = [];
+        inputs.forEach((input,j) => {
+          const mark = record.checked ? marks[j] : '';
+          input.classList.remove('right','wrong','pending');
+          if (mark) input.classList.add(mark);
+          input.setAttribute('aria-invalid', String(mark === 'wrong'));
+          input.nextElementSibling.textContent = {right:'✓',wrong:'×',pending:'?'}[mark] || '';
+          input.nextElementSibling.className = mark;
+          if (mark && mark !== 'right') messages.push((inputs.length > 1 ? '第' + (j+1) + '空' : '') + labels[mark]);
+        });
+        feedback.textContent = record.checked ? messages.join('，') || '回答正确' : '';
+        feedback.className = statusFor(questionIndex);
+      }
+      function checkQuestion() {
+        record.checked = true;
+        showFeedback();
+      }
+      const note = document.createElement('p');
+      note.className = 'answer-note';
+      note.textContent = questions[questionIndex].keys.every(key => /^\d+$/.test(key)) ? '请填整数。' : '可填分数、小数或百分数。除不尽时，请用 / 写分数。';
+      page.append(actions, note);
+      actions.querySelector('button').addEventListener('click', checkQuestion);
+      showFeedback();
+    }
+
+
+    function render(focus = true) {
+      const {title, body} = pages[index];
+      if (pages[index] === cover) page.innerHTML = '<section class="cover"><div>' + body + '</div>' + cover.art + '</section>';
+      else if (pages[index].kind) page.innerHTML = '<section class="copy">' + body + '</section>';
+      else page.innerHTML = `<section class="${pages === teacherPages ? 'guide' : 'copy'}"><h1>${title}</h1>${body}</section>`;
+      const number = /^第(\d+)题$/.exec(title);
+      setupAnswers(number ? Number(number[1]) - 1 : -1, pages === teacherPages);
+      jump.value = String(index);
+      document.querySelector('#count').textContent = `${index + 1} / ${pages.length}`;
+      prev.disabled = index === 0;
+      next.disabled = index === pages.length - 1;
+      document.querySelector('#start')?.addEventListener('click', () => goTo(1));
+      if (focus) page.focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+
+    function goTo(target) {
+      index = Math.min(pages.length - 1, Math.max(0, target));
+      render();
+    }
+
+    function showMode(mode, target, focus = true) {
+      pages = mode;
+      const isTeacher = mode === teacherPages;
+      teacher.textContent = isTeacher ? '返回学生页' : '老师入口';
+      home.textContent = isTeacher ? '教学指导' : '封面';
+      jump.replaceChildren(...mode.map(({title}, i) => new Option(i === 0 && !isTeacher ? '封面' : mode[i].kind ? mode[i].kind + ' · ' + title : title, String(i))));
+      index = target;
+      render(focus);
+    }
+
+    prev.addEventListener('click', () => goTo(index - 1));
+    next.addEventListener('click', () => goTo(index + 1));
+    home.addEventListener('click', () => goTo(0));
+    jump.addEventListener('change', () => goTo(Number(jump.value)));
+    teacher.addEventListener('click', () => {
+      if (pages === teacherPages) showMode(studentPages, studentIndex);
+      else {
+        gate.returnValue = '';
+        gate.showModal();
+      }
+    });
+    gate.addEventListener('close', () => {
+      if (gate.returnValue === 'enter') {
+        studentIndex = index;
+        const q = questionPages.indexOf(studentPages[studentIndex]);
+        showMode(teacherPages, q + 1);
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.target.tagName === 'INPUT' || gate.open || event.altKey || event.ctrlKey || event.metaKey || event.target === jump) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(index + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+    showMode(studentPages, 0, false);
+  </script>
+</body>
+</html>

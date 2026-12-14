@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第8章 · 难题卷</title>
+  <style>
+    :root { color-scheme: light; --paper:#faf9f5; --ink:#213c40; --accent:#187d72; --muted:#536764; --line:#dbe2dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100dvh; display:grid; grid-template-rows:auto 1fr auto; background:var(--paper); color:var(--ink); font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+    header, footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 5vw; }
+    header { border-bottom:1px solid var(--line); }
+    footer { position:sticky; bottom:0; border-top:1px solid var(--line); background:var(--paper); }
+    nav, .controls { display:flex; align-items:center; gap:10px; }
+    button, select { color:inherit; font:inherit; background:var(--paper); border:1px solid #bdcdc6; border-radius:8px; padding:8px 12px; }
+    button, summary, select { cursor:pointer; }
+    button:hover:not(:disabled), .primary { background:#e6f0e8; }
+    button:disabled { cursor:default; opacity:.42; }
+    :focus-visible { outline:3px solid #ae6b29; outline-offset:3px; }
+    main { width:min(100%,1120px); margin:auto; padding:clamp(24px,5vw,64px); }
+    main:focus { outline:none; }
+    h1 { margin:0 0 18px; font-weight:550; line-height:1.23; font-size:clamp(34px,5vw,64px); }
+    h2 { margin:24px 0 8px; font-size:1.15em; }
+    p { margin:12px 0; line-height:1.75; }
+    .lesson { color:var(--accent); font-size:15px; margin-bottom:14px; }
+    .english, .note { color:var(--muted); }
+    .english { font-size:clamp(19px,3vw,29px); }
+    .copy { max-width:900px; font-size:clamp(20px,2.6vw,29px); }
+    .guide { max-width:840px; font-size:clamp(17px,2vw,20px); }
+    .blank { display:inline-block; width:85px; margin:0 .28em; height:1em; border-bottom:2px solid currentColor; }
+    .formula { margin:16px 0; padding:12px 16px; border-left:4px solid var(--accent); background:#ecf2eb; overflow-wrap:anywhere; }
+    .paired { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .card { padding:12px 18px; background:#ecf2eb; border-radius:8px; }
+    .card p { margin:6px 0; }
+    .symbols { font-family:Cambria,Georgia,"Microsoft YaHei",serif; }
+    .frac { display:inline-flex; vertical-align:middle; flex-direction:column; text-align:center; line-height:1.15; margin:.1em .25em; }
+    .frac span:first-child { border-bottom:1px solid; padding:0 .3em .13em; }
+    .frac span:last-child { padding-top:.13em; }
+    .counter { white-space:nowrap; font-variant-numeric:tabular-nums; }
+    select { max-width:210px; }
+    details { border-top:1px solid var(--line); padding:14px 0; }
+    summary { font-weight:600; }
+    dialog { max-width:min(90vw,460px); padding:25px; border:1px solid var(--line); border-radius:12px; background:var(--paper); color:var(--ink); }
+    dialog h2 { margin-top:0; }
+    dialog::backdrop { background:#213c4066; }
+    @media(max-width:620px) { header,footer { padding:10px 12px; } footer { flex-wrap:wrap; } .controls { gap:7px; } select { max-width:145px; } .paired { grid-template-columns:1fr; } }
+  
+    header { flex-wrap:wrap; height:auto; min-height:66px; gap:8px; }
+    header nav, header div { flex-wrap:wrap; gap:8px; }
+    .entry { display:inline-flex; align-items:center; white-space:nowrap; vertical-align:middle; margin:0 .18em; }
+    .entry input { width:4.1em; max-width:65vw; padding:.1em .2em; border:1px solid #93aca5; border-bottom:2px solid #527970; border-radius:5px; background:#fff; color:var(--ink); font:inherit; line-height:1.3; text-align:center; }
+    .entry input:focus { outline:3px solid #86c2b6; outline-offset:2px; }
+    .entry .symbolic { width:8em; }
+    .entry b { font-size:.74em; margin-left:3px; }
+    .right { color:#12654e; }
+    .wrong { color:#a83d22; }
+    .pending { color:#74571b; }
+    .entry input.right { border-color:#2b8269; background:#eff9f4; }
+    .entry input.wrong { border-color:#ae4a32; background:#fff4f1; }
+    .entry input.pending { border-color:#997731; }
+    .marking { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:28px; font-size:17px; }
+    .marking button { background:#176b60; border-color:#176b60; color:white; font-weight:500; }
+    .marking button:hover:not(:disabled) { background:#10584e; }
+    .answer-note { font-size:16px; color:#526861; }
+    @media(max-width:650px) {
+      header { padding:10px 14px; }
+      header button { padding:7px 9px; font-size:14px; }
+      footer { flex-wrap:wrap; }
+      main { min-width:0; }
+      .entry input { width:3.4em; }
+      .entry .symbolic { width:7em; }
+    }
+
+.keyList {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 18px}.keyList p{margin:3px 0}.copy{font-size:clamp(20px,2.3vw,28px)}.entry input{width:4.6em} .marking button{scroll-margin-bottom:110px} main{overflow-wrap:anywhere} @media (min-width: 800px) and (max-height: 820px) { main {padding-block:18px} .copy h1 {font-size:40px;margin-bottom:10px} .copy p {line-height:1.55;margin:8px 0} .marking {margin-top:14px} .copy {font-size:clamp(21px, 3.3vh, 26px)} } </style>
+</head>
+<body>
+  <header><strong>第8章 · 难题卷</strong><nav aria-label="课件入口"><button id="home">封面</button><button id="teacher">老师入口</button></nav></header>
+  <main id="page" tabindex="-1"></main>
+  <footer>
+    <nav aria-label="翻页"><button id="prev" aria-label="上一页">← 上一页</button><button id="next" aria-label="下一页">下一页 →</button></nav>
+    <div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" class="counter" aria-live="polite"></span></div>
+  </footer>
+  <dialog id="teacherGate" aria-labelledby="gateTitle">
+    <h2 id="gateTitle">老师教学指导</h2>
+    <p>这里有参考答案和分级提示。请在需要时单独查看。</p>
+    <form method="dialog"><button value="cancel" autofocus>返回</button> <button class="primary" value="enter">进入老师指导</button></form>
+  </dialog>
+  <script>
+    const blank = '<span class="blank" aria-label="填空"></span>';
+    const questions = [
+  {
+    "text": "6个人坐成一排。选出3人互换座位，这3人都要离开原座位，其余人坐在原处。共有 ___ 种调整方案。",
+    "answer": "<strong>40</strong><br>选3人有20种。固定三人后，只能沿两个方向循环换座，共20 × 2 = 40种。",
+    "hints": [
+      "先只看被选中的三个人。",
+      "甲坐到乙的座位后，乙还能坐到甲的位置吗？"
+    ],
+    "source": "第2讲《高效演练分层突破》PDF 第1页，基础3"
+  },
+  {
+    "text": "甲、乙打羽毛球，先赢3局的人获胜，比赛立即结束。按顺序记录每局的胜者，共能写出 ___ 种不同的记录。",
+    "answer": "<strong>20</strong><br>若甲获胜，最后一局前甲恰赢2局，乙赢0、1或2局。记录数为1 + 3 + 6 = 10。乙获胜同样多，共20种。",
+    "hints": [
+      "最后一局一定由谁赢？",
+      "先假定甲获胜，倒过来看，最后一局之前甲已经赢了几局？"
+    ],
+    "source": "第1讲《高效演练分层突破》PDF 第5页，综合2"
+  },
+  {
+    "text": "两个非负整数 m 和 n 相加得到1942，竖式相加时每一位都没有进位。这样的有序数对 (m, n) 共有 ___ 个。",
+    "answer": "<strong>300</strong><br>一位的和是d时，m这一位可取0到d，n随之确定。四位独立选择，共2 × 10 × 5 × 3 = 300个。",
+    "hints": [
+      "只看个位，两数的个位可以怎样凑成2？",
+      "若某位的和是9，第一个数在这一位有几种选择？"
+    ],
+    "source": "第1讲《高效演练分层突破》PDF 第6页，综合4"
+  },
+  {
+    "text": "将7个相同的小球放入4个不同的盒子。<br>每盒至少有1个球，共有 ___ 种放法。<br>允许有空盒，共有 ___ 种放法。",
+    "answer": "<strong>20，120</strong><br>每盒非空，在6个内部空隙中选3个分界，共C(6,3)=20种。允许空盒时，7个球和3个分界标记共占10个位置，选出标记的位置有C(10,3)=120种。",
+    "hints": [
+      "把7个球排成一行，怎样把它们分成4段？",
+      "想一想，允许空盒时，分段的标记能否相邻，能否放在两端？"
+    ],
+    "source": "第2讲《高效演练分层突破》PDF 第6页，综合5"
+  },
+  {
+    "text": "把1至6各用一次，填入三行空格。第一行1格，第二行2格，第三行3格，每格的位置固定。<br>□<br>□　□<br>□　□　□<br>若各行最大数从上到下严格递增，共有 ___ 种填法。",
+    "answer": "<strong>240</strong><br>6在第三行有3个位置，该行另两格有5 × 4种填法。余下最大数在第二行有2个位置，最后两个数有2种填法。共3 × 5 × 4 × 2 × 2 = 240种。",
+    "hints": [
+      "6只能在哪一行？",
+      "填好第三行后，剩下三个数中最大的一个能放在哪一行？"
+    ],
+    "source": "第2讲《高效演练分层突破》PDF 第6页，综合4，重排空格示意图"
+  },
+  {
+    "text": "已知 (1 + x)¹⁰ = a₀ + a₁(1 − x) + a₂(1 − x)² + … + a₁₀(1 − x)¹⁰。<br>则 a₈ = ___。",
+    "answer": "<strong>180</strong><br>左边变成 (2 − t)¹⁰。选8个括号取−t，其余两个取2，所以a₈ = C(10,8) × 2² = 180。",
+    "hints": [
+      "如果把整个 1 − x 当成一个字母，左边怎样改写？",
+      "令 t = 1 − x，则 1 + x 等于多少？"
+    ],
+    "source": "第3讲《二项式定理》PDF 第2页，易错纠偏2"
+  },
+  {
+    "text": "在 (x + 1/x + 1)⁵ 的展开式中，常数项是 ___。",
+    "answer": "<strong>51</strong><br>各取0次有1种。各取1次有5 × 4 = 20种。各取2次有C(5,2) × C(3,2) = 30种。合计51。",
+    "hints": [
+      "怎样选出若干个x和1/x，让它们相乘后刚好抵消？",
+      "取x的次数可能是0、1或2。取1/x的次数必须是多少？"
+    ],
+    "source": "第3讲《高效演练分层突破》PDF 第2页，基础8"
+  },
+  {
+    "text": "有10件不同的产品，其中4件是次品。逐件检测，每件只测一次，检出第4件次品就停止。恰好在第5次检测时检出第4件次品，共有 ___ 种不同的检测顺序。",
+    "answer": "<strong>576</strong><br>从4件次品中选最后一件，从6件正品中选唯一测到的一件。前四件有4!种顺序，共4 × 6 × 24 = 576种。",
+    "hints": [
+      "最后一次检测的一定是哪一类产品？",
+      "前四次检测里有几件正品？没有检测的产品是否需要排列？"
+    ],
+    "source": "第2讲《高效演练分层突破》PDF 第6页，综合6（2）"
+  }
+];
+    const questionPages = questions.map(({text}, index) => ({title: "第" + (index + 1) + "题", body: "<p>" + text.replaceAll("___", blank) + "</p>"}));
+    const cover = {"title":"难题卷","body":"<p class=\"english\">排列、组合与二项式定理</p><p>共8题，全部填空。填好后按回车或点击“检查本题”。</p><button class=\"primary\" id=\"start\">开始答题 →</button>"};
+    const studentPages = [cover, ...questionPages];
+    const guide = {"title":"老师指导","body":"<p>给学生留出尝试的时间。先听学生说出一种可能的结果，再请他解释怎么数全。遇到困难时一次只打开一级提示。</p><h2>参考答案</h2><div class=\"keyList\"><p>第1题　<strong>40</strong></p><p>第2题　<strong>20</strong></p><p>第3题　<strong>300</strong></p><p>第4题　<strong>20，120</strong></p><p>第5题　<strong>240</strong></p><p>第6题　<strong>180</strong></p><p>第7题　<strong>51</strong></p><p>第8题　<strong>576</strong></p></div><p class=\"note\">各题均按原题条件整理为填空。题号菜单可查看分级提示、解析与原题出处。</p>"};
+    const teacherPages = [guide, ...questions.map(({answer, hints, source}, index) => ({
+      title: `第${index + 1}题指导`,
+      body: `<details><summary>一级提示</summary><p>${hints[0]}</p></details>
+        <details><summary>二级提示</summary><p>${hints[1]}</p></details>
+        <details><summary>参考答案与解析</summary><p>${answer}</p></details>
+        <p class="note">题目来源：${source}。</p>`
+    }))];
+
+    const page = document.querySelector('#page');
+    const jump = document.querySelector('#jump');
+    const prev = document.querySelector('#prev');
+    const next = document.querySelector('#next');
+    const home = document.querySelector('#home');
+    const teacher = document.querySelector('#teacher');
+    const gate = document.querySelector('#teacherGate');
+    let pages = studentPages;
+    let index = 0;
+    let studentIndex = 0;
+
+
+// Each row lists the expected entries for a question, in reading order.
+const gradingKey = [[40],[20],[300],[20,120],[240],[180],[51],[576]];
+const work = gradingKey.map(row => ({values: row.map(() => ''), checked: false}));
+
+function normalize(value) {
+  return value.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, power => '^' + power.normalize('NFKC'))
+    .normalize('NFKC').replace(/[−–]/g, '-').replace(/[×·⋅]/g, '*').trim();
+}
+function evaluateEntry(value, key) {
+  const text = normalize(value);
+  if (!text) return "pending";
+  return /^[+-]?\d+(?:\.0+)?$/.test(text) && Number(text) === key ? "right" : "wrong";
+}
+function marksFor(i) {
+  return gradingKey[i].map((key, j) => evaluateEntry(work[i].values[j], key));
+}
+function statusFor(i) {
+  const marks = marksFor(i);
+  if (marks.includes('pending')) return 'pending';
+  return marks.includes('wrong') ? 'wrong' : 'right';
+}
+const labels = {right:'正确', wrong:'再试试', pending:'未填写'};
+function setupAnswers(questionIndex, inTeacherMode) {
+
+  if (inTeacherMode || questionIndex < 0) return;
+  const record = work[questionIndex];
+  const blanks = Array.from(page.querySelectorAll('.blank'));
+  const actions = document.createElement('div');
+  actions.className = 'marking';
+  actions.innerHTML = '<button type="button">检查本题</button><span role="status"></span>';
+  const feedback = actions.querySelector('span');
+  const inputs = blanks.map((blank, j) => {
+    const field = document.createElement('label');
+    field.className = 'entry';
+    field.innerHTML = '<input type="text" maxlength="48" autocomplete="off" spellcheck="false"><b aria-hidden="true"></b>';
+    const input = field.querySelector('input');
+    const key = gradingKey[questionIndex][j];
+    input.setAttribute('aria-label', '第' + (questionIndex+1) + '题第' + (j+1) + '空');
+    input.value = record.values[j];
+    if (typeof key === 'string' && /[ab]/.test(key)) input.classList.add('symbolic');
+    else if (key >= 0) input.inputMode = 'numeric';
+    input.addEventListener('input', () => {
+      record.values[j] = input.value;
+      record.checked = false;
+      showFeedback();
+    });
+    input.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' || event.isComposing) return;
+      event.preventDefault();
+      if (inputs[j+1]) inputs[j+1].focus();
+      else checkQuestion();
+    });
+    blank.replaceWith(field);
+    return input;
+  });
+  function showFeedback() {
+    const marks = marksFor(questionIndex);
+    const messages = [];
+    inputs.forEach((input,j) => {
+      const mark = record.checked ? marks[j] : '';
+      input.classList.remove('right','wrong','pending');
+      if (mark) input.classList.add(mark);
+      input.setAttribute('aria-invalid', String(mark === 'wrong'));
+      input.nextElementSibling.textContent = {right:'✓',wrong:'×',pending:'?'}[mark] || '';
+      input.nextElementSibling.className = mark;
+      if (mark && mark !== 'right') messages.push((inputs.length > 1 ? '第' + (j+1) + '空' : '') + labels[mark]);
+    });
+    feedback.textContent = record.checked ? messages.join('，') || '回答正确' : '';
+    feedback.className = statusFor(questionIndex);
+  }
+  function checkQuestion() {
+    record.checked = true;
+    showFeedback();
+  }
+  page.append(actions);
+  actions.querySelector('button').addEventListener('click', checkQuestion);
+  showFeedback();
+}
+
+
+    function render(focus = true) {
+      const {title, body} = pages[index];
+      page.innerHTML = `<section class="${pages === teacherPages ? 'guide' : 'copy'}"><h1>${title}</h1>${body}</section>`;
+      const number = /^第(\d+)题$/.exec(title);
+      setupAnswers(number ? Number(number[1]) - 1 : -1, pages === teacherPages);
+      jump.value = String(index);
+      document.querySelector('#count').textContent = `${index + 1} / ${pages.length}`;
+      prev.disabled = index === 0;
+      next.disabled = index === pages.length - 1;
+      document.querySelector('#start')?.addEventListener('click', () => goTo(1));
+      if (focus) page.focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+
+    function goTo(target) {
+      index = Math.min(pages.length - 1, Math.max(0, target));
+      render();
+    }
+
+    function showMode(mode, target, focus = true) {
+      pages = mode;
+      const isTeacher = mode === teacherPages;
+      teacher.textContent = isTeacher ? '返回学生页' : '老师入口';
+      home.textContent = isTeacher ? '教学指导' : '封面';
+      jump.replaceChildren(...mode.map(({title}, i) => new Option(i === 0 && !isTeacher ? '封面' : title, String(i))));
+      index = target;
+      render(focus);
+    }
+
+    prev.addEventListener('click', () => goTo(index - 1));
+    next.addEventListener('click', () => goTo(index + 1));
+    home.addEventListener('click', () => goTo(0));
+    jump.addEventListener('change', () => goTo(Number(jump.value)));
+    teacher.addEventListener('click', () => {
+      if (pages === teacherPages) showMode(studentPages, studentIndex);
+      else {
+        gate.returnValue = '';
+        gate.showModal();
+      }
+    });
+    gate.addEventListener('close', () => {
+      if (gate.returnValue === 'enter') {
+        studentIndex = index;
+        showMode(teacherPages, 0);
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.target.tagName === 'INPUT' || gate.open || event.altKey || event.ctrlKey || event.metaKey || event.target === jump) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(index + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+    showMode(studentPages, 0, false);
+  </script>
+</body>
+</html>

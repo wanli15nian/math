@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>集合与简易逻辑 · 综合题卷</title>
+  <style>
+    :root { color-scheme: light; --paper:#faf9f5; --ink:#213c40; --accent:#187d72; --muted:#536764; --line:#dbe2dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100dvh; display:grid; grid-template-rows:auto 1fr auto; background:var(--paper); color:var(--ink); font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+    header, footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 5vw; }
+    header { border-bottom:1px solid var(--line); }
+    footer { position:sticky; bottom:0; border-top:1px solid var(--line); background:var(--paper); }
+    nav, .controls { display:flex; align-items:center; gap:10px; }
+    button, select { color:inherit; font:inherit; background:var(--paper); border:1px solid #bdcdc6; border-radius:8px; padding:8px 12px; }
+    button, summary, select { cursor:pointer; }
+    button:hover:not(:disabled), .primary { background:#e6f0e8; }
+    button:disabled { cursor:default; opacity:.42; }
+    :focus-visible { outline:3px solid #ae6b29; outline-offset:3px; }
+    main { width:min(100%,1120px); margin:auto; padding:clamp(24px,5vw,64px); }
+    main:focus { outline:none; }
+    h1 { margin:0 0 18px; font-weight:550; line-height:1.23; font-size:clamp(34px,5vw,64px); }
+    h2 { margin:24px 0 8px; font-size:1.15em; }
+    p { margin:12px 0; line-height:1.75; }
+    .lesson { color:var(--accent); font-size:15px; margin-bottom:14px; }
+    .english, .note { color:var(--muted); }
+    .english { font-size:clamp(19px,3vw,29px); }
+    .copy { max-width:900px; font-size:clamp(20px,2.6vw,29px); }
+    .guide { max-width:840px; font-size:clamp(17px,2vw,20px); }
+    .blank { display:inline-block; width:85px; margin:0 .28em; height:1em; border-bottom:2px solid currentColor; }
+    .formula { margin:16px 0; padding:12px 16px; border-left:4px solid var(--accent); background:#ecf2eb; overflow-wrap:anywhere; }
+    .frac { display:inline-flex; vertical-align:middle; flex-direction:column; text-align:center; line-height:1.15; margin:.1em .25em; }
+    .frac span:first-child { border-bottom:1px solid; padding:0 .3em .13em; }
+    .frac span:last-child { padding-top:.13em; }
+    .counter { white-space:nowrap; font-variant-numeric:tabular-nums; }
+    select { max-width:210px; }
+    details { border-top:1px solid var(--line); padding:14px 0; }
+    summary { font-weight:600; }
+    dialog { max-width:min(90vw,460px); padding:25px; border:1px solid var(--line); border-radius:12px; background:var(--paper); color:var(--ink); }
+    dialog h2 { margin-top:0; }
+    dialog::backdrop { background:#213c4066; }
+    @media(max-width:620px) { header,footer { padding:10px 12px; } footer { flex-wrap:wrap; } .controls { gap:7px; } select { max-width:145px; } }
+
+    header { flex-wrap:wrap; height:auto; min-height:66px; gap:8px; }
+    header nav, header div { flex-wrap:wrap; gap:8px; }
+    .entry { display:inline-flex; align-items:center; white-space:nowrap; vertical-align:middle; margin:0 .18em; }
+    .entry input { width:4.1em; max-width:65vw; padding:.1em .2em; border:1px solid #93aca5; border-bottom:2px solid #527970; border-radius:5px; background:#fff; color:var(--ink); font:inherit; line-height:1.3; text-align:center; }
+    .entry input:focus { outline:3px solid #86c2b6; outline-offset:2px; }
+    .entry b { font-size:.74em; margin-left:3px; }
+    .right { color:#12654e; }
+    .wrong { color:#a83d22; }
+    .pending { color:#74571b; }
+    .entry input.right { border-color:#2b8269; background:#eff9f4; }
+    .entry input.wrong { border-color:#ae4a32; background:#fff4f1; }
+    .entry input.pending { border-color:#997731; }
+    .marking { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:28px; font-size:17px; }
+    .marking button { background:#176b60; border-color:#176b60; color:white; font-weight:500; }
+    .marking button:hover:not(:disabled) { background:#10584e; }
+    .answer-note { font-size:16px; color:#526861; }
+    @media(max-width:650px) {
+      header { padding:10px 14px; }
+      header button { padding:7px 9px; font-size:14px; }
+      footer { flex-wrap:wrap; }
+      main { min-width:0; }
+      .entry input { width:3.4em; }
+    }
+
+    :root { --accent:#126b60; --paper:#fbfaf6; --ink:#193c3b; }
+    main { width:min(100%,1110px); padding:clamp(22px,4vh,52px) clamp(20px,5vw,60px); min-width:0; }
+    header strong {font-weight:600;font-size:17px;}
+    header strong span {color:var(--accent);margin-right:12px}
+    footer {z-index:2}
+    h1 {font-size:clamp(30px,4vw,51px); font-weight:650; letter-spacing:-.025em; text-wrap:balance}
+    .copy {max-width:none; font-size:clamp(21px,2.35vw,30px); line-height:1.6;}
+    .copy:has(.term), .copy:has(.formula) {font-size:clamp(18px,2vw,25px)}
+    .copy:has(.formula) h1 {font-size:clamp(27px,3.4vw,43px)}
+    .copy p {line-height:1.72;text-wrap:pretty}
+    .copy strong {color:var(--accent)}
+    .formula {padding:12px 18px; line-height:1.6; border-radius:0 8px 8px 0;}
+    .term,.guide .note {font-size:clamp(15px,1.5vw,19px);color:var(--muted)}
+    .tokens {display:flex; flex-wrap:wrap; gap:.5em;margin:.8em 0}
+    .tokens span {display:inline-grid; min-width:2.25em; min-height:2.2em; padding:.25em .6em;place-items:center;border:1px solid #c6d5cd;border-radius:8px;background:white}
+    .tokens span.hit,td.hit {background:#176b60; color:white; border-color:#176b60;font-weight:bold}
+    .split {display:grid; grid-template-columns:minmax(0,1fr) 1fr;align-items:center;gap:5vw}
+    table {border-spacing:3px;width:100%;max-width:780px; font-size:clamp(16px,2vw,24px);font-variant-numeric:tabular-nums;text-align:center;margin:.45em 0;line-height:1.4;}
+    caption {text-align:left;padding-bottom:.35em; color:var(--muted);font-size:.88em}
+    caption:empty {display:none}
+    th,td {padding:.4em .22em;border-radius:5px;}
+    td {background:#e7eeea}
+    th {background:#f3e9d9;color:#72401d;font-weight:600}
+    .split th:first-child {background:#f5e6df;color:#973828}
+    .split tr:first-child th:not(:first-child) {background:#e0eaf3;color:#254b7b}
+    .entry input {width:5.3em; font-variant-numeric:tabular-nums}
+    .marking {margin-top:22px}
+    .guide {max-width:940px;}
+    .guide h1 {font-size:clamp(28px,3.3vw,40px)}
+    .guide h2 {margin:16px 0 4px;color:var(--accent)}
+    .guide p {line-height:1.55;margin:.4em 0}
+    .guide .prompt {padding:12px 18px;border-left:3px solid #acbfb8;margin-bottom:22px;}
+    .guide .prompt table {font-size:1em}
+    .cover {display:grid;grid-template-columns:1fr min(24vw,248px); gap:4vw;align-items:center}
+    .cover h1 {font-size:clamp(36px,4.6vw,60px); margin-bottom:10px;}
+    .cover .primary {margin-top:28px;padding:13px 24px;font-size:20px;background:var(--accent);color:white;border:0}
+    .cover .primary:hover {background:#0a5148}
+    .cover .english {font-size:clamp(17px,2vw,24px); margin:0}
+    .cover .lesson {font-size:17px;letter-spacing:.08em;margin-bottom:22px;}
+    .cover svg {width:100%}
+    @media(max-width:720px) {
+      .split {grid-template-columns:1fr;gap:2px}
+      .cover {display:flex;flex-direction:column-reverse;align-items:start;}
+      .cover svg {width:115px}
+      .tokens {gap:.32em}
+      .tokens span {padding:.16em .4em;min-width:1.9em}
+      table {font-size:clamp(13px,3.95vw,19px);border-spacing:2px}
+      .split table {max-width:370px}
+      .entry input {width:4.7em}
+      header strong {font-size:14px}
+      header strong span {margin-right:6px}
+      .copy {font-size:20px}
+      .copy .term {font-size:14px}
+      .copy .formula {padding:10px}
+      footer {gap:8px}
+      footer button,select {font-size:14px;padding:7px 8px}
+    }
+    @media(max-height:700px) and (min-width:721px) {
+      main {padding-block:14px}
+      .copy:has(.formula) {font-size:21px}
+      .copy:has(.formula) h1 {font-size:34px;margin-bottom:10px}
+      th,td {padding-block:.28em}
+      .copy p,.formula {margin-block:8px}
+    }
+
+    .labelrow {display:flex;align-items:center;gap:14px;margin-bottom:15px;font-size:clamp(15px,1.65vw,20px);color:var(--muted)}
+    .type {display:inline-block;flex:none;color:white;border-radius:6px;padding:5px 17px;font-size:clamp(19px,2vw,25px);letter-spacing:.12em;font-weight:700}
+    .meaning {background:#096758}
+    .claim {background:#884419}
+    .copy:has(.claim) .formula {background:#f7edde;border-color:#a75726}
+    .copy:has(.labelrow),.copy:has(.reflection){font-size:clamp(19px,2vw,25px)}
+    .copy .cue {font-size:.88em;color:#46605d;margin-top:16px}
+    .topic {font-weight:600;font-size:18px;color:#546967;margin-bottom:12px}
+    .reflection .ask {font-size:1.08em;line-height:1.55}
+    .reflection details {border:none;padding:0}
+    .reflection summary {width:fit-content;color:#166454;font-size:clamp(16px,1.6vw,20px);padding:7px 12px;background:#e5eee8;border-radius:7px;}
+    .reflection details[open] summary {margin-bottom:12px}
+    .reflection details[open] summary span {display:none}
+    .reflection details[open] summary::after {content:'收起参考思路'}
+    .copy:has(.reflection details[open]) {font-size:clamp(17px,1.75vw,23px)}
+    .copy:has(.reflection) h1 {font-size:clamp(27px,3.1vw,41px)}
+    .reflection details[open] table {font-size:clamp(16px,1.55vw,21px)}
+    .reflection details[open] th,.reflection details[open] td {padding-block:.21em}
+    .reflection:has(details[open]) .topic {display:none}
+    .reflection:has(details[open]) h1 {margin-bottom:4px}
+    .reflection:has(details[open]) p {margin:.35em 0}
+    @media(max-height:760px) and (min-width:721px) {
+      .copy:has(.labelrow) {font-size:22px}
+      .copy:has(.labelrow) h1 {font-size:36px;margin-bottom:10px}
+      .copy:has(.labelrow) p {margin-block:8px}
+      .reflection:has(details[open]) {font-size:20px}
+    }
+    @media(max-width:720px) {
+      .labelrow {gap:9px;line-height:1.35}
+      .type {padding:6px 11px}
+      .reflection details[open] table {font-size:15px}
+    }
+
+  
+    .copy .venn,.guide .venn {display:block;width:min(100%,470px);margin:12px auto}
+    .copy:has(.venn) h1 {font-size:clamp(28px,3.2vw,39px);margin-bottom:8px}
+    .copy:has(.venn) p,.copy:has(.venn) .formula {margin-block:9px;font-size:clamp(18px,1.85vw,23px)}
+    .copy:has(.venn) .labelrow {margin-bottom:8px}
+    .entry input {width:4em;min-width:54px}
+    .entry input.set-field {width:8.5em;font-size:.93em}
+    .entry input.condition {width:10em;font-size:.88em}
+    .entry input.symbol {width:5em}
+    .guide .keyList {display:grid;grid-template-columns:1fr 1fr;column-gap:1em}
+    .guide .keyList strong {color:#126b60}
+    .symbolsbar {display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+    .symbolsbar button {font:500 21px "Cambria Math","Microsoft YaHei",sans-serif;padding:4px 13px}
+    .cover{display:block}
+    .cover .lesson {letter-spacing:.02em}
+    .cover .term {font-size:18px}
+    .copy:has(.venn) .formula {padding-block:7px}
+    @media(min-width:721px) and (max-height:780px){
+      .copy .venn {width:365px;margin:6px auto}
+      .copy:has(.venn) p,.copy:has(.venn) .formula {line-height:1.4;margin-block:8px}
+      .copy:has(.venn) h1 {font-size:32px}
+    }
+    @media(max-width:720px){
+      .guide .keyList{grid-template-columns:1fr}
+      .entry input.set-field,.entry input.condition {max-width:68vw}
+      .cover .term{font-size:16px}
+      .entry input {max-width:65vw}
+    }
+
+  </style>
+</head>
+<body>
+  <header><strong><span>集合与简易逻辑</span> 综合题卷</strong><nav aria-label="课件入口"><button id="home">封面</button><button id="teacher">老师入口</button></nav></header>
+  <main id="page" tabindex="-1"></main>
+  <footer>
+    <nav aria-label="翻页"><button id="prev" aria-label="上一页">← 上一页</button><button id="next" aria-label="下一页">下一页 →</button></nav>
+    <div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" class="counter" aria-live="polite"></span></div>
+  </footer>
+  <dialog id="teacherGate" aria-labelledby="gateTitle">
+    <h2 id="gateTitle">老师教学指导</h2>
+    <p>这里有参考答案和分级提示。请在需要时单独查看。</p>
+    <form method="dialog"><button value="cancel" autofocus>返回</button> <button class="primary" value="enter">进入老师指导</button></form>
+  </dialog>
+  <script>
+    const blank = '<span class="blank" aria-label="填空"></span>';
+    const questions = [
+  {
+    "text": "点 (x, y) 的两个坐标均为整数，且 x² + y² ≤ 3。<br>所有这样的点组成的集合有 ___ 个元素。",
+    "keys": [
+      "9"
+    ],
+    "hints": [
+      "若某个坐标的绝对值达到 2，会怎样？",
+      "列出两个坐标各自能取的值。"
+    ],
+    "answer": "x、y 都只能取 −1、0、1。九种搭配均满足条件，共 9 个点。",
+    "source": "练习册 1-1《高效演练》，基础题组第 4 题（单选改填空）",
+    "prior": "平面直角坐标与平方"
+  },
+  {
+    "text": "A = {x ∈ ℝ | x² − 5x + 6 > 0}，B = {x ∈ ℝ | x < 1}。<br>A ∩ B = {x ∈ ℝ | x < ___}。",
+    "keys": [
+      "1"
+    ],
+    "hints": [
+      "把二次式分解成两个因式。",
+      "当 x 小于 1 时，两个因式的符号分别是什么？"
+    ],
+    "answer": "(x − 2)(x − 3) 在 x < 1 时一定为正，故 B ⊆ A，交集为 B，填 1。",
+    "source": "练习册 1-1《高效演练》，基础题组第 2 题（单选改填空）",
+    "prior": "因式分解与二次不等式"
+  },
+  {
+    "text": "A = {x ∈ ℝ | x(x + 2) < 0}，B = {x ∈ ℝ | |x| ≤ 1}。<br>A ∩ B = {x ∈ ℝ | ___ ≤ x < ___}。",
+    "keys": [
+      "-1",
+      "0"
+    ],
+    "hints": [
+      "两个集合在数轴上分别覆盖哪一段？",
+      "检查 −1 和 0 能不能同时满足两边。"
+    ],
+    "answer": "A 对应 −2 < x < 0，B 对应 −1 ≤ x ≤ 1。公共部分是 −1 ≤ x < 0。",
+    "source": "练习册 1-1《高效演练》，基础题组第 5 题改编",
+    "prior": "绝对值与二次不等式"
+  },
+  {
+    "text": "已知实数 a、b 满足 {1, a + b, a} = {0, ab, b}，两边各有三个不同元素。<br>b − a = ___。",
+    "keys": [
+      "2"
+    ],
+    "hints": [
+      "如果 a = 0 或 b = 0，右边能有三个元素吗？",
+      "左边必须有 0。由此判断 ab 能否是 1。"
+    ],
+    "answer": "a、b 非零，故 a + b = 0。ab = −a² < 0，右边的 1 只能由 b 给出。得 b = 1，a = −1，故 b − a = 2。",
+    "source": "讲义 1-1《集合的概念与运算》，考点一第 2 题（单选改填空）",
+    "prior": "实数的符号与代数运算"
+  },
+  {
+    "text": "A = {x ∈ ℝ | x² − 2x − 3 ≤ 0}，B 是函数 y = ln(2 − x) 的定义域。<br>A ∩ B = {x ∈ ℝ | ___ ≤ x < ___}。",
+    "keys": [
+      "-1",
+      "2"
+    ],
+    "hints": [
+      "对数的真数需要满足什么条件？",
+      "解出 A 的范围后检查 x = 2。"
+    ],
+    "answer": "A 对应 −1 ≤ x ≤ 3。2 − x > 0 给出 x < 2，交集为 −1 ≤ x < 2。",
+    "source": "练习册 1-1《高效演练》，基础题组第 11 题第 1 空（原题）",
+    "prior": "对数函数定义域与二次不等式"
+  },
+  {
+    "text": "k 是正整数。集合 {x ∈ ℤ | 1 < x < log₂ k} 至少有 3 个元素。<br>k 的最小值是 ___。",
+    "keys": [
+      "17"
+    ],
+    "hints": [
+      "最先进入集合的三个整数是什么？",
+      "要包含 4，log₂ k 可以等于 4 吗？"
+    ],
+    "answer": "必须有 log₂ k > 4，即 k > 16。最小整数是 17。",
+    "source": "讲义 1-1《集合的概念与运算》，考点一第 3 题改编",
+    "prior": "对数与指数"
+  },
+  {
+    "text": "x 是实数。“x² − 5x < 0”是“|x − 1| < 1”的 ___ 条件。",
+    "keys": [
+      "必要不充分"
+    ],
+    "hints": [
+      "把两个条件分别写成区间。",
+      "看哪个区间更大，试试 x = 3。"
+    ],
+    "answer": "两个条件分别为 0 < x < 5、0 < x < 2。后者能推出前者，反向不成立，故为必要不充分条件。",
+    "source": "讲义 1-2《充分条件与必要条件、全称量词与存在量词》，考点二天津卷题（单选改填空）",
+    "prior": "二次不等式与绝对值"
+  },
+  {
+    "text": "a、b、c 是平面上的非零向量。<br>“a · (b − c) = 0”是“b = c”的 ___ 条件。",
+    "keys": [
+      "必要不充分"
+    ],
+    "hints": [
+      "若 b = c，差向量是什么？",
+      "当 b − c 是非零向量且垂直于 a 时会怎样？"
+    ],
+    "answer": "b = c 一定使数量积为 0。取 a = (1, 0)，b = (0, 2)，c = (0, 1)，数量积仍为 0，但 b ≠ c。故为必要不充分条件。",
+    "source": "练习册 1-2《高效演练》，基础题组第 4 题（单选改填空）",
+    "prior": "向量相减与数量积"
+  }
+];
+    const lessonPages = [];
+    function questionText(text) {
+      return text.startsWith('<') ? text : '<p>' + text + '</p>';
+    }
+    const questionPages = questions.map(({text}, i) => ({
+      title:'第' + (i+1) + '题',
+      body:questionText(text.replaceAll('___', blank))
+    }));
+    const cover = {
+  "title": "综合题卷",
+  "body": "<p class=\"lesson\">第 1 章　集合与简易逻辑　/　习题 04</p><h1>综合题卷</h1><p class=\"english\" lang=\"en\">Connections</p><p class=\"term\">共 8 道填空题　·　逐题批改</p><button class=\"primary\" id=\"start\">开始答题 →</button>",
+  "art": ""
+};
+    const studentPages = [cover, questionPages[0], questionPages[1], questionPages[2], questionPages[3], questionPages[4], questionPages[5], questionPages[6], questionPages[7]];
+    const guide = {
+  "title": "老师教学指导",
+  "body": "<p>先核对每题关联的知识是否已学。尚未学习的内容可以留到相应章节学完再练。</p><h2>参考答案</h2><div class=\"keyList\"><p>第 1 题　<strong>9</strong></p><p>第 2 题　<strong>1</strong></p><p>第 3 题　<strong>-1，0</strong></p><p>第 4 题　<strong>2</strong></p><p>第 5 题　<strong>-1，2</strong></p><p>第 6 题　<strong>17</strong></p><p>第 7 题　<strong>必要不充分</strong></p><p>第 8 题　<strong>必要不充分</strong></p></div><p class=\"note\">在下方目录选择题号，可查看分级提示、解析和来源。</p>"
+};
+    const teacherPages = [guide, ...questions.map(({text, answer, hints, source, prior}, i) => ({
+      title:'第' + (i+1) + '题指导',
+      body:'<div class="prompt">' + questionText(text.replaceAll('___','____')) + '</div>' +
+        '<details><summary>一级提示</summary><p>' + hints[0] + '</p></details>' +
+        '<details><summary>二级提示</summary><p>' + hints[1] + '</p></details>' +
+        '<details><summary>参考答案与解析</summary><p>' + answer + '</p></details>' +
+        (prior ? '<p>关联知识　' + prior + '</p>' : '') + '<p class="note">题目来源　' + source + '。</p>'
+    }))];
+
+    const page = document.querySelector('#page');
+    const jump = document.querySelector('#jump');
+    const prev = document.querySelector('#prev');
+    const next = document.querySelector('#next');
+    const home = document.querySelector('#home');
+    const teacher = document.querySelector('#teacher');
+    const gate = document.querySelector('#teacherGate');
+    let pages = studentPages;
+    let index = 0;
+    let studentIndex = 0;
+
+    const work = questions.map(q => ({values:q.keys.map(() => ''), checked:false}));
+
+    const conditionNames = ['充分不必要','必要不充分','充要','既不充分也不必要'];
+    function clean(input) {
+      return input.normalize('NFKC').trim().replace(/[−–]/g,'-').replace(/、/g,',');
+    }
+    function members(text) {
+      if (['∅','空集','{}','Ø','ø','{ }'].includes(text)) return '';
+      if (text.startsWith('{') && text.endsWith('}')) text = text.slice(1,-1);
+      const values = text.split(',').map(v=>v.trim());
+      if (!values.every(x=>/^[+-]?\d+$/.test(x))) return null;
+      return [...new Set(values.map(x=>String(BigInt(x))))].sort().join(',');
+    }
+    const alternatives = {
+      '∈':['属于','in'], '∉':['不属于','notin'], '⊆':['是子集','子集','⊊','包含于','subseteq'],
+      '是':['对','yes','是的'], '否':['不','不是','不能','否定','no'], '真':['真命题','true'], '假':['假命题','false'],
+      '<':['小于'], '充分不必要':['充分但不必要','充分非必要','充分而不必要'],
+      '必要不充分':['必要但不充分','必要非充分','必要而不充分'], '充要':['充分必要','既充分又必要','充分且必要'],
+      '既不充分也不必要':['不充分不必要','既不充分又不必要','不充分也不必要']
+    };
+    function evaluateEntry(value,key) {
+      let v=clean(value);
+      if (!v) return 'pending';
+      let ok;
+      if(key.startsWith('{')) ok=members(v)===members(key);
+      else if(/^-?\d+$/.test(key)) ok=/^[+-]?\d+(?:\.0+)?$/.test(v) && Number(v)===Number(key);
+      else {
+        v=v.toLowerCase().replace(/\s+/g,'');
+        if(conditionNames.includes(key)) v=v.replace(/条件$/,'').replace(/,/g,'');
+        ok=v===key || !!alternatives[key]?.includes(v);
+      }
+      return ok?'right':'wrong';
+    }
+    function inputNote(keys) {
+      if(keys.some(k=>k.startsWith('{'))) return '集合可以写成 {1,2} 或 1,2，顺序不限。空集可填 ∅ 或 {}。';
+      if(keys.some(k=>conditionNames.includes(k))) return '请写出完整的条件类型。';
+      if(keys.some(k=>['∈','∉','⊆'].includes(k))) return '可输入 ∈、∉、⊆，也可填“属于”“不属于”“是子集”。';
+      if(keys.every(k=>/^-?\d+$/.test(k)))return '请填整数。';
+      return '';
+    }
+
+    function marksFor(i) {
+      return questions[i].keys.map((key,j) => evaluateEntry(work[i].values[j],key));
+    }
+    function statusFor(i) {
+      const marks = marksFor(i);
+      if (marks.includes('pending')) return 'pending';
+      return marks.includes('wrong') ? 'wrong' : 'right';
+    }
+    const labels = {right:'正确', wrong:'再试试', pending:'未填写'};
+
+    function setupAnswers(questionIndex, inTeacherMode) {
+
+      if (inTeacherMode || questionIndex < 0) return;
+      const record = work[questionIndex];
+      const blanks = Array.from(page.querySelectorAll('.blank'));
+      const actions = document.createElement('div');
+      actions.className = 'marking';
+      actions.innerHTML = '<button type="button">检查本题</button><span role="status"></span>';
+      const feedback = actions.querySelector('span');
+      const inputs = blanks.map((blank, j) => {
+        const field = document.createElement('label');
+        field.className = 'entry';
+        field.innerHTML = '<input type="text" maxlength="48" autocomplete="off" spellcheck="false"><b aria-hidden="true"></b>';
+        const input = field.querySelector('input');
+        input.setAttribute('aria-label', '第' + (questionIndex+1) + '题第' + (j+1) + '空');
+        input.value = record.values[j];
+        const key = questions[questionIndex].keys[j];
+        if(key.startsWith('{')) input.classList.add('set-field');
+        if(conditionNames.includes(key)) input.classList.add('condition');
+        if(['∈','∉','⊆'].includes(key)) input.classList.add('symbol');
+        input.setAttribute("autocapitalize","off");
+        input.addEventListener('input', () => {
+          record.values[j] = input.value;
+          record.checked = false;
+          showFeedback();
+        });
+        input.addEventListener('keydown', event => {
+          if (event.key !== 'Enter' || event.isComposing) return;
+          event.preventDefault();
+          if (inputs[j+1]) inputs[j+1].focus();
+          else checkQuestion();
+        });
+        blank.replaceWith(field);
+        return input;
+      });
+      function showFeedback() {
+        const marks = marksFor(questionIndex);
+        const messages = [];
+        inputs.forEach((input,j) => {
+          const mark = record.checked ? marks[j] : '';
+          input.classList.remove('right','wrong','pending');
+          if (mark) input.classList.add(mark);
+          input.setAttribute('aria-invalid', String(mark === 'wrong'));
+          input.nextElementSibling.textContent = {right:'✓',wrong:'×',pending:'?'}[mark] || '';
+          input.nextElementSibling.className = mark;
+          if (mark && mark !== 'right') messages.push((inputs.length > 1 ? '第' + (j+1) + '空' : '') + labels[mark]);
+        });
+        feedback.textContent = record.checked ? messages.join('，') || '回答正确' : '';
+        feedback.className = statusFor(questionIndex);
+      }
+      function checkQuestion() {
+        record.checked = true;
+        showFeedback();
+      }
+      const note = document.createElement('p');
+      note.className = 'answer-note';
+      note.textContent = inputNote(questions[questionIndex].keys);
+      if (inputs.some(input=>input.classList.contains('symbol'))) {
+        let current=0;
+        inputs.forEach((input,j)=>input.addEventListener('focus',()=>current=j));
+        const bar=document.createElement('div');
+        bar.className='symbolsbar';
+        for(const symbol of ['∈','∉','⊆']){
+          const button=document.createElement('button');
+          button.type='button';button.textContent=symbol;
+          button.addEventListener('click',()=>{
+            const field=inputs[current];field.value=symbol;
+            field.dispatchEvent(new Event('input',{bubbles:true}));
+            inputs[Math.min(current+1,inputs.length-1)].focus();
+          });
+          bar.append(button);
+        }
+        page.append(bar);
+      }
+      page.append(actions);
+      if(note.textContent)page.append(note);
+      actions.querySelector('button').addEventListener('click', checkQuestion);
+      showFeedback();
+    }
+
+
+    function render(focus = true) {
+      const {title, body} = pages[index];
+      if (pages[index] === cover) page.innerHTML = '<section class="cover"><div>' + body + '</div>' + cover.art + '</section>';
+      else if (pages[index].kind) page.innerHTML = '<section class="copy">' + body + '</section>';
+      else page.innerHTML = `<section class="${pages === teacherPages ? 'guide' : 'copy'}"><h1>${title}</h1>${body}</section>`;
+      const number = /^第(\d+)题$/.exec(title);
+      setupAnswers(number ? Number(number[1]) - 1 : -1, pages === teacherPages);
+      jump.value = String(index);
+      document.querySelector('#count').textContent = `${index + 1} / ${pages.length}`;
+      prev.disabled = index === 0;
+      next.disabled = index === pages.length - 1;
+      document.querySelector('#start')?.addEventListener('click', () => goTo(1));
+      if (focus) page.focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+
+    function goTo(target) {
+      index = Math.min(pages.length - 1, Math.max(0, target));
+      render();
+    }
+
+    function showMode(mode, target, focus = true) {
+      pages = mode;
+      const isTeacher = mode === teacherPages;
+      teacher.textContent = isTeacher ? '返回学生页' : '老师入口';
+      home.textContent = isTeacher ? '教学指导' : '封面';
+      jump.replaceChildren(...mode.map(({title}, i) => new Option(i === 0 && !isTeacher ? '封面' : mode[i].kind ? mode[i].kind + ' · ' + title : title, String(i))));
+      index = target;
+      render(focus);
+    }
+
+    prev.addEventListener('click', () => goTo(index - 1));
+    next.addEventListener('click', () => goTo(index + 1));
+    home.addEventListener('click', () => goTo(0));
+    jump.addEventListener('change', () => goTo(Number(jump.value)));
+    teacher.addEventListener('click', () => {
+      if (pages === teacherPages) showMode(studentPages, studentIndex);
+      else {
+        gate.returnValue = '';
+        gate.showModal();
+      }
+    });
+    gate.addEventListener('close', () => {
+      if (gate.returnValue === 'enter') {
+        studentIndex = index;
+        const q = questionPages.indexOf(studentPages[studentIndex]);
+        showMode(teacherPages, q + 1);
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.target.tagName === 'INPUT' || gate.open || event.altKey || event.ctrlKey || event.metaKey || event.target === jump) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(index + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+    showMode(studentPages, 0, false);
+  </script>
+</body>
+</html>

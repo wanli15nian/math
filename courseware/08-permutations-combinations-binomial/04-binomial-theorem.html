@@ -71,7 +71,10 @@
       .entry .symbolic { width:7em; }
     }
 
-</style>
+    .selection { font:italic clamp(18px,3vw,32px) Cambria,Georgia,serif; line-height:1.8; text-align:center; }
+    .selection mark { background:#d6ece3; color:#095c50; border-radius:4px; padding:0 .1em; font-weight:bold; }
+    .selection span { white-space:nowrap; }
+  </style>
 </head>
 <body>
   <header><strong>数学探索 / 第04课</strong><nav aria-label="课件入口"><button id="home">封面</button><button id="teacher">老师入口</button></nav></header>
@@ -163,21 +166,28 @@
 ];
     const questionPages = questions.map(({text}, index) => ({title: "第" + (index + 1) + "题", body: "<p>" + text.replaceAll("___", blank) + "</p>"}));
     const cover = {"title":"二项式定理","body":"<p class=\"english\">The Binomial Theorem</p><button class=\"primary\" id=\"start\">开始学习 →</button>"};
-    const studentPages = [cover,
-      questionPages[0],
-      questionPages[1],
-      {"title":"这个 3 从哪里来？","body":"<p>每行从左到右，分别记录三个括号里选出的字母。</p><div class=\"formula\"> <strong>b</strong> × a × a<br>a × <strong>b</strong> × a<br>a × a × <strong>b</strong></div><p>三行都得到 a²b，合起来就是 3a²b。</p>"},
-      questionPages[2],
-      {"title":"系数在数什么？","body":"<p>要得到 a²b²，只需从四个括号中选两个取 b。其余两个自然取 a。</p><div class=\"formula\">选法数 C(4, 2) = 6，所以这一项是 6a²b²。</div>"},
+    const coefficientPage = {
+      title: '为什么系数是组合数？',
+      body: `<p>展开 (a + b)<sup>n</sup> 时，从每个括号里选 a 或 b，乘起来就得到一项。</p>
+        <div class="selection" aria-label="例如四个括号依次取 b、a、b、a，得到 a 的平方乘 b 的平方">
+          <span>(a + <mark>b</mark>)</span> <span>(<mark>a</mark> + b)</span>
+          <span>(a + <mark>b</mark>)</span> <span>(<mark>a</mark> + b)</span> → <span>a²b²</span>
+        </div>
+        <p>从 n 个括号中选 k 个取 b，其余的只能取 a。</p>
+        <p>共有 <strong>C(n, k)</strong> 种选法，所以合并前有 <strong>C(n, k)</strong> 个相同的 a<sup>n−k</sup>b<sup>k</sup>。</p>
+        <div class="formula symbols">合并后得到　<strong>C(n, k)</strong> a<sup>n−k</sup>b<sup>k</sup></div>`
+    };
+    const studentPages = [
+      cover,
+      ...questionPages.slice(0, 3),
+      coefficientPage,
       questionPages[3],
-      {"title":"二项式定理","body":"<p>把 <i>n</i> 个 (a + b) 相乘，选 <i>k</i> 个括号取 b，就留下 <i>n − k</i> 个 a。</p><div class=\"formula symbols\">C(n, k) a<sup>n−k</sup>b<sup>k</sup></div><p>让 k 从 0 取到 n，把这些项相加，就是 (a + b)<sup>n</sup> 的展开式。这里 n 是正整数。</p>"},
-      {...questionPages[4], body: '<p class="lesson">二项式定理有什么用？</p>' + questionPages[4].body},
-      {...questionPages[5], body: '<p class="lesson">二项式定理有什么用？</p>' + questionPages[5].body},
-      {...questionPages[6], body: '<p class="lesson">二项式定理有什么用？</p>' + questionPages[6].body},
-      {...questionPages[7], body: '<p class="lesson">二项式定理有什么用？</p>' + questionPages[7].body},
-      {"title":"用一句话解释","body":"<p>展开 (a + b)<sup>n</sup> 时，为什么某一项的系数恰好是一个组合数？</p>"}
+      ...questionPages.slice(4).map(item => ({
+        ...item,
+        body: '<p class="lesson">二项式定理有什么用？</p>' + item.body
+      }))
     ];
-    const guide = {"title":"老师教学指导","body":"<h2>从四个括号到一般情形</h2><p>第1—4题让学生标记哪几个括号取 b，再把选法数写成系数。学生能解释为什么会出现 C(n, k)，就可以用同样的办法展开更高次幂。</p><h2>二项式定理有什么用？</h2><p>第5、6题估算前两位。允许用计算器算组合数和部分和，重点是说明为什么到这里就可以停。若要核对第5题的余项，第 k 次项到下一项的倍率为 (100 − k) / [100(k + 1)]，从 k = 5 起小于一半。</p><p>第7、8题求末两位。请学生说明哪些项是整百数，或者能从展开式看出哪些整除条件。</p><p class=\"note\">依据深国交 A1 数学考纲8.6与讲义10-3《二项式定理》。应用题由老师指定。</p>"};
+    const guide = {"title":"老师教学指导","body":"<h2>从四个括号到一般情形</h2><p>先让学生独立完成第1—3题，再翻到归纳页。请学生指出图中哪两个括号取了 b，并解释每一种选法为什么都得到同一个乘积。用第4题检验学生能否独立写出各项系数。</p><h2>二项式定理有什么用？</h2><p>第5、6题估算前两位。允许用计算器算组合数和部分和，重点是说明为什么到这里就可以停。若要核对第5题的余项，第 k 次项到下一项的倍率为 (100 − k) / [100(k + 1)]，从 k = 5 起小于一半。</p><p>第7、8题求末两位。请学生说明哪些项是整百数，或者能从展开式看出哪些整除条件。</p><p class=\"note\">依据深国交 A1 数学考纲8.6与讲义10-3《二项式定理》。应用题由老师指定。</p>"};
     const teacherPages = [guide, ...questions.map(({answer, hints, source}, index) => ({
       title: `第${index + 1}题指导`,
       body: `<details><summary>一级提示</summary><p>${hints[0]}</p></details>

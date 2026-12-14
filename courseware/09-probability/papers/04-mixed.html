@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 9 章　概率　/　习题 04 · 综合题卷</title>
+  <style>
+    :root { color-scheme: light; --paper:#faf9f5; --ink:#213c40; --accent:#187d72; --muted:#536764; --line:#dbe2dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100dvh; display:grid; grid-template-rows:auto 1fr auto; background:var(--paper); color:var(--ink); font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+    header, footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 5vw; }
+    header { border-bottom:1px solid var(--line); }
+    footer { position:sticky; bottom:0; border-top:1px solid var(--line); background:var(--paper); }
+    nav, .controls { display:flex; align-items:center; gap:10px; }
+    button, select { color:inherit; font:inherit; background:var(--paper); border:1px solid #bdcdc6; border-radius:8px; padding:8px 12px; }
+    button, summary, select { cursor:pointer; }
+    button:hover:not(:disabled), .primary { background:#e6f0e8; }
+    button:disabled { cursor:default; opacity:.42; }
+    :focus-visible { outline:3px solid #ae6b29; outline-offset:3px; }
+    main { width:min(100%,1120px); margin:auto; padding:clamp(24px,5vw,64px); }
+    main:focus { outline:none; }
+    h1 { margin:0 0 18px; font-weight:550; line-height:1.23; font-size:clamp(34px,5vw,64px); }
+    h2 { margin:24px 0 8px; font-size:1.15em; }
+    p { margin:12px 0; line-height:1.75; }
+    .lesson { color:var(--accent); font-size:15px; margin-bottom:14px; }
+    .english, .note { color:var(--muted); }
+    .english { font-size:clamp(19px,3vw,29px); }
+    .copy { max-width:900px; font-size:clamp(20px,2.6vw,29px); }
+    .guide { max-width:840px; font-size:clamp(17px,2vw,20px); }
+    .blank { display:inline-block; width:85px; margin:0 .28em; height:1em; border-bottom:2px solid currentColor; }
+    .formula { margin:16px 0; padding:12px 16px; border-left:4px solid var(--accent); background:#ecf2eb; overflow-wrap:anywhere; }
+    .frac { display:inline-flex; vertical-align:middle; flex-direction:column; text-align:center; line-height:1.15; margin:.1em .25em; }
+    .frac span:first-child { border-bottom:1px solid; padding:0 .3em .13em; }
+    .frac span:last-child { padding-top:.13em; }
+    .counter { white-space:nowrap; font-variant-numeric:tabular-nums; }
+    select { max-width:210px; }
+    details { border-top:1px solid var(--line); padding:14px 0; }
+    summary { font-weight:600; }
+    dialog { max-width:min(90vw,460px); padding:25px; border:1px solid var(--line); border-radius:12px; background:var(--paper); color:var(--ink); }
+    dialog h2 { margin-top:0; }
+    dialog::backdrop { background:#213c4066; }
+    @media(max-width:620px) { header,footer { padding:10px 12px; } footer { flex-wrap:wrap; } .controls { gap:7px; } select { max-width:145px; } }
+
+    header { flex-wrap:wrap; height:auto; min-height:66px; gap:8px; }
+    header nav, header div { flex-wrap:wrap; gap:8px; }
+    .entry { display:inline-flex; align-items:center; white-space:nowrap; vertical-align:middle; margin:0 .18em; }
+    .entry input { width:4.1em; max-width:65vw; padding:.1em .2em; border:1px solid #93aca5; border-bottom:2px solid #527970; border-radius:5px; background:#fff; color:var(--ink); font:inherit; line-height:1.3; text-align:center; }
+    .entry input:focus { outline:3px solid #86c2b6; outline-offset:2px; }
+    .entry b { font-size:.74em; margin-left:3px; }
+    .right { color:#12654e; }
+    .wrong { color:#a83d22; }
+    .pending { color:#74571b; }
+    .entry input.right { border-color:#2b8269; background:#eff9f4; }
+    .entry input.wrong { border-color:#ae4a32; background:#fff4f1; }
+    .entry input.pending { border-color:#997731; }
+    .marking { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:28px; font-size:17px; }
+    .marking button { background:#176b60; border-color:#176b60; color:white; font-weight:500; }
+    .marking button:hover:not(:disabled) { background:#10584e; }
+    .answer-note { font-size:16px; color:#526861; }
+    @media(max-width:650px) {
+      header { padding:10px 14px; }
+      header button { padding:7px 9px; font-size:14px; }
+      footer { flex-wrap:wrap; }
+      main { min-width:0; }
+      .entry input { width:3.4em; }
+    }
+
+    :root { --accent:#126b60; --paper:#fbfaf6; --ink:#193c3b; }
+    main { width:min(100%,1110px); padding:clamp(22px,4vh,52px) clamp(20px,5vw,60px); min-width:0; }
+    header strong {font-weight:600;font-size:17px;}
+    header strong span {color:var(--accent);margin-right:12px}
+    footer {z-index:2}
+    h1 {font-size:clamp(30px,4vw,51px); font-weight:650; letter-spacing:-.025em; text-wrap:balance}
+    .copy {max-width:none; font-size:clamp(21px,2.35vw,30px); line-height:1.6;}
+    .copy:has(.term), .copy:has(.formula) {font-size:clamp(18px,2vw,25px)}
+    .copy:has(.formula) h1 {font-size:clamp(27px,3.4vw,43px)}
+    .copy p {line-height:1.72;text-wrap:pretty}
+    .copy strong {color:var(--accent)}
+    .formula {padding:12px 18px; line-height:1.6; border-radius:0 8px 8px 0;}
+    .term,.guide .note {font-size:clamp(15px,1.5vw,19px);color:var(--muted)}
+    .tokens {display:flex; flex-wrap:wrap; gap:.5em;margin:.8em 0}
+    .tokens span {display:inline-grid; min-width:2.25em; min-height:2.2em; padding:.25em .6em;place-items:center;border:1px solid #c6d5cd;border-radius:8px;background:white}
+    .tokens span.hit,td.hit {background:#176b60; color:white; border-color:#176b60;font-weight:bold}
+    .split {display:grid; grid-template-columns:minmax(0,1fr) 1fr;align-items:center;gap:5vw}
+    table {border-spacing:3px;width:100%;max-width:780px; font-size:clamp(16px,2vw,24px);font-variant-numeric:tabular-nums;text-align:center;margin:.45em 0;line-height:1.4;}
+    caption {text-align:left;padding-bottom:.35em; color:var(--muted);font-size:.88em}
+    caption:empty {display:none}
+    th,td {padding:.4em .22em;border-radius:5px;}
+    td {background:#e7eeea}
+    th {background:#f3e9d9;color:#72401d;font-weight:600}
+    .split th:first-child {background:#f5e6df;color:#973828}
+    .split tr:first-child th:not(:first-child) {background:#e0eaf3;color:#254b7b}
+    .entry input {width:5.3em; font-variant-numeric:tabular-nums}
+    .marking {margin-top:22px}
+    .guide {max-width:940px;}
+    .guide h1 {font-size:clamp(28px,3.3vw,40px)}
+    .guide h2 {margin:16px 0 4px;color:var(--accent)}
+    .guide p {line-height:1.55;margin:.4em 0}
+    .guide .prompt {padding:12px 18px;border-left:3px solid #acbfb8;margin-bottom:22px;}
+    .guide .prompt table {font-size:1em}
+    .cover {display:grid;grid-template-columns:1fr min(24vw,248px); gap:4vw;align-items:center}
+    .cover h1 {font-size:clamp(36px,4.6vw,60px); margin-bottom:10px;}
+    .cover .primary {margin-top:28px;padding:13px 24px;font-size:20px;background:var(--accent);color:white;border:0}
+    .cover .primary:hover {background:#0a5148}
+    .cover .english {font-size:clamp(17px,2vw,24px); margin:0}
+    .cover .lesson {font-size:17px;letter-spacing:.08em;margin-bottom:22px;}
+    .cover svg {width:100%}
+    @media(max-width:720px) {
+      .split {grid-template-columns:1fr;gap:2px}
+      .cover {display:flex;flex-direction:column-reverse;align-items:start;}
+      .cover svg {width:115px}
+      .tokens {gap:.32em}
+      .tokens span {padding:.16em .4em;min-width:1.9em}
+      table {font-size:clamp(13px,3.95vw,19px);border-spacing:2px}
+      .split table {max-width:370px}
+      .entry input {width:4.7em}
+      header strong {font-size:14px}
+      header strong span {margin-right:6px}
+      .copy {font-size:20px}
+      .copy .term {font-size:14px}
+      .copy .formula {padding:10px}
+      footer {gap:8px}
+      footer button,select {font-size:14px;padding:7px 8px}
+    }
+    @media(max-height:700px) and (min-width:721px) {
+      main {padding-block:14px}
+      .copy:has(.formula) {font-size:21px}
+      .copy:has(.formula) h1 {font-size:34px;margin-bottom:10px}
+      th,td {padding-block:.28em}
+      .copy p,.formula {margin-block:8px}
+    }
+
+    .cover {display:block}.keyList {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:1.1em}.keyList strong {color:var(--accent)}
+    .copy:has(.long) p {font-size:clamp(19px,2.05vw,26px);line-height:1.64}
+    @media(max-width:580px){.keyList{grid-template-columns:1fr}.cover .term{font-size:16px}}
+  </style>
+</head>
+<body>
+  <header><strong><span>概率</span> 综合题卷</strong><nav aria-label="课件入口"><button id="home">封面</button><button id="teacher">老师入口</button></nav></header>
+  <main id="page" tabindex="-1"></main>
+  <footer>
+    <nav aria-label="翻页"><button id="prev" aria-label="上一页">← 上一页</button><button id="next" aria-label="下一页">下一页 →</button></nav>
+    <div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" class="counter" aria-live="polite"></span></div>
+  </footer>
+  <dialog id="teacherGate" aria-labelledby="gateTitle">
+    <h2 id="gateTitle">老师教学指导</h2>
+    <p>这里有参考答案和分级提示。请在需要时单独查看。</p>
+    <form method="dialog"><button value="cancel" autofocus>返回</button> <button class="primary" value="enter">进入老师指导</button></form>
+  </dialog>
+  <script>
+    const blank = '<span class="blank" aria-label="填空"></span>';
+    const questions = [
+  {
+    "text": "从不超过 30 的所有素数中，随机选出两个不同的数。每一对被选中的机会相同。<br>这两个数的和是 30 的概率是 ___。",
+    "keys": [
+      "1/15"
+    ],
+    "hints": [
+      "先列出不超过 30 的素数。",
+      "用 30 减去一个小于 15 的素数，看看差是否也是素数。"
+    ],
+    "answer": "共有 10 个素数，选两数有 C(10, 2) = 45 种。符合的有 (7, 23)、(11, 19)、(13, 17)，概率为 3/45 = 1/15。",
+    "source": "讲义 10-4《随机事件的概率与古典概型》，考点三素数题（单选改填空）",
+    "prior": "素数与加法"
+  },
+  {
+    "text": "三件礼物各重 0.3、1.8、1.5 千克，随机分成两个非空包裹，三种分法等可能。每个包裹首千克 10 元，超出部分每千克 5 元，不足一千克按一千克算。<br>总运费不超过 30 元的概率是 ___。",
+    "keys": [
+      "1/3"
+    ],
+    "hints": [
+      "哪件礼物单独寄，可以决定一个分法。",
+      "分别算出两包的重量，再算各包费用。"
+    ],
+    "answer": "0.3 千克单寄，费用为 10 + 25 = 35 元。1.8 千克单寄，费用为 15 + 15 = 30 元。1.5 千克单寄，费用为 15 + 20 = 35 元。只有第二种符合，概率为 1/3。",
+    "source": "练习册 10-4《高效演练》，综合题组第 6 题第 1 问（原题，精简表述）",
+    "prior": "分段计费与向上取整"
+  },
+  {
+    "text": "从 {2, 3, 4, 5} 中随机选 a，从 {1, 3, 5} 中随机选 b。两次选择独立，各集合中每个数机会相同。<br>向量 (a, b) 与 (1, −1) 垂直的概率是 ___。",
+    "keys": [
+      "1/6"
+    ],
+    "hints": [
+      "两个非零向量垂直时，数量积是多少？",
+      "满足 a − b = 0 的数在哪两个集合中都出现？"
+    ],
+    "answer": "共有 4 × 3 = 12 对。数量积 a − b 为 0 的有 (3, 3)、(5, 5)，概率为 2/12 = 1/6。",
+    "source": "讲义 10-4《随机事件的概率与古典概型》，考点三向量题（单选改填空）",
+    "prior": "向量的数量积"
+  },
+  {
+    "text": "独立掷一枚均匀六面骰子两次，点数依次记作 a、b。<br>直线 ax + by = 2 与 x + 2y = 2 平行且不重合的概率是 ___。",
+    "keys": [
+      "1/18"
+    ],
+    "hints": [
+      "先比较两条直线的斜率。",
+      "满足 b = 2a 的点数组合中，哪一种使两条直线重合？"
+    ],
+    "answer": "斜率相同要求 b = 2a。在 (1, 2)、(2, 4)、(3, 6) 中要去掉重合的 (1, 2)。概率为 2/36 = 1/18。",
+    "source": "讲义 10-4《随机事件的概率与古典概型》，考点三两直线题改编，仅保留平行部分",
+    "prior": "直线的斜率与重合"
+  },
+  {
+    "text": "分别从 {4, 6, 8} 和 {3, 5, 7} 中随机选出 a 和 b，9 对数等可能。<br>函数 f(x) = 2x² − 4ax + 2b² 有两个不同实零点的概率是 ___。",
+    "keys": [
+      "2/3"
+    ],
+    "hints": [
+      "二次方程什么时候有两个不同的实根？",
+      "化简判别式后，比较两个正数 a 和 b。"
+    ],
+    "answer": "判别式为 16(a² − b²)，大于 0 等价于 a > b。a 为 4、6、8 时，符合的 b 依次有 1、2、3 个，概率为 6/9 = 2/3。",
+    "source": "讲义 10-4《随机事件的概率与古典概型》，二次函数零点题（原题，补明等可能）",
+    "prior": "一元二次方程的判别式"
+  },
+  {
+    "text": "从 {−2, 0, 1, 2, 3} 中选 a，从 {3, 5} 中选 b，所有搭配等可能。<br>函数 f(x) = (a² − 2)e<sup>x</sup> + b 在实数范围内单调递减的概率是 ___。",
+    "keys": [
+      "2/5"
+    ],
+    "hints": [
+      "加上常数 b 会改变函数的增减性吗？",
+      "指数函数本身递增，乘数必须是什么符号？"
+    ],
+    "answer": "要使函数递减，须有 a² − 2 < 0，只有 0、1 符合。每个 a 都有两种 b，概率为 4/10 = 2/5。",
+    "source": "讲义 10-4《随机事件的概率与古典概型》，考点三指数函数题（单选改填空）",
+    "prior": "指数函数的单调性"
+  },
+  {
+    "text": "从 −3 到 3 的整数中独立、等可能地选取 p、q，允许相同。<br>方程 x² + 2px − q² + 1 = 0 有两个不同实根的概率是 ___。",
+    "keys": [
+      "44/49"
+    ],
+    "hints": [
+      "把判别式写成含 p² + q² 的形式。",
+      "满足 p² + q² ≤ 1 的整数对有哪些？"
+    ],
+    "answer": "判别式为 4(p² + q² − 1)。49 个整数对中，仅 (0, 0)、(±1, 0)、(0, ±1) 这 5 个不符合，概率为 44/49。",
+    "source": "练习册 10-4《高效演练》，基础题组第 8 题（原题，补明选取方式）",
+    "prior": "判别式与整数点"
+  },
+  {
+    "text": "某电站六月降雨量为 70 毫米时，发电量为 460 万千瓦时。降雨量每增加 10 毫米，发电量增加 5 万千瓦时。<br>过去 20 年中，降雨量为 70、110、140、160、200、220 毫米的年份依次有 1、3、4、7、3、2 年。<br>随机选其中一年，发电量超过 500 万千瓦时的概率是 ___。",
+    "keys": [
+      "3/5"
+    ],
+    "hints": [
+      "发电量从 460 增至 500，需要多下多少毫米的雨？",
+      "超过 500 对应的降雨量要大于多少？"
+    ],
+    "answer": "发电量增加 40 需要降雨量增加 80 毫米。降雨量大于 150 毫米的年份有 7 + 3 + 2 = 12 年，概率为 12/20 = 3/5。",
+    "source": "讲义 10-4《随机事件的概率与古典概型》，考点一水电站题改编，按原始记录汇总后改问随机选一年",
+    "prior": "一次函数与单位换算"
+  }
+];
+    function questionText(text) {
+      return text.startsWith('<') ? text : (text.length > 94 ? '<p class="long">' : '<p>') + text + '</p>';
+    }
+    const questionPages = questions.map(({text}, i) => ({
+      title:'第' + (i+1) + '题',
+      body:questionText(text.replaceAll('___', blank))
+    }));
+    const cover = {
+  "title": "综合题卷",
+  "body": "<p class=\"lesson\">第 9 章　概率　/　习题 04</p><h1>综合题卷</h1><p class=\"english\" lang=\"en\">Connections</p><p class=\"term\">共 8 道填空题　·　逐题批改</p><button class=\"primary\" id=\"start\">开始答题 →</button>",
+  "art": ""
+};
+    const studentPages = [cover, ...questionPages];
+    const guide = {
+  "title": "老师指导",
+  "body": "<p>每题的老师指导都列出关联知识。若学生卡住，先请他把其他章节的条件翻译成简单的筛选条件，再看概率部分是否会做。</p><h2>参考答案</h2><div class=\"keyList\"><p>第 1 题　<strong>1/15</strong></p><p>第 2 题　<strong>1/3</strong></p><p>第 3 题　<strong>1/6</strong></p><p>第 4 题　<strong>1/18</strong></p><p>第 5 题　<strong>2/3</strong></p><p>第 6 题　<strong>2/5</strong></p><p>第 7 题　<strong>44/49</strong></p><p>第 8 题　<strong>3/5</strong></p></div><p class=\"note\">在下方目录选择题号可查看分级提示、解析和来源。</p>"
+};
+    const teacherPages = [guide, ...questions.map(({text, answer, hints, source, prior}, i) => ({
+      title:'第' + (i+1) + '题指导',
+      body:'<div class="prompt">' + questionText(text.replaceAll('___','____')) + '</div>' +
+        '<details><summary>一级提示</summary><p>' + hints[0] + '</p></details>' +
+        '<details><summary>二级提示</summary><p>' + hints[1] + '</p></details>' +
+        '<details><summary>参考答案与解析</summary><p>' + answer + '</p></details>' +
+        (prior ? '<p>关联知识　' + prior + '</p>' : '') + '<p class="note">题目来源　' + source + '。</p>'
+    }))];
+
+    const page = document.querySelector('#page');
+    const jump = document.querySelector('#jump');
+    const prev = document.querySelector('#prev');
+    const next = document.querySelector('#next');
+    const home = document.querySelector('#home');
+    const teacher = document.querySelector('#teacher');
+    const gate = document.querySelector('#teacherGate');
+    let pages = studentPages;
+    let index = 0;
+    let studentIndex = 0;
+
+    const work = questions.map(q => ({values:q.keys.map(() => ''), checked:false}));
+
+    // Compare rational numbers exactly, including decimal and percentage input.
+    function rational(input) {
+      const raw = input.normalize('NFKC').trim().replace(/[⁄∕÷]/g, '/')
+        .replace(/^(\d+)\s*分之\s*(\d+)$/, '$2/$1');
+      const pair = /^(\d+)\s*\/\s*(\d+)$/.exec(raw);
+      if (pair) return BigInt(pair[2]) ? [BigInt(pair[1]), BigInt(pair[2])] : null;
+      const decimal = /^(\d+(?:\.\d*)?|\.\d+)\s*(%?)$/.exec(raw);
+      if (!decimal) return null;
+      const [whole, digits=''] = decimal[1].split('.');
+      return [BigInt(whole + digits), 10n ** BigInt(digits.length) * (decimal[2] ? 100n : 1n)];
+    }
+    function evaluateEntry(value, key) {
+      if (!value.trim()) return 'pending';
+      const entered = rational(value);
+      const [n,d] = rational(key);
+      return entered && entered[0] * d === n * entered[1] ? 'right' : 'wrong';
+    }
+    function marksFor(i) {
+      return questions[i].keys.map((key,j) => evaluateEntry(work[i].values[j],key));
+    }
+    function statusFor(i) {
+      const marks = marksFor(i);
+      if (marks.includes('pending')) return 'pending';
+      return marks.includes('wrong') ? 'wrong' : 'right';
+    }
+    const labels = {right:'正确', wrong:'再试试', pending:'未填写'};
+
+    function setupAnswers(questionIndex, inTeacherMode) {
+
+      if (inTeacherMode || questionIndex < 0) return;
+      const record = work[questionIndex];
+      const blanks = Array.from(page.querySelectorAll('.blank'));
+      const actions = document.createElement('div');
+      actions.className = 'marking';
+      actions.innerHTML = '<button type="button">检查本题</button><span role="status"></span>';
+      const feedback = actions.querySelector('span');
+      const inputs = blanks.map((blank, j) => {
+        const field = document.createElement('label');
+        field.className = 'entry';
+        field.innerHTML = '<input type="text" maxlength="48" autocomplete="off" spellcheck="false"><b aria-hidden="true"></b>';
+        const input = field.querySelector('input');
+        input.setAttribute('aria-label', '第' + (questionIndex+1) + '题第' + (j+1) + '空');
+        input.value = record.values[j];
+        input.setAttribute("autocapitalize","off");
+        input.addEventListener('input', () => {
+          record.values[j] = input.value;
+          record.checked = false;
+          showFeedback();
+        });
+        input.addEventListener('keydown', event => {
+          if (event.key !== 'Enter' || event.isComposing) return;
+          event.preventDefault();
+          if (inputs[j+1]) inputs[j+1].focus();
+          else checkQuestion();
+        });
+        blank.replaceWith(field);
+        return input;
+      });
+      function showFeedback() {
+        const marks = marksFor(questionIndex);
+        const messages = [];
+        inputs.forEach((input,j) => {
+          const mark = record.checked ? marks[j] : '';
+          input.classList.remove('right','wrong','pending');
+          if (mark) input.classList.add(mark);
+          input.setAttribute('aria-invalid', String(mark === 'wrong'));
+          input.nextElementSibling.textContent = {right:'✓',wrong:'×',pending:'?'}[mark] || '';
+          input.nextElementSibling.className = mark;
+          if (mark && mark !== 'right') messages.push((inputs.length > 1 ? '第' + (j+1) + '空' : '') + labels[mark]);
+        });
+        feedback.textContent = record.checked ? messages.join('，') || '回答正确' : '';
+        feedback.className = statusFor(questionIndex);
+      }
+      function checkQuestion() {
+        record.checked = true;
+        showFeedback();
+      }
+      const note = document.createElement('p');
+      note.className = 'answer-note';
+      note.textContent = questions[questionIndex].keys.every(key => /^\d+$/.test(key)) ? '请填整数。' : '可填分数、小数或百分数。除不尽时，请用 / 写分数。';
+      page.append(actions, note);
+      actions.querySelector('button').addEventListener('click', checkQuestion);
+      showFeedback();
+    }
+
+
+    function render(focus = true) {
+      const {title, body} = pages[index];
+      if (pages[index] === cover) page.innerHTML = '<section class="cover"><div>' + body + '</div>' + cover.art + '</section>';
+      else page.innerHTML = `<section class="${pages === teacherPages ? 'guide' : 'copy'}"><h1>${title}</h1>${body}</section>`;
+      const number = /^第(\d+)题$/.exec(title);
+      setupAnswers(number ? Number(number[1]) - 1 : -1, pages === teacherPages);
+      jump.value = String(index);
+      document.querySelector('#count').textContent = `${index + 1} / ${pages.length}`;
+      prev.disabled = index === 0;
+      next.disabled = index === pages.length - 1;
+      document.querySelector('#start')?.addEventListener('click', () => goTo(1));
+      if (focus) page.focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+
+    function goTo(target) {
+      index = Math.min(pages.length - 1, Math.max(0, target));
+      render();
+    }
+
+    function showMode(mode, target, focus = true) {
+      pages = mode;
+      const isTeacher = mode === teacherPages;
+      teacher.textContent = isTeacher ? '返回学生页' : '老师入口';
+      home.textContent = isTeacher ? '教学指导' : '封面';
+      jump.replaceChildren(...mode.map(({title}, i) => new Option(i === 0 && !isTeacher ? '封面' : title, String(i))));
+      index = target;
+      render(focus);
+    }
+
+    prev.addEventListener('click', () => goTo(index - 1));
+    next.addEventListener('click', () => goTo(index + 1));
+    home.addEventListener('click', () => goTo(0));
+    jump.addEventListener('change', () => goTo(Number(jump.value)));
+    teacher.addEventListener('click', () => {
+      if (pages === teacherPages) showMode(studentPages, studentIndex);
+      else {
+        gate.returnValue = '';
+        gate.showModal();
+      }
+    });
+    gate.addEventListener('close', () => {
+      if (gate.returnValue === 'enter') {
+        studentIndex = index;
+        const q = questionPages.indexOf(studentPages[studentIndex]);
+        showMode(teacherPages, q + 1);
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.target.tagName === 'INPUT' || gate.open || event.altKey || event.ctrlKey || event.metaKey || event.target === jump) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(index + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+    showMode(studentPages, 0, false);
+  </script>
+</body>
+</html>
