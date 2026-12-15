@@ -404,7 +404,7 @@ function detail(label,body){return '<details><summary>'+label+'</summary><div>'+
 const rev=data.pages.filter(p=>p.kind==='练习后归纳')
 const guide={title:'教学指导',html:'<h2>学习目标与完成标准</h2><p>'+data.goal+'</p><h2>已有基础</h2><p>'+data.prior+'</p><h2>引入与追问</h2><p>'+data.lead+'</p><h2>每组练习后</h2>'+rev.map(p=>detail(p.title,p.body.split('<details>')[0]+'<p>'+p.body.split('<summary>')[1].split('</summary>')[1].split('</details>')[0].replace(/<\/?p>/g,'')+'</p>')).join('')+'<h2>课后讨论</h2><p>'+data.last+'</p><p class="small">请学生保留纸上推理。网页只检查填空值。题目出处中的讲次对应参考教材第五章，标为新增的题目依据 A1 考纲编写。</p>'}
 const teacherPages=[guide,...questions.map((q,i)=>({title:q.title+'指导',html:'<p class="formula">'+q.text.replaceAll('_','＿＿')+'</p>'+detail('一级提示',q.h1)+detail('二级提示',q.h2)+detail('答案与推理','<b>'+q.keys.join('，')+'</b><p>'+q.solution+'</p>')+detail('常见误区',q.trap)+'<p class="small">'+q.source+'</p>'}))]
-const studentPages=[{title:'封面'},...data.pages.map(p=>p.q==null?p:{...questions[p.q],...p})]
+const studentPages=[{title:'封面'},...data.pages.filter(p=>p.kind!=='练习后归纳').map(p=>p.q==null?p:{...questions[p.q],...p})]
 let pages=studentPages,index=0,saved=0
 function setup(i){
  const q=questions[i],w=work[i],fields=[...page.querySelectorAll('.entry input')]

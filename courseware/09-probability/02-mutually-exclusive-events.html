@@ -135,7 +135,7 @@
     .meaning {background:#096758}
     .claim {background:#884419}
     .copy:has(.claim) .formula {background:#f7edde;border-color:#a75726}
-    .copy:has(.labelrow),.copy:has(.reflection){font-size:clamp(19px,2vw,25px)}
+    .copy:has(.labelrow){font-size:clamp(19px,2vw,25px)}
     .copy .cue {font-size:.88em;color:#46605d;margin-top:16px}
     .tickets,.wheel,.bar {display:flex;align-items:center;gap:8px;margin:10px 0}
     .tickets b {font-size:.87em;margin-right:.5em}
@@ -149,24 +149,10 @@
     .bar span {text-align:center;padding:.42em;background:#166858;color:white;width:40%}
     .bar span+span {background:#e1ece6;color:var(--ink);width:60%}
     .topic {font-weight:600;font-size:18px;color:#546967;margin-bottom:12px}
-    .reflection .ask {font-size:1.08em;line-height:1.55}
-    .reflection details {border:none;padding:0}
-    .reflection summary {width:fit-content;color:#166454;font-size:clamp(16px,1.6vw,20px);padding:7px 12px;background:#e5eee8;border-radius:7px;}
-    .reflection details[open] summary {margin-bottom:12px}
-    .reflection details[open] summary span {display:none}
-    .reflection details[open] summary::after {content:'收起参考思路'}
-    .copy:has(.reflection details[open]) {font-size:clamp(17px,1.75vw,23px)}
-    .copy:has(.reflection) h1 {font-size:clamp(27px,3.1vw,41px)}
-    .reflection details[open] table {font-size:clamp(16px,1.55vw,21px)}
-    .reflection details[open] th,.reflection details[open] td {padding-block:.21em}
-    .reflection:has(details[open]) .topic {display:none}
-    .reflection:has(details[open]) h1 {margin-bottom:4px}
-    .reflection:has(details[open]) p {margin:.35em 0}
     @media(max-height:760px) and (min-width:721px) {
       .copy:has(.labelrow) {font-size:22px}
       .copy:has(.labelrow) h1 {font-size:36px;margin-bottom:10px}
       .copy:has(.labelrow) p {margin-block:8px}
-      .reflection:has(details[open]) {font-size:20px}
     }
     @media(max-width:720px) {
       .labelrow {gap:9px;line-height:1.35}
@@ -175,7 +161,6 @@
       .tickets b {margin-right:.15em}
       .tickets span {width:19%;font-size:16px}
       .bar {font-size:17px}
-      .reflection details[open] table {font-size:15px}
     }
 
   </style>
@@ -305,29 +290,14 @@
     "body": "<div class=\"labelrow\"><span class=\"type claim\">定理</span><span lang=\"en\">Addition rule for mutually exclusive events</span></div><h1>互斥事件的概率</h1><p>把这 8 张卡片背面朝上，洗匀后抽一张。每张被抽到的机会都一样。</p><div class=\"wheel\"><span class=\"c1\">红</span><span class=\"c1\">红</span><span class=\"c2\">蓝</span><span class=\"c2\">蓝</span><span class=\"c2\">蓝</span><span class=\"c3\">白</span><span class=\"c3\">白</span><span class=\"c3\">白</span></div><p>红色占 2/8，蓝色占 3/8。两种颜色没有重叠，合起来占 5/8。</p><div class=\"formula\">A、B 互斥时，P(A 或 B) = P(A) + P(B)。</div><p class=\"cue\">“A 或 B”表示两件事中至少有一件发生。</p>"
   },
   {
-    "kind": "练习后归纳",
-    "title": "互斥事件的概率加法",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>互斥事件的概率加法</h1><p class=\"ask\">把第 1 至 3 题的几种情况分别说出来。它们为什么能直接相加？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><div class=\"tokens\"><span class=\"hit\">甲胜</span><span class=\"hit\">和棋</span><span>乙胜</span></div><p>不输包括获胜和和棋。它们不会同时发生，所以可以把两种概率相加。</p></details></div>"
-  },
-  {
-    "kind": "练习后归纳",
-    "title": "不互斥时的计数",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>不互斥时的计数</h1><p class=\"ask\">比较“偶数或 5 点”和“偶数或 6 点”。读书那一题也有类似的地方吗？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>检查有没有同时满足两个条件的结果。</p><div class=\"tokens\"><span>只读西游记·10</span><span class=\"hit\">两本都读过·60</span><span>只读红楼梦·20</span></div><p>70 + 80 把中间的 60 人算了两次，减去一次就好。</p><div class=\"formula\">读过至少一本的有 70 + 80 − 60 = 90 人。</div></details></div>"
-  },
-  {
     "kind": "定义",
     "title": "对立事件",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Complementary events</span></div><h1>对立事件</h1><p>球赛中，“红队赢”和“红队没赢”一定有一个发生。</p><div class=\"tokens\"><span>红队胜</span><span class=\"hit\">平局</span><span class=\"hit\">蓝队胜</span></div><p>平局也算红队没赢。换成“红队赢”和“蓝队赢”，就漏掉了平局。</p><div class=\"formula\">在同一次试验中，两个事件<strong>必有一个发生，又不能同时发生</strong>，就称它们互为对立事件。</div>"
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Complementary events</span></div><h1>对立事件</h1><p>抛一枚硬币，落下后不是正面朝上，就是反面朝上。</p><div class=\"tokens\"><span>正面</span><span class=\"hit\">反面</span></div><p>两面不会同时朝上，也总有一面朝上。</p><p>前面球赛里的“红队胜”和“蓝队胜”虽然互斥，但还可能平局，所以不是对立事件。</p><div class=\"formula\">在同一次试验中，两个事件<strong>必有一个发生，又不能同时发生</strong>，就称它们互为对立事件。</div>"
   },
   {
     "kind": "命题",
     "title": "一件事不发生的概率",
     "body": "<div class=\"labelrow\"><span class=\"type claim\">命题</span><span lang=\"en\">Complement rule</span></div><h1>一件事不发生的概率</h1><p>如果红队赢的概率是 0.4，剩下的机会就全是“红队没赢”。</p><div class=\"bar\"><span>赢　0.4</span><span>没赢　0.6</span></div><p>这两种情况互斥，又包含了全部结果，概率之和就是 1。</p><div class=\"formula\">P(A 不发生) = 1 − P(A)。</div>"
-  },
-  {
-    "kind": "练习后归纳",
-    "title": "借助对立事件求概率",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>借助对立事件求概率</h1><p class=\"ask\">把你想的另一种情况说完整。有没有遗漏？有没有重复？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><div class=\"tokens\"><span>特奖或一等奖·11张</span><span class=\"hit\">二等奖或无奖·989张</span></div><p>不符合条件的只有 11 张。全部有 1000 张，剩下的 989 张都符合。</p><p>当另一边更容易数时，可以先求那一边的概率。</p></details></div>"
   }
 ];
     function questionText(text) {
@@ -342,10 +312,10 @@
   "body": "<p class=\"lesson\">第 9 章　概率　/　9.3</p><h1>互斥事件与对立事件</h1><p class=\"english\" lang=\"en\">Mutually Exclusive and Complementary Events</p><button class=\"primary\" id=\"start\">开始学习 →</button>",
   "art": "<svg viewBox=\"0 0 192 192\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#126b60\"/><circle cx=\"16\" cy=\"48\" r=\"10\" fill=\"#deddd3\"/><circle cx=\"16\" cy=\"80\" r=\"10\" fill=\"#deddd3\"/><circle cx=\"16\" cy=\"112\" r=\"10\" fill=\"#deddd3\"/><circle cx=\"16\" cy=\"144\" r=\"10\" fill=\"#deddd3\"/><circle cx=\"16\" cy=\"176\" r=\"12\" fill=\"#126b60\"/><circle cx=\"48\" cy=\"16\" r=\"10\" fill=\"#deddd3\"/><circle cx=\"48\" cy=\"48\" r=\"12\" fill=\"#126b60\"/><circle cx=\"48\" cy=\"80\" r=\"10\" fill=\"#deddd3\"/><circle cx=\"48\" cy=\"112\" r=\"10\" fill=\"#deddd3\"/><circle cx=\"48\" cy=\"144\" r=\"12\" fill=\"#126b60\"/><circle cx=\"48\" cy=\"176\" r=\"10\" fill=\"#deddd3\"/><circle cx=\"80\" cy=\"16\" r=\"10\" fill=\"#deddd3\"/><circle cx=\"80\" cy=\"48\" r=\"10\" fill=\"#deddd3\"/><circle cx=\"80\" cy=\"80\" r=\"12\" fill=\"#126b60\"/><circle cx=\"80\" cy=\"112\" r=\"12\" fill=\"#126b60\"/><circle cx=\"80\" cy=\"144\" r=\"10\" fill=\"#deddd3\"/><circle cx=\"80\" cy=\"176\" r=\"10\" fill=\"#deddd3\"/><circle cx=\"112\" cy=\"16\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"112\" cy=\"48\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"112\" cy=\"80\" r=\"12\" fill=\"#126b60\"/><circle cx=\"112\" cy=\"112\" r=\"12\" fill=\"#126b60\"/><circle cx=\"112\" cy=\"144\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"112\" cy=\"176\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"16\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"48\" r=\"12\" fill=\"#126b60\"/><circle cx=\"144\" cy=\"80\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"112\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"144\" r=\"12\" fill=\"#126b60\"/><circle cx=\"144\" cy=\"176\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"16\" r=\"12\" fill=\"#126b60\"/><circle cx=\"176\" cy=\"48\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"80\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"112\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"144\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"176\" r=\"12\" fill=\"#126b60\"/></svg>"
 };
-    const studentPages = [cover, lessonPages[0], lessonPages[1], questionPages[0], questionPages[1], questionPages[2], lessonPages[2], questionPages[3], questionPages[4], questionPages[5], lessonPages[3], lessonPages[4], lessonPages[5], questionPages[6], questionPages[7], lessonPages[6]];
+    const studentPages = [cover, lessonPages[0], lessonPages[1], questionPages[0], questionPages[1], questionPages[2], questionPages[3], questionPages[4], questionPages[5], lessonPages[2], lessonPages[3], questionPages[6], questionPages[7]];
     const guide = {
   "title": "老师教学指导",
-  "body": "<p class=\"term\">考纲 9.3　Mutually Exclusive and Complementary Events</p><h2>学习目标</h2><p>能找出重复计算的结果，说明什么时候可以直接相加，什么时候可以从 1 中减去相反情况的概率。</p><h2>已有基础</h2><p>会列出等可能结果并计算概率，会做简单分数加法。</p><h2>课堂安排</h2><p>用一场允许平局的比赛讲清互斥，请学生举出两队都没赢的情况。讲完加法定理，再做第 1 至 6 题。第 7 题前回到这场比赛，比较“蓝队赢”和“红队没赢”。每组练习结束时先听学生讲。请他说出为什么这样想，换个条件是否还成立。等学生讲完，再按需展开参考思路。</p><h2>常见误区</h2><p>互斥只要求两件事不能同时发生，两件事也可能都不发生。用掷出 1 和掷出 2 作例子。</p><h2>课后讨论</h2><p>若两个事件互斥，它们的概率之和一定是 1 吗？还需要什么条件？</p><h2>完成标准</h2><p>学生能独立回答“互斥事件、对立事件与概率加法”，并能举一个新例子说明理由。</p><p class=\"note\">用下方菜单选择题目，查看分级提示、解析和出处。</p>"
+  "body": "<p class=\"term\">考纲 9.3　Mutually Exclusive and Complementary Events</p><h2>学习目标</h2><p>能找出重复计算的结果，说明什么时候可以直接相加，什么时候可以从 1 中减去相反情况的概率。</p><h2>已有基础</h2><p>会列出等可能结果并计算概率，会做简单分数加法。</p><h2>课堂安排</h2><p>用一场允许平局的比赛讲清互斥，请学生举出两队都没赢的情况。讲完加法定理，再做第 1 至 6 题。第 7 题前用抛硬币讲对立事件，再回到这场比赛，说明“红队胜”和“蓝队胜”互斥但不对立。每组练习结束时先听学生讲。请他说出为什么这样想，换个条件是否还成立。</p><h2>每组练习后</h2><p><strong>互斥事件的概率加法</strong>　把第 1 至 3 题的几种情况分别说出来。它们为什么能直接相加？</p><p>参考：不输包括获胜和和棋。它们不会同时发生，所以可以把两种概率相加。</p><p><strong>不互斥时的计数</strong>　比较“偶数或 5 点”和“偶数或 6 点”。读书那一题也有类似的地方吗？</p><p>参考：检查有没有同时满足两个条件的结果。70 + 80 把中间的 60 人算了两次，减去一次就好。读过至少一本的有 70 + 80 − 60 = 90 人。</p><p><strong>借助对立事件求概率</strong>　把你想的另一种情况说完整。有没有遗漏？有没有重复？</p><p>参考：不符合条件的只有 11 张。全部有 1000 张，剩下的 989 张都符合。当另一边更容易数时，可以先求那一边的概率。</p><h2>常见误区</h2><p>互斥只要求两件事不能同时发生，两件事也可能都不发生。用掷出 1 和掷出 2 作例子。</p><h2>课后讨论</h2><p>若两个事件互斥，它们的概率之和一定是 1 吗？还需要什么条件？</p><h2>完成标准</h2><p>学生能独立回答“互斥事件、对立事件与概率加法”，并能举一个新例子说明理由。</p><p class=\"note\">用下方菜单选择题目，查看分级提示、解析和出处。</p>"
 };
     const teacherPages = [guide, ...questions.map(({text, answer, hints, source}, i) => ({
       title:'第' + (i+1) + '题指导',

@@ -135,32 +135,17 @@
     .meaning {background:#096758}
     .claim {background:#884419}
     .copy:has(.claim) .formula {background:#f7edde;border-color:#a75726}
-    .copy:has(.labelrow),.copy:has(.reflection){font-size:clamp(19px,2vw,25px)}
+    .copy:has(.labelrow){font-size:clamp(19px,2vw,25px)}
     .copy .cue {font-size:.88em;color:#46605d;margin-top:16px}
     .topic {font-weight:600;font-size:18px;color:#546967;margin-bottom:12px}
-    .reflection .ask {font-size:1.08em;line-height:1.55}
-    .reflection details {border:none;padding:0}
-    .reflection summary {width:fit-content;color:#166454;font-size:clamp(16px,1.6vw,20px);padding:7px 12px;background:#e5eee8;border-radius:7px;}
-    .reflection details[open] summary {margin-bottom:12px}
-    .reflection details[open] summary span {display:none}
-    .reflection details[open] summary::after {content:'收起参考思路'}
-    .copy:has(.reflection details[open]) {font-size:clamp(17px,1.75vw,23px)}
-    .copy:has(.reflection) h1 {font-size:clamp(27px,3.1vw,41px)}
-    .reflection details[open] table {font-size:clamp(16px,1.55vw,21px)}
-    .reflection details[open] th,.reflection details[open] td {padding-block:.21em}
-    .reflection:has(details[open]) .topic {display:none}
-    .reflection:has(details[open]) h1 {margin-bottom:4px}
-    .reflection:has(details[open]) p {margin:.35em 0}
     @media(max-height:760px) and (min-width:721px) {
       .copy:has(.labelrow) {font-size:22px}
       .copy:has(.labelrow) h1 {font-size:36px;margin-bottom:10px}
       .copy:has(.labelrow) p {margin-block:8px}
-      .reflection:has(details[open]) {font-size:20px}
     }
     @media(max-width:720px) {
       .labelrow {gap:9px;line-height:1.35}
       .type {padding:6px 11px}
-      .reflection details[open] table {font-size:15px}
     }
 
   
@@ -319,19 +304,9 @@
     "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Necessary condition</span></div><h1>必要条件</h1><div class=\"formula\">p ⇒ q 时，q 是 p 的<strong>必要条件</strong>。q 不成立，p 就不可能成立。</div><p>x = 2 ⇒ x² = 4，所以“x² = 4”是“x = 2”的必要条件。x² ≠ 4 时，x 不可能等于 2。</p>"
   },
   {
-    "kind": "练习后归纳",
-    "title": "同一个箭头的两种说法",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>同一个箭头的两种说法</h1><p class=\"ask\">用“是 4 的倍数”和“是偶数”分别说一句充分条件和一句必要条件。</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>是 4 的倍数 ⇒ 是偶数。前者足以保证后者，后者是前者不能少的条件。</p></details></div>"
-  },
-  {
     "kind": "定义",
     "title": "充要条件",
     "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Necessary and sufficient condition</span></div><h1>充要条件</h1><div class=\"formula\">p ⇒ q 且 q ⇒ p 时，p、q 互为<strong>充要条件</strong>，写作 p ⇔ q。</div><p>整数是偶数 ⇔ 整数能被 2 整除。</p><p>只有 p ⇒ q 成立，p 对 q 充分不必要。只有 q ⇒ p 成立，p 对 q 必要不充分。两个方向都不成立，p 对 q 既不充分也不必要。</p>"
-  },
-  {
-    "kind": "练习后归纳",
-    "title": "说明判断的理由",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>说明判断的理由</h1><p class=\"ask\">刚才四题中，哪个方向成立？哪个方向可以举出反例？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>先说清 p 能不能保证 q，再把两句话交换。一个反例就能否定一个方向，不能只凭一个例子断定它总成立。</p></details></div>"
   },
   {
     "kind": "命题",
@@ -351,10 +326,10 @@
   "body": "<p class=\"lesson\">第 1 章　集合与简易逻辑　/　1.7</p><h1>充分条件与必要条件</h1><p class=\"english\" lang=\"en\">Sufficient and Necessary Conditions</p><button class=\"primary\" id=\"start\">开始学习 →</button>",
   "art": ""
 };
-    const studentPages = [cover, lessonPages[0], lessonPages[1], lessonPages[2], questionPages[0], questionPages[1], questionPages[2], lessonPages[3], lessonPages[4], questionPages[3], questionPages[4], questionPages[5], questionPages[6], lessonPages[5], lessonPages[6]];
+    const studentPages = [cover, lessonPages[0], lessonPages[1], lessonPages[2], questionPages[0], questionPages[1], questionPages[2], lessonPages[3], questionPages[3], questionPages[4], questionPages[5], questionPages[6], lessonPages[4]];
     const guide = {
   "title": "老师教学指导",
-  "body": "<p class=\"term\">考纲 1.7　Sufficient and Necessary Conditions</p><h2>学习目标</h2><p>能说清条件与结论的方向，能用反例判断反过来是否成立。</p><h2>已有基础</h2><p>知道命题和否定的含义，会判断集合之间的包含关系。</p><h2>课堂安排</h2><p>沿用 x = 2 和 x² = 4 这一对条件。先让学生说哪个方向能推出，哪个方向有反例。出现方向混淆时，回到 x = −2 这个反例核对。每组题后先让学生说自己的发现，必要时再展开参考思路。</p><h2>常见误区</h2><p>注意区分条件和结论的方向。判断必要条件时，可问缺少它是否还能成立。</p><h2>课后讨论与完成标准</h2><p>能自己举出一个充分但不必要的条件，并说明反过来为什么不一定成立。</p>"
+  "body": "<p class=\"term\">考纲 1.7　Sufficient and Necessary Conditions</p><h2>学习目标</h2><p>能说清条件与结论的方向，能用反例判断反过来是否成立。</p><h2>已有基础</h2><p>知道命题和否定的含义，会判断集合之间的包含关系。</p><h2>课堂安排</h2><p>沿用 x = 2 和 x² = 4 这一对条件。先让学生说哪个方向能推出，哪个方向有反例。出现方向混淆时，回到 x = −2 这个反例核对。每组题后先让学生说自己的发现。</p><h2>每组练习后</h2><p><strong>同一个箭头的两种说法</strong>　用“是 4 的倍数”和“是偶数”分别说一句充分条件和一句必要条件。</p><p>参考：是 4 的倍数 ⇒ 是偶数。前者足以保证后者，后者是前者不能少的条件。</p><p><strong>说明判断的理由</strong>　刚才四题中，哪个方向成立？哪个方向可以举出反例？</p><p>参考：先说清 p 能不能保证 q，再把两句话交换。一个反例就能否定一个方向，不能只凭一个例子断定它总成立。</p><h2>常见误区</h2><p>注意区分条件和结论的方向。判断必要条件时，可问缺少它是否还能成立。</p><h2>课后讨论与完成标准</h2><p>能自己举出一个充分但不必要的条件，并说明反过来为什么不一定成立。</p>"
 };
     const teacherPages = [guide, ...questions.map(({text, answer, hints, source, prior}, i) => ({
       title:'第' + (i+1) + '题指导',

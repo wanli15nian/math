@@ -135,32 +135,17 @@
     .meaning {background:#096758}
     .claim {background:#884419}
     .copy:has(.claim) .formula {background:#f7edde;border-color:#a75726}
-    .copy:has(.labelrow),.copy:has(.reflection){font-size:clamp(19px,2vw,25px)}
+    .copy:has(.labelrow){font-size:clamp(19px,2vw,25px)}
     .copy .cue {font-size:.88em;color:#46605d;margin-top:16px}
     .topic {font-weight:600;font-size:18px;color:#546967;margin-bottom:12px}
-    .reflection .ask {font-size:1.08em;line-height:1.55}
-    .reflection details {border:none;padding:0}
-    .reflection summary {width:fit-content;color:#166454;font-size:clamp(16px,1.6vw,20px);padding:7px 12px;background:#e5eee8;border-radius:7px;}
-    .reflection details[open] summary {margin-bottom:12px}
-    .reflection details[open] summary span {display:none}
-    .reflection details[open] summary::after {content:'收起参考思路'}
-    .copy:has(.reflection details[open]) {font-size:clamp(17px,1.75vw,23px)}
-    .copy:has(.reflection) h1 {font-size:clamp(27px,3.1vw,41px)}
-    .reflection details[open] table {font-size:clamp(16px,1.55vw,21px)}
-    .reflection details[open] th,.reflection details[open] td {padding-block:.21em}
-    .reflection:has(details[open]) .topic {display:none}
-    .reflection:has(details[open]) h1 {margin-bottom:4px}
-    .reflection:has(details[open]) p {margin:.35em 0}
     @media(max-height:760px) and (min-width:721px) {
       .copy:has(.labelrow) {font-size:22px}
       .copy:has(.labelrow) h1 {font-size:36px;margin-bottom:10px}
       .copy:has(.labelrow) p {margin-block:8px}
-      .reflection:has(details[open]) {font-size:20px}
     }
     @media(max-width:720px) {
       .labelrow {gap:9px;line-height:1.35}
       .type {padding:6px 11px}
-      .reflection details[open] table {font-size:15px}
     }
 
   

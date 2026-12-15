@@ -135,7 +135,7 @@
     .meaning {background:#096758}
     .claim {background:#884419}
     .copy:has(.claim) .formula {background:#f7edde;border-color:#a75726}
-    .copy:has(.labelrow),.copy:has(.reflection){font-size:clamp(19px,2vw,25px)}
+    .copy:has(.labelrow){font-size:clamp(19px,2vw,25px)}
     .copy .cue {font-size:.88em;color:#46605d;margin-top:16px}
     .tickets,.wheel,.bar {display:flex;align-items:center;gap:8px;margin:10px 0}
     .tickets b {font-size:.87em;margin-right:.5em}
@@ -149,24 +149,10 @@
     .bar span {text-align:center;padding:.42em;background:#166858;color:white;width:40%}
     .bar span+span {background:#e1ece6;color:var(--ink);width:60%}
     .topic {font-weight:600;font-size:18px;color:#546967;margin-bottom:12px}
-    .reflection .ask {font-size:1.08em;line-height:1.55}
-    .reflection details {border:none;padding:0}
-    .reflection summary {width:fit-content;color:#166454;font-size:clamp(16px,1.6vw,20px);padding:7px 12px;background:#e5eee8;border-radius:7px;}
-    .reflection details[open] summary {margin-bottom:12px}
-    .reflection details[open] summary span {display:none}
-    .reflection details[open] summary::after {content:'收起参考思路'}
-    .copy:has(.reflection details[open]) {font-size:clamp(17px,1.75vw,23px)}
-    .copy:has(.reflection) h1 {font-size:clamp(27px,3.1vw,41px)}
-    .reflection details[open] table {font-size:clamp(16px,1.55vw,21px)}
-    .reflection details[open] th,.reflection details[open] td {padding-block:.21em}
-    .reflection:has(details[open]) .topic {display:none}
-    .reflection:has(details[open]) h1 {margin-bottom:4px}
-    .reflection:has(details[open]) p {margin:.35em 0}
     @media(max-height:760px) and (min-width:721px) {
       .copy:has(.labelrow) {font-size:22px}
       .copy:has(.labelrow) h1 {font-size:36px;margin-bottom:10px}
       .copy:has(.labelrow) p {margin-block:8px}
-      .reflection:has(details[open]) {font-size:20px}
     }
     @media(max-width:720px) {
       .labelrow {gap:9px;line-height:1.35}
@@ -175,7 +161,6 @@
       .tickets b {margin-right:.15em}
       .tickets span {width:19%;font-size:16px}
       .bar {font-size:17px}
-      .reflection details[open] table {font-size:15px}
     }
 
   </style>
@@ -307,21 +292,6 @@
     "kind": "例子",
     "title": "不独立的两个事件",
     "body": "<div class=\"labelrow\"><span class=\"type meaning\">例子</span><span lang=\"en\">Dependent events</span></div><h1>不独立的两个事件</h1><p>掷一枚均匀的六面骰子。A：掷出偶数，P(A) = 1/2。B：掷出 2，P(B) = 1/6。</p><div class=\"tokens\"><span>1</span><span class=\"hit\">2</span><span>3</span><span class=\"hit\">4</span><span>5</span><span class=\"hit\">6</span></div><p>知道掷出了偶数，点数只剩 2、4、6，掷出 2 的概率就从 1/6 变成 1/3。A 影响了 B，两个事件不独立。</p><p>A 且 B 就是掷出 2，概率是 1/6，不是 1/2 × 1/6 = 1/12。</p><div class=\"formula\">不独立时，不能直接用 P(A) × P(B)。</div>"
-  },
-  {
-    "kind": "练习后归纳",
-    "title": "比较两个事件的概率",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>比较两个事件的概率</h1><p class=\"ask\">说说你是怎样得到这两个概率的。哪一件事的机会变了？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><div class=\"split\"><table><caption>12 种等可能的搭配</caption><tr><th scope=\"row\">点数</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th></tr><tr><th scope=\"row\">正面</th><td>1</td><td>2</td><td>3</td><td>4</td><td class=\"hit\">5</td><td class=\"hit\">6</td></tr><tr><th scope=\"row\">反面</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr></table><p>正面占一半。在正面这一行，6 点占 1 格，大于 4 的点数占 2 格。所以第二题的概率是第一题的两倍。</p></div></details></div>"
-  },
-  {
-    "kind": "练习后归纳",
-    "title": "放回与不放回",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>放回与不放回</h1><p class=\"ask\">两次摸球的机会发生了什么变化？你怎么知道的？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>假设第一次摸到红球，再看袋里还剩什么。</p><table><caption></caption><tr><th scope=\"row\">摸法</th><th scope=\"col\">袋里的球</th><th scope=\"col\">再摸红球的概率</th></tr><tr><th scope=\"row\">放回</th><td>红　红　白</td><td>2/3</td></tr><tr><th scope=\"row\">不放回</th><td>红　白</td><td class=\"hit\">1/2</td></tr></table><p>不放回时，第一次摸到红球，第二次摸红球的机会就变小了。</p><div class=\"formula\">这两次摸红球不独立，不能直接用 2/3 × 2/3。</div></details></div>"
-  },
-  {
-    "kind": "练习后归纳",
-    "title": "加法与乘法的选用",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>加法与乘法的选用</h1><p class=\"ask\">挑一道题，说说每一步对应什么事件。你怎么判断这样算是对的？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>用“失”表示没投中。能通过测试的顺序一共有四种。</p><div class=\"tokens\"><span class=\"hit\">中中失</span><span>中失中</span><span>失中中</span><span>中中中</span></div><p>看一种顺序。三次投篮相互独立，所以“中中失”的概率是 0.6 × 0.6 × 0.4。</p><p>再看四种顺序。这四种顺序互斥，所以把四种概率相加。</p><div class=\"formula\">独立的事都要发生，用乘法。互斥的情况合起来，用加法。</div></details></div>"
   }
 ];
     function questionText(text) {
@@ -336,10 +306,10 @@
   "body": "<p class=\"lesson\">第 9 章　概率　/　9.4</p><h1>独立事件</h1><p class=\"english\" lang=\"en\">Independent Events</p><button class=\"primary\" id=\"start\">开始学习 →</button>",
   "art": "<svg viewBox=\"0 0 192 192\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"16\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"16\" cy=\"48\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"16\" cy=\"80\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"16\" cy=\"112\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"16\" cy=\"144\" r=\"12\" fill=\"#126b60\"/><circle cx=\"16\" cy=\"176\" r=\"12\" fill=\"#126b60\"/><circle cx=\"48\" cy=\"16\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"48\" cy=\"48\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"48\" cy=\"80\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"48\" cy=\"112\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"48\" cy=\"144\" r=\"12\" fill=\"#126b60\"/><circle cx=\"48\" cy=\"176\" r=\"12\" fill=\"#126b60\"/><circle cx=\"80\" cy=\"16\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"80\" cy=\"48\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"80\" cy=\"80\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"80\" cy=\"112\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"80\" cy=\"144\" r=\"12\" fill=\"#126b60\"/><circle cx=\"80\" cy=\"176\" r=\"12\" fill=\"#126b60\"/><circle cx=\"112\" cy=\"16\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"112\" cy=\"48\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"112\" cy=\"80\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"112\" cy=\"112\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"112\" cy=\"144\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"112\" cy=\"176\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"144\" cy=\"16\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"48\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"80\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"112\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"144\" cy=\"144\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"144\" cy=\"176\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"176\" cy=\"16\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"48\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"80\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"112\" r=\"10\" fill=\"#dce6df\"/><circle cx=\"176\" cy=\"144\" r=\"10\" fill=\"#d8b47b\"/><circle cx=\"176\" cy=\"176\" r=\"10\" fill=\"#d8b47b\"/></svg>"
 };
-    const studentPages = [cover, lessonPages[0], lessonPages[1], lessonPages[2], questionPages[0], questionPages[1], lessonPages[3], questionPages[2], questionPages[3], lessonPages[4], questionPages[4], questionPages[5], questionPages[6], questionPages[7], lessonPages[5]];
+    const studentPages = [cover, lessonPages[0], lessonPages[1], lessonPages[2], questionPages[0], questionPages[1], questionPages[2], questionPages[3], questionPages[4], questionPages[5], questionPages[6], questionPages[7]];
     const guide = {
   "title": "老师教学指导",
-  "body": "<p class=\"term\">考纲 9.4　Independent Events</p><h2>学习目标</h2><p>能说明何时可以相乘，并能把“至少一个”和“恰好一个”拆成清楚的情况。</p><h2>已有基础</h2><p>会列举结果，会把互斥情况的概率相加，会求对立事件的概率。</p><h2>课堂安排</h2><p>先用两人各抛一枚硬币讲清独立的意思，再给出乘法公式，最后用骰子的例子说明不独立时不能直接相乘。第 3、4 题先让学生自己比较。第 5 至 8 题让学生分别解释每一步的理由。每组练习结束时先听学生讲。请他说出为什么这样想，换个条件是否还成立。等学生讲完，再按需展开参考思路。</p><h2>常见误区</h2><p>互斥看能否同时发生，独立看概率会不会改变。不要仅凭“或”“且”决定运算。</p><h2>课后讨论</h2><p>抛两次均匀硬币，第一次正面与第二次正面能同时发生吗？它们独立吗？换成同一次的正面与反面呢？</p><h2>完成标准</h2><p>学生能独立回答“独立事件与概率乘法”，并能举一个新例子说明理由。</p><p class=\"note\">用下方菜单选择题目，查看分级提示、解析和出处。</p>"
+  "body": "<p class=\"term\">考纲 9.4　Independent Events</p><h2>学习目标</h2><p>能说明何时可以相乘，并能把“至少一个”和“恰好一个”拆成清楚的情况。</p><h2>已有基础</h2><p>会列举结果，会把互斥情况的概率相加，会求对立事件的概率。</p><h2>课堂安排</h2><p>先用两人各抛一枚硬币讲清独立的意思，再给出乘法公式，最后用骰子的例子说明不独立时不能直接相乘。第 3、4 题先让学生自己比较。第 5 至 8 题让学生分别解释每一步的理由。每组练习结束时先听学生讲。请他说出为什么这样想，换个条件是否还成立。</p><h2>每组练习后</h2><p><strong>比较两个事件的概率</strong>　说说你是怎样得到这两个概率的。哪一件事的机会变了？</p><p>参考：正面占一半。在正面这一行，6 点占 1 格，大于 4 的点数占 2 格。所以第二题的概率是第一题的两倍。</p><p><strong>放回与不放回</strong>　两次摸球的机会发生了什么变化？你怎么知道的？</p><p>参考：假设第一次摸到红球，再看袋里还剩什么。不放回时，第一次摸到红球，第二次摸红球的机会就变小了。这两次摸红球不独立，不能直接用 2/3 × 2/3。</p><p><strong>加法与乘法的选用</strong>　挑一道题，说说每一步对应什么事件。你怎么判断这样算是对的？</p><p>参考：用“失”表示没投中。能通过测试的顺序一共有四种。看一种顺序。三次投篮相互独立，所以“中中失”的概率是 0.6 × 0.6 × 0.4。再看四种顺序。这四种顺序互斥，所以把四种概率相加。独立的事都要发生，用乘法。互斥的情况合起来，用加法。</p><h2>常见误区</h2><p>互斥看能否同时发生，独立看概率会不会改变。不要仅凭“或”“且”决定运算。</p><h2>课后讨论</h2><p>抛两次均匀硬币，第一次正面与第二次正面能同时发生吗？它们独立吗？换成同一次的正面与反面呢？</p><h2>完成标准</h2><p>学生能独立回答“独立事件与概率乘法”，并能举一个新例子说明理由。</p><p class=\"note\">用下方菜单选择题目，查看分级提示、解析和出处。</p>"
 };
     const teacherPages = [guide, ...questions.map(({text, answer, hints, source}, i) => ({
       title:'第' + (i+1) + '题指导',

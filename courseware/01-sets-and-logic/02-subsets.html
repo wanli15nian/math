@@ -135,32 +135,17 @@
     .meaning {background:#096758}
     .claim {background:#884419}
     .copy:has(.claim) .formula {background:#f7edde;border-color:#a75726}
-    .copy:has(.labelrow),.copy:has(.reflection){font-size:clamp(19px,2vw,25px)}
+    .copy:has(.labelrow){font-size:clamp(19px,2vw,25px)}
     .copy .cue {font-size:.88em;color:#46605d;margin-top:16px}
     .topic {font-weight:600;font-size:18px;color:#546967;margin-bottom:12px}
-    .reflection .ask {font-size:1.08em;line-height:1.55}
-    .reflection details {border:none;padding:0}
-    .reflection summary {width:fit-content;color:#166454;font-size:clamp(16px,1.6vw,20px);padding:7px 12px;background:#e5eee8;border-radius:7px;}
-    .reflection details[open] summary {margin-bottom:12px}
-    .reflection details[open] summary span {display:none}
-    .reflection details[open] summary::after {content:'收起参考思路'}
-    .copy:has(.reflection details[open]) {font-size:clamp(17px,1.75vw,23px)}
-    .copy:has(.reflection) h1 {font-size:clamp(27px,3.1vw,41px)}
-    .reflection details[open] table {font-size:clamp(16px,1.55vw,21px)}
-    .reflection details[open] th,.reflection details[open] td {padding-block:.21em}
-    .reflection:has(details[open]) .topic {display:none}
-    .reflection:has(details[open]) h1 {margin-bottom:4px}
-    .reflection:has(details[open]) p {margin:.35em 0}
     @media(max-height:760px) and (min-width:721px) {
       .copy:has(.labelrow) {font-size:22px}
       .copy:has(.labelrow) h1 {font-size:36px;margin-bottom:10px}
       .copy:has(.labelrow) p {margin-block:8px}
-      .reflection:has(details[open]) {font-size:20px}
     }
     @media(max-width:720px) {
       .labelrow {gap:9px;line-height:1.35}
       .type {padding:6px 11px}
-      .reflection details[open] table {font-size:15px}
     }
 
   
@@ -310,16 +295,6 @@
     "kind": "命题",
     "title": "空集、全集与子集",
     "body": "<div class=\"labelrow\"><span class=\"type claim\">命题</span><span lang=\"en\">Subsets of a set</span></div><h1>空集、全集与子集</h1><p>如果要说明 B 不是 A 的子集，就得在 B 里找出一个不在 A 里的元素。B 是空集时，一个元素也没有，找不出这样的元素。</p><p>全集 U 包含要考虑的全体对象，任何集合 A 的元素都在 U 里。</p><div class=\"formula\">空集是每个集合的子集。　∅ ⊆ A<br>每个集合都是全集的子集。　A ⊆ U<br>每个集合也是自己的子集。　A ⊆ A</div>"
-  },
-  {
-    "kind": "练习后归纳",
-    "title": "属于与包含",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>属于与包含</h1><p class=\"ask\">怎样用自己的话读出 2 ∈ A 和 {2} ⊆ A？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>前一句问 2 是不是成员。后一句问小集合里的每个成员是不是都在 A 里。</p></details></div>"
-  },
-  {
-    "kind": "练习后归纳",
-    "title": "列出所有子集",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>列出所有子集</h1><p class=\"ask\">比较最后三题，你是怎样确认没有遗漏的？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>先说清哪些元素必须有。其余元素逐个考虑放入或不放入。若只要真子集，还要排除原集合本身。</p></details></div>"
   }
 ];
     function questionText(text) {
@@ -334,10 +309,10 @@
   "body": "<p class=\"lesson\">第 1 章　集合与简易逻辑　/　1.4</p><h1>集合之间的关系</h1><p class=\"english\" lang=\"en\">Subsets, the Universal Set and the Empty Set</p><button class=\"primary\" id=\"start\">开始学习 →</button>",
   "art": ""
 };
-    const studentPages = [cover, lessonPages[0], lessonPages[1], lessonPages[2], lessonPages[3], questionPages[0], questionPages[1], questionPages[2], lessonPages[4], questionPages[3], questionPages[4], questionPages[5], lessonPages[5]];
+    const studentPages = [cover, lessonPages[0], lessonPages[1], lessonPages[2], lessonPages[3], questionPages[0], questionPages[1], questionPages[2], questionPages[3], questionPages[4], questionPages[5]];
     const guide = {
   "title": "老师教学指导",
-  "body": "<p class=\"term\">考纲 1.4　Subsets, the Universal Set and the Empty Set</p><h2>学习目标</h2><p>能区分属于和包含，能解释空集和全集。</p><h2>已有基础</h2><p>能区分集合和其中的元素。</p><h2>课堂安排</h2><p>先确定讨论范围，再介绍空集。用 ℕ 和 ℤ 讲子集和真子集，最后说明为什么空集是每个集合的子集、每个集合都是全集的子集。每组题后先让学生说自己的发现，必要时再展开参考思路。</p><h2>常见误区</h2><p>∅、{0} 和 {∅} 不同。问每个集合里分别放了什么。</p><h2>课后讨论与完成标准</h2><p>能列出两个元素的集合的全部子集，并解释为什么有空集和原集合。</p>"
+  "body": "<p class=\"term\">考纲 1.4　Subsets, the Universal Set and the Empty Set</p><h2>学习目标</h2><p>能区分属于和包含，能解释空集和全集。</p><h2>已有基础</h2><p>能区分集合和其中的元素。</p><h2>课堂安排</h2><p>先确定讨论范围，再介绍空集。用 ℕ 和 ℤ 讲子集和真子集，最后说明为什么空集是每个集合的子集、每个集合都是全集的子集。每组题后先让学生说自己的发现。</p><h2>每组练习后</h2><p><strong>属于与包含</strong>　怎样用自己的话读出 2 ∈ A 和 {2} ⊆ A？</p><p>参考：前一句问 2 是不是成员。后一句问小集合里的每个成员是不是都在 A 里。</p><p><strong>列出所有子集</strong>　比较最后三题，你是怎样确认没有遗漏的？</p><p>参考：先说清哪些元素必须有。其余元素逐个考虑放入或不放入。若只要真子集，还要排除原集合本身。</p><h2>常见误区</h2><p>∅、{0} 和 {∅} 不同。问每个集合里分别放了什么。</p><h2>课后讨论与完成标准</h2><p>能列出两个元素的集合的全部子集，并解释为什么有空集和原集合。</p>"
 };
     const teacherPages = [guide, ...questions.map(({text, answer, hints, source, prior}, i) => ({
       title:'第' + (i+1) + '题指导',

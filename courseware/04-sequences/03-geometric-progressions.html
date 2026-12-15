@@ -15,8 +15,8 @@ const htmlEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 const mathDisplay=s=>htmlEscape(s).replace(/\*/g,'·').replace(/\^\(([^()]+)\)/g,'<sup>$1</sup>').replace(/\^([0-9n]+)/g,'<sup>$1</sup>');
 const questions=lesson.pages.filter(p=>p.q).map(p=>p.question);
 let questionNumber=0;
-const studentPages=[{kind:'封面',title:lesson.title},...lesson.pages.map(p=>p.q?{...p,kind:'练习',title:'第'+(++questionNumber)+'题',number:questionNumber}:p),{kind:'完成',title:'说清楚，才算学会'}];
-const teacherPages=[{kind:'教学指导',title:'本课教学指导'},...studentPages.filter(p=>p.q||p.reveal).map(p=>({...p,kind:p.q?'逐题指导':'讨论指导'}))];
+const allPages=[{kind:'封面',title:lesson.title},...lesson.pages.map(p=>p.q?{...p,kind:'练习',title:'第'+(++questionNumber)+'题',number:questionNumber}:p),{kind:'完成',title:'说清楚，才算学会'}];
+const studentPages=allPages.filter(p=>p.kind!=='练习后归纳'); const teacherPages=[{kind:'教学指导',title:'本课教学指导'},...allPages.filter(p=>p.q||p.reveal).map(p=>({...p,kind:p.q?'逐题指导':'讨论指导'}))];
 const work=Object.fromEntries(questions.map(q=>[q.id,{values:q.keys.map(()=>''),checked:false}]));
 const disclosure=new Set();let index=0,studentIndex=0,teacherMode=new URLSearchParams(location.search).get('teacher')==='1';
 const main=document.getElementById('page'),jump=document.getElementById('jump'),gate=document.getElementById('gate');

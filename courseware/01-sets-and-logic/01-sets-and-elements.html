@@ -135,32 +135,17 @@
     .meaning {background:#096758}
     .claim {background:#884419}
     .copy:has(.claim) .formula {background:#f7edde;border-color:#a75726}
-    .copy:has(.labelrow),.copy:has(.reflection){font-size:clamp(19px,2vw,25px)}
+    .copy:has(.labelrow){font-size:clamp(19px,2vw,25px)}
     .copy .cue {font-size:.88em;color:#46605d;margin-top:16px}
     .topic {font-weight:600;font-size:18px;color:#546967;margin-bottom:12px}
-    .reflection .ask {font-size:1.08em;line-height:1.55}
-    .reflection details {border:none;padding:0}
-    .reflection summary {width:fit-content;color:#166454;font-size:clamp(16px,1.6vw,20px);padding:7px 12px;background:#e5eee8;border-radius:7px;}
-    .reflection details[open] summary {margin-bottom:12px}
-    .reflection details[open] summary span {display:none}
-    .reflection details[open] summary::after {content:'收起参考思路'}
-    .copy:has(.reflection details[open]) {font-size:clamp(17px,1.75vw,23px)}
-    .copy:has(.reflection) h1 {font-size:clamp(27px,3.1vw,41px)}
-    .reflection details[open] table {font-size:clamp(16px,1.55vw,21px)}
-    .reflection details[open] th,.reflection details[open] td {padding-block:.21em}
-    .reflection:has(details[open]) .topic {display:none}
-    .reflection:has(details[open]) h1 {margin-bottom:4px}
-    .reflection:has(details[open]) p {margin:.35em 0}
     @media(max-height:760px) and (min-width:721px) {
       .copy:has(.labelrow) {font-size:22px}
       .copy:has(.labelrow) h1 {font-size:36px;margin-bottom:10px}
       .copy:has(.labelrow) p {margin-block:8px}
-      .reflection:has(details[open]) {font-size:20px}
     }
     @media(max-width:720px) {
       .labelrow {gap:9px;line-height:1.35}
       .type {padding:6px 11px}
-      .reflection details[open] table {font-size:15px}
     }
 
   
@@ -318,7 +303,7 @@
   {
     "kind": "定义",
     "title": "无限集与省略号",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Infinite set</span></div><h1>无限集与省略号</h1><p>点数集合 A 只有 6 个元素，元素个数有限，叫作<strong>有限集</strong>。</p><p>奇数有无数个，奇数集叫作<strong>无限集</strong>。</p><p>无限集也能用列举法写。先写出几个元素，让人看出规律，其余的用省略号“…”代替。</p><div class=\"formula\"><strong>{…, −5, −3, −1, 1, 3, 5, …}</strong></div>"
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Infinite set</span></div><h1>无限集与省略号</h1><p>骰子点数集合A 只有 6 个元素，元素个数有限，叫作<strong>有限集</strong>。</p><p>奇数有无数个，奇数集叫作<strong>无限集</strong>。</p><p>无限集也能用列举法写。先写出几个元素，让人看出规律，其余的用省略号“…”代替。</p><div class=\"formula\"><strong>{…, −5, −3, −1, 1, 3, 5, …}</strong></div>"
   },
   {
     "kind": "性质",
@@ -336,11 +321,6 @@
     "body": "<div class=\"labelrow\"><span class=\"type claim\">性质</span><span>集合元素的三个特征　3 / 3</span></div><h1>无序性</h1><p>上午的三节课调换了顺序。</p><p>调课前　语文 → 数学 → 音乐<br>调课后　音乐 → 语文 → 数学</p><p>上课的先后变了，上的还是这三门课。</p><div class=\"formula\"><strong>无序性</strong>　只要元素相同，顺序怎么换都是同一个集合。<br>{语文, 数学, 音乐} = {音乐, 语文, 数学}</div>"
   },
   {
-    "kind": "练习后归纳",
-    "title": "集合的三个特征",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>集合的三个特征</h1><p class=\"ask\">第 1 题中，哪条条件能帮你判断 11 是否属于 B？<br>第 2 题中，第二次出现的 2 要再算一次吗？<br>第 3 题中，把 9 写到最前面会改变集合吗？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p><strong>确定性</strong>　条件说清楚，就能判断一个数是否属于集合。<br><strong>互异性</strong>　相同的数只算一次。<br><strong>无序性</strong>　调换顺序，集合不变。</p></details></div>"
-  },
-  {
     "kind": "定义",
     "title": "常见的数学集合",
     "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Number sets</span></div><h1>常见的数学集合</h1><table><tr><th scope=\"row\">ℕ　自然数</th><td>{0, 1, 2, 3, …}</td></tr><tr><th scope=\"row\">ℕ*　正整数</th><td>{1, 2, 3, …}</td></tr><tr><th scope=\"row\">ℤ　整数</th><td>{…, −2, −1, 0, 1, 2, …}</td></tr><tr><th scope=\"row\">ℚ　有理数</th><td>{a/b | a, b ∈ ℤ，b ≠ 0}</td></tr><tr><th scope=\"row\">ℝ　实数</th><td>{x | x 是数轴上的数}</td></tr></table><div class=\"formula\">左边的字母是右边集合的简写。例如 ℤ = {…, −2, −1, 0, 1, 2, …}。</div><p>所以 −3 ∈ ℤ，1/2 ∈ ℚ。</p>"
@@ -349,11 +329,6 @@
     "kind": "例子",
     "title": "同一个集合的两种写法",
     "body": "<div class=\"labelrow\"><span class=\"type meaning\">例子</span><span lang=\"en\">Set notation</span></div><h1>同一个集合的两种写法</h1><p>从 1 到 6 的所有整数，可以这样写。</p><p><strong>列举法</strong>　A = {1, 2, 3, 4, 5, 6}</p><p><strong>描述法</strong>　A = {x ∈ ℤ | 1 ≤ x ≤ 6}</p><div class=\"formula\"><strong>x ∈ ℤ</strong> 表示 x 是整数。<br><strong>1 ≤ x ≤ 6</strong> 表示 x 在 1 到 6 之间，包括 1 和 6。</div><p>如果去掉“整数”这个限制，1.5 也能选进来吗？</p>"
-  },
-  {
-    "kind": "练习后归纳",
-    "title": "描述法中的元素",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>描述法中的元素</h1><p class=\"ask\">最后一题中，x 和 x² + 1 哪个才是 B 的元素？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>从 A 里挑一个 x，算出 x² + 1。放进 B 的是算出来的数。同一个结果只写一次。</p></details></div>"
   }
 ];
     function questionText(text) {
@@ -368,10 +343,10 @@
   "body": "<p class=\"lesson\">第 1 章　集合与简易逻辑　/　1.1、1.2</p><h1>集合与元素</h1><p class=\"english\" lang=\"en\">Sets and Elements</p><button class=\"primary\" id=\"start\">开始学习 →</button>",
   "art": ""
 };
-    const studentPages = [cover, ...lessonPages.slice(0, 9), ...questionPages.slice(0, 3), ...lessonPages.slice(9, 12), ...questionPages.slice(3), lessonPages[12]];
+    const studentPages = [cover, lessonPages[0], lessonPages[1], lessonPages[2], lessonPages[3], lessonPages[4], lessonPages[5], lessonPages[6], lessonPages[7], lessonPages[8], ...questionPages.slice(0, 3), lessonPages[9], lessonPages[10], ...questionPages.slice(3)];
     const guide = {
   "title": "老师教学指导",
-  "body": "<p class=\"term\">考纲 1.1、1.2　Sets and Elements</p><h2>学习目标</h2><p>能举例说明确定性、互异性、无序性，能判断归属，能读写列举式和描述式。</p><h2>已有基础</h2><p>会读整数和简单的不等式。</p><h2>课堂安排</h2><p>请学生从定义页任选两个集合，分别举出一个元素。请学生先列出骰子的所有点数，再用一句话说清这些数的范围。让学生指出 A、花括号、逗号和竖线各表示什么。再问“掷骰子能掷出 7 点吗”，并请学生用省略号写出所有偶数组成的集合。讲三个特征时，分别追问“多高算高”“{1, 2, 2, 3} 错在哪里”“调课后少了哪门课”。每组题后先让学生说自己的发现，必要时再展开参考思路。</p><h2>常见误区</h2><p>若只要求 1 ≤ x ≤ 6，1.5 也符合。加上 x ∈ ℤ，才能排除所有非整数。反复写同一个数不会增加元素。注意分清自变量和最后收集的值。</p><h2>课后讨论与完成标准</h2><p>请学生举出一个生活中的集合，说明哪些对象属于它，再举一个不属于它的例子。</p>"
+  "body": "<p class=\"term\">考纲 1.1、1.2　Sets and Elements</p><h2>学习目标</h2><p>能举例说明确定性、互异性、无序性，能判断归属，能读写列举式和描述式。</p><h2>已有基础</h2><p>会读整数和简单的不等式。</p><h2>课堂安排</h2><p>请学生从定义页任选两个集合，分别举出一个元素。请学生先列出骰子的所有点数，再用一句话说清这些数的范围。让学生指出 A、花括号、逗号和竖线各表示什么。再问“掷骰子能掷出 7 点吗”，并请学生用省略号写出所有偶数组成的集合。讲三个特征时，分别追问“多高算高”“{1, 2, 2, 3} 错在哪里”“调课后少了哪门课”。每组题后先让学生说自己的发现。</p><h2>每组练习后</h2><p><strong>集合的三个特征</strong>　第 1 题中，哪条条件能帮你判断 11 是否属于 B？<br>第 2 题中，第二次出现的 2 要再算一次吗？<br>第 3 题中，把 9 写到最前面会改变集合吗？</p><p>参考：<strong>确定性</strong>　条件说清楚，就能判断一个数是否属于集合。<br><strong>互异性</strong>　相同的数只算一次。<br><strong>无序性</strong>　调换顺序，集合不变。</p><p><strong>描述法中的元素</strong>　最后一题中，x 和 x² + 1 哪个才是 B 的元素？</p><p>参考：从 A 里挑一个 x，算出 x² + 1。放进 B 的是算出来的数。同一个结果只写一次。</p><h2>常见误区</h2><p>若只要求 1 ≤ x ≤ 6，1.5 也符合。加上 x ∈ ℤ，才能排除所有非整数。反复写同一个数不会增加元素。注意分清自变量和最后收集的值。</p><h2>课后讨论与完成标准</h2><p>请学生举出一个生活中的集合，说明哪些对象属于它，再举一个不属于它的例子。</p>"
 };
     const teacherPages = [guide, ...questions.map(({text, answer, hints, source, prior}, i) => ({
       title:'第' + (i+1) + '题指导',
