@@ -285,6 +285,34 @@
     "answer": "2 说明前者不能推出后者。3 说明后者也不能推出前者。故既不充分也不必要。",
     "source": "本章新增题",
     "prior": ""
+  },
+  {
+    "text": "P = {x | 0 < x < 1}，Q = {x | x < 2}。<br>P 是 Q 的子集吗？___ （填“是”或“否”）<br>“0 < x < 1”是“x < 2”的 ___ 条件。",
+    "keys": [
+      "是",
+      "充分不必要"
+    ],
+    "hints": [
+      "0 和 1 之间的数都小于 2 吗？",
+      "1.5 在 Q 里，在 P 里吗？"
+    ],
+    "answer": "P 中的数都小于 2，所以 P ⊆ Q。1.5 在 Q 中却不在 P 中，P ≠ Q。所以是充分不必要条件。",
+    "source": "依据考纲 1.7 新增题",
+    "prior": ""
+  },
+  {
+    "text": "P = {x | x² = 1}，Q = {−1, 1}。<br>P 与 Q 相等吗？___ （填“是”或“否”）<br>“x² = 1”是“x = 1 或 x = −1”的 ___ 条件。",
+    "keys": [
+      "是",
+      "充要"
+    ],
+    "hints": [
+      "先解方程 x² = 1。",
+      "两个集合的元素完全一样吗？"
+    ],
+    "answer": "x² = 1 的解是 1 和 −1，所以 P = Q。两个方向都成立，是充要条件。",
+    "source": "依据考纲 1.7 新增题",
+    "prior": ""
   }
 ];
     const lessonPages = [
@@ -326,10 +354,10 @@
   "body": "<p class=\"lesson\">第 1 章　集合与简易逻辑　/　1.7</p><h1>充分条件与必要条件</h1><p class=\"english\" lang=\"en\">Sufficient and Necessary Conditions</p><button class=\"primary\" id=\"start\">开始学习 →</button>",
   "art": ""
 };
-    const studentPages = [cover, lessonPages[0], lessonPages[1], lessonPages[2], questionPages[0], questionPages[1], questionPages[2], lessonPages[3], questionPages[3], questionPages[4], questionPages[5], questionPages[6], lessonPages[4]];
+    const studentPages = [cover, lessonPages[0], lessonPages[1], lessonPages[2], questionPages[0], questionPages[1], questionPages[2], lessonPages[3], questionPages[3], questionPages[4], questionPages[5], questionPages[6], lessonPages[4], questionPages[7], questionPages[8]];
     const guide = {
   "title": "老师教学指导",
-  "body": "<p class=\"term\">考纲 1.7　Sufficient and Necessary Conditions</p><h2>学习目标</h2><p>能说清条件与结论的方向，能用反例判断反过来是否成立。</p><h2>已有基础</h2><p>知道命题和否定的含义，会判断集合之间的包含关系。</p><h2>课堂安排</h2><p>沿用 x = 2 和 x² = 4 这一对条件。先让学生说哪个方向能推出，哪个方向有反例。出现方向混淆时，回到 x = −2 这个反例核对。每组题后先让学生说自己的发现。</p><h2>每组练习后</h2><p><strong>同一个箭头的两种说法</strong>　用“是 4 的倍数”和“是偶数”分别说一句充分条件和一句必要条件。</p><p>参考：是 4 的倍数 ⇒ 是偶数。前者足以保证后者，后者是前者不能少的条件。</p><p><strong>说明判断的理由</strong>　刚才四题中，哪个方向成立？哪个方向可以举出反例？</p><p>参考：先说清 p 能不能保证 q，再把两句话交换。一个反例就能否定一个方向，不能只凭一个例子断定它总成立。</p><h2>常见误区</h2><p>注意区分条件和结论的方向。判断必要条件时，可问缺少它是否还能成立。</p><h2>课后讨论与完成标准</h2><p>能自己举出一个充分但不必要的条件，并说明反过来为什么不一定成立。</p>"
+  "body": "<p class=\"term\">考纲 1.7　Sufficient and Necessary Conditions</p><h2>学习目标</h2><p>能说清条件与结论的方向，能用反例判断反过来是否成立。</p><h2>已有基础</h2><p>知道命题和否定的含义，会判断集合之间的包含关系。</p><h2>课堂安排</h2><p>沿用 x = 2 和 x² = 4 这一对条件。先让学生说哪个方向能推出，哪个方向有反例。出现方向混淆时，回到 x = −2 这个反例核对。讲完“条件与集合”后做第 8、9 题，请学生先画出两个集合的范围，再判断包含关系。每组题后先让学生说自己的发现。</p><h2>每组练习后</h2><p><strong>同一个箭头的两种说法</strong>　用“是 4 的倍数”和“是偶数”分别说一句充分条件和一句必要条件。</p><p>参考：是 4 的倍数 ⇒ 是偶数。前者足以保证后者，后者是前者不能少的条件。</p><p><strong>说明判断的理由</strong>　刚才四题中，哪个方向成立？哪个方向可以举出反例？</p><p>参考：先说清 p 能不能保证 q，再把两句话交换。一个反例就能否定一个方向，不能只凭一个例子断定它总成立。</p><h2>常见误区</h2><p>注意区分条件和结论的方向。判断必要条件时，可问缺少它是否还能成立。</p><h2>课后讨论与完成标准</h2><p>能自己举出一个充分但不必要的条件，并说明反过来为什么不一定成立。</p>"
 };
     const teacherPages = [guide, ...questions.map(({text, answer, hints, source, prior}, i) => ({
       title:'第' + (i+1) + '题指导',
