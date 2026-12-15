@@ -251,7 +251,7 @@
     "prior": ""
   },
   {
-    "text": "集合 {安, 乐} 一共有 ___ 个子集。",
+    "text": "集合 {张三, 李四} 一共有 ___ 个子集。",
     "keys": [
       "4"
     ],
@@ -259,7 +259,7 @@
       "没有选人算一种吗？",
       "按选 0 人、1 人、2 人分别写一写。"
     ],
-    "answer": "∅、{安}、{乐}、{安, 乐}，共有 4 个。",
+    "answer": "∅、{张三}、{李四}、{张三, 李四}，共有 4 个。",
     "source": "本章新增题",
     "prior": ""
   },
@@ -293,33 +293,33 @@
     const lessonPages = [
   {
     "kind": "定义",
-    "title": "什么是全集？",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Universal set</span></div><h1>什么是全集？</h1><p>统计本班的运动会报名情况。哪怕有人没报名，也要把他算进全班人数。</p><div class=\"formula\">这次要考虑的全体成员组成<strong>全集</strong>，记作 U。</div><p>只统计本班，U 就是全班同学。统计全校，U 就是全校同学。</p>"
+    "title": "全集",
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Universal set</span></div><h1>全集</h1><p>统计本班的运动会报名情况。哪怕有人没报名，也要把他算进全班人数。</p><div class=\"formula\">这次要考虑的全体成员组成<strong>全集</strong>，记作 U。</div><p>只统计本班，U 就是全班同学。统计全校，U 就是全校同学。</p>"
   },
   {
     "kind": "定义",
-    "title": "什么是子集？",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Subset</span></div><h1>什么是子集？</h1><p>接力队 A = {安, 乐, 宁}，全班 B = {安, 乐, 宁, 青}。</p><p>接力队的三个人，在全班名单上都找得到。</p><div class=\"formula\">A 里的每个成员都在 B 里，A 就是 B 的<strong>子集</strong>。写作 A ⊆ B。</div><p>B 还多了一个青，所以 A 也是 B 的<strong>真子集</strong>。写作 A ⊊ B。</p>"
+    "title": "空集",
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Empty set</span></div><h1>空集</h1><p>今天全班都准时到校，迟到名单是空的。</p><div class=\"formula\">一个元素也没有的集合，叫作<strong>空集</strong>，记作 ∅。</div><p>∅ 里什么也没有。<br>{0} 里有一个数，就是 0。</p>"
   },
   {
     "kind": "定义",
-    "title": "名单上一个人都没有呢？",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Empty set</span></div><h1>名单上一个人都没有呢？</h1><p>今天全班都准时到校，迟到名单是空的。</p><div class=\"formula\">一个元素也没有的集合，叫作<strong>空集</strong>，记作 ∅。</div><p>∅ 里什么也没有。<br>{0} 里有一个数，就是 0。</p>"
+    "title": "子集",
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Subset</span></div><h1>子集</h1><p>ℕ = {0, 1, 2, 3, …}，ℤ = {…, −2, −1, 0, 1, 2, …}。</p><p>每个自然数都是整数。</p><div class=\"formula\">A 里的每个元素都在 B 里，A 就是 B 的<strong>子集</strong>。写作 A ⊆ B。</div><p>所以 ℕ ⊆ ℤ。ℤ 里还有 −1 这样不在 ℕ 里的元素，所以 ℕ 也是 ℤ 的<strong>真子集</strong>。写作 ℕ ⊊ ℤ。</p>"
   },
   {
     "kind": "命题",
-    "title": "空集是谁的子集？",
-    "body": "<div class=\"labelrow\"><span class=\"type claim\">命题</span><span lang=\"en\">Subsets of a set</span></div><h1>空集是谁的子集？</h1><p>如果要说明 B 不是 A 的子集，就得在 B 里找出一个不在 A 里的元素。</p><p>如果 B 是空集，里面一个元素也没有，当然找不出这样的例子。</p><div class=\"formula\">空集是每个集合的子集。　∅ ⊆ A</div><p>每个集合也是自己的子集。　A ⊆ A</p>"
+    "title": "空集、全集与子集",
+    "body": "<div class=\"labelrow\"><span class=\"type claim\">命题</span><span lang=\"en\">Subsets of a set</span></div><h1>空集、全集与子集</h1><p>如果要说明 B 不是 A 的子集，就得在 B 里找出一个不在 A 里的元素。B 是空集时，一个元素也没有，找不出这样的元素。</p><p>全集 U 包含要考虑的全体对象，任何集合 A 的元素都在 U 里。</p><div class=\"formula\">空集是每个集合的子集。　∅ ⊆ A<br>每个集合都是全集的子集。　A ⊆ U<br>每个集合也是自己的子集。　A ⊆ A</div>"
   },
   {
     "kind": "练习后归纳",
-    "title": "一个数和一个集合有什么不同？",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>一个数和一个集合有什么不同？</h1><p class=\"ask\">怎样用自己的话读出 2 ∈ A 和 {2} ⊆ A？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>前一句问 2 是不是成员。后一句问小集合里的每个成员是不是都在 A 里。</p></details></div>"
+    "title": "属于与包含",
+    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>属于与包含</h1><p class=\"ask\">怎样用自己的话读出 2 ∈ A 和 {2} ⊆ A？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>前一句问 2 是不是成员。后一句问小集合里的每个成员是不是都在 A 里。</p></details></div>"
   },
   {
     "kind": "练习后归纳",
-    "title": "哪些元素可以自由选择？",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>哪些元素可以自由选择？</h1><p class=\"ask\">比较最后三题，你是怎样确认没有遗漏的？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>先说清哪些元素必须有。其余元素逐个考虑放入或不放入。若只要真子集，还要排除原集合本身。</p></details></div>"
+    "title": "列出所有子集",
+    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>列出所有子集</h1><p class=\"ask\">比较最后三题，你是怎样确认没有遗漏的？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>先说清哪些元素必须有。其余元素逐个考虑放入或不放入。若只要真子集，还要排除原集合本身。</p></details></div>"
   }
 ];
     function questionText(text) {
@@ -337,7 +337,7 @@
     const studentPages = [cover, lessonPages[0], lessonPages[1], lessonPages[2], lessonPages[3], questionPages[0], questionPages[1], questionPages[2], lessonPages[4], questionPages[3], questionPages[4], questionPages[5], lessonPages[5]];
     const guide = {
   "title": "老师教学指导",
-  "body": "<p class=\"term\">考纲 1.4　Subsets, the Universal Set and the Empty Set</p><h2>学习目标</h2><p>能区分属于和包含，能解释空集和全集。</p><h2>已有基础</h2><p>能区分集合和其中的元素。</p><h2>课堂安排</h2><p>先确定讨论范围。比较“一个人”和“只有这个人的小组”，再用空名单讨论有没有成员落在大名单外。每组题后先让学生说自己的发现，必要时再展开参考思路。</p><h2>常见误区</h2><p>∅、{0} 和 {∅} 不同。问每个集合里分别放了什么。</p><h2>课后讨论与完成标准</h2><p>能列出两个元素的集合的全部子集，并解释为什么有空集和原集合。</p>"
+  "body": "<p class=\"term\">考纲 1.4　Subsets, the Universal Set and the Empty Set</p><h2>学习目标</h2><p>能区分属于和包含，能解释空集和全集。</p><h2>已有基础</h2><p>能区分集合和其中的元素。</p><h2>课堂安排</h2><p>先确定讨论范围，再介绍空集。用 ℕ 和 ℤ 讲子集和真子集，最后说明为什么空集是每个集合的子集、每个集合都是全集的子集。每组题后先让学生说自己的发现，必要时再展开参考思路。</p><h2>常见误区</h2><p>∅、{0} 和 {∅} 不同。问每个集合里分别放了什么。</p><h2>课后讨论与完成标准</h2><p>能列出两个元素的集合的全部子集，并解释为什么有空集和原集合。</p>"
 };
     const teacherPages = [guide, ...questions.map(({text, answer, hints, source, prior}, i) => ({
       title:'第' + (i+1) + '题指导',
