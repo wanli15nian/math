@@ -87,7 +87,7 @@ const data = {
   "title": "辅助角与恒等式",
   "en": "Auxiliary angles and identities",
   "ref": "3.8、3.9",
-  "ask": "一项正弦加一项余弦，能合成一个波吗？",
+  "ask": "恒等式的证明与辅助角公式",
   "goal": "能合成一个正弦或余弦，说明恒等变形的每一步。",
   "prior": "和差角公式、平方关系。",
   "lead": "让学生比较 sin x + cos x 在 0°、45° 和 90° 的值，猜想能否达到 2。",
@@ -95,7 +95,7 @@ const data = {
   "pages": [
     {
       "kind": "定义",
-      "title": "什么是恒等式？",
+      "title": "恒等式",
       "en": "Identity",
       "body": "sin² x + cos² x = 1 对每一个实数 x 都成立。sin x = 1 却只在某些角成立。|!在约定范围内，对所有允许的 x 都成立的等式，叫作恒等式。|只检查几个角，可以发现反例，却不能证明恒等式。",
       "art": ""
@@ -114,14 +114,14 @@ const data = {
     },
     {
       "kind": "练习后归纳",
-      "title": "怎样说明等式一直成立？",
+      "title": "恒等式的证明",
       "en": "",
       "body": "把第 3 题代入 90° 就能填空，为什么还需要写推理？<details><summary>说完自己的想法，再看参考思路</summary><p>一个例子只说明那一个角。每一步都要适用于题目允许的所有角，尤其要说清为什么可以约分。</p></details>",
       "art": ""
     },
     {
       "kind": "定理",
-      "title": "两项怎样合成一项？",
+      "title": "辅助角公式",
       "en": "Auxiliary angle",
       "body": "把角 x 加上另一个角 α。这里的 α 叫<b>辅助角</b>。展开 R sin(x + α)，sin x 和 cos x 前面的数分别是 R cos α 和 R sin α。|!a sin x + b cos x = R sin(x + α)<br>R = √(a² + b²)，cos α = a/R，sin α = b/R|把 (a, b) 看成一个点。它离原点的距离是 R，方向角就是 α。要求 a、b 不全为 0。",
       "art": "aux"
@@ -147,7 +147,7 @@ const data = {
     },
     {
       "kind": "练习后归纳",
-      "title": "为什么最大值不是 7？",
+      "title": "辅助角求最值",
       "en": "",
       "body": "如果要取得 7，单位圆上的点要在哪里？<details><summary>说完自己的想法，再看参考思路</summary><p>需要横、纵坐标同时为 1，但 (1, 1) 不在单位圆上。合成后，点 (4/5, 3/5) 恰好给出最大值 5。</p></details>",
       "art": ""

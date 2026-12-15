@@ -170,7 +170,7 @@
     const questionPages = questions.map(({text}, index) => ({title: "第" + (index + 1) + "题", body: "<p>" + text.replaceAll("___", blank) + "</p>"}));
     const cover = {"title":"二项式定理","body":"<p class=\"english\">The Binomial Theorem</p><button class=\"primary\" id=\"start\">开始学习 →</button>"};
     const coefficientPage = {
-      title: '为什么系数是组合数？',
+      title: '二项展开式的系数',
       body: `<p>展开 (a + b)<sup>n</sup> 时，从每个括号里选 a 或 b，乘起来就得到一项。</p>
         <div class="selection" aria-label="例如四个括号依次取 b、a、b、a，得到 a 的平方乘 b 的平方">
           <span>(a + <mark>b</mark>)</span> <span>(<mark>a</mark> + b)</span>
@@ -187,10 +187,10 @@
       questionPages[3],
       ...questionPages.slice(4).map(item => ({
         ...item,
-        body: '<p class="lesson">二项式定理有什么用？</p>' + item.body
+        body: '<p class="lesson">二项式定理的应用</p>' + item.body
       }))
     ];
-    const guide = {"title":"老师教学指导","body":"<h2>从四个括号到一般情形</h2><p>先让学生独立完成第1—3题，再翻到归纳页。请学生指出图中哪两个括号取了 b，并解释每一种选法为什么都得到同一个乘积。用第4题检验学生能否独立写出各项系数。</p><h2>二项式定理有什么用？</h2><p>第5、6题估算前两位。允许用计算器算组合数和部分和，重点是说明为什么到这里就可以停。若要核对第5题的余项，第 k 次项到下一项的倍率为 (100 − k) / [100(k + 1)]，从 k = 5 起小于一半。</p><p>第7、8题求末两位。请学生说明哪些项是整百数，或者能从展开式看出哪些整除条件。</p><p class=\"note\">依据深国交 A1 数学考纲8.6与讲义10-3《二项式定理》。应用题由老师指定。</p>"};
+    const guide = {"title":"老师教学指导","body":"<h2>从四个括号到一般情形</h2><p>先让学生独立完成第1—3题，再翻到归纳页。请学生指出图中哪两个括号取了 b，并解释每一种选法为什么都得到同一个乘积。用第4题检验学生能否独立写出各项系数。</p><h2>二项式定理的应用</h2><p>第5、6题估算前两位。允许用计算器算组合数和部分和，重点是说明为什么到这里就可以停。若要核对第5题的余项，第 k 次项到下一项的倍率为 (100 − k) / [100(k + 1)]，从 k = 5 起小于一半。</p><p>第7、8题求末两位。请学生说明哪些项是整百数，或者能从展开式看出哪些整除条件。</p><p class=\"note\">依据深国交 A1 数学考纲8.6与讲义10-3《二项式定理》。应用题由老师指定。</p>"};
     const teacherPages = [guide, ...questions.map(({answer, hints, source}, index) => ({
       title: `第${index + 1}题指导`,
       body: `<details><summary>一级提示</summary><p>${hints[0]}</p></details>

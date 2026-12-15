@@ -151,13 +151,13 @@
     const studentPages = [cover,
       {"title":"通项","body":"<p>在 n 个 (a + b) 中，选 k 个括号取 b，得到下面这一项。</p><div class=\"formula symbols\">C(n, k) a<sup>n−k</sup>b<sup>k</sup></div><p>它可以表示展开式中的任意一项，叫作通项。按 b 的次数从低到高排列时，k 从 0 开始。</p>"},
       questionPages[0],
-      {"title":"第几项？","body":"<p>按 b 的次数从低到高写，第一项有 0 个 b，第二项有 1 个 b。</p><div class=\"formula\">有 k 个 b 的项排在第 k + 1 位。</div><p>从 0 个 b 到 n 个 b，一共 n + 1 项。</p>"},
+      {"title":"项的位置与项数","body":"<p>按 b 的次数从低到高写，第一项有 0 个 b，第二项有 1 个 b。</p><div class=\"formula\">有 k 个 b 的项排在第 k + 1 位。</div><p>从 0 个 b 到 n 个 b，一共 n + 1 项。</p>"},
       questionPages[1],
       questionPages[2],
       questionPages[3],
-      {"title":"为什么左右对称？","body":"<p>从七个位置中选两个，剩下的五个也就确定了。每一种选法都能这样配成一对。</p><div class=\"formula\">C(n, k) = C(n, n − k)</div><p>因此，二项式系数从左往右和从右往左读都一样。</p>"},
+      {"title":"二项式系数的对称性","body":"<p>从七个位置中选两个，剩下的五个也就确定了。每一种选法都能这样配成一对。</p><div class=\"formula\">C(n, k) = C(n, n − k)</div><p>因此，二项式系数从左往右和从右往左读都一样。</p>"},
       questionPages[4],
-      {"title":"系数加起来是多少？","body":"<p>在 (a + b)<sup>n</sup> 中，让 a 和 b 都等于 1。右边每一项只剩它的二项式系数。</p><div class=\"formula\">所有二项式系数的和 = (1 + 1)<sup>n</sup> = 2<sup>n</sup>。</div>"},
+      {"title":"二项式系数的和","body":"<p>在 (a + b)<sup>n</sup> 中，让 a 和 b 都等于 1。右边每一项只剩它的二项式系数。</p><div class=\"formula\">所有二项式系数的和 = (1 + 1)<sup>n</sup> = 2<sup>n</sup>。</div>"},
       questionPages[5]
     ];
     const guide = {"title":"老师教学指导","body":"<h2>用通项找一项</h2><p>先回顾第04课中 k 的意思。第1题从第几项找 k，第2、3题从 x 的次数找 k。若学生只答组合数，请他写出每一次选取实际得到的乘积，检查其中的数字和符号。</p><h2>观察整行系数</h2><p>第4题用选中与留下解释对称。第5题代入1求系数和。第6题请学生想一想，怎样让奇次项变号而偶次项保持原值。把代入1与−1的结果相加，就能消去奇次项。</p><p>完成标准是能独立求指定项与系数，并解释为什么二项式系数左右对称。</p><p class=\"note\">依据深国交 A1 数学考纲8.7与讲义10-3《二项式定理》。各题出处见对应指导。</p>"};

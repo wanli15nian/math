@@ -296,8 +296,8 @@
     const lessonPages = [
   {
     "kind": "定义",
-    "title": "什么是互斥事件？",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Mutually exclusive events</span></div><h1>什么是互斥事件？</h1><p>一场球赛，红队和蓝队能同时获胜吗？</p><div class=\"tokens\"><span class=\"hit\">红队胜</span><span>平局</span><span class=\"hit\">蓝队胜</span></div><p>红队赢了，蓝队就不可能赢。如果打平，两队都没赢。</p><div class=\"formula\">在同一次试验中，两个事件<strong>不能同时发生</strong>，就称它们互斥。</div>"
+    "title": "互斥事件",
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Mutually exclusive events</span></div><h1>互斥事件</h1><p>一场球赛，红队和蓝队能同时获胜吗？</p><div class=\"tokens\"><span class=\"hit\">红队胜</span><span>平局</span><span class=\"hit\">蓝队胜</span></div><p>红队赢了，蓝队就不可能赢。如果打平，两队都没赢。</p><div class=\"formula\">在同一次试验中，两个事件<strong>不能同时发生</strong>，就称它们互斥。</div>"
   },
   {
     "kind": "定理",
@@ -306,18 +306,18 @@
   },
   {
     "kind": "练习后归纳",
-    "title": "哪几种结果合起来才算“不输”？",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>哪几种结果合起来才算“不输”？</h1><p class=\"ask\">把第 1 至 3 题的几种情况分别说出来。它们为什么能直接相加？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><div class=\"tokens\"><span class=\"hit\">甲胜</span><span class=\"hit\">和棋</span><span>乙胜</span></div><p>不输包括获胜和和棋。它们不会同时发生，所以可以把两种概率相加。</p></details></div>"
+    "title": "互斥事件的概率加法",
+    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>互斥事件的概率加法</h1><p class=\"ask\">把第 1 至 3 题的几种情况分别说出来。它们为什么能直接相加？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><div class=\"tokens\"><span class=\"hit\">甲胜</span><span class=\"hit\">和棋</span><span>乙胜</span></div><p>不输包括获胜和和棋。它们不会同时发生，所以可以把两种概率相加。</p></details></div>"
   },
   {
     "kind": "练习后归纳",
-    "title": "只改了一个数字，为什么结果就变了？",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>只改了一个数字，为什么结果就变了？</h1><p class=\"ask\">比较“偶数或 5 点”和“偶数或 6 点”。读书那一题也有类似的地方吗？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>检查有没有同时满足两个条件的结果。</p><div class=\"tokens\"><span>只读西游记·10</span><span class=\"hit\">两本都读过·60</span><span>只读红楼梦·20</span></div><p>70 + 80 把中间的 60 人算了两次，减去一次就好。</p><div class=\"formula\">读过至少一本的有 70 + 80 − 60 = 90 人。</div></details></div>"
+    "title": "不互斥时的计数",
+    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>不互斥时的计数</h1><p class=\"ask\">比较“偶数或 5 点”和“偶数或 6 点”。读书那一题也有类似的地方吗？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><p>检查有没有同时满足两个条件的结果。</p><div class=\"tokens\"><span>只读西游记·10</span><span class=\"hit\">两本都读过·60</span><span>只读红楼梦·20</span></div><p>70 + 80 把中间的 60 人算了两次，减去一次就好。</p><div class=\"formula\">读过至少一本的有 70 + 80 − 60 = 90 人。</div></details></div>"
   },
   {
     "kind": "定义",
-    "title": "什么是对立事件？",
-    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Complementary events</span></div><h1>什么是对立事件？</h1><p>球赛中，“红队赢”和“红队没赢”一定有一个发生。</p><div class=\"tokens\"><span>红队胜</span><span class=\"hit\">平局</span><span class=\"hit\">蓝队胜</span></div><p>平局也算红队没赢。换成“红队赢”和“蓝队赢”，就漏掉了平局。</p><div class=\"formula\">在同一次试验中，两个事件<strong>必有一个发生，又不能同时发生</strong>，就称它们互为对立事件。</div>"
+    "title": "对立事件",
+    "body": "<div class=\"labelrow\"><span class=\"type meaning\">定义</span><span lang=\"en\">Complementary events</span></div><h1>对立事件</h1><p>球赛中，“红队赢”和“红队没赢”一定有一个发生。</p><div class=\"tokens\"><span>红队胜</span><span class=\"hit\">平局</span><span class=\"hit\">蓝队胜</span></div><p>平局也算红队没赢。换成“红队赢”和“蓝队赢”，就漏掉了平局。</p><div class=\"formula\">在同一次试验中，两个事件<strong>必有一个发生，又不能同时发生</strong>，就称它们互为对立事件。</div>"
   },
   {
     "kind": "命题",
@@ -326,8 +326,8 @@
   },
   {
     "kind": "练习后归纳",
-    "title": "最后两题，你先想到了哪一边？",
-    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>最后两题，你先想到了哪一边？</h1><p class=\"ask\">把你想的另一种情况说完整。有没有遗漏？有没有重复？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><div class=\"tokens\"><span>特奖或一等奖·11张</span><span class=\"hit\">二等奖或无奖·989张</span></div><p>不符合条件的只有 11 张。全部有 1000 张，剩下的 989 张都符合。</p><p>当另一边更容易数时，可以先求那一边的概率。</p></details></div>"
+    "title": "借助对立事件求概率",
+    "body": "<div class=\"reflection\"><div class=\"topic\">练习后归纳</div><h1>借助对立事件求概率</h1><p class=\"ask\">把你想的另一种情况说完整。有没有遗漏？有没有重复？</p><details><summary><span>说完自己的想法，再看一种思路</span></summary><div class=\"tokens\"><span>特奖或一等奖·11张</span><span class=\"hit\">二等奖或无奖·989张</span></div><p>不符合条件的只有 11 张。全部有 1000 张，剩下的 989 张都符合。</p><p>当另一边更容易数时，可以先求那一边的概率。</p></details></div>"
   }
 ];
     function questionText(text) {
@@ -345,7 +345,7 @@
     const studentPages = [cover, lessonPages[0], lessonPages[1], questionPages[0], questionPages[1], questionPages[2], lessonPages[2], questionPages[3], questionPages[4], questionPages[5], lessonPages[3], lessonPages[4], lessonPages[5], questionPages[6], questionPages[7], lessonPages[6]];
     const guide = {
   "title": "老师教学指导",
-  "body": "<p class=\"term\">考纲 9.3　Mutually Exclusive and Complementary Events</p><h2>学习目标</h2><p>能找出重复计算的结果，说明什么时候可以直接相加，什么时候可以从 1 中减去相反情况的概率。</p><h2>已有基础</h2><p>会列出等可能结果并计算概率，会做简单分数加法。</p><h2>课堂安排</h2><p>用一场允许平局的比赛讲清互斥，请学生举出两队都没赢的情况。讲完加法定理，再做第 1 至 6 题。第 7 题前回到这场比赛，比较“蓝队赢”和“红队没赢”。每组练习结束时先听学生讲。请他说出为什么这样想，换个条件是否还成立。等学生讲完，再按需展开参考思路。</p><h2>常见误区</h2><p>互斥只要求两件事不能同时发生，两件事也可能都不发生。用掷出 1 和掷出 2 作例子。</p><h2>课后讨论</h2><p>若两个事件互斥，它们的概率之和一定是 1 吗？还需要什么条件？</p><h2>完成标准</h2><p>学生能独立回答“两件事能同时发生吗？”，并能举一个新例子说明理由。</p><p class=\"note\">用下方菜单选择题目，查看分级提示、解析和出处。</p>"
+  "body": "<p class=\"term\">考纲 9.3　Mutually Exclusive and Complementary Events</p><h2>学习目标</h2><p>能找出重复计算的结果，说明什么时候可以直接相加，什么时候可以从 1 中减去相反情况的概率。</p><h2>已有基础</h2><p>会列出等可能结果并计算概率，会做简单分数加法。</p><h2>课堂安排</h2><p>用一场允许平局的比赛讲清互斥，请学生举出两队都没赢的情况。讲完加法定理，再做第 1 至 6 题。第 7 题前回到这场比赛，比较“蓝队赢”和“红队没赢”。每组练习结束时先听学生讲。请他说出为什么这样想，换个条件是否还成立。等学生讲完，再按需展开参考思路。</p><h2>常见误区</h2><p>互斥只要求两件事不能同时发生，两件事也可能都不发生。用掷出 1 和掷出 2 作例子。</p><h2>课后讨论</h2><p>若两个事件互斥，它们的概率之和一定是 1 吗？还需要什么条件？</p><h2>完成标准</h2><p>学生能独立回答“互斥事件、对立事件与概率加法”，并能举一个新例子说明理由。</p><p class=\"note\">用下方菜单选择题目，查看分级提示、解析和出处。</p>"
 };
     const teacherPages = [guide, ...questions.map(({text, answer, hints, source}, i) => ({
       title:'第' + (i+1) + '题指导',
