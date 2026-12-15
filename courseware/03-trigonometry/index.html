@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 3 章 · 三角</title>
+<style>*{box-sizing:border-box}
+table{width:100%;text-align:center;font-variant-numeric:tabular-nums}td,th{padding:2px}
+:root{--ink:#18383d;--muted:#4f6968;--teal:#076b61;--edge:#cfddd8;--bg:#fcfbf6;--tint:#e7f2eb;--orange:#a34419}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+body.lesson{display:grid;grid-template-rows:auto 1fr auto;min-height:100dvh}
+button,select{font:inherit;color:inherit;border:1px solid #b9ccc6;background:var(--bg);padding:8px 15px;border-radius:8px;cursor:pointer}
+button:hover:not(:disabled),select:hover{background:var(--tint)}
+button:disabled{opacity:.42;cursor:default}
+button.solid{background:var(--teal);color:white;border-color:var(--teal);font-weight:600;padding:10px 20px}
+button.solid:hover:not(:disabled){background:#034e46}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d58341;outline-offset:3px}
+header,footer,nav,.controls,.mark,.symbols,.label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{padding:13px 4.5vw;justify-content:space-between;border-bottom:1px solid var(--edge);background:var(--bg)}
+header b, .meta,b{color:var(--teal)}
+header b{margin-right:14px;font-size:18px}
+footer{position:sticky;bottom:0;border-top:1px solid var(--edge);border-bottom:0;z-index:2}
+select{max-width:clamp(180px,33vw,380px);text-overflow:ellipsis}
+#count{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+main{width:min(90%,1160px);margin:auto;min-width:0;outline:none;padding:32px 0}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(31px,3.25vw,46px);line-height:1.32;font-weight:650;margin-bottom:20px}
+p{margin:14px 0;line-height:1.66;text-wrap:pretty}
+.content,.teacher{font-size:clamp(21px,1.9vw,27px);max-width:970px;margin:auto;overflow-wrap:anywhere}
+.hero,.split{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:center;gap:4%;max-width:none}
+.hero h1{font-size:clamp(34px,4vw,58px);margin:18px 0 8px}
+.hero p{margin:34px 0 24px;font-size:clamp(20px,1.8vw,25px)}
+.hero .solid{font-size:20px}
+.small,.symbols,.english,.meta{color:var(--muted);font-size:16px}
+.small{margin-top:16px;line-height:1.65}
+.english{font-size:clamp(19px,1.6vw,24px)}
+.meta{font-size:17px;font-weight:600;color:var(--teal)}
+.heroArt{padding:6%;background:radial-gradient(#ceded7 1px,transparent 1px);background-size:18px 18px;border-block:1px solid var(--edge)}
+svg{display:block;width:100%;height:auto;font-family:Arial,"Microsoft YaHei",sans-serif}
+figure{text-align:center;align-self:center;padding:14px 10px;min-width:0;background:#f3f6ef;border-radius:14px}
+figure label{display:grid;grid-template-columns:50px 1fr 65px;align-items:center;margin-top:9px;font-size:17px}
+figure input{min-width:0;width:100%;accent-color:var(--teal);cursor:pointer}
+.value{font-size:18px;color:var(--teal);font-weight:600}
+.trace svg:first-child{width:56%;margin:auto}
+.trace svg:last-child{width:90%;margin:auto}
+.label{color:var(--muted);font-size:18px;margin-bottom:14px}
+.label span{font-weight:600;font-size:21px;border-radius:6px;padding:5px 15px}
+.def{background:var(--teal);color:white}
+.claim{background:#94471b;color:white}
+.label .plain{padding-left:0;color:var(--teal)}
+.formula{line-height:1.65;background:var(--tint);border-left:4px solid var(--teal);padding:13px 18px;margin:19px 0;border-radius:0 8px 8px 0;font-variant-numeric:tabular-nums}
+.content:has(.claim) .formula{background:#f8eddf;border-color:var(--orange)}
+details{margin:14px 0}
+summary{cursor:pointer;color:var(--teal);font-size:19px;font-weight:600;padding:10px 0}
+details div{margin-top:9px;line-height:1.65}
+.teacher{font-size:20px}
+.teacher h2,dialog h2{font-size:22px;color:var(--teal);margin-top:14px}
+.teacher details{border-top:1px solid var(--edge);margin:6px 0}
+.teacher p{margin:7px 0}
+.teacher h1{font-size:34px}
+dialog{width:min(92vw,430px);border:1px solid var(--edge);border-radius:14px;padding:23px;color:var(--ink);background:var(--bg)}
+dialog::backdrop{background:#0a272766}
+dialog form{text-align:right}
+.exercise p{font-size:1.1em;line-height:2}
+.entry{display:inline-flex;align-items:center;vertical-align:middle;margin:3px 4px}
+.entry input{width:5.9em;max-width:68vw;padding:5px 7px;font:inherit;font-size:.92em;background:white;color:var(--ink);border:1px solid #99b4b0;border-bottom:2px solid var(--teal);border-radius:5px;text-align:center}
+.entry i{font-size:17px;font-style:normal;margin-left:2px}
+.entry input.right,.right,.right+i{color:#116544;border-color:#116544}
+.entry input.wrong,.wrong,.wrong+i{color:#ac381b;border-color:#ac381b}
+.pending+i{color:var(--orange)}
+.mark{margin-top:25px;font-size:18px}
+.symbols{gap:7px;margin-top:16px}
+.symbols button{padding:3px 11px;font-size:20px}
+.symbols span{margin-left:6px}
+@media(min-width:801px) and (max-height:820px){
+main{padding:16px 0}.content{font-size:clamp(19px,2.95vh,23px)}h1{font-size:35px;margin-bottom:12px}p,.formula{margin:10px 0;line-height:1.55}.label{margin-bottom:10px}.teacher{font-size:18px}figure{padding:8px}.trace svg:first-child{width:46%}.trace svg:last-child{width:78%}figure svg{max-height:36vh}.mark{margin-top:16px}header,footer{padding-block:10px}}
+@media(max-width:800px){
+.hero,.split{grid-template-columns:1fr;gap:17px}.heroArt,figure{width:min(100%,410px);margin:auto}.heroArt{order:-1;max-width:245px;padding:1%}.content{font-size:20px}.hero p{margin:18px 0}.hero h1,h1{font-size:30px}.label{font-size:16px;gap:8px}.label span{font-size:18px}main{padding:20px 0}.formula{padding:9px 11px}header,footer{padding:10px 3vw;font-size:14px;gap:8px}header b{margin-right:7px;font-size:16px}button,select{padding:7px 8px}nav,.controls{gap:7px}select{max-width:40vw}footer nav button span{display:none}footer nav button{min-width:37px}p,.formula{line-height:1.55;margin:10px 0}.exercise p{font-size:20px}.symbols span{font-size:14px}.teacher{font-size:18px}.trace svg{max-height:190px}}
+@media(max-width:380px){select{max-width:38vw}header{font-size:13px}.symbols span{margin-left:0}.entry input{width:5.3em}}
+
+body{background:#fafaf5}main{max-width:1080px;padding-block:40px}.mast{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--teal);margin-bottom:20px;padding:0 0 12px}.mast h1{font-size:48px;margin:8px 0}.mast em{font-size:23px;font-style:normal;color:var(--muted);font-weight:400;margin-left:14px}.brand{width:175px}.list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.list a{background:white;border:1px solid var(--edge);border-radius:11px;padding:16px 19px;display:grid;grid-template-columns:auto 1fr auto;gap:15px;align-items:center;text-decoration:none;color:inherit}.list a:hover{border-color:var(--teal);background:var(--tint)}.list b{font-size:25px;font-weight:600;font-variant-numeric:tabular-nums}.list small{color:var(--muted);font-size:14px}.list h2{font-size:21px;margin:4px 0}.list p{font-size:15px;margin:0}.list span{color:var(--teal);font-size:23px}.list a:last-child{grid-column:1/-1}.plan{margin-top:24px;border-top:1px solid var(--edge)}.plan p{border-bottom:1px solid var(--edge);padding-bottom:10px}@media(max-width:880px){.list{grid-template-columns:1fr}.brand{display:none}.mast h1{font-size:36px}.mast em{font-size:19px}.list a{padding:14px;gap:12px}.list h2{font-size:19px}main{padding-top:25px}}
+.practice{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 23px}.practice a{padding:14px 17px;border-radius:10px;background:var(--tint);color:var(--teal);text-decoration:none;border:1px solid transparent}.practice a:hover{border-color:var(--teal)}.practice strong{font-size:18px}.practice small{display:block;margin-top:6px;color:var(--ink);font-size:15px}@media(max-width:870px){.practice{grid-template-columns:repeat(2,1fr)}}@media(max-width:550px){.practice a{padding:10px}.practice strong,.practice small{font-size:14px}}@media(max-width:370px){.practice{grid-template-columns:1fr}}</style></head><body><main>
+<div class="mast"><div><div class="meta">深国交 A1 数学　/　第 3 章</div><h1>三角<em lang="en">Trigonometry</em></h1><div class="small">11 课　·　考纲 3.1–3.18　·　离线翻页教案　·　4 套分类试卷</div></div><div class="brand"><svg viewBox="0 0 180 85"><circle cx="40" cy="42" r="33" stroke="#08786f" fill="none" stroke-width="2"/><path d="M0 42H177M40 3V81M40 42L60 16H109" fill="none" stroke="#8daaa9"/><path d="M84 42Q106 -10 130 42T176 42" fill="none" stroke="#b45122" stroke-width="3"/><circle cx="60" cy="16" r="4" fill="#08786f"/></svg></div></div>
+<section aria-label="分类试卷" class="practice"><a href="./papers/01-simple.html"><strong>简单题卷　23 题</strong><small>基础练习　→</small></a>
+<a href="./papers/02-hard.html"><strong>难题卷　21 题</strong><small>独立思考　→</small></a>
+<a href="./papers/03-complex.html"><strong>复杂题卷　25 题</strong><small>多步运算　→</small></a>
+<a href="./papers/04-mixed.html"><strong>综合题卷　22 题</strong><small>跨知识练习　→</small></a></section>
+<div class="list"><a href="./01-angles-and-radians.html"><b>01</b><div><small>考纲 3.1　·　7 题</small><h2>任意角与弧度</h2><p>转了多少，和最后指向哪里，有什么区别？</p></div><span>→</span></a>
+<a href="./02-unit-circle.html"><b>02</b><div><small>考纲 3.2　·　6 题</small><h2>单位圆与三角函数</h2><p>角超过 90°，正弦和余弦还有意义吗？</p></div><span>→</span></a>
+<a href="./03-ratios.html"><b>03</b><div><small>考纲 3.3、3.4　·　7 题</small><h2>同角关系与倒数</h2><p>知道一个比值，还能知道哪些量？</p></div><span>→</span></a>
+<a href="./04-reduction.html"><b>04</b><div><small>考纲 3.5　·　6 题</small><h2>诱导公式</h2><p>角变了，圆上点的哪个坐标变了？</p></div><span>→</span></a>
+<a href="./05-angle-formulae.html"><b>05</b><div><small>考纲 3.6、3.7　·　8 题</small><h2>和差角与二倍角</h2><p>两个角加起来，正弦也能直接相加吗？</p></div><span>→</span></a>
+<a href="./06-identities.html"><b>06</b><div><small>考纲 3.8、3.9　·　8 题</small><h2>辅助角与恒等式</h2><p>一项正弦加一项余弦，能合成一个波吗？</p></div><span>→</span></a>
+<a href="./07-graphs.html"><b>07</b><div><small>考纲 3.10–3.12、3.4　·　7 题</small><h2>三角函数的图像与性质</h2><p>圆上的点走一圈，坐标怎样画成曲线？</p></div><span>→</span></a>
+<a href="./08-sine-waves.html"><b>08</b><div><small>考纲 3.13　·　6 题</small><h2>振幅、周期与相位</h2><p>波峰有多高、相隔多远、从哪里开始？</p></div><span>→</span></a>
+<a href="./09-inverse-and-equations.html"><b>09</b><div><small>考纲 3.14、3.15　·　7 题</small><h2>反三角函数与三角方程</h2><p>计算器给了一个角，为什么方程还有别的解？</p></div><span>→</span></a>
+<a href="./10-area-and-sine-rule.html"><b>10</b><div><small>考纲 3.16、3.17　·　7 题</small><h2>三角形面积与正弦定理</h2><p>没有给高，怎样求面积或对岸的距离？</p></div><span>→</span></a>
+<a href="./11-cosine-rule.html"><b>11</b><div><small>考纲 3.18、3.16–3.17　·　7 题</small><h2>余弦定理</h2><p>三角形没有直角，也能从两条边算出第三边吗？</p></div><span>→</span></a></div>
+<details class="plan"><summary>老师备课 · 各课完成标准</summary><p><b>01 任意角与弧度</b>　能说出同终边角的关系，用弧长解释弧度。</p><p><b>02 单位圆与三角函数</b>　能从坐标读出三角函数值，解释正负和无定义的情况。</p><p><b>03 同角关系与倒数</b>　能判断符号、分母能否为零，并区分六种函数。</p><p><b>04 诱导公式</b>　能用反射和旋转解释正弦、余弦的变化。</p><p><b>05 和差角与二倍角</b>　能解释和差公式的来源，求非特殊角的精确值并推出倍角公式。</p><p><b>06 辅助角与恒等式</b>　能合成一个正弦或余弦，说明恒等变形的每一步。</p><p><b>07 三角函数的图像与性质</b>　读出六种函数的定义域、值域、周期和对称性，知道断点不能连接。</p><p><b>08 振幅、周期与相位</b>　能从式子画出一个周期，也能从图上反推参数。</p><p><b>09 反三角函数与三角方程</b>　能区分主值和方程的全部解，检查区间端点和多圈解。</p><p><b>10 三角形面积与正弦定理</b>　能对应边和对角，用面积推出正弦定理，并判断是否有两个解。</p><p><b>11 余弦定理</b>　能由两边夹角求第三边、由三边求角，解释直角特例。</p></details>
+<p class="small">左右键或按钮翻页。每题可直接输入答案并按回车检查。老师入口提供提示与解析。</p>
+</main></body></html>

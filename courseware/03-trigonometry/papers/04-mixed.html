@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 3 章 · 三角 | 综合题卷</title>
+<style>*{box-sizing:border-box}
+table{width:100%;text-align:center;font-variant-numeric:tabular-nums}td,th{padding:2px}
+:root{--ink:#18383d;--muted:#4f6968;--teal:#076b61;--edge:#cfddd8;--bg:#fcfbf6;--tint:#e7f2eb;--orange:#a34419}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+body.lesson{display:grid;grid-template-rows:auto 1fr auto;min-height:100dvh}
+button,select{font:inherit;color:inherit;border:1px solid #b9ccc6;background:var(--bg);padding:8px 15px;border-radius:8px;cursor:pointer}
+button:hover:not(:disabled),select:hover{background:var(--tint)}
+button:disabled{opacity:.42;cursor:default}
+button.solid{background:var(--teal);color:white;border-color:var(--teal);font-weight:600;padding:10px 20px}
+button.solid:hover:not(:disabled){background:#034e46}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d58341;outline-offset:3px}
+header,footer,nav,.controls,.mark,.symbols,.label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{padding:13px 4.5vw;justify-content:space-between;border-bottom:1px solid var(--edge);background:var(--bg)}
+header b, .meta,b{color:var(--teal)}
+header b{margin-right:14px;font-size:18px}
+footer{position:sticky;bottom:0;border-top:1px solid var(--edge);border-bottom:0;z-index:2}
+select{max-width:clamp(180px,33vw,380px);text-overflow:ellipsis}
+#count{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+main{width:min(90%,1160px);margin:auto;min-width:0;outline:none;padding:32px 0}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(31px,3.25vw,46px);line-height:1.32;font-weight:650;margin-bottom:20px}
+p{margin:14px 0;line-height:1.66;text-wrap:pretty}
+.content,.teacher{font-size:clamp(21px,1.9vw,27px);max-width:970px;margin:auto;overflow-wrap:anywhere}
+.hero,.split{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:center;gap:4%;max-width:none}
+.hero h1{font-size:clamp(34px,4vw,58px);margin:18px 0 8px}
+.hero p{margin:34px 0 24px;font-size:clamp(20px,1.8vw,25px)}
+.hero .solid{font-size:20px}
+.small,.symbols,.english,.meta{color:var(--muted);font-size:16px}
+.small{margin-top:16px;line-height:1.65}
+.english{font-size:clamp(19px,1.6vw,24px)}
+.meta{font-size:17px;font-weight:600;color:var(--teal)}
+.heroArt{padding:6%;background:radial-gradient(#ceded7 1px,transparent 1px);background-size:18px 18px;border-block:1px solid var(--edge)}
+svg{display:block;width:100%;height:auto;font-family:Arial,"Microsoft YaHei",sans-serif}
+figure{text-align:center;align-self:center;padding:14px 10px;min-width:0;background:#f3f6ef;border-radius:14px}
+figure label{display:grid;grid-template-columns:50px 1fr 65px;align-items:center;margin-top:9px;font-size:17px}
+figure input{min-width:0;width:100%;accent-color:var(--teal);cursor:pointer}
+.value{font-size:18px;color:var(--teal);font-weight:600}
+.trace svg:first-child{width:56%;margin:auto}
+.trace svg:last-child{width:90%;margin:auto}
+.label{color:var(--muted);font-size:18px;margin-bottom:14px}
+.label span{font-weight:600;font-size:21px;border-radius:6px;padding:5px 15px}
+.def{background:var(--teal);color:white}
+.claim{background:#94471b;color:white}
+.label .plain{padding-left:0;color:var(--teal)}
+.formula{line-height:1.65;background:var(--tint);border-left:4px solid var(--teal);padding:13px 18px;margin:19px 0;border-radius:0 8px 8px 0;font-variant-numeric:tabular-nums}
+.content:has(.claim) .formula{background:#f8eddf;border-color:var(--orange)}
+details{margin:14px 0}
+summary{cursor:pointer;color:var(--teal);font-size:19px;font-weight:600;padding:10px 0}
+details div{margin-top:9px;line-height:1.65}
+.teacher{font-size:20px}
+.teacher h2,dialog h2{font-size:22px;color:var(--teal);margin-top:14px}
+.teacher details{border-top:1px solid var(--edge);margin:6px 0}
+.teacher p{margin:7px 0}
+.teacher h1{font-size:34px}
+dialog{width:min(92vw,430px);border:1px solid var(--edge);border-radius:14px;padding:23px;color:var(--ink);background:var(--bg)}
+dialog::backdrop{background:#0a272766}
+dialog form{text-align:right}
+.exercise p{font-size:1.1em;line-height:2}
+.entry{display:inline-flex;align-items:center;vertical-align:middle;margin:3px 4px}
+.entry input{width:5.9em;max-width:68vw;padding:5px 7px;font:inherit;font-size:.92em;background:white;color:var(--ink);border:1px solid #99b4b0;border-bottom:2px solid var(--teal);border-radius:5px;text-align:center}
+.entry i{font-size:17px;font-style:normal;margin-left:2px}
+.entry input.right,.right,.right+i{color:#116544;border-color:#116544}
+.entry input.wrong,.wrong,.wrong+i{color:#ac381b;border-color:#ac381b}
+.pending+i{color:var(--orange)}
+.mark{margin-top:25px;font-size:18px}
+.symbols{gap:7px;margin-top:16px}
+.symbols button{padding:3px 11px;font-size:20px}
+.symbols span{margin-left:6px}
+@media(min-width:801px) and (max-height:820px){
+main{padding:16px 0}.content{font-size:clamp(19px,2.95vh,23px)}h1{font-size:35px;margin-bottom:12px}p,.formula{margin:10px 0;line-height:1.55}.label{margin-bottom:10px}.teacher{font-size:18px}figure{padding:8px}.trace svg:first-child{width:46%}.trace svg:last-child{width:78%}figure svg{max-height:36vh}.mark{margin-top:16px}header,footer{padding-block:10px}}
+@media(max-width:800px){
+.hero,.split{grid-template-columns:1fr;gap:17px}.heroArt,figure{width:min(100%,410px);margin:auto}.heroArt{order:-1;max-width:245px;padding:1%}.content{font-size:20px}.hero p{margin:18px 0}.hero h1,h1{font-size:30px}.label{font-size:16px;gap:8px}.label span{font-size:18px}main{padding:20px 0}.formula{padding:9px 11px}header,footer{padding:10px 3vw;font-size:14px;gap:8px}header b{margin-right:7px;font-size:16px}button,select{padding:7px 8px}nav,.controls{gap:7px}select{max-width:40vw}footer nav button span{display:none}footer nav button{min-width:37px}p,.formula{line-height:1.55;margin:10px 0}.exercise p{font-size:20px}.symbols span{font-size:14px}.teacher{font-size:18px}.trace svg{max-height:190px}}
+@media(max-width:380px){select{max-width:38vw}header{font-size:13px}.symbols span{margin-left:0}.entry input{width:5.3em}}
+
+</style></head>
+<body class="lesson">
+<header><strong><b>三角</b> 综合题卷</strong><nav><button id="home">封面</button><button id="teacher">老师入口</button></nav></header>
+<main tabindex="-1"></main>
+<footer><nav aria-label="翻页"><button aria-label="上一页" id="prev">←<span> 上一页</span></button><button aria-label="下一页" id="next"><span>下一页 </span>→</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer>
+<dialog aria-labelledby="gateTitle"><h2 id="gateTitle">老师教学指导</h2><p>这里提供分级提示、答案和推理过程。</p><form method="dialog"><button value="cancel" autofocus>返回</button> <button class="solid" value="enter">进入老师指导</button></form></dialog>
+<script>
+const data = {
+  "num": "10",
+  "title": "综合题卷",
+  "en": "跨知识练习",
+  "goal": "能分清情境里哪些信息用来确定角，哪些信息要靠其他知识处理。",
+  "prior": "每道题的老师页标有用到的其他知识，可按学习进度选做。",
+  "lead": "先请学生解释图形或符号。若卡在其他章节的知识上，可先补一句相关定义，再让学生自己完成三角部分。",
+  "last": "选一道应用题，说明图上的距离和题目所求的距离有什么关系。",
+  "ref": "3.1–3.18",
+  "ask": "先画出题意，再找出连接已知量和未知量的关系。",
+  "pages": [
+    {
+      "q": 0,
+      "art": ""
+    },
+    {
+      "q": 1,
+      "art": ""
+    },
+    {
+      "q": 2,
+      "art": "chord"
+    },
+    {
+      "q": 3,
+      "art": ""
+    },
+    {
+      "q": 4,
+      "art": ""
+    },
+    {
+      "q": 5,
+      "art": ""
+    },
+    {
+      "q": 6,
+      "art": ""
+    },
+    {
+      "q": 7,
+      "art": ""
+    },
+    {
+      "q": 8,
+      "art": ""
+    },
+    {
+      "q": 9,
+      "art": ""
+    },
+    {
+      "q": 10,
+      "art": "track"
+    },
+    {
+      "q": 11,
+      "art": "peak"
+    },
+    {
+      "q": 12,
+      "art": ""
+    },
+    {
+      "q": 13,
+      "art": ""
+    },
+    {
+      "q": 14,
+      "art": "median"
+    },
+    {
+      "q": 15,
+      "art": "tower"
+    },
+    {
+      "q": 16,
+      "art": "ship"
+    },
+    {
+      "q": 17,
+      "art": "river"
+    },
+    {
+      "q": 18,
+      "art": "walk"
+    },
+    {
+      "q": 19,
+      "art": "boat"
+    },
+    {
+      "q": 20,
+      "art": ""
+    },
+    {
+      "q": 21,
+      "art": "iso"
+    }
+  ],
+  "qs": [
+    {
+      "kind": "练习",
+      "title": "第 1 题",
+      "text": "一段圆弧的长度恰好等于这个圆的内接正方形的边长。这段弧所对的圆心角为 _ rad。",
+      "keys": [
+        "√2"
+      ],
+      "h1": "正方形的对角线有多长？",
+      "h2": "若圆半径为 r，先把正方形边长用 r 表示。",
+      "solution": "对角线为 2r，正方形边长为 √2 r。弧长除以半径得 √2。",
+      "trap": "弧长与边长相等，两端点不必相同。",
+      "art": "",
+      "source": "改编 · 第 1 讲 · 高效演练 · 基础 7　·　另需掌握正方形的对角线"
+    },
+    {
+      "kind": "练习",
+      "title": "第 2 题",
+      "text": "1/|sin α| = −1/sin α，且 lg(cos α) 有意义。角 α 的终边经过 M(3/5, m)，M 到原点的距离为 1。<br>m = _。",
+      "keys": [
+        "-4/5"
+      ],
+      "h1": "等式成立时，sin α 是正还是负？",
+      "h2": "对数的真数必须为正。",
+      "solution": "sin α < 0，cos α > 0，点在第四象限。由 m² = 1 − 9/25 得 m = −4/5。",
+      "trap": "距离只能确定纵坐标的绝对值。",
+      "art": "",
+      "source": "改编 · 第 1 讲 · 高效演练 · 基础 9　·　另需掌握对数的定义域"
+    },
+    {
+      "kind": "练习",
+      "title": "第 3 题",
+      "text": "半径为 4 的圆中，弦 AB 所对的圆心角为 120°。设弦长为 a，弦中点到短弧中点的距离为 h。按古代近似公式 (ah + h²)/2 估算弓形面积，得 _。",
+      "keys": [
+        "4√3+2"
+      ],
+      "h1": "连接圆心和弦中点。",
+      "h2": "半弦与圆心到弦的距离分别是多少？",
+      "solution": "半弦为 4 sin 60° = 2√3，圆心到弦的距离为 4 cos 60° = 2。因此 a = 4√3，h = 4 − 2 = 2，代入得 4√3 + 2。",
+      "trap": "题目要的是指定公式的估值。",
+      "art": "chord",
+      "source": "改编 · 第 1 讲 · 高效演练 · 综合 4　·　另需掌握圆的弦与垂径定理"
+    },
+    {
+      "kind": "练习",
+      "title": "第 4 题",
+      "text": "扇形周长为 20 cm。面积最大时，半径为 _ cm，圆心角为 _ rad，面积为 _ cm²。",
+      "keys": [
+        "5",
+        "2",
+        "25"
+      ],
+      "h1": "半径为 r 时，还剩多少长度给弧？",
+      "h2": "将面积写成 r 的二次函数。",
+      "solution": "弧长为 20 − 2r，面积为 10r − r² = 25 − (r − 5)²。当 r = 5 时弧长为 10，圆心角为 2，最大面积为 25。",
+      "trap": "周长包括两条半径。",
+      "art": "",
+      "source": "改编 · 第 1 讲 · 考点一·扇形例题（2）　·　另需掌握二次函数配方"
+    },
+    {
+      "kind": "练习",
+      "title": "第 5 题",
+      "text": "直线 y = 3x − 5 的倾斜角是 θ。已知 A(cos θ, sin θ)，B(2 cos θ + sin θ, 5 cos θ − sin θ)。<br>直线 AB 的斜率是 _。",
+      "keys": [
+        "-1/4"
+      ],
+      "h1": "倾斜角的正切是多少？",
+      "h2": "先写纵坐标之差与横坐标之差。",
+      "solution": "斜率为 (5 cos θ − 2 sin θ)/(cos θ + sin θ)。同除以 cos θ，得 (5 − 6)/(1 + 3)。",
+      "trap": "纵坐标相减时有两个 −sin θ。",
+      "art": "",
+      "source": "改编 · 第 2 讲 · 高效演练 · 综合 1　·　另需掌握直线斜率"
+    },
+    {
+      "kind": "练习",
+      "title": "第 6 题",
+      "text": "集合 A = {sin α, cos α, 1} 与 B = {sin² α, sin α + cos α, 0} 相等，且各有三个元素。<br>(sin α)²⁰¹⁹ + (cos α)²⁰¹⁸ = _。",
+      "keys": [
+        "-1"
+      ],
+      "h1": "A 中必须有哪个数？",
+      "h2": "如果 sin α 为 0，B 中还会有三个不同元素吗？",
+      "solution": "若 sin α = 0，则 B 中不足三个元素。故 cos α = 0，sin α 只能为 −1。奇次幂为 −1，另一项为 0。",
+      "trap": "元素的排列顺序没有意义。",
+      "art": "",
+      "source": "改编 · 第 2 讲 · 高效演练 · 综合 2　·　另需掌握集合相等与互异性"
+    },
+    {
+      "kind": "练习",
+      "title": "第 7 题",
+      "text": "方程 2x² − (√3 + 1)x + m = 0 的两根为 sin θ、cos θ，0 < θ < 2π。<br>m = _，θ 从小到大为 _、_。",
+      "keys": [
+        "√3/2",
+        "π/6",
+        "π/3"
+      ],
+      "h1": "两根的和与积分别是多少？",
+      "h2": "利用两根的平方和为 1。",
+      "solution": "两根和为 (√3 + 1)/2，积为 m/2。和的平方等于 1 + m，得 m = √3/2。两根为 1/2、√3/2，交换对应关系得两个角。",
+      "trap": "注意二次项系数为 2。",
+      "art": "",
+      "source": "改编 · 第 2 讲 · 高效演练 · 综合 5　·　另需掌握一元二次方程根与系数的关系"
+    },
+    {
+      "kind": "练习",
+      "title": "第 8 题",
+      "text": "已知 sin(α + β) = 1/2，sin(α − β) = 1/3。<br>以 √5 为底，(tan α / tan β)² 的对数为 _。",
+      "keys": [
+        "4"
+      ],
+      "h1": "把两个已知式分别相加、相减。",
+      "h2": "用 sin α cos β 除以 cos α sin β。",
+      "solution": "两项分别为 5/12、1/12，故正切比为 5。平方后是 25，等于 (√5)⁴。",
+      "trap": "先把正切比平方，再取对数。",
+      "art": "",
+      "source": "改编 · 第 3 讲第 1 课时 · 高效演练 · 基础 5　·　另需掌握对数运算"
+    },
+    {
+      "kind": "练习",
+      "title": "第 9 题",
+      "text": "在 [0, 2π] 上，√(tan x) + √(−cos x) 有意义的范围是 [_, _)。",
+      "keys": [
+        "π",
+        "3π/2"
+      ],
+      "h1": "两个根号内的数都要满足什么条件？",
+      "h2": "cos x ≤ 0，同时 tan x 要有定义且非负。",
+      "solution": "第三象限符合。x = π 时正切为 0，可以取。x = 3π/2 时正切无定义，不能取。",
+      "trap": "余弦为 0 时要检查正切。",
+      "art": "",
+      "source": "改编 · 第 4 讲第 1 课时 · 高效演练 · 基础 2，限定一圈　·　另需掌握根式的定义域与区间交集"
+    },
+    {
+      "kind": "练习",
+      "title": "第 10 题",
+      "text": "0 ≤ x ≤ π/2，f(x) = sin² x + √3 cos x − 3/4。<br>当 x = _ 时，f 取得最大值 _。",
+      "keys": [
+        "π/6",
+        "1"
+      ],
+      "h1": "能否只保留 cos x？",
+      "h2": "设 t = cos x，配成一个完全平方。",
+      "solution": "f = 1 − (t − √3/2)²。因 √3/2 在 [0, 1] 内，取 x = π/6 即得最大值 1。",
+      "trap": "要检查配方得到的 t 能否取到。",
+      "art": "",
+      "source": "改编 · 第 4 讲第 1 课时 · 易错纠偏 2　·　另需掌握二次函数最值"
+    },
+    {
+      "kind": "练习",
+      "title": "第 11 题",
+      "text": "曲线 y = A sin(ωx) 中，A、ω 均为正。原点右侧第一个波峰是 (3, 2√3)。曲线上横坐标为 4 的点为 M，另有点 P(8, 0)。<br>ω = _，M 的纵坐标为 _，MP = _。",
+      "keys": [
+        "π/6",
+        "3",
+        "5"
+      ],
+      "h1": "从原点到第一个峰顶走过几个周期？",
+      "h2": "求出 M 的坐标，再看 MP 的水平和竖直距离。",
+      "solution": "周期为 12，ω = π/6。M 的纵坐标为 2√3 sin(2π/3) = 3，所以 MP = √(4² + 3²) = 5。",
+      "trap": "MP 是直线距离。",
+      "art": "track",
+      "source": "改编 · 第 5 讲 · 高效演练 · 基础 9　·　另需掌握平面两点距离"
+    },
+    {
+      "kind": "练习",
+      "title": "第 12 题",
+      "text": "曲线 y = 2 sin(ωx + φ) 的一个波峰是 P(1, 2)，B、C 是它左右相邻的波谷。设 θ = ∠BPC，tan(θ/2) = 3/4，ω > 0。<br>周期为 _，ω = _，P 右侧最近零点的横坐标为 _。",
+      "keys": [
+        "6",
+        "π/3",
+        "5/2"
+      ],
+      "h1": "连接 P 与 BC 的中点。",
+      "h2": "从波峰到波谷的竖直距离为 4，水平距离是多少？",
+      "solution": "半个周期为 4 × 3/4 = 3，故周期为 6，ω = π/3。第一个零点在峰顶右侧四分之一周期处，横坐标为 1 + 6/4 = 5/2。",
+      "trap": "振幅是峰谷高度差的一半。",
+      "art": "peak",
+      "source": "改编 · 第 5 讲 · 高效演练 · 综合 1　·　另需掌握等腰三角形的对称性"
+    },
+    {
+      "kind": "练习",
+      "title": "第 13 题",
+      "text": "△ABC 中，各角的对边分别为 a、b、c。若 3a cos A = b cos C + c cos B，b + c = 3，则 cos A = _，a 的最小值为 _。",
+      "keys": [
+        "1/3",
+        "√3"
+      ],
+      "h1": "把右边的 b、c 换成对应角的正弦与同一个比例因子的乘积。",
+      "h2": "右边等于 a。固定 b + c 时，bc 最大是多少？",
+      "solution": "由 sin(B + C) = sin A 得 cos A = 1/3。余弦定理给出 a² = 9 − 8bc/3。b = c = 3/2 时 bc 最大为 9/4，故最小边长 a = √3。",
+      "trap": "a² 最小时 bc 应最大。",
+      "art": "",
+      "source": "改编 · 第 6 讲 · 高效演练 · 综合 2　·　另需掌握定和时乘积的最大值"
+    },
+    {
+      "kind": "练习",
+      "title": "第 14 题",
+      "text": "锐角三角形 ABC 的面积为 4√2，cos B = 1/3，AC = 4。<br>AB × BC = _，三角形的周长为 _。",
+      "keys": [
+        "12",
+        "4+4√3"
+      ],
+      "h1": "先由面积求两边乘积。",
+      "h2": "知道两边平方和与积，如何求两边和？",
+      "solution": "sin B = 2√2/3，所以 AB × BC = 12。由余弦定理得 AB² + BC² = 24。因此 (AB + BC)² = 48，周长为 4 + 4√3。",
+      "trap": "平方和与和的平方相差两倍的积。",
+      "art": "",
+      "source": "改编 · 第 6 讲 · 高效演练 · 综合 3　·　另需掌握完全平方公式"
+    },
+    {
+      "kind": "练习",
+      "title": "第 15 题",
+      "text": "△ABC 中，a、b、c 分别是 A、B、C 的对边。面积为 (√3/2)ac cos B，且 sin A = 3 sin C，c = 2。D 为 AC 中点。<br>B = _°，BD = _。",
+      "keys": [
+        "60",
+        "√13"
+      ],
+      "h1": "把已知面积和三角形面积公式比较。",
+      "h2": "求出三边后，使用 4BD² = 2a² + 2c² − b²。",
+      "solution": "tan B = √3，所以 B = 60°。由正弦定理得 a = 6，余弦定理得 b² = 28。故 BD² = (72 + 8 − 28)/4 = 13。",
+      "trap": "BD 是中线，未必垂直 AC。",
+      "art": "median",
+      "source": "改编 · 第 6 讲 · 高效演练 · 综合 6　·　另需掌握三角形中线定理"
+    },
+    {
+      "kind": "练习",
+      "title": "第 16 题",
+      "text": "塔 AB 竖直，塔底 B 与测点 C、D 在同一水平面。CD = 30 m，∠BCD = 15°，∠BDC = 30°。在 C 看塔顶 A 的仰角为 60°。<br>BC = _ m，塔高 AB = _ m。",
+      "keys": [
+        "15√2",
+        "15√6"
+      ],
+      "h1": "俯视图中第三个角是多少？",
+      "h2": "先用正弦定理求水平距离 BC。",
+      "solution": "∠CBD = 135°，故 BC = 30 sin 30° / sin 135° = 15√2。塔高为 BC tan 60° = 15√6。",
+      "trap": "仰角在竖直面内。",
+      "art": "tower",
+      "source": "改编 · 第 7 讲 · 高效演练 · 基础 2　·　另需掌握仰角与空间垂直关系"
+    },
+    {
+      "kind": "练习",
+      "title": "第 17 题",
+      "text": "船从 A 沿南偏东 40° 直行，速度为每小时 40 海里，半小时后到 B。灯塔 C 在 A 的南偏东 70°，在 B 的北偏东 65°。<br>∠ABC = _°，BC = _ 海里。",
+      "keys": [
+        "105",
+        "10√2"
+      ],
+      "h1": "从 B 看 A，方向如何表述？",
+      "h2": "从 B 看 A 是北偏西 40°。在 A 处两条视线相差多少度？",
+      "solution": "AB = 20，∠ABC = 40° + 65° = 105°，∠BAC = 30°，故 ∠ACB = 45°。BC = 20 sin 30° / sin 45° = 10√2。",
+      "trap": "在 B 处看的是返航方向 BA。",
+      "art": "ship",
+      "source": "改编 · 第 7 讲 · 高效演练 · 基础 3　·　另需掌握方位角与速度"
+    },
+    {
+      "kind": "练习",
+      "title": "第 18 题",
+      "text": "气球 A 距地面 60 m，正下方是 O。沿垂直河岸的方向，O、近岸 B、远岸 C 依次在同一水平直线上。从 A 看 B、C 的俯角分别是 75°、30°。<br>河宽 BC = _ m。",
+      "keys": [
+        "120(√3-1)"
+      ],
+      "h1": "两个俯角对应地面上的哪两个角？",
+      "h2": "先分别求 OC、OB。",
+      "solution": "OC = 60√3，OB = 60/tan 75° = 60(2 − √3)。相减得 120(√3 − 1)。",
+      "trap": "两岸在 O 的同一侧。",
+      "art": "river",
+      "source": "改编 · 第 7 讲 · 高效演练 · 基础 4　·　另需掌握俯角与平行线"
+    },
+    {
+      "kind": "练习",
+      "title": "第 19 题",
+      "text": "扇形 OAB 的圆心角为 120°。从 O 沿 OB 走 2 分钟到 D，再沿与 OA 平行且同向的直线走 3 分钟到弧上的 C。速度始终为每分钟 50 m。<br>∠ODC = _°，半径为 _ m。",
+      "keys": [
+        "60",
+        "50√7"
+      ],
+      "h1": "分别求 OD 与 DC 的长度。",
+      "h2": "DO 与 OB 方向相反。",
+      "solution": "OD = 100，DC = 150，∠ODC = 180° − 120° = 60°。故 OC² = 100² + 150² − 2 × 100 × 150 cos 60° = 17500。",
+      "trap": "余弦定理用的是 D 处内角。",
+      "art": "walk",
+      "source": "改编 · 第 7 讲 · 高效演练 · 基础 5　·　另需掌握平行线与路程"
+    },
+    {
+      "kind": "练习",
+      "title": "第 20 题",
+      "text": "一艘船始终向正东匀速行驶。上午 10 时，船在灯塔南偏西 75° 方向，距灯塔 68 海里。下午 2 时，船在灯塔的东南方向。<br>船速为每小时 _ 海里。",
+      "keys": [
+        "17√6/2"
+      ],
+      "h1": "这段时间船与灯塔的南北距离变吗？",
+      "h2": "东南方向上，东西距离等于南北距离。",
+      "solution": "先向东走 68 sin 75° 到灯塔正南方，再走 68 cos 75°。总路程为 34√6，除以 4 得 17√6/2。",
+      "trap": "两次位置在灯塔正南方向的两侧。",
+      "art": "boat",
+      "source": "改编 · 第 7 讲 · 高效演练 · 基础 7　·　另需掌握方位角与匀速运动"
+    },
+    {
+      "kind": "练习",
+      "title": "第 21 题",
+      "text": "△ABC 的内角 A、B、C 依次成等差数列。向量 BA 与 BC 的数量积为 20，AC = 7。<br>三角形面积为 _，内切圆半径为 _。",
+      "keys": [
+        "10√3",
+        "√3"
+      ],
+      "h1": "先确定中间的角 B，再由数量积求 BA × BC。",
+      "h2": "设 BA = c，BC = a。用余弦定理求 a² + c²，再求半周长。",
+      "solution": "B = 60°，ac = 40，面积为 10√3。由 49 = a² + c² − 40 得 a + c = 13。半周长为 10，面积除以半周长得半径 √3。",
+      "trap": "数量积还含有夹角余弦。",
+      "art": "",
+      "source": "改编 · 第 7 讲 · 高效演练 · 综合 1　·　另需掌握等差数列、向量数量积与内切圆"
+    },
+    {
+      "kind": "练习",
+      "title": "第 22 题",
+      "text": "在 △ABC 中，AB = AC = 6，∠BAC = 120°。AD 为 BC 边上的高，E 在线段 AD 上，AE = AD/3。<br>BE = _。",
+      "keys": [
+        "√31"
+      ],
+      "h1": "高 AD 将顶角分成两个多大的角？",
+      "h2": "在直角三角形 BDE 中，先求 BD 和 DE。",
+      "solution": "AD = 6 cos 60° = 3，BD = 6 sin 60° = 3√3。DE = 2，故 BE = √(27 + 4) = √31。",
+      "trap": "用的是 DE 的长度。",
+      "art": "iso",
+      "source": "改编 · 第 7 讲 · 高效演练 · 综合 3，取边长 6　·　另需掌握等腰三角形与勾股定理"
+    }
+  ]
+}
+const green='#006d63', gold='#bc521e',dark='#183c40',gray='#abc1bc'
+function svg(title,content,w=420,h=286){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+title+'">'+content+'</svg>'}
+function line(a,b,x,y,c=gray,t=1.4,d=''){return '<line x1="'+a+'" y1="'+b+'" x2="'+x+'" y2="'+y+'" stroke="'+c+'" stroke-width="'+t+'" stroke-dasharray="'+d+'"/>'}
+function dot(x,y,r=5,c=green,fill=c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="2" fill="'+fill+'"/>'}
+function txt(x,y,t,c=dark,size=17){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="middle">'+t+'</text>'}
+function path(ps,c=green,t=3){return '<polyline points="'+ps.map(a=>a.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+t+'" stroke-linejoin="round" fill="none"/>'}
+const pi=Math.PI,sin=Math.sin,cos=Math.cos
+const seq=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n))
+function num(z){return Math.abs(z)<.0001?'0':String(+z.toFixed(2)).replace('-','−')}
+function pistr(n,d=1){
+ if(!n)return '0'
+ for(let a=d;a>=2;a--)if(!(n%a)&&!(d%a)){n/=a;d/=a}
+ return (n<0?'−':'')+(Math.abs(n)===1?'':Math.abs(n))+'π'+(d===1?'':'/'+d)
+}
+function circle(mode,angle){
+ let v=angle*pi/180,r=mode==='tangent'?91:106,x=195,y=139,X=a=>x+r*cos(a),Y=a=>y-r*sin(a),u=X(v),w=Y(v)
+ let s=line(35,y,376,y)+line(x,12,x,264)+dot(x,y,r,gray,'none')+txt(386,144,'x')+txt(211,17,'y')+txt(x+(mode==='swap'?14:-12),y+19,'O',dark,14)
+ if(mode==='rad')v=1,u=X(v),w=Y(v)
+ if(mode==='mirror'||mode==='swap'||mode==='chord'){
+ const a=mode==='mirror'?pi-v:mode==='swap'?pi/2-v:105*pi/180
+ if(mode==='swap')s+=line(80,254,310,24,gold,1.5,'5 5')+txt(337,28,'y = x',gold)
+ s+=line(x,y,X(a),Y(a),gold,2.6)+line(u,w,X(a),Y(a),gold,2,'5 4')+dot(X(a),Y(a),4,gold)+txt(X(a)-15,Y(a)-9,'Q',gold)
+ if(mode==='mirror')s+=line(x,y,u,2*y-w,gold,2)+line(u,w,u,2*y-w,gold,2,'4 5')+dot(u,2*y-w,4,gold)+txt(u+15,2*y-w+10,'R',gold)
+ if(mode==='chord'){const h=v-a;s+=line(x,y,X(h),Y(h),green,2)+line(x,y,X(0),Y(0),green,2)+line(X(h),Y(h),X(0),Y(0),green,2,'5 4')+dot(X(h),Y(h),4)+dot(X(0),Y(0),4)+txt(X(h)+15,Y(h)+10,'P′',green)+txt(X(0)+18,Y(0)-8,'Q′',green)+txt(190,280,'转动前后，PQ 与 P′Q′ 一样长',dark,15)}
+ }
+ if(['unit','aux'].includes(mode))s+=line(x,y,u,y,green,5)+line(u,y,u,w,gold,5)
+ if(mode==='aux')s+=path(seq(20,k=>[x+32*cos(v*k),y-32*sin(v*k)]),gold,2)+txt(241,129,'α',gold,14)+txt(236,162,'a',green)+txt(u+27,106,'b',gold)+txt(219,92,'R')
+ if(mode==='tangent'){
+ let ty=y-r*Math.tan(v)
+ s+=line(x+r,12,x+r,261,gray,2,'5 4')+txt(x+r+35,23,'x = 1',dark,15)
+ if(Math.abs(cos(v))>.001)s+=line(x,y,x+r,ty,dark,1.6,'4 3')+line(x+r,y,x+r,ty,gold,4)+dot(x+r,ty,4,gold)+txt(x+r+18,ty+5,'T',gold)
+ }
+ s+=line(x,y,u,w,dark,2.7)+dot(u,w,4,green)+txt(mode==='tangent'?u-13:u+(u>=x?16:-16),mode==='tangent'?w+(w>y?24:-15):w+(w>y?18:-9),'P',green)
+ if(mode==='rad')s+=line(x,y,x+r,y,green,3)+path(seq(48,k=>[X(k),Y(k)]),gold,5)+txt(248,161,'r',green)+txt(324,88,'弧长 r',gold)+txt(234,128,'1 rad',dark,14)
+ if(mode==='angle'&&v!==0){
+ const rr=k=>28+42*k
+ s+=line(x,y,x+r,y,green,3)+path(seq(180,k=>[x+rr(k)*cos(v*k),y-rr(k)*sin(v*k)]),gold,3)+dot(x+70*cos(v),y-70*sin(v),3,gold)
+ }
+ return svg('单位圆与角的终边',s)
+}
+function tri(mode){
+ if(mode==='special')return svg('等腰直角三角形与半个等边三角形',path([[22,205],[22,66],[161,205],[22,205]])+path([[232,205],[232,32],[332,205],[232,205]],gold)+txt(86,229,'1')+txt(11,140,'1')+txt(116,121,'√2')+txt(122,194,'45°')+txt(277,230,'1')+txt(209,122,'√3')+txt(306,116,'2')+txt(300,192,'60°')+txt(250,96,'30°'))
+ let s=path([[43,226],[360,226],[165,40],[43,226]])+txt(24,243,'A')+txt(380,243,'B')+txt(165,26,'C')+txt(277,119,'a')+txt(83,120,'b')+txt(208,250,'c')+path(seq(25,k=>[43+41*cos(k*.99),226-41*sin(k*.99)]),gold,2)
+ if(mode==='height')s+=line(165,40,165,226,gold,2,'6 4')+txt(180,131,'h',gold)+path([[165,211],[180,211],[180,226]],gold,1.6)
+ return svg('三角形的对边与夹角',s)
+}
+function graph(m,[A=1,b=1,p=0]=[]){
+ const recip=m==='recip',inv=m==='inverse',lab=m==='lab',read=m==='read',branch=['tan','cot'].includes(m),tr=m==='trace'
+ const left=inv?-pi:tr?0:-pi/2,right=inv?pi:2*pi,limit=m==='draw'?2.5:lab||branch||recip?3.3:read?2.55:1.55
+ const X=x=>32+390*(x-left)/(right-left),Y=y=>125-y*97/limit
+ let s=''
+ for(let j=Math.round(left*2/pi);j<=Math.round(right*2/pi);j++){
+ const z=X(j*pi/2),asym=branch&&((m==='tan')===(j%2!==0))||recip
+ s+=line(z,22,z,228,asym?gray:'#d6e1df',asym?1.6:1,asym?'4 4':'')+txt(z,249,pistr(j,2),dark,15)
+ }
+ for(let i=-Math.floor(limit);i<=limit;i++)if(i)s+=line(31,Y(i),426,Y(i),'#d6e1df',1)+txt(15,Y(i)+5,String(i),dark,14)
+ s+=line(24,125,437,125,dark)+line(X(0),12,X(0),228,dark)+txt(437,116,'x',dark,14)
+ function draw(fn,col=green,a=left,end=right,width=3){
+ let ps=[]
+ for(let i=0;i<=700;i++){const x=a+(end-a)*i/700,y=fn(x)
+ if(Math.abs(y)>limit||!isFinite(y)){if(ps.length>1)s+=path(ps,col,width);ps=[]}else ps.push([X(x),Y(y)])}
+ if(ps.length>1)s+=path(ps,col,width)
+ }
+ if(m==='waves'){draw(sin);draw(cos,gold)}
+ if(recip){draw(x=>1/cos(x));draw(x=>1/sin(x),gold)}
+ if(branch)draw(m==='tan'?Math.tan:x=>1/Math.tan(x))
+ if(inv){draw(sin,gray);draw(sin,green,-pi/2,pi/2,4);s+=line(32,Y(.5),422,Y(.5),gold,2,'6 3')+dot(X(pi/6),Y(.5),4,gold)+txt(80,Y(.5)-8,'y = 1/2',gold,14)}
+ if(m==='draw'){draw(x=>2*sin(2*x),green,0,pi);for(let j=0;j<=4;j++)s+=dot(X(j*pi/4),Y(2*sin(j*pi/2)),4,gold)}
+ if(lab){draw(sin,gray,left,right,2);draw(x=>A*sin(b*x+p*pi/6))}
+ if(tr){
+ const v=A*pi/180
+ draw(sin,gray);draw(sin,green,0,v);s+=line(X(v),Y(0),X(v),Y(sin(v)),gold,2)+dot(X(v),Y(sin(v)),4,gold)
+ }
+ if(read){draw(x=>2*sin(2*x+pi/6))
+ for(let i of [1,7]){let x=X(i*pi/6);s+=dot(x,Y(2),4,gold)+txt(x,27,pistr(i,6),gold,16)+line(x,Y(2),x,125,gold,1.3,'4 3')}}
+ return svg('函数曲线与弧度刻度',s,450,262)
+}
+function paperFig(mode){
+const l=(a,b,c,d,color=green)=>line(a,b,c,d,color,2.4)
+const mark=(x,y,s,h=0,v=-13)=>dot(x,y,3.2)+txt(x+h,y+v,s)
+const dash=(a,b,c,d)=>line(a,b,c,d,dark,1.3,'5 4')
+const arc=(x,y,r,a,b)=>path(seq(80,t=>[x+r*cos(a+t*(b-a)),y+r*sin(a+t*(b-a))]),gold,3)
+const fig=(t,s)=>svg(t,s,420,286)
+if(mode==='sector')return fig('切线 AP 与弧 AQ',dot(158,133,108,gray,'none')+l(32,241,364,241)+l(158,241,158,133)+l(158,133,266,133)+dash(158,133,327.65,241)+arc(158,133,108,0,pi/2)+mark(158,133,'O',-15)+mark(158,241,'A',0,24)+mark(266,133,'Q',17,0)+mark(327.65,241,'P',0,24))
+if(mode==='mid')return fig('M 位于 B 和 C 之间',path([[34,186],[160,113.25],[370,186],[34,186]])+l(160,113.25,118,186,gold)+mark(34,186,'B',0,24)+mark(118,186,'M',0,24)+mark(370,186,'C',0,24)+mark(160,113.25,'A')+txt(169,173,'60°'))
+if(mode==='chord')return fig('弦长与弓高',dot(210,143,113,gray,'none')+arc(210,143,113,-5*pi/6,-pi/6)+path([[112.1,86.5],[210,143],[307.9,86.5],[112.1,86.5]])+dash(210,143,210,30)+mark(112.1,86.5,'A',-18,3)+mark(307.9,86.5,'B',18,3)+txt(210,165,'O')+txt(225,63,'h',gold)+txt(152,77,'a'))
+if(mode==='track')return fig('M 到 P 的距离',line(20,210,396,210)+line(40,258,40,28)+path(seq(120,t=>[40+42*6.5*t,210-38*2*Math.sqrt(3)*sin(6.5*t*pi/6)]))+dash(208,96,208,210)+l(208,96,376,210,gold)+mark(40,210,'O',-12,23)+mark(166,78.36,'(3, 2√3)',0,-20)+mark(208,96,'M',17)+mark(376,210,'P',0,24)+txt(208,233,'4'))
+if(mode==='peak')return fig('波峰和相邻的波谷',line(14,143,404,143)+line(162,261,162,22)+path(seq(150,t=>[14+t*390,143-96*cos((14+t*390-210)*pi/144)]))+path([[66,239],[210,47],[354,239],[66,239]],gold,2)+mark(66,239,'B',0,25)+mark(354,239,'C',0,25)+mark(210,47,'P')+txt(210,97,'θ'))
+if(mode==='median')return fig('D 平分 AC',path([[76,220],[127,131.67],[382,220],[76,220]])+l(76,220,254.5,175.83,gold)+mark(76,220,'B',0,23)+mark(127,131.67,'A')+mark(382,220,'C',0,23)+mark(254.5,175.83,'D'))
+if(mode==='tower')return fig('三个测量位置的俯视图',path([[42,170],[262.6,110.9],[365,170],[42,170]])+mark(42,170,'C',0,23)+mark(365,170,'D',0,23)+mark(262.6,110.9,'B')+txt(206,194,'30 m')+txt(204,51,'俯视图',gold)+txt(150,165,'15°')+txt(306,165,'30°'))
+if(mode==='ship')return fig('船从 A 出发驶向 B，灯塔在 C',dash(70,55,70,250)+dash(198.6,35,198.6,208.2)+txt(70,268,'南')+txt(198.6,26,'北')+path([[70,55],[327,148.44],[198.6,208.2]])+l(70,55,198.6,208.2,gold)+mark(70,55,'A')+mark(198.6,208.2,'B',0,23)+mark(327,148.44,'C',17,4))
+if(mode==='river')return fig('同侧的近岸与远岸',line(38,229,383,229)+dash(50,49,385,49)+path([[50,229],[50,49],[361.77,229]])+l(50,49,98.23,229)+l(98.23,229,361.77,229,gold)+mark(50,49,'A')+mark(50,229,'O',0,24)+mark(98.23,229,'B',0,24)+mark(361.77,229,'C',0,24)+txt(153,84,'30°')+txt(101,138,'75°'))
+if(mode==='walk')return fig('由 O 经过 D 到达弧上 C',arc(144,241,80*Math.sqrt(7),-2*pi/3,0)+path([[38.17,57.7],[144,241],[355.66,241]])+path([[144,241],[64,102.44],[304,102.44]],gold)+dash(144,241,304,102.44)+mark(38.17,57.7,'B')+mark(144,241,'O',0,23)+mark(355.66,241,'A',0,23)+mark(64,102.44,'D',-18,5)+mark(304,102.44,'C',17,0))
+if(mode==='boat')return fig('从灯塔观察船的两个位置',dash(289,53,289,243)+txt(289,264,'南')+path([[43,159],[289,93],[355,159]])+l(43,159,355,159,gold)+mark(289,93,'灯塔',-30)+mark(43,159,'10 时',0,25)+mark(355,159,'14 时',0,25)+txt(188,183,'向东 →',gold))
+if(mode==='iso')return fig('等腰三角形的高与分点',path([[30,198],[210,94.08],[390,198],[30,198]])+l(210,94.08,210,198)+l(30,198,210,128.72,gold)+mark(30,198,'B',0,22)+mark(390,198,'C',0,22)+mark(210,94.08,'A')+mark(210,128.72,'E',15,5)+mark(210,198,'D',0,22))
+throw Error(mode)
+}
+function art(mode){
+ const box=document.querySelector('#figure')
+ if(!box)return
+ if(data.qs.some(q=>q.art===mode)){box.innerHTML=paperFig(mode);return}
+ const params={angle:[['转角',-360,540,15,120]],unit:[['转角',0,360,5,135]],tangent:[['转角',-45,45,5,35]],trace:[['转角',0,360,5,60]],lab:[['A',1,3,1,2],['ω',1,3,1,1],['φ',-6,6,1,0]]}[mode]||[]
+ box.innerHTML='<div class="plot"></div><div class="value" aria-live="polite"></div>'+params.map(([label,min,max,step,v])=>'<label>'+label+'<input aria-label="'+label+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"><output></output></label>').join('')
+ function update(){
+ const args=[...box.querySelectorAll('input')].map((el,i)=>{let v=Number(el.value);box.querySelectorAll('output')[i].textContent=mode==='lab'?i===2?pistr(v,6):v:v+'°';return v})
+ const [a,b,p]=args,rad=a*pi/180
+ let msg='',pic
+ if(['triangle','height','special'].includes(mode))pic=tri(mode)
+ else if(['draw','waves','read','lab','trace','inverse','tan','cot','recip'].includes(mode))pic=graph(mode,args)
+ else pic=circle(mode,a??(mode==='aux'?37:30))
+ if(mode==='angle')msg=(a>0?'逆时针':a<0?'顺时针':'没有转动')+'　'+pistr(a,180)+' rad'
+ if(mode==='unit')msg='cos θ ≈ '+num(cos(rad))+'　sin θ ≈ '+num(sin(rad))
+ if(mode==='tangent')msg='tan θ ≈ '+num(Math.tan(rad))
+ if(mode==='trace'){
+ pic='<div class="trace">'+circle('unit',a)+pic+'</div>'
+ msg='x = '+pistr(a,180)+'　sin x ≈ '+num(sin(rad))
+ }
+ if(mode==='lab')msg='y = '+(a===1?'':a)+'sin('+(b===1?'':b)+'x'+(p>0?' + ':p<0?' − ':'')+(p===0?'':pistr(Math.abs(p),6))+')'
+ box.querySelector('.plot').innerHTML=pic
+ box.querySelector('.value').textContent=msg
+ }
+ box.oninput=update; update()
+}
+
+const $=s=>document.querySelector(s)
+const page=$('main'),jump=$('#jump'),gate=$('dialog'),questions=data.qs
+const work=questions.map(q=>({v:q.keys.map(()=>''),done:false}))
+function number(value){
+ let t=value.normalize('NFKC').toLowerCase().trim().replace(/°$/,'').replace(/[−–]/g,'-').replace(/×|·/g,'*').replace(/÷/g,'/').replace(/pi/g,'π').replace(/sqrt/g,'√').replace(/\s+/g,'')
+ if(t.length>48||!t)return NaN
+ let i=0
+ function atom(){
+ const c=t[i]
+ if(c==='-'||c==='+'){i++;return (c==='-'?-1:1)*atom()}
+ if(c==='π'){i++;return Math.PI}
+ if(c==='√'){i++;return Math.sqrt(atom())}
+ if(c==='('){i++;let n=sum();if(t[i++]!==')')return NaN;return n}
+ const m=t.slice(i).match(/^(?:\d+(?:\.\d*)?|\.\d+)/)
+ if(!m)return NaN
+ i+=m[0].length;return Number(m[0])
+ }
+ function prod(){
+ let a=atom()
+ while(i<t.length){
+ if(t[i]==='*'){i++;a*=atom()}
+ else if(t[i]==='/'){i++;a/=atom()}
+ else if('π√('.includes(t[i]))a*=atom()
+ else break
+ }
+ return a
+ }
+ function sum(){
+ let a=prod()
+ while(t[i]==='-'||t[i]==='+'){const s=t[i++];a+=(s==='-'?-1:1)*prod()}
+ return a
+ }
+ const n=sum()
+ return i===t.length&&Number.isFinite(n)?n:NaN
+}
+function grade(v,k){
+ if(!v.trim())return 'pending'
+ const a=number(v),b=number(k)
+ return Math.abs(a-b)<1e-10?'right':'wrong'
+}
+function parts(s){
+ return s.split('|').map(t=>t.startsWith('!')?'<div class="formula">'+t.slice(1)+'</div>':'<p>'+t+'</p>').join('')
+}
+function detail(label,body){return '<details><summary>'+label+'</summary><div>'+body+'</div></details>'}
+const rev=data.pages.filter(p=>p.kind==='练习后归纳')
+const guide={title:'教学指导',html:'<h2>学习目标与完成标准</h2><p>'+data.goal+'</p><h2>已有基础</h2><p>'+data.prior+'</p><h2>使用建议</h2><p>'+data.lead+'</p><h2>卷后讨论</h2><p>'+data.last+'</p><p class="small">请学生保留纸上推理。网页只检查填空值。题目出处中的讲次对应参考教材第五章，标为新增的题目依据 A1 考纲编写。</p>'}
+const teacherPages=[guide,...questions.map((q,i)=>({title:q.title+'指导',html:(q.art?'<div style="width:min(280px,100%);margin:auto">'+paperFig(q.art)+'</div>':'')+'<p class="formula">'+q.text.replaceAll('_','＿＿')+'</p>'+detail('一级提示',q.h1)+detail('二级提示',q.h2)+detail('答案与推理','<b>'+q.keys.join('，')+'</b><p>'+q.solution+'</p>')+detail('常见误区',q.trap)+'<p class="small">'+q.source+'</p>'}))]
+const studentPages=[{title:'封面'},...data.pages.map(p=>p.q==null?p:{...questions[p.q],...p})]
+let pages=studentPages,index=0,saved=0
+function setup(i){
+ const q=questions[i],w=work[i],fields=[...page.querySelectorAll('.entry input')]
+ const status=$('#status')
+ function check(){
+ let messages=[]
+ fields.forEach((e,j)=>{
+ const m=w.done?grade(e.value,q.keys[j]):''
+ e.className=m;e.setAttribute('aria-invalid',String(m==='wrong'))
+ e.nextElementSibling.textContent=({pending:'?',right:'✓',wrong:'×'})[m]||''
+ if(m&&m!=='right')messages.push((fields.length>1?'第 '+(j+1)+' 空':'')+(m==='pending'?'未填写':'再试试'))
+ })
+ status.textContent=w.done?(messages.join('，')||'回答正确'):''
+ status.className=messages.length?'wrong':'right'
+ }
+ let active=0
+ fields.forEach((e,j)=>{
+ e.value=w.v[j];if(q.keys[j].length>7)e.style.width='10em'
+ e.onfocus=()=>active=j
+ e.oninput=()=>{w.v[j]=e.value;w.done=false;check()}
+ e.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();if(j+1<fields.length)fields[j+1].focus();else $('#check').click()}}
+ })
+ $('#check').onclick=()=>{w.done=true;check()}
+ for(const b of page.querySelectorAll('.symbols button'))b.onclick=()=>{
+ let e=fields[active];e.setRangeText(b.textContent,e.selectionStart,e.selectionEnd,'end');e.focus();e.oninput()
+ }
+ check()
+}
+function goTo(n,focus=true){
+ index=Math.max(0,Math.min(pages.length-1,n))
+ const p=pages[index],isTeacher=pages===teacherPages
+ let s=''
+ if(isTeacher)s='<section class="teacher"><h1>'+p.title+'</h1>'+p.html+'</section>'
+ else if(index===0)s='<section class="hero"><div><div class="meta">第 3 章　/　三角　　考纲 '+data.ref+'</div><h1>'+data.title+'</h1><div class="english">'+data.en+'</div><p>'+data.ask+'</p><button id="start" class="solid">开始答题　→</button><div class="small">'+questions.length+' 道填空题　·　请保留演算，只填写结果</div></div>'+hero(data.num)+'</section>'
+ else{
+ const ex=p.q!=null,reflect=p.kind==='练习后归纳'
+ let j=0
+ let body=ex?'<p>'+p.text.replaceAll('_',()=>'<label class="entry"><input aria-label="第 '+(++j)+' 空" maxlength="48" autocomplete="off" spellcheck="false"><i></i></label>')+'</p>':reflect?'<p>'+p.body.replace('<details>','</p><details>'):parts(p.body)
+ const head=ex?'':('<div class="label"><span class="'+(reflect?'plain':['定理','命题'].includes(p.kind)?'claim':'def')+'">'+p.kind+'</span> '+p.en+'</div>')
+ s='<section class="content '+(p.art?'split ':'')+(ex?'exercise':'')+'"><div>'+head+'<h1>'+p.title+'</h1>'+body+(ex?'<div class="symbols"><button>−</button><button>π</button><button>√</button><button>/</button><span>可用 pi、sqrt(3) 等写法</span></div><div class="mark"><button class="solid" id="check">检查本题</button><span id="status" role="status"></span></div>':'')+'</div>'+(p.art?'<figure id="figure"></figure>':'')+'</section>'
+ }
+ page.innerHTML=s
+ if(p.art)art(p.art)
+ if(p.q!=null)setup(p.q)
+ if($('#start'))$('#start').onclick=()=>goTo(1)
+ $('#prev').disabled=index===0;$('#next').disabled=index===pages.length-1
+ $('#count').textContent=(index+1)+' / '+pages.length
+ jump.value=index
+ if(focus)page.focus({preventScroll:true})
+ window.scrollTo(0,0)
+}
+function hero(n){
+ const m=+n
+ const c=m<5?circle(['','rad','unit','aux','mirror'][m],40):m===5?circle('chord',30):m>9?tri(m===10?'height':'triangle'):graph(m===8?'lab':m===9?'inverse':'waves',[2,2,1])
+ return '<div class="heroArt">'+c+'</div>'
+}
+function mode(ps,n,focus=true){
+ pages=ps
+ const t=ps===teacherPages
+ $('#teacher').textContent=t?'返回学生页':'老师入口'
+ $('#home').textContent=t?'教学指导':'封面'
+ jump.replaceChildren(...pages.map((p,i)=>new Option((p.kind&&p.q==null?p.kind+' · ':'')+p.title,i)))
+ goTo(n,focus)
+}
+$('#prev').onclick=()=>goTo(index-1)
+$('#next').onclick=()=>goTo(index+1)
+jump.onchange=()=>goTo(+jump.value)
+$('#home').onclick=()=>goTo(0)
+$('#teacher').onclick=()=>{
+ if(pages===teacherPages)mode(studentPages,saved)
+ else{gate.returnValue='';gate.showModal()}
+}
+gate.onclose=()=>{if(gate.returnValue==='enter'){saved=index;mode(teacherPages,(pages[index].q??-1)+1)}}
+document.onkeydown=e=>{
+ if(gate.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select'))return
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();goTo(index+(e.key==='ArrowLeft'?-1:1))}
+}
+mode(studentPages,0,false)
+
+</script></body></html>

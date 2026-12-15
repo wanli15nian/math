@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 07 课 · 三角函数的图像与性质 | 第 3 章 · 三角</title>
+<style>*{box-sizing:border-box}
+table{width:100%;text-align:center;font-variant-numeric:tabular-nums}td,th{padding:2px}
+:root{--ink:#18383d;--muted:#4f6968;--teal:#076b61;--edge:#cfddd8;--bg:#fcfbf6;--tint:#e7f2eb;--orange:#a34419}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+body.lesson{display:grid;grid-template-rows:auto 1fr auto;min-height:100dvh}
+button,select{font:inherit;color:inherit;border:1px solid #b9ccc6;background:var(--bg);padding:8px 15px;border-radius:8px;cursor:pointer}
+button:hover:not(:disabled),select:hover{background:var(--tint)}
+button:disabled{opacity:.42;cursor:default}
+button.solid{background:var(--teal);color:white;border-color:var(--teal);font-weight:600;padding:10px 20px}
+button.solid:hover:not(:disabled){background:#034e46}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d58341;outline-offset:3px}
+header,footer,nav,.controls,.mark,.symbols,.label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{padding:13px 4.5vw;justify-content:space-between;border-bottom:1px solid var(--edge);background:var(--bg)}
+header b, .meta,b{color:var(--teal)}
+header b{margin-right:14px;font-size:18px}
+footer{position:sticky;bottom:0;border-top:1px solid var(--edge);border-bottom:0;z-index:2}
+select{max-width:clamp(180px,33vw,380px);text-overflow:ellipsis}
+#count{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+main{width:min(90%,1160px);margin:auto;min-width:0;outline:none;padding:32px 0}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(31px,3.25vw,46px);line-height:1.32;font-weight:650;margin-bottom:20px}
+p{margin:14px 0;line-height:1.66;text-wrap:pretty}
+.content,.teacher{font-size:clamp(21px,1.9vw,27px);max-width:970px;margin:auto;overflow-wrap:anywhere}
+.hero,.split{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:center;gap:4%;max-width:none}
+.hero h1{font-size:clamp(34px,4vw,58px);margin:18px 0 8px}
+.hero p{margin:34px 0 24px;font-size:clamp(20px,1.8vw,25px)}
+.hero .solid{font-size:20px}
+.small,.symbols,.english,.meta{color:var(--muted);font-size:16px}
+.small{margin-top:16px;line-height:1.65}
+.english{font-size:clamp(19px,1.6vw,24px)}
+.meta{font-size:17px;font-weight:600;color:var(--teal)}
+.heroArt{padding:6%;background:radial-gradient(#ceded7 1px,transparent 1px);background-size:18px 18px;border-block:1px solid var(--edge)}
+svg{display:block;width:100%;height:auto;font-family:Arial,"Microsoft YaHei",sans-serif}
+figure{text-align:center;align-self:center;padding:14px 10px;min-width:0;background:#f3f6ef;border-radius:14px}
+figure label{display:grid;grid-template-columns:50px 1fr 65px;align-items:center;margin-top:9px;font-size:17px}
+figure input{min-width:0;width:100%;accent-color:var(--teal);cursor:pointer}
+.value{font-size:18px;color:var(--teal);font-weight:600}
+.trace svg:first-child{width:56%;margin:auto}
+.trace svg:last-child{width:90%;margin:auto}
+.label{color:var(--muted);font-size:18px;margin-bottom:14px}
+.label span{font-weight:600;font-size:21px;border-radius:6px;padding:5px 15px}
+.def{background:var(--teal);color:white}
+.claim{background:#94471b;color:white}
+.label .plain{padding-left:0;color:var(--teal)}
+.formula{line-height:1.65;background:var(--tint);border-left:4px solid var(--teal);padding:13px 18px;margin:19px 0;border-radius:0 8px 8px 0;font-variant-numeric:tabular-nums}
+.content:has(.claim) .formula{background:#f8eddf;border-color:var(--orange)}
+details{margin:14px 0}
+summary{cursor:pointer;color:var(--teal);font-size:19px;font-weight:600;padding:10px 0}
+details div{margin-top:9px;line-height:1.65}
+.teacher{font-size:20px}
+.teacher h2,dialog h2{font-size:22px;color:var(--teal);margin-top:14px}
+.teacher details{border-top:1px solid var(--edge);margin:6px 0}
+.teacher p{margin:7px 0}
+.teacher h1{font-size:34px}
+dialog{width:min(92vw,430px);border:1px solid var(--edge);border-radius:14px;padding:23px;color:var(--ink);background:var(--bg)}
+dialog::backdrop{background:#0a272766}
+dialog form{text-align:right}
+.exercise p{font-size:1.1em;line-height:2}
+.entry{display:inline-flex;align-items:center;vertical-align:middle;margin:3px 4px}
+.entry input{width:5.9em;max-width:68vw;padding:5px 7px;font:inherit;font-size:.92em;background:white;color:var(--ink);border:1px solid #99b4b0;border-bottom:2px solid var(--teal);border-radius:5px;text-align:center}
+.entry i{font-size:17px;font-style:normal;margin-left:2px}
+.entry input.right,.right,.right+i{color:#116544;border-color:#116544}
+.entry input.wrong,.wrong,.wrong+i{color:#ac381b;border-color:#ac381b}
+.pending+i{color:var(--orange)}
+.mark{margin-top:25px;font-size:18px}
+.symbols{gap:7px;margin-top:16px}
+.symbols button{padding:3px 11px;font-size:20px}
+.symbols span{margin-left:6px}
+@media(min-width:801px) and (max-height:820px){
+main{padding:16px 0}.content{font-size:clamp(19px,2.95vh,23px)}h1{font-size:35px;margin-bottom:12px}p,.formula{margin:10px 0;line-height:1.55}.label{margin-bottom:10px}.teacher{font-size:18px}figure{padding:8px}.trace svg:first-child{width:46%}.trace svg:last-child{width:78%}figure svg{max-height:36vh}.mark{margin-top:16px}header,footer{padding-block:10px}}
+@media(max-width:800px){
+.hero,.split{grid-template-columns:1fr;gap:17px}.heroArt,figure{width:min(100%,410px);margin:auto}.heroArt{order:-1;max-width:245px;padding:1%}.content{font-size:20px}.hero p{margin:18px 0}.hero h1,h1{font-size:30px}.label{font-size:16px;gap:8px}.label span{font-size:18px}main{padding:20px 0}.formula{padding:9px 11px}header,footer{padding:10px 3vw;font-size:14px;gap:8px}header b{margin-right:7px;font-size:16px}button,select{padding:7px 8px}nav,.controls{gap:7px}select{max-width:40vw}footer nav button span{display:none}footer nav button{min-width:37px}p,.formula{line-height:1.55;margin:10px 0}.exercise p{font-size:20px}.symbols span{font-size:14px}.teacher{font-size:18px}.trace svg{max-height:190px}}
+@media(max-width:380px){select{max-width:38vw}header{font-size:13px}.symbols span{margin-left:0}.entry input{width:5.3em}}
+
+</style></head>
+<body class="lesson">
+<header><strong><b>三角</b> 第 07 课</strong><nav><button id="home">封面</button><button id="teacher">老师入口</button></nav></header>
+<main tabindex="-1"></main>
+<footer><nav aria-label="翻页"><button aria-label="上一页" id="prev">←<span> 上一页</span></button><button aria-label="下一页" id="next"><span>下一页 </span>→</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer>
+<dialog aria-labelledby="gateTitle"><h2 id="gateTitle">老师教学指导</h2><p>这里提供分级提示、答案和推理过程。</p><form method="dialog"><button value="cancel" autofocus>返回</button> <button class="solid" value="enter">进入老师指导</button></form></dialog>
+<script>
+const data = {
+  "num": "07",
+  "file": "07-graphs.html",
+  "title": "三角函数的图像与性质",
+  "en": "Graphs, domains and ranges",
+  "ref": "3.10–3.12、3.4",
+  "ask": "圆上的点走一圈，坐标怎样画成曲线？",
+  "goal": "读出六种函数的定义域、值域、周期和对称性，知道断点不能连接。",
+  "prior": "单位圆和倒数。",
+  "lead": "把角放在横轴上，把点的高度放在纵轴上。请学生预测走到半圈时曲线在哪里。",
+  "last": "同一个式子约分前后，图上能否少两个点？",
+  "pages": [
+    {
+      "kind": "定义",
+      "title": "读图时看哪两个方向？",
+      "en": "Domain and range",
+      "body": "横轴放角 x，纵轴放函数值 y。图上每个点都表示一对 (x, y)。|!定义域是所有能输入的 x。<br>值域是所有能得到的 y。|拖动滑块，观察圆上点的高度怎样变成曲线上的高度。横轴用弧度。",
+      "art": "trace"
+    },
+    {
+      "kind": "定义",
+      "title": "什么是周期？",
+      "en": "Period",
+      "body": "把整条曲线向右挪一段距离，若能与原图完全重合，这段距离就是一个正周期。|!对每个 x，向前或向后移 T 后都仍在定义域内，且 f(x + T) = f(x)。这样的 T > 0 就是正周期。|如果存在最小的正周期，通常用它表示一轮的长度。两个点一样高，还不能说明图像已经重复。",
+      "art": ""
+    },
+    {
+      "kind": "命题",
+      "title": "正弦和余弦",
+      "en": "Sine and cosine graphs",
+      "body": "绿色是正弦，橙色是余弦。圆转一圈才完整重复，最小正周期都是 2π。|!定义域都是全体实数，值域都是 [−1, 1]。|sin x 关于原点对称，是奇函数。cos x 关于纵轴对称，是偶函数。",
+      "art": "waves"
+    },
+    {
+      "kind": "命题",
+      "title": "曲线什么时候上升？",
+      "en": "Increasing and decreasing",
+      "body": "从 −π/2 到 π/2，点的高度上升。再转半圈，高度下降。横坐标的变化要看左右方向。|!sin x 在 [−π/2, π/2] 递增，在 [π/2, 3π/2] 递减。<br>cos x 在 [0, π] 递减，在 [π, 2π] 递增。|以上区间平移任意个整周期，结论不变。波峰、波谷处的竖线是对称轴，过零点是对称中心。",
+      "art": "waves"
+    },
+    {
+      "q": 0
+    },
+    {
+      "q": 1
+    },
+    {
+      "q": 2
+    },
+    {
+      "kind": "练习后归纳",
+      "title": "看见相同的高度，就算走完一周期吗？",
+      "en": "",
+      "body": "sin 0 和 sin π 都是 0，这两个点附近的曲线走向相同吗？<details><summary>说完自己的想法，再看参考思路</summary><p>一个向上穿过横轴，一个向下。整段图像重合才算重复。</p></details>",
+      "art": ""
+    },
+    {
+      "kind": "定义",
+      "title": "曲线为什么断开了？",
+      "en": "Tangent and asymptotes",
+      "body": "tan x = sin x / cos x。在 π/2 附近，分母趋近 0，曲线的两侧分别向上、向下无限延伸。图中虚线叫<b>竖直渐近线</b>。|!定义域排除 π/2 + kπ，k 为整数。值域是全体实数。|转半圈，两个坐标同时变号，比值不变。最小正周期为 π。图像关于原点对称，每一支都递增。不能跨过断点说它一直递增。",
+      "art": "tan"
+    },
+    {
+      "kind": "命题",
+      "title": "余切的断点在哪里？",
+      "en": "Cotangent graph",
+      "body": "cot x = cos x / sin x。正弦为零的位置不能取。|!定义域排除 kπ（k 为整数）。值域为全体实数，最小正周期为 π。|它是奇函数。每一支从上向下，和正切的走向相反。",
+      "art": "cot"
+    },
+    {
+      "kind": "命题",
+      "title": "取倒数后，中间为何空了？",
+      "en": "Secant and cosecant",
+      "body": "绿色 sec x 排除 π/2 + kπ，橙色 csc x 排除 kπ。k 是任意整数。|!两者的值都满足 y ≤ −1 或 y ≥ 1。最小正周期都是 2π。|原来的非零数绝对值不超过 1，倒数的绝对值就至少是 1。正割是偶函数，余割是奇函数。",
+      "art": "recip"
+    },
+    {
+      "q": 3
+    },
+    {
+      "q": 4
+    },
+    {
+      "q": 5
+    },
+    {
+      "q": 6
+    },
+    {
+      "kind": "练习后归纳",
+      "title": "化简以后，断点还在吗？",
+      "en": "",
+      "body": "正切与余切的图像上，哪些点不能连？最后一题又少了什么？<details><summary>说完自己的想法，再看参考思路</summary><p>原式的分母决定哪些输入不能用。化简后仍要把这些位置排除，再检查还有没有别的输入能给出相同的值。</p></details>",
+      "art": ""
+    }
+  ],
+  "qs": [
+    {
+      "title": "第 1 题",
+      "kind": "练习",
+      "text": "从 x = 0 开始向右走，y = sin x 第一次达到最高点时，x = _，y = _。",
+      "keys": [
+        "π/2",
+        "1"
+      ],
+      "h1": "转到最高点要几分之一圈？",
+      "h2": "纵坐标最大是多少？",
+      "solution": "四分之一圈是 π/2，最高点的纵坐标是 1。",
+      "trap": "横轴填弧度。",
+      "source": "新增 · 考纲 3.10–3.12、3.4 课堂练习"
+    },
+    {
+      "title": "第 2 题",
+      "kind": "练习",
+      "text": "在 [0, π] 上，y = cos x 的最大值为 _，最小值为 _。",
+      "keys": [
+        "1",
+        "-1"
+      ],
+      "h1": "从最右端转到最左端。",
+      "h2": "看圆上点的横坐标。",
+      "solution": "起点为 1，终点为 −1，中间一直递减。",
+      "trap": "余弦看横坐标。",
+      "source": "新增 · 考纲 3.10–3.12、3.4 课堂练习"
+    },
+    {
+      "title": "第 3 题",
+      "kind": "练习",
+      "text": "在 [0, 2π] 上，y = 3 − 2 cos(x + π/4) 的最大值为 _，此时 x = _。",
+      "keys": [
+        "5",
+        "3π/4"
+      ],
+      "h1": "余弦前的系数是什么符号？",
+      "h2": "让 x + π/4 成为 π。",
+      "solution": "余弦取 −1 时最大。x = 3π/4，此时 y = 5。",
+      "trap": "负号会交换最大与最小。",
+      "source": "改编 · 第 4 讲第 1 课时 教材衍化 3，限定一个周期"
+    },
+    {
+      "title": "第 4 题",
+      "kind": "练习",
+      "text": "从 0 到 π（含两端），tan x 在 x = _ 时没有定义，cot x 有 _ 个点没有定义。",
+      "keys": [
+        "π/2",
+        "2"
+      ],
+      "h1": "两个分母分别是什么？",
+      "h2": "区间的两个端点也要检查。",
+      "solution": "cos x 在 π/2 为 0，sin x 在 0、π 为 0。",
+      "trap": "定义域的端点也可能是断点。",
+      "source": "新增 · 考纲 3.10–3.12、3.4 课堂练习"
+    },
+    {
+      "title": "第 5 题",
+      "kind": "练习",
+      "text": "在 [0, π] 内，tan(2x) 没有定义的两个 x 从小到大是 _、_。",
+      "keys": [
+        "π/4",
+        "3π/4"
+      ],
+      "h1": "2x 走过多大的区间？",
+      "h2": "哪两个角的余弦为 0？",
+      "solution": "2x 分别为 π/2 与 3π/2，再除以 2。",
+      "trap": "不要把 2x 当作最终答案。",
+      "source": "改编 · 第 4 讲第 1 课时 教材衍化 2，限定区间"
+    },
+    {
+      "title": "第 6 题",
+      "kind": "练习",
+      "text": "在 0、1/2、1、−2 这四个数中，能作为 sec x 的值的有 _ 个，能作为 csc x 的值的有 _ 个。",
+      "keys": [
+        "2",
+        "2"
+      ],
+      "h1": "倒数会等于 0 吗？",
+      "h2": "绝对值小于 1 的数能取到吗？",
+      "solution": "1 和 −2 都能取到，分别对应原函数取 1 和 −1/2。",
+      "trap": "两条曲线虽然位置不同，值域相同。",
+      "source": "新增 · 考纲 3.10–3.12、3.4 课堂练习"
+    },
+    {
+      "title": "第 7 题",
+      "kind": "练习",
+      "text": "函数 y = cos x × tan x 在原式有定义时等于 sin x。<br>与 sin x 的值域相比，少了 _ 个值。从小到大是 _、_。",
+      "keys": [
+        "2",
+        "-1",
+        "1"
+      ],
+      "h1": "原式是否允许 cos x = 0？",
+      "h2": "sin x 何时能到达最高点或最低点？",
+      "solution": "原式排除了 cos x = 0 的点，恰好去掉正弦值 −1 和 1。其余值均可取到。",
+      "trap": "约分不能补回被排除的输入。",
+      "source": "改编 · 第 4 讲第 1 课时 易错纠偏 3"
+    }
+  ]
+}
+const green='#006d63', gold='#bc521e',dark='#183c40',gray='#abc1bc'
+function svg(title,content,w=420,h=286){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+title+'">'+content+'</svg>'}
+function line(a,b,x,y,c=gray,t=1.4,d=''){return '<line x1="'+a+'" y1="'+b+'" x2="'+x+'" y2="'+y+'" stroke="'+c+'" stroke-width="'+t+'" stroke-dasharray="'+d+'"/>'}
+function dot(x,y,r=5,c=green,fill=c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="2" fill="'+fill+'"/>'}
+function txt(x,y,t,c=dark,size=17){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="middle">'+t+'</text>'}
+function path(ps,c=green,t=3){return '<polyline points="'+ps.map(a=>a.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+t+'" stroke-linejoin="round" fill="none"/>'}
+const pi=Math.PI,sin=Math.sin,cos=Math.cos
+const seq=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n))
+function num(z){return Math.abs(z)<.0001?'0':String(+z.toFixed(2)).replace('-','−')}
+function pistr(n,d=1){
+ if(!n)return '0'
+ for(let a=d;a>=2;a--)if(!(n%a)&&!(d%a)){n/=a;d/=a}
+ return (n<0?'−':'')+(Math.abs(n)===1?'':Math.abs(n))+'π'+(d===1?'':'/'+d)
+}
+function circle(mode,angle){
+ let v=angle*pi/180,r=mode==='tangent'?91:106,x=195,y=139,X=a=>x+r*cos(a),Y=a=>y-r*sin(a),u=X(v),w=Y(v)
+ let s=line(35,y,376,y)+line(x,12,x,264)+dot(x,y,r,gray,'none')+txt(386,144,'x')+txt(211,17,'y')+txt(x+(mode==='swap'?14:-12),y+19,'O',dark,14)
+ if(mode==='rad')v=1,u=X(v),w=Y(v)
+ if(mode==='mirror'||mode==='swap'||mode==='chord'){
+ const a=mode==='mirror'?pi-v:mode==='swap'?pi/2-v:105*pi/180
+ if(mode==='swap')s+=line(80,254,310,24,gold,1.5,'5 5')+txt(337,28,'y = x',gold)
+ s+=line(x,y,X(a),Y(a),gold,2.6)+line(u,w,X(a),Y(a),gold,2,'5 4')+dot(X(a),Y(a),4,gold)+txt(X(a)-15,Y(a)-9,'Q',gold)
+ if(mode==='mirror')s+=line(x,y,u,2*y-w,gold,2)+line(u,w,u,2*y-w,gold,2,'4 5')+dot(u,2*y-w,4,gold)+txt(u+15,2*y-w+10,'R',gold)
+ if(mode==='chord'){const h=v-a;s+=line(x,y,X(h),Y(h),green,2)+line(x,y,X(0),Y(0),green,2)+line(X(h),Y(h),X(0),Y(0),green,2,'5 4')+dot(X(h),Y(h),4)+dot(X(0),Y(0),4)+txt(X(h)+15,Y(h)+10,'P′',green)+txt(X(0)+18,Y(0)-8,'Q′',green)+txt(190,280,'转动前后，PQ 与 P′Q′ 一样长',dark,15)}
+ }
+ if(['unit','aux'].includes(mode))s+=line(x,y,u,y,green,5)+line(u,y,u,w,gold,5)
+ if(mode==='aux')s+=path(seq(20,k=>[x+32*cos(v*k),y-32*sin(v*k)]),gold,2)+txt(241,129,'α',gold,14)+txt(236,162,'a',green)+txt(u+27,106,'b',gold)+txt(219,92,'R')
+ if(mode==='tangent'){
+ let ty=y-r*Math.tan(v)
+ s+=line(x+r,12,x+r,261,gray,2,'5 4')+txt(x+r+35,23,'x = 1',dark,15)
+ if(Math.abs(cos(v))>.001)s+=line(x,y,x+r,ty,dark,1.6,'4 3')+line(x+r,y,x+r,ty,gold,4)+dot(x+r,ty,4,gold)+txt(x+r+18,ty+5,'T',gold)
+ }
+ s+=line(x,y,u,w,dark,2.7)+dot(u,w,4,green)+txt(mode==='tangent'?u-13:u+(u>=x?16:-16),mode==='tangent'?w+(w>y?24:-15):w+(w>y?18:-9),'P',green)
+ if(mode==='rad')s+=line(x,y,x+r,y,green,3)+path(seq(48,k=>[X(k),Y(k)]),gold,5)+txt(248,161,'r',green)+txt(324,88,'弧长 r',gold)+txt(234,128,'1 rad',dark,14)
+ if(mode==='angle'&&v!==0){
+ const rr=k=>28+42*k
+ s+=line(x,y,x+r,y,green,3)+path(seq(180,k=>[x+rr(k)*cos(v*k),y-rr(k)*sin(v*k)]),gold,3)+dot(x+70*cos(v),y-70*sin(v),3,gold)
+ }
+ return svg('单位圆与角的终边',s)
+}
+function tri(mode){
+ if(mode==='special')return svg('等腰直角三角形与半个等边三角形',path([[22,205],[22,66],[161,205],[22,205]])+path([[232,205],[232,32],[332,205],[232,205]],gold)+txt(86,229,'1')+txt(11,140,'1')+txt(116,121,'√2')+txt(122,194,'45°')+txt(277,230,'1')+txt(209,122,'√3')+txt(306,116,'2')+txt(300,192,'60°')+txt(250,96,'30°'))
+ let s=path([[43,226],[360,226],[165,40],[43,226]])+txt(24,243,'A')+txt(380,243,'B')+txt(165,26,'C')+txt(277,119,'a')+txt(83,120,'b')+txt(208,250,'c')+path(seq(25,k=>[43+41*cos(k*.99),226-41*sin(k*.99)]),gold,2)
+ if(mode==='height')s+=line(165,40,165,226,gold,2,'6 4')+txt(180,131,'h',gold)+path([[165,211],[180,211],[180,226]],gold,1.6)
+ return svg('三角形的对边与夹角',s)
+}
+function graph(m,[A=1,b=1,p=0]=[]){
+ const recip=m==='recip',inv=m==='inverse',lab=m==='lab',read=m==='read',branch=['tan','cot'].includes(m),tr=m==='trace'
+ const left=inv?-pi:tr?0:-pi/2,right=inv?pi:2*pi,limit=m==='draw'?2.5:lab||branch||recip?3.3:read?2.55:1.55
+ const X=x=>32+390*(x-left)/(right-left),Y=y=>125-y*97/limit
+ let s=''
+ for(let j=Math.round(left*2/pi);j<=Math.round(right*2/pi);j++){
+ const z=X(j*pi/2),asym=branch&&((m==='tan')===(j%2!==0))||recip
+ s+=line(z,22,z,228,asym?gray:'#d6e1df',asym?1.6:1,asym?'4 4':'')+txt(z,249,pistr(j,2),dark,15)
+ }
+ for(let i=-Math.floor(limit);i<=limit;i++)if(i)s+=line(31,Y(i),426,Y(i),'#d6e1df',1)+txt(15,Y(i)+5,String(i),dark,14)
+ s+=line(24,125,437,125,dark)+line(X(0),12,X(0),228,dark)+txt(437,116,'x',dark,14)
+ function draw(fn,col=green,a=left,end=right,width=3){
+ let ps=[]
+ for(let i=0;i<=700;i++){const x=a+(end-a)*i/700,y=fn(x)
+ if(Math.abs(y)>limit||!isFinite(y)){if(ps.length>1)s+=path(ps,col,width);ps=[]}else ps.push([X(x),Y(y)])}
+ if(ps.length>1)s+=path(ps,col,width)
+ }
+ if(m==='waves'){draw(sin);draw(cos,gold)}
+ if(recip){draw(x=>1/cos(x));draw(x=>1/sin(x),gold)}
+ if(branch)draw(m==='tan'?Math.tan:x=>1/Math.tan(x))
+ if(inv){draw(sin,gray);draw(sin,green,-pi/2,pi/2,4);s+=line(32,Y(.5),422,Y(.5),gold,2,'6 3')+dot(X(pi/6),Y(.5),4,gold)+txt(80,Y(.5)-8,'y = 1/2',gold,14)}
+ if(m==='draw'){draw(x=>2*sin(2*x),green,0,pi);for(let j=0;j<=4;j++)s+=dot(X(j*pi/4),Y(2*sin(j*pi/2)),4,gold)}
+ if(lab){draw(sin,gray,left,right,2);draw(x=>A*sin(b*x+p*pi/6))}
+ if(tr){
+ const v=A*pi/180
+ draw(sin,gray);draw(sin,green,0,v);s+=line(X(v),Y(0),X(v),Y(sin(v)),gold,2)+dot(X(v),Y(sin(v)),4,gold)
+ }
+ if(read){draw(x=>2*sin(2*x+pi/6))
+ for(let i of [1,7]){let x=X(i*pi/6);s+=dot(x,Y(2),4,gold)+txt(x,27,pistr(i,6),gold,16)+line(x,Y(2),x,125,gold,1.3,'4 3')}}
+ return svg('函数曲线与弧度刻度',s,450,262)
+}
+function art(mode){
+ const box=document.querySelector('#figure')
+ if(!box)return
+ const params={angle:[['转角',-360,540,15,120]],unit:[['转角',0,360,5,135]],tangent:[['转角',-45,45,5,35]],trace:[['转角',0,360,5,60]],lab:[['A',1,3,1,2],['ω',1,3,1,1],['φ',-6,6,1,0]]}[mode]||[]
+ box.innerHTML='<div class="plot"></div><div class="value" aria-live="polite"></div>'+params.map(([label,min,max,step,v])=>'<label>'+label+'<input aria-label="'+label+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"><output></output></label>').join('')
+ function update(){
+ const args=[...box.querySelectorAll('input')].map((el,i)=>{let v=Number(el.value);box.querySelectorAll('output')[i].textContent=mode==='lab'?i===2?pistr(v,6):v:v+'°';return v})
+ const [a,b,p]=args,rad=a*pi/180
+ let msg='',pic
+ if(['triangle','height','special'].includes(mode))pic=tri(mode)
+ else if(['draw','waves','read','lab','trace','inverse','tan','cot','recip'].includes(mode))pic=graph(mode,args)
+ else pic=circle(mode,a??(mode==='aux'?37:30))
+ if(mode==='angle')msg=(a>0?'逆时针':a<0?'顺时针':'没有转动')+'　'+pistr(a,180)+' rad'
+ if(mode==='unit')msg='cos θ ≈ '+num(cos(rad))+'　sin θ ≈ '+num(sin(rad))
+ if(mode==='tangent')msg='tan θ ≈ '+num(Math.tan(rad))
+ if(mode==='trace'){
+ pic='<div class="trace">'+circle('unit',a)+pic+'</div>'
+ msg='x = '+pistr(a,180)+'　sin x ≈ '+num(sin(rad))
+ }
+ if(mode==='lab')msg='y = '+(a===1?'':a)+'sin('+(b===1?'':b)+'x'+(p>0?' + ':p<0?' − ':'')+(p===0?'':pistr(Math.abs(p),6))+')'
+ box.querySelector('.plot').innerHTML=pic
+ box.querySelector('.value').textContent=msg
+ }
+ box.oninput=update; update()
+}
+
+const $=s=>document.querySelector(s)
+const page=$('main'),jump=$('#jump'),gate=$('dialog'),questions=data.qs
+const work=questions.map(q=>({v:q.keys.map(()=>''),done:false}))
+function number(value){
+ let t=value.normalize('NFKC').toLowerCase().trim().replace(/°$/,'').replace(/[−–]/g,'-').replace(/×|·/g,'*').replace(/÷/g,'/').replace(/pi/g,'π').replace(/sqrt/g,'√').replace(/\s+/g,'')
+ if(t.length>48||!t)return NaN
+ let i=0
+ function atom(){
+ const c=t[i]
+ if(c==='-'||c==='+'){i++;return (c==='-'?-1:1)*atom()}
+ if(c==='π'){i++;return Math.PI}
+ if(c==='√'){i++;return Math.sqrt(atom())}
+ if(c==='('){i++;let n=sum();if(t[i++]!==')')return NaN;return n}
+ const m=t.slice(i).match(/^(?:\d+(?:\.\d*)?|\.\d+)/)
+ if(!m)return NaN
+ i+=m[0].length;return Number(m[0])
+ }
+ function prod(){
+ let a=atom()
+ while(i<t.length){
+ if(t[i]==='*'){i++;a*=atom()}
+ else if(t[i]==='/'){i++;a/=atom()}
+ else if('π√('.includes(t[i]))a*=atom()
+ else break
+ }
+ return a
+ }
+ function sum(){
+ let a=prod()
+ while(t[i]==='-'||t[i]==='+'){const s=t[i++];a+=(s==='-'?-1:1)*prod()}
+ return a
+ }
+ const n=sum()
+ return i===t.length&&Number.isFinite(n)?n:NaN
+}
+function grade(v,k){
+ if(!v.trim())return 'pending'
+ const a=number(v),b=number(k)
+ return Math.abs(a-b)<1e-10?'right':'wrong'
+}
+function parts(s){
+ return s.split('|').map(t=>t.startsWith('!')?'<div class="formula">'+t.slice(1)+'</div>':'<p>'+t+'</p>').join('')
+}
+function detail(label,body){return '<details><summary>'+label+'</summary><div>'+body+'</div></details>'}
+const rev=data.pages.filter(p=>p.kind==='练习后归纳')
+const guide={title:'教学指导',html:'<h2>学习目标与完成标准</h2><p>'+data.goal+'</p><h2>已有基础</h2><p>'+data.prior+'</p><h2>引入与追问</h2><p>'+data.lead+'</p><h2>每组练习后</h2>'+rev.map(p=>detail(p.title,p.body.split('<details>')[0]+'<p>'+p.body.split('<summary>')[1].split('</summary>')[1].split('</details>')[0].replace(/<\/?p>/g,'')+'</p>')).join('')+'<h2>课后讨论</h2><p>'+data.last+'</p><p class="small">请学生保留纸上推理。网页只检查填空值。题目出处中的讲次对应参考教材第五章，标为新增的题目依据 A1 考纲编写。</p>'}
+const teacherPages=[guide,...questions.map((q,i)=>({title:q.title+'指导',html:'<p class="formula">'+q.text.replaceAll('_','＿＿')+'</p>'+detail('一级提示',q.h1)+detail('二级提示',q.h2)+detail('答案与推理','<b>'+q.keys.join('，')+'</b><p>'+q.solution+'</p>')+detail('常见误区',q.trap)+'<p class="small">'+q.source+'</p>'}))]
+const studentPages=[{title:'封面'},...data.pages.map(p=>p.q==null?p:{...questions[p.q],...p})]
+let pages=studentPages,index=0,saved=0
+function setup(i){
+ const q=questions[i],w=work[i],fields=[...page.querySelectorAll('.entry input')]
+ const status=$('#status')
+ function check(){
+ let messages=[]
+ fields.forEach((e,j)=>{
+ const m=w.done?grade(e.value,q.keys[j]):''
+ e.className=m;e.setAttribute('aria-invalid',String(m==='wrong'))
+ e.nextElementSibling.textContent=({pending:'?',right:'✓',wrong:'×'})[m]||''
+ if(m&&m!=='right')messages.push((fields.length>1?'第 '+(j+1)+' 空':'')+(m==='pending'?'未填写':'再试试'))
+ })
+ status.textContent=w.done?(messages.join('，')||'回答正确'):''
+ status.className=messages.length?'wrong':'right'
+ }
+ let active=0
+ fields.forEach((e,j)=>{
+ e.value=w.v[j];if(q.keys[j].length>7)e.style.width='10em'
+ e.onfocus=()=>active=j
+ e.oninput=()=>{w.v[j]=e.value;w.done=false;check()}
+ e.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();if(j+1<fields.length)fields[j+1].focus();else $('#check').click()}}
+ })
+ $('#check').onclick=()=>{w.done=true;check()}
+ for(const b of page.querySelectorAll('.symbols button'))b.onclick=()=>{
+ let e=fields[active];e.setRangeText(b.textContent,e.selectionStart,e.selectionEnd,'end');e.focus();e.oninput()
+ }
+ check()
+}
+function goTo(n,focus=true){
+ index=Math.max(0,Math.min(pages.length-1,n))
+ const p=pages[index],isTeacher=pages===teacherPages
+ let s=''
+ if(isTeacher)s='<section class="teacher"><h1>'+p.title+'</h1>'+p.html+'</section>'
+ else if(index===0)s='<section class="hero"><div><div class="meta">第 3 章　/　三角　　考纲 '+data.ref+'</div><h1>'+data.title+'</h1><div class="english">'+data.en+'</div><p>'+data.ask+'</p><button id="start" class="solid">开始学习　→</button><div class="small">'+questions.length+' 道填空题　·　请保留演算，只填写结果</div></div>'+hero(data.num)+'</section>'
+ else{
+ const ex=p.q!=null,reflect=p.kind==='练习后归纳'
+ let j=0
+ let body=ex?'<p>'+p.text.replaceAll('_',()=>'<label class="entry"><input aria-label="第 '+(++j)+' 空" maxlength="48" autocomplete="off" spellcheck="false"><i></i></label>')+'</p>':reflect?'<p>'+p.body.replace('<details>','</p><details>'):parts(p.body)
+ const head=ex?'':('<div class="label"><span class="'+(reflect?'plain':['定理','命题'].includes(p.kind)?'claim':'def')+'">'+p.kind+'</span> '+p.en+'</div>')
+ s='<section class="content '+(p.art?'split ':'')+(ex?'exercise':'')+'"><div>'+head+'<h1>'+p.title+'</h1>'+body+(ex?'<div class="symbols"><button>−</button><button>π</button><button>√</button><button>/</button><span>可用 pi、sqrt(3) 等写法</span></div><div class="mark"><button class="solid" id="check">检查本题</button><span id="status" role="status"></span></div>':'')+'</div>'+(p.art?'<figure id="figure"></figure>':'')+'</section>'
+ }
+ page.innerHTML=s
+ if(p.art)art(p.art)
+ if(p.q!=null)setup(p.q)
+ if($('#start'))$('#start').onclick=()=>goTo(1)
+ $('#prev').disabled=index===0;$('#next').disabled=index===pages.length-1
+ $('#count').textContent=(index+1)+' / '+pages.length
+ jump.value=index
+ if(focus)page.focus({preventScroll:true})
+ window.scrollTo(0,0)
+}
+function hero(n){
+ const m=+n
+ const c=m<5?circle(['','rad','unit','aux','mirror'][m],40):m===5?circle('chord',30):m>9?tri(m===10?'height':'triangle'):graph(m===8?'lab':m===9?'inverse':'waves',[2,2,1])
+ return '<div class="heroArt">'+c+'</div>'
+}
+function mode(ps,n,focus=true){
+ pages=ps
+ const t=ps===teacherPages
+ $('#teacher').textContent=t?'返回学生页':'老师入口'
+ $('#home').textContent=t?'教学指导':'封面'
+ jump.replaceChildren(...pages.map((p,i)=>new Option((p.kind&&p.q==null?p.kind+' · ':'')+p.title,i)))
+ goTo(n,focus)
+}
+$('#prev').onclick=()=>goTo(index-1)
+$('#next').onclick=()=>goTo(index+1)
+jump.onchange=()=>goTo(+jump.value)
+$('#home').onclick=()=>goTo(0)
+$('#teacher').onclick=()=>{
+ if(pages===teacherPages)mode(studentPages,saved)
+ else{gate.returnValue='';gate.showModal()}
+}
+gate.onclose=()=>{if(gate.returnValue==='enter'){saved=index;mode(teacherPages,(pages[index].q??-1)+1)}}
+document.onkeydown=e=>{
+ if(gate.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select'))return
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();goTo(index+(e.key==='ArrowLeft'?-1:1))}
+}
+mode(studentPages,0,false)
+
+</script></body></html>
