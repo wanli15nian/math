@@ -191,12 +191,8 @@
     "body": "<p>回看四个人坐两个位置的记录。甲乙和乙甲是两种坐法，组队时都对应甲和乙这一队。</p><div class=\"formula\">甲乙、乙甲　→　同一支队<br>甲丙、丙甲　→　同一支队</div><p>每一队都恰好写了两次，因此队数是坐法数的一半。只记录选中了谁，这样选出的一组叫作<strong>组合</strong>（combination）。</p>"
   },
   {
-    "title": "由排列数求组合数",
-    "body": "<p>假设选中的照片是甲、乙、丙。按顺序拿起来，可以这样拿：</p><div class=\"formula\">甲乙丙　甲丙乙<br>乙甲丙　乙丙甲<br>丙甲乙　丙乙甲</div><p>每组三张都会出现 3! 次。把有顺序的结果数除以 3!，每组就只算一次。</p>"
-  },
-  {
     "title": "组合数",
-    "body": "<p>按顺序数，每组 <i>r</i> 个对象都算了 <i>r</i>! 次。</p><p><strong>组合数 = 排列数 ÷ 每组被数到的次数</strong></p><div class=\"formula symbols\">C(n, r) = <span class=\"frac\"><span>P(n, r)</span><span>r!</span></span> = <span class=\"frac\"><span>n!</span><span>r! (n − r)!</span></span></div>"
+    "body": "<div class=\"formula symbols\">C(n, r) = <span class=\"frac\"><span>P(n, r)</span><span>r!</span></span> = <span class=\"frac\"><span>n!</span><span>r! (n − r)!</span></span></div><p>按顺序数，每组 <i>r</i> 个对象都算了 <i>r</i>! 次，所以排列数除以 <i>r</i>!。</p><p>例如选中甲、乙、丙三张照片，按顺序拿有 3! = 6 种，都是同一组：</p><div class=\"formula\">甲乙丙　甲丙乙<br>乙甲丙　乙丙甲<br>丙甲乙　丙乙甲</div>"
   }
 ];
     const cover = {title:'排列与组合', body:'<p class="english">Permutations and Combinations</p><button class="primary" id="start">开始学习 →</button>'};
@@ -204,11 +200,11 @@
       title: '第' + (i + 1) + '题', body: '<p>' + text.replace('___', blank) + '</p>'
     }));
     const [oneSeat, twoSeats, threeSeats, fivePlaces, twoPeople, photos, roles, team, challenge] = questionPages;
-    const [countPlaces, shortenProduct, permutations, sameTeam, samePhotos, combinations] = explanations;
+    const [countPlaces, shortenProduct, permutations, sameTeam, combinations] = explanations;
     const review = {title:'用自己的话解释', body:'<p>排位置时，为什么每一步都少一个选择？</p><p>组队时，为什么要除以每一组的排法数？</p>'};
     const studentPages = [
       cover, oneSeat, twoSeats, threeSeats, countPlaces, fivePlaces, shortenProduct, permutations,
-      twoPeople, sameTeam, photos, samePhotos, combinations, roles, team, challenge, review
+      twoPeople, sameTeam, photos, combinations, roles, team, challenge, review
     ];
     const guide = {title:'老师教学指导', body:`<h2>先排座位</h2><p>学生已学过分步计数和阶乘。第1、2题只增加一把椅子。让学生自己数，再加第三把椅子。若学生写出4 × 4，请他指出甲坐左座时，右座还能坐谁。</p>
       <p>第3题再加一个位置。等学生能解释每个因数的来历，再让他独立列出第4题的乘积。问“如果把它写成7!，多乘了什么？”等学生说出2 × 1，再翻页整理成阶乘商。</p>
