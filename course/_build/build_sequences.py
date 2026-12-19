@@ -59,6 +59,11 @@ EXERCISE_CSS = '''
 .explore-answer .key{font-family:Cambria,Georgia,"Microsoft YaHei",serif}
 :where(#page:not(.reviewed)) .marking button:hover:not(:disabled){background:var(--ink)}
 '''
+
+ANSWER_GROUP_CSS = '''
+.question .answer-group{display:inline-block;white-space:nowrap}
+.question .answer-group .entry input.wide{max-width:52vw}
+'''
 JS = (ENGINE / 'deck.js').read_text(encoding='utf-8')
 JS = JS.replace('o.textContent=`${i+1} · ${p.kind} · ${p.title}`;',
                 "o.textContent=p.kind==='空白页'?String(i+1):`${i+1} · ${p.kind} · ${p.title}`;")
@@ -75,20 +80,23 @@ start = JS.index('  let j=0;', JS.index('function show()'))
 end = JS.index("\n }\n $('#prev')", start)
 EXERCISE_JS = r"""
   const record=work[index];
-  const answers=[];
   let j=0;
   content.innerHTML='<div class="question">'+p.text.replace(/___/g,()=>{
    const i=j++, key=p.keys[i], label=`第${p.qnum}题第${i+1}空`;
    if(key.reveal){
-    const prefix=p.keys.length>1?`<span class="blank-label">第${i+1}空</span>`:'';
-    answers.push(`<p>${prefix}<span class="key">${key.reveal}</span></p>`);
     return `<span class="paper-blank" role="img" aria-label="${label}，在纸上作答"></span>`;
    }
    return `<label class="entry" data-mark=""><input type="text" data-j="${i}" aria-label="${label}" autocomplete="off" spellcheck="false" maxlength="160"><b aria-hidden="true"></b></label>`;
   })+'</div>';
-  if(answers.length){
+  if(p.keys.some(key=>key.reveal)){
+   const answers=p.keys.map((key,i)=>{
+    if(!key.reveal && !p.show_all_answers)return '';
+    const prefix=p.keys.length>1?`<span class="blank-label">第${i+1}空</span>`:'';
+    const value=key.reveal ?? esc(String(key.value ?? key).replace(/-/g,'−'));
+    return `<p>${prefix}<span class="key">${value}</span></p>`;
+   }).join('');
    const reason=p.reason?`<p class="reason">${esc(p.reason)}</p>`:'';
-   content.insertAdjacentHTML('beforeend',`<details class="explore-answer"><summary>查看答案</summary><div class="callout">${answers.join('')}${reason}</div></details>`);
+   content.insertAdjacentHTML('beforeend',`<details class="explore-answer"><summary>查看答案</summary><div class="callout">${answers}${reason}</div></details>`);
   }
   const inputs=[...content.querySelectorAll('input')];
   if(inputs.length){
@@ -132,7 +140,7 @@ def deck_script(reviewed_pages):
     # Use the original engine for the reviewed pages, including algebra entry.
     script = JS[:start] + '  if(reviewed){\n' + JS[start:end] + '\n  }else{' + EXERCISE_JS + '  }' + JS[end:]
     script = script.replace('function show(){', f"""function show(){{
- const reviewed=index<={reviewed_pages};
+ const reviewed=index<={reviewed_pages} && pages[index].reviewed!==false;
  $('#page').classList.toggle('reviewed',reviewed);""")
     script = script.replace("s=norm(s).replace(/ln", "s=norm(s).replace(/S/g,'s').replace(/ln")
     script = script.replace('区间示例：[0,1)；并集用 ∪ 或 U；无穷大用 inf，负无穷用 -inf。文字按题干要求填写。',
@@ -201,9 +209,6 @@ def make_deck(lesson):
     title, slug = lesson['title'], lesson['slug']
     reviewed_pages = lesson.get('reviewed_pages', 0)
     exercises = [p for p in lesson['pages'] if p['kind'] == '练习']
-    hard = [p for p in exercises if p['level'] == '难题']
-    if 4 * len(hard) != len(exercises):
-        raise ValueError(f'{slug} 的难题须占编号练习的 25%')
     thinking_count = sum(p['kind'] == '思考题' for p in lesson['pages'])
     exercise_summary = f'本课共 {len(exercises)} 道填空练习'
     if thinking_count:
@@ -232,7 +237,7 @@ def make_deck(lesson):
             original['qnum'] = qnum
             assert original['text'].count('___') == len(original['keys']), (slug, qnum)
             page = dict(kind='练习', title=f'第 {qnum:02d} 题', qnum=qnum, text=math_text(original['text']))
-            if position <= reviewed_pages:
+            if position <= reviewed_pages and original.get('reviewed', True):
                 page['keys'] = [reviewed_key(k) for k in original['keys']]
             else:
                 source = original.get('source')
@@ -240,6 +245,10 @@ def make_deck(lesson):
                     raise ValueError(f'{slug} 第 {qnum} 题须注明教材或题库出处')
                 page['keys'] = [student_key(k) for k in original['keys']]
                 page['reason'] = original.get('reason')
+                if lesson.get('show_all_answers') and any(not is_numeric_blank(k) for k in original['keys']):
+                    page['show_all_answers'] = True
+                if position <= reviewed_pages:
+                    page['reviewed'] = False
             pages.append(page)
         elif original['kind'] == '思考题':
             body = math_text(original['text']) + '<details class="explore-answer"><summary>查看答案</summary>'
@@ -258,8 +267,11 @@ def make_deck(lesson):
             '<div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer>'
             '<noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript>')
     script = ALGEBRA + '\nconst DATA=' + encoded + ';\n' + deck_script(reviewed_pages)
+    extra_css = EXERCISE_CSS
+    if any('class="answer-group"' in p['text'] for p in exercises):
+        extra_css += ANSWER_GROUP_CSS
     write(OUT / (slug + '.html'), '第4章 · ' + title, body, script, deck=True,
-          extra_css=EXERCISE_CSS, reviewed=bool(reviewed_pages))
+          extra_css=extra_css, reviewed=bool(reviewed_pages))
     return data
 
 

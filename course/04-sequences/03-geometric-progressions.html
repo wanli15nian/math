@@ -139,20 +139,23 @@ function show(){
  else{
 
   const record=work[index];
-  const answers=[];
   let j=0;
   content.innerHTML='<div class="question">'+p.text.replace(/___/g,()=>{
    const i=j++, key=p.keys[i], label=`第${p.qnum}题第${i+1}空`;
    if(key.reveal){
-    const prefix=p.keys.length>1?`<span class="blank-label">第${i+1}空</span>`:'';
-    answers.push(`<p>${prefix}<span class="key">${key.reveal}</span></p>`);
     return `<span class="paper-blank" role="img" aria-label="${label}，在纸上作答"></span>`;
    }
    return `<label class="entry" data-mark=""><input type="text" data-j="${i}" aria-label="${label}" autocomplete="off" spellcheck="false" maxlength="160"><b aria-hidden="true"></b></label>`;
   })+'</div>';
-  if(answers.length){
+  if(p.keys.some(key=>key.reveal)){
+   const answers=p.keys.map((key,i)=>{
+    if(!key.reveal && !p.show_all_answers)return '';
+    const prefix=p.keys.length>1?`<span class="blank-label">第${i+1}空</span>`:'';
+    const value=key.reveal ?? esc(String(key.value ?? key).replace(/-/g,'−'));
+    return `<p>${prefix}<span class="key">${value}</span></p>`;
+   }).join('');
    const reason=p.reason?`<p class="reason">${esc(p.reason)}</p>`:'';
-   content.insertAdjacentHTML('beforeend',`<details class="explore-answer"><summary>查看答案</summary><div class="callout">${answers.join('')}${reason}</div></details>`);
+   content.insertAdjacentHTML('beforeend',`<details class="explore-answer"><summary>查看答案</summary><div class="callout">${answers}${reason}</div></details>`);
   }
   const inputs=[...content.querySelectorAll('input')];
   if(inputs.length){
