@@ -16,7 +16,7 @@ CSS = (ENGINE / 'style.css').read_text(encoding='utf-8') + '''
 .page .callout{padding:14px 22px;background:#edf5eb;border-left:4px solid #277966;}
 .page .callout p:first-child{margin-top:0}.page .callout p:last-child{margin-bottom:0}
 .pair{font-family:Cambria,"Microsoft YaHei",serif;background:#fffefb;border:1px solid var(--line);padding:12px 18px;margin:16px 0;overflow-wrap:anywhere}
-.pair p{margin:.25em 0}.question,.page .formula,:where(#page:not(.reviewed)) .page p{overflow-wrap:anywhere}
+.pair p{margin:.25em 0}.question,.page .formula,.page p{overflow-wrap:anywhere}
 .question table{width:min(100%,26em);font-size:.92em;background:var(--white)}
 .question table th,.question table td{text-align:center;border:1px solid var(--line);padding:.38em .48em}
 .question table th{background:var(--wash);width:32%}
@@ -41,23 +41,41 @@ CSS = (ENGINE / 'style.css').read_text(encoding='utf-8') + '''
 .rest-steam::before{left:44px}.rest-steam::after{left:62px;top:8px}
 @media (min-width:701px){.derivation-boxes{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
 @media (min-width:701px) and (max-height:850px){
- :where(#page:not(.reviewed)) .page:has(.explore-answer[open]) #content>p{margin:.25em 0;line-height:1.5}
- :where(#page:not(.reviewed)) .question:has(+.explore-answer[open]) p{margin:.25em 0;line-height:1.55}
- :where(#page:not(.reviewed)) .explore-answer[open]~.marking{margin-top:10px}
- :where(#page:not(.reviewed)) .explore-answer[open]~.work-note{padding-top:0}
- :where(#page:not(.reviewed)) .explore-answer{margin-top:14px;padding-top:8px}
- :where(#page:not(.reviewed)) .explore-answer .callout{margin:10px 0}
- :where(#page:not(.reviewed)) .explore-answer .callout p+p{margin-top:.35em}
+ .page:has(.explore-answer[open]) #content>p{margin:.25em 0;line-height:1.5}
+ .question:has(+.explore-answer[open]) p{margin:.25em 0;line-height:1.55}
+ .explore-answer[open]~.marking{margin-top:10px}
+ .explore-answer[open]~.work-note{padding-top:0}
+ .explore-answer{margin-top:14px;padding-top:8px}
+ .explore-answer .callout{margin:10px 0}
+ .explore-answer .callout p+p{margin-top:.35em}
 }
 @media (max-width:700px){.page .callout{padding:12px 14px}.pair{padding:10px 12px}.page .callout p{margin:.55em 0}.entry input.wide{max-width:72vw}}
-@media (max-width:360px){:where(#page:not(.reviewed)) .question .entry input{width:3.7em;padding-inline:4px}}
+@media (max-width:360px){.question .entry input{width:3.7em;padding-inline:4px}}
 '''
 EXERCISE_CSS = '''
 .question .paper-blank{display:inline-block;width:4.5em;max-width:38vw;
                        border-bottom:1px solid currentColor;margin:0 .15em;vertical-align:baseline}
 .explore-answer .blank-label{font-size:.8em;color:var(--muted);margin-right:.8em}
 .explore-answer .key{font-family:Cambria,Georgia,"Microsoft YaHei",serif}
-:where(#page:not(.reviewed)) .marking button:hover:not(:disabled){background:var(--ink)}
+.explore-answer .answer-list{display:flex;flex-wrap:wrap;gap:.35em 1.2em;margin:0}
+.explore-answer .answer-list p,.explore-answer .answer-list p+p{margin:0}
+.explore-answer .reason{font-size:.85em;line-height:1.5;margin-top:.4em}
+.marking button:hover:not(:disabled){background:var(--ink)}
+@media(min-width:701px) and (max-height:850px){
+ .deck main{padding-top:16px;padding-bottom:16px}
+ .page{font-size:clamp(20px,2vw,24px)}
+ .page h1{font-size:34px;margin-bottom:.45em}
+ .page p{margin:.38em 0;line-height:1.5}
+ .page .callout{padding:10px 16px;margin:12px 0}
+ .page .work-note{padding-top:0;margin:8px 0}
+ .page .format-help{margin-top:6px}
+ .page .marking{margin-top:12px}
+ .page .pair{padding:10px 12px;margin:8px 0}
+ .page .derivation-boxes .pair{margin:0;font-size:20px}
+ .page .derivation-boxes .pair p{margin:.1em 0}
+ .page .derivation-boxes .pair .sum-start{margin-top:.65em}
+ .page .explore-answer .callout{margin-bottom:6px}
+}
 '''
 
 ANSWER_GROUP_CSS = '''
@@ -90,13 +108,12 @@ EXERCISE_JS = r"""
   })+'</div>';
   if(p.keys.some(key=>key.reveal)){
    const answers=p.keys.map((key,i)=>{
-    if(!key.reveal && !p.show_all_answers)return '';
     const prefix=p.keys.length>1?`<span class="blank-label">第${i+1}空</span>`:'';
     const value=key.reveal ?? esc(String(key.value ?? key).replace(/-/g,'−'));
     return `<p>${prefix}<span class="key">${value}</span></p>`;
    }).join('');
    const reason=p.reason?`<p class="reason">${esc(p.reason)}</p>`:'';
-   content.insertAdjacentHTML('beforeend',`<details class="explore-answer"><summary>查看答案</summary><div class="callout">${answers}${reason}</div></details>`);
+   content.insertAdjacentHTML('beforeend',`<details class="explore-answer"><summary>查看答案</summary><div class="callout"><div class="answer-list">${answers}</div>${reason}</div></details>`);
   }
   const inputs=[...content.querySelectorAll('input')];
   if(inputs.length){
@@ -134,29 +151,16 @@ EXERCISE_JS = r"""
 """
 
 
-def deck_script(reviewed_pages):
-    if not reviewed_pages:
-        return JS[:start] + EXERCISE_JS + JS[end:]
-    # Use the original engine for the reviewed pages, including algebra entry.
-    script = JS[:start] + '  if(reviewed){\n' + JS[start:end] + '\n  }else{' + EXERCISE_JS + '  }' + JS[end:]
-    script = script.replace('function show(){', f"""function show(){{
- const reviewed=index<={reviewed_pages} && pages[index].reviewed!==false;
- $('#page').classList.toggle('reviewed',reviewed);""")
-    script = script.replace("s=norm(s).replace(/ln", "s=norm(s).replace(/S/g,'s').replace(/ln")
-    script = script.replace('区间示例：[0,1)；并集用 ∪ 或 U；无穷大用 inf，负无穷用 -inf。文字按题干要求填写。',
-                            '含 n 的表达式也可直接填写，例如 (n+1)/2 或 2^(n-1)。')
-    return script.replace("return same(value,key.value??key)?'right':'wrong';",
-                          "return [key.value??key,...(key.alternatives||[])].some(k=>same(value,k))?'right':'wrong';")
+def deck_script():
+    return JS[:start] + EXERCISE_JS + JS[end:]
 
 
 LICENSE = (ENGINE / 'THIRD-PARTY-LICENSE.txt').read_text(encoding='utf-8').strip()
 ALGEBRA = f'/*!\n{LICENSE}\n*/\n' + (ENGINE / 'nerdamer.js').read_text(encoding='utf-8')
 
 
-def wrap(title, body, script='', deck=False, extra_css='', reviewed=False):
+def wrap(title, body, script='', deck=False, extra_css=''):
     styles = CSS + extra_css
-    if not reviewed:
-        styles = styles.replace(':where(#page:not(.reviewed)) ', '')
     return ('<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{escape(title)}</title><style>{styles}</style></head>'
@@ -164,8 +168,8 @@ def wrap(title, body, script='', deck=False, extra_css='', reviewed=False):
             + (f'<script>{script}</script>' if script else '') + '</body></html>\n')
 
 
-def write(path, title, body, script='', deck=False, extra_css='', reviewed=False):
-    path.write_text(wrap(title, body, script, deck, extra_css, reviewed), encoding='utf-8')
+def write(path, title, body, script='', deck=False, extra_css=''):
+    path.write_text(wrap(title, body, script, deck, extra_css), encoding='utf-8')
 
 
 def math_text(text):
@@ -183,21 +187,6 @@ def student_key(key):
     return {'type': 'expression', 'value': key, 'reveal': answer_text(key)}
 
 
-def reviewed_key(key):
-    if re.search(r'[a-zA-Z]', key) and not key.isnumeric():
-        result = {'type': 'expression', 'value': key}
-        # For integer n the following sign shifts are exactly equivalent.
-        # The general algebra library does not assume that n is an integer.
-        parity_alternatives = {
-            '(-1)^n': ['(-1)^(n+2)', '(-1)^(n-2)', '-(-1)^(n-1)', '-(-1)^(n+1)'],
-            '(-1)^(n-1)*n/(n+2)': ['(-1)^(n+1)*n/(n+2)', '-(-1)^n*n/(n+2)'],
-        }
-        if key in parity_alternatives:
-            result['alternatives'] = parity_alternatives[key]
-        return result
-    return key
-
-
 def answer_text(key):
     text = escape(key.replace('-', '−'))
     text = re.sub(r'sqrt\((\d+)\)', r'√\1', text)
@@ -207,48 +196,36 @@ def answer_text(key):
 
 def make_deck(lesson):
     title, slug = lesson['title'], lesson['slug']
-    reviewed_pages = lesson.get('reviewed_pages', 0)
     exercises = [p for p in lesson['pages'] if p['kind'] == '练习']
     thinking_count = sum(p['kind'] == '思考题' for p in lesson['pages'])
     exercise_summary = f'本课共 {len(exercises)} 道填空练习'
     if thinking_count:
         exercise_summary += f'、{thinking_count} 道思考题'
-    if reviewed_pages:
-        chapter = 'Sequences'
-        header = '第 4 章'
-        exercise_summary += '。请在纸上保留简要演算，答题框只填最终答案。'
-        instructions = '按回车或点击“检查本题”查看每空的对错。翻页时保留作答，可以修改后重新检查。'
-    else:
-        chapter = header = '基础过关'
-        exercise_summary += '。'
-        instructions = '请先在纸上作答。数值填入答题框，按回车或点击检查按钮核对。'
-        if any(not is_numeric_blank(k) for p in exercises for k in p['keys']):
-            instructions += '横线处无需输入，点击题目下方的“查看答案”自行核对。'
-        instructions += '翻页时保留已填数值，可以修改后重新检查。'
+    chapter = header = '基础过关'
+    exercise_summary += '。'
+    instructions = '请先在纸上作答。数值填入答题框，按回车或点击检查按钮核对。横线处点击“查看答案”自行核对。翻页时保留已填数值，可以修改后重新检查。'
+    goal = lesson['goal']
+    assert goal.startswith('我能')
     cover = dict(kind='课件', title=title, body=(
         f'<p class="subtitle">{lesson["sub"]}</p>'
         f'<p class="small">第4章 · {chapter} · 考纲 {lesson["ids"]}</p>'
-        f'<div class="callout"><p>{exercise_summary}</p><p>{instructions}</p></div>'
+        f'<div class="callout"><p>{escape(goal)}</p></div>'
+        f'<p>{exercise_summary}</p><p class="small">{instructions}</p>'
         '<p class="small">左右方向键、下方按钮与页面目录均可用来翻页。</p>'))
     pages, qnum = [cover], 0
-    for position, original in enumerate(lesson['pages'], 1):
+    for original in lesson['pages']:
         if original['kind'] == '练习':
             qnum += 1
             original['qnum'] = qnum
             assert original['text'].count('___') == len(original['keys']), (slug, qnum)
             page = dict(kind='练习', title=f'第 {qnum:02d} 题', qnum=qnum, text=math_text(original['text']))
-            if position <= reviewed_pages and original.get('reviewed', True):
-                page['keys'] = [reviewed_key(k) for k in original['keys']]
-            else:
-                source = original.get('source')
-                if original['level'] == '难题' and (not source or source.startswith(('自编', '新增题'))):
-                    raise ValueError(f'{slug} 第 {qnum} 题须注明教材或题库出处')
-                page['keys'] = [student_key(k) for k in original['keys']]
-                page['reason'] = original.get('reason')
-                if lesson.get('show_all_answers') and any(not is_numeric_blank(k) for k in original['keys']):
-                    page['show_all_answers'] = True
-                if position <= reviewed_pages:
-                    page['reviewed'] = False
+            source = original.get('source')
+            if original['level'] == '难题' and (not source or source.startswith(('自编', '新增题')) or '改编' in source):
+                raise ValueError(f'{slug} 第 {qnum} 题须注明教材或题库原题出处')
+            page['keys'] = [student_key(k) for k in original['keys']]
+            if any(not is_numeric_blank(k) for k in original['keys']):
+                page['reason'] = original.get('reason') or original.get('solution')
+                assert page['reason'], (slug, qnum, '缺少答案分析')
             pages.append(page)
         elif original['kind'] == '思考题':
             body = math_text(original['text']) + '<details class="explore-answer"><summary>查看答案</summary>'
@@ -256,22 +233,34 @@ def make_deck(lesson):
             pages.append(dict(kind='思考题', title=original['title'], body=body))
         else:
             pages.append(original.copy())
-    data = dict(slug=slug, title=title, teacher='teacher-guide.html', pages=pages)
+    teacher = '?answers=1'
+    data = dict(slug=slug, title=title, teacher=teacher, pages=pages)
     encoded = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     body = (f'<header><strong>{header} · {title}</strong>'
             '<nav aria-label="课程导航"><a href="index.html">本章目录</a>'
             '<button id="cover">封面</button>'
-            f'<a id="teacher-link" href="teacher-guide.html#{slug}" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>'
+            f'<a id="teacher-link" href="{teacher}#{slug}" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>'
             '<main id="page" tabindex="-1" aria-label="当前页面"></main>'
             '<footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav>'
             '<div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer>'
-            '<noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript>')
-    script = ALGEBRA + '\nconst DATA=' + encoded + ';\n' + deck_script(reviewed_pages)
-    extra_css = EXERCISE_CSS
+            '<noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript>'
+            f'<template id="teacher-answers">{teacher_answers(lesson)}</template>')
+    answer_view = '''
+if(new URLSearchParams(location.search).get('answers')==='1'){
+ document.title=DATA.title+' · 参考答案';
+ document.body.classList.remove('deck');
+ const answers=document.getElementById('teacher-answers').content.cloneNode(true);
+ document.body.replaceChildren(answers);
+ const target=document.getElementById(location.hash.slice(1));
+ if(target)target.scrollIntoView();
+}else{
+'''
+    script = ALGEBRA + '\nconst DATA=' + encoded + ';\n' + answer_view + deck_script() + '\n}'
+    extra_css = EXERCISE_CSS + ANSWER_CSS
     if any('class="answer-group"' in p['text'] for p in exercises):
         extra_css += ANSWER_GROUP_CSS
     write(OUT / (slug + '.html'), '第4章 · ' + title, body, script, deck=True,
-          extra_css=extra_css, reviewed=bool(reviewed_pages))
+          extra_css=extra_css)
     return data
 
 
@@ -299,31 +288,26 @@ ANSWER_CSS = """
 """
 
 
-def teacher_guide():
-    nav = ''.join(f'<a href="#{l["slug"]}">{i:02d} {escape(l["title"])}</a>' for i, l in enumerate(LESSONS, 1))
-    sections = []
-    for i, lesson in enumerate(LESSONS, 1):
-        slug = lesson['slug']
-        sections.append(f'<section id="{slug}"><h2>{i:02d} · {escape(lesson["title"])}'
-                        '<a href="#top">回到顶部 ↑</a></h2><dl>')
-        for page, q in enumerate(lesson['pages'], 2):
-            if q['kind'] == '思考题':
-                anchor = f'{slug}-p{page}'
-                label = f'思考题 第 {page} 页'
-                keys = [escape(q['short_answer'])]
-            elif q['kind'] == '练习':
-                anchor = f'{slug}-q{q["qnum"]}'
-                label = f'第 {q["qnum"]:02d} 题'
-                keys = [answer_text(k) for k in q['keys']]
-            else:
-                continue
-            values = ''.join(f'<span class="key">{key}</span>' for key in keys)
-            sections.append(f'<div class="answer" id="{anchor}"><dt>{label}</dt><dd>{values}</dd></div>')
-        sections.append('</dl></section>')
-    body = ('<main class="catalog answers" id="top"><a class="back" href="index.html">← 本章目录</a>'
-            '<h1>第 4 章 · 数列参考答案</h1>'
-            f'<nav class="teacher-nav" aria-label="课次目录">{nav}</nav>' + ''.join(sections) + '</main>')
-    write(OUT / 'teacher-guide.html', '数列 · 参考答案', body, extra_css=ANSWER_CSS)
+def teacher_answers(lesson):
+    slug = lesson['slug']
+    title = escape(lesson['title'])
+    sections = [f'<section id="{slug}"><dl>']
+    for page, q in enumerate(lesson['pages'], 2):
+        if q['kind'] == '思考题':
+            anchor = f'{slug}-p{page}'
+            label = f'思考题 第 {page} 页'
+            keys = [escape(q['short_answer'])]
+        elif q['kind'] == '练习':
+            anchor = f'{slug}-q{q["qnum"]}'
+            label = f'第 {q["qnum"]:02d} 题'
+            keys = [answer_text(k) for k in q['keys']]
+        else:
+            continue
+        values = ''.join(f'<span class="key">{key}</span>' for key in keys)
+        sections.append(f'<div class="answer" id="{anchor}"><dt>{label}</dt><dd>{values}</dd></div>')
+    sections.append('</dl></section>')
+    return (f'<main class="catalog answers" id="top"><a class="back" href="{slug}.html">← 返回课件</a>'
+            f'<h1>{title} · 参考答案</h1>' + ''.join(sections) + '</main>')
 
 
 def catalog_and_sources():
@@ -333,21 +317,14 @@ def catalog_and_sources():
                               for p in lesson['pages'] if p['kind'] in ('练习', '思考题')))
     total = sum((c for c in counts), Counter())
     question_count = sum(total.values())
-    milestones = {
-        '01-sequences-and-terms': '我能从前 n 项和中找出第 n 项。',
-        '02-arithmetic-progressions': '我能用公差求任意一项，算出前 n 项和。',
-        '03-geometric-progressions': '我能用公比求任意一项，也能解释求和公式的来由。',
-        '04-periodic-sequences': '我能找出最小正周期，举例排除错误的周期。',
-    }
     cards = ''.join(f'<a class="card" href="{l["slug"]}.html"><small>{i:02d} · 考纲 {l["ids"]} · {sum(c.values())} 题</small>'
-                    f'<h2>{l["title"]}</h2><p>{l["sub"]}</p><div class="goal">{milestones[l["slug"]]}</div></a>' for i, (l, c) in enumerate(zip(LESSONS, counts), 1))
+                    f'<h2>{l["title"]}</h2><p>{l["sub"]}</p><div class="goal">{escape(l["goal"])}</div></a>' for i, (l, c) in enumerate(zip(LESSONS, counts), 1))
     chapter = ('<main class="catalog"><a class="back" href="../index.html">← 新课程总入口</a><header>'
                '<small>深国交 A1 数学 · 第 4 章</small><h1>数列</h1><p class="lead" lang="en">Sequences</p>'
                '</header><h2 class="section-title">基础过关</h2>'
                f'<p>{len(LESSONS)} 课 · {question_count} 道课堂练习</p>'
                f'<nav class="grid" aria-label="选择课件">{cards}</nav><h2 class="section-title">老师资料</h2>'
-               '<div class="site-links"><a href="teacher-guide.html">参考答案</a>'
-               '<a href="sources.html">考纲覆盖与教材来源</a></div><footer>每个课件均可独立离线打开。'
+               '<div class="site-links"><a href="sources.html">考纲覆盖与教材来源</a></div><footer>每个课件均可独立离线打开。'
                '用方向键或按钮翻页，数值填好后按回车检查，横线处的答案可点击题目下方的“查看答案”核对。</footer></main>')
     write(OUT / 'index.html', '第4章 · 数列', chapter, extra_css='''
     .card{display:flex;flex-direction:column}.card p{margin:0 0 1em}
@@ -381,7 +358,7 @@ def catalog_and_sources():
             '<li><a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=46">A1 教材第三册</a>'
             '第 6、7 讲的等差与等比数列，第 8 讲的周期求和。</li>'
             f'<li><a href="{handouts}第1讲　数列的概念及简单表示法.pdf">数列讲义 1</a>'
-            '第 1 至 4 页的定义、通项、递推与前 n 项和，第 7 页的周期问题。</li>'
+            '第 2 至 6 页的定义、通项、递推与前 n 项和，第 7 页的周期问题。</li>'
             f'<li><a href="{handouts}第2讲　等差数列及其前n项和.pdf#page=2">数列讲义 2</a>'
             '第 2 至 4、8 至 10 页的等差数列与求和练习。</li>'
             f'<li><a href="{handouts}第3讲　等比数列及其前n项和.pdf#page=2">数列讲义 3</a>'
@@ -390,7 +367,7 @@ def catalog_and_sources():
             f'<a href="{handouts}第4讲　高效演练分层突破.pdf#page=4">第 4 讲</a>、'
             f'<a href="{handouts}第5讲　高效演练分层突破.pdf#page=2">第 5 讲</a>，'
             '由和或积还原项，用递推检验周期。</li></ul>'
-            '<p>只有简单基础练习可自编。新增难题全部取自教材、讲义或配套练习。'
+            '<p>只有简单基础练习可自编。难题全部取自教材、讲义或配套练习。'
             '深国交真题和模考题留作测试。</p>'
             '<p>数值判题使用 Nerdamer。</p></main>')
     write(OUT / 'sources.html', '数列 · 课次规划与资料说明', body)
@@ -400,7 +377,6 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for lesson in LESSONS:
         make_deck(lesson)
-    teacher_guide()
     catalog_and_sources()
     question_count = sum(p['kind'] in ('练习', '思考题') for lesson in LESSONS for p in lesson['pages'])
     print(f'Built {len(LESSONS)} lessons, {question_count} exercises and answer key: {OUT}')
