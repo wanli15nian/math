@@ -8,7 +8,14 @@
 .page .callout{padding:14px 22px;background:#edf5eb;border-left:4px solid #277966;}
 .page .callout p:first-child{margin-top:0}.page .callout p:last-child{margin-bottom:0}
 .pair{font-family:Cambria,"Microsoft YaHei",serif;background:#fffefb;border:1px solid var(--line);padding:12px 18px;margin:16px 0;overflow-wrap:anywhere}
-.pair p{margin:.25em 0}.question{overflow-wrap:anywhere}.page .formula{line-height:1.6}
+.pair p{margin:.25em 0}.question,.page .formula,.page p{overflow-wrap:anywhere}
+.question table{width:min(100%,26em);font-size:.92em;background:var(--white)}
+.question table th,.question table td{text-align:center;border:1px solid var(--line);padding:.38em .48em}
+.question table th{background:var(--wash);width:32%}
+.cycles{display:flex;align-items:center;gap:.42em;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.cycles span{padding:.16em .5em;background:var(--wash);border-bottom:2px solid var(--accent);white-space:nowrap}
+@media(max-width:520px){.cycles{font-size:16px;gap:.28em}.cycles span{padding:.2em .32em}}
+.page .formula{line-height:1.6}
 .tag[data-kind="课件"]{letter-spacing:0}.page .work-note{margin:10px 0}.guide .discussion{padding:16px 20px}
 .guide .discussion p{margin:.6em 0}.guide .prompt{overflow-wrap:anywhere}.guide .q .answer{overflow-wrap:anywhere}
 .explore-answer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px}.explore-answer summary{font-size:18px;color:var(--accent);font-weight:600}
@@ -25,5 +32,19 @@
 .rest-steam::before,.rest-steam::after{content:"";position:absolute;top:15px;width:11px;height:19px;border-left:2px solid currentColor;border-radius:50%;transform:rotate(14deg)}
 .rest-steam::before{left:44px}.rest-steam::after{left:62px;top:8px}
 @media (min-width:701px){.derivation-boxes{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+@media (min-width:701px) and (max-height:850px){
+ .page:has(.explore-answer[open]) #content>p{margin:.25em 0;line-height:1.5}
+ .question:has(+.explore-answer[open]) p{margin:.25em 0;line-height:1.55}
+ .explore-answer[open]~.marking{margin-top:10px}
+ .explore-answer[open]~.work-note{padding-top:0}
+ .explore-answer{margin-top:14px;padding-top:8px}
+ .explore-answer .callout{margin:10px 0}
+ .explore-answer .callout p+p{margin-top:.35em}
+}
 @media (max-width:700px){.page .callout{padding:12px 14px}.pair{padding:10px 12px}.page .callout p{margin:.55em 0}.entry input.wide{max-width:72vw}}
-</style></head><body><main class="catalog"><a class="back" href="../index.html">← 新课程总入口</a><header><small>深国交 A1 数学 · 第 4 章</small><h1>数列</h1><p class="lead" lang="en">Sequences</p><p>7 课 · 91 道课堂练习</p></header><nav class="grid" aria-label="选择课件"><a class="card" href="01-sequences-and-terms.html"><small>01 · 考纲 4.1 · 14 题</small><h2>数列的基本概念</h2><p>用项、通项、递推和前 n 项和描述数列</p></a><a class="card" href="02-arithmetic-progressions.html"><small>02 · 考纲 4.2 · 36 题</small><h2>等差数列</h2><p>通项公式与前 n 项和</p></a><a class="card" href="03-geometric-progressions.html"><small>03 · 考纲 4.3 · 10 题</small><h2>等比数列</h2><p>研究固定倍率、有限和及无穷等比级数</p></a><a class="card" href="04-sequences-in-context.html"><small>04 · 考纲 4.4 · 6 题</small><h2>数列的应用</h2><p>从固定增加、固定倍率到实际累计量</p></a><a class="card" href="05-sums-of-sequences.html"><small>05 · 考纲 4.5 · 10 题</small><h2>数列求和</h2><p>利用求和的运算性质和相邻项关系</p></a><a class="card" href="06-recursive-sequences.html"><small>06 · 考纲 4.1、4.5 · 9 题</small><h2>递推数列</h2><p>由相邻项的差、比与变换得到通项</p></a><a class="card" href="07-periodic-sequences.html"><small>07 · 考纲 4.5 · 6 题</small><h2>周期数列</h2><p>利用重复状态确定远处的项和累计和</p></a></nav><h2 class="section-title">老师资料</h2><div class="site-links"><a href="teacher-guide.html">教学指导、答案与分级提示</a><a href="sources.html">考纲覆盖与教材来源</a></div><footer>每个课件均可独立离线打开。用方向键或按钮翻页，填写后按回车检查本题。</footer></main></body></html>
+@media (max-width:360px){.question .entry input{width:3.7em;padding-inline:4px}}
+
+    .card{display:flex;flex-direction:column}.card p{margin:0 0 1em}
+    .card .goal{margin-top:auto;padding-top:.7em;border-top:1px solid var(--line);color:var(--accent)}
+    .catalog header{margin-bottom:0}.catalog .lead{margin:0}.catalog h1{margin-bottom:0}
+    </style></head><body><main class="catalog"><a class="back" href="../index.html">← 新课程总入口</a><header><small>深国交 A1 数学 · 第 4 章</small><h1>数列</h1><p class="lead" lang="en">Sequences</p></header><h2 class="section-title">基础过关</h2><p>4 课 · 208 道课堂练习</p><nav class="grid" aria-label="选择课件"><a class="card" href="01-sequences-and-terms.html"><small>01 · 考纲 4.1 · 56 题</small><h2>数列的基本概念</h2><p>用项、通项、递推和前 n 项和描述数列</p><div class="goal">我能从前 n 项和中找出第 n 项。</div></a><a class="card" href="02-arithmetic-progressions.html"><small>02 · 考纲 4.2 · 67 题</small><h2>等差数列</h2><p>通项公式与前 n 项和</p><div class="goal">我能用公差求任意一项，算出前 n 项和。</div></a><a class="card" href="03-geometric-progressions.html"><small>03 · 考纲 4.3 · 58 题</small><h2>等比数列</h2><p>公比、通项公式与前 n 项和</p><div class="goal">我能用公比求任意一项，也能解释求和公式的来由。</div></a><a class="card" href="04-periodic-sequences.html"><small>04 · 考纲 4.5 · 27 题</small><h2>周期数列</h2><p>从重复规则找到最小正周期</p><div class="goal">我能找出最小正周期，举例排除错误的周期。</div></a></nav><h2 class="section-title">老师资料</h2><div class="site-links"><a href="teacher-guide.html">参考答案</a><a href="sources.html">考纲覆盖与教材来源</a></div><footer>每个课件均可独立离线打开。用方向键或按钮翻页，数值填好后按回车检查，横线处的答案可点击题目下方的“查看答案”核对。</footer></main></body></html>
