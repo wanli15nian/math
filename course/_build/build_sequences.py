@@ -26,6 +26,13 @@ CSS = (ENGINE / 'style.css').read_text(encoding='utf-8') + '''
 .derivation-boxes .pair p{margin:.12em 0}.derivation-boxes .pair .sum-start{margin-top:1.4em}
 .fraction{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;white-space:nowrap;margin:0 .12em;font-size:.9em}
 .fraction>span:first-child{border-bottom:1px solid currentColor;padding:0 .15em .08em}.fraction>span:last-child{padding-top:.08em}
+.divider-page{min-height:100%;display:grid;place-items:center}
+.divider-art{position:relative;width:116px;height:112px;color:#789487}
+.rest-cup{position:absolute;left:16px;top:43px;width:76px;height:49px;border:2px solid currentColor;border-radius:3px 3px 24px 24px}
+.rest-cup::after{content:"";position:absolute;left:100%;top:7px;width:18px;height:25px;border:2px solid currentColor;border-left:0;border-radius:0 12px 12px 0}
+.divider-art::after{content:"";position:absolute;left:7px;right:7px;top:100px;height:2px;background:currentColor;border-radius:2px}
+.rest-steam::before,.rest-steam::after{content:"";position:absolute;top:15px;width:11px;height:19px;border-left:2px solid currentColor;border-radius:50%;transform:rotate(14deg)}
+.rest-steam::before{left:44px}.rest-steam::after{left:62px;top:8px}
 @media (min-width:701px){.derivation-boxes{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
 @media (max-width:700px){.page .callout{padding:12px 14px}.pair{padding:10px 12px}.page .callout p{margin:.55em 0}.entry input.wide{max-width:72vw}}
 '''
@@ -42,7 +49,7 @@ JS = JS.replace('o.textContent=`${i+1} · ${p.kind} · ${p.title}`;',
 JS = JS.replace(
     'page.innerHTML=`<section class="page"><div class="tag" data-kind="${esc(p.kind)}">${esc(p.kind)}</div><h1>${esc(p.title)}</h1><div id="content"></div></section>`;',
     '''page.innerHTML=p.kind==='空白页'
-  ? '<section class="page"><div id="content"></div></section>'
+  ? '<section class="page divider-page"><div class="divider-art" aria-hidden="true"><span class="rest-steam"></span><span class="rest-cup"></span></div><div id="content" hidden></div></section>'
   : `<section class="page"><div class="tag" data-kind="${esc(p.kind)}">${esc(p.kind)}</div><h1>${esc(p.title)}</h1><div id="content"></div></section>`;''')
 ALGEBRA = (ENGINE / 'nerdamer.js').read_text(encoding='utf-8')
 
