@@ -204,12 +204,9 @@ def make_deck(lesson):
     chapter = header = '基础过关'
     exercise_summary += '。'
     instructions = '请先在纸上作答。数值填入答题框，按回车或点击检查按钮核对。横线处点击“查看答案”自行核对。翻页时保留已填数值，可以修改后重新检查。'
-    goal = lesson['goal']
-    assert goal.startswith('我能')
     cover = dict(kind='课件', title=title, body=(
         f'<p class="subtitle">{lesson["sub"]}</p>'
         f'<p class="small">第4章 · {chapter} · 考纲 {lesson["ids"]}</p>'
-        f'<div class="callout"><p>{escape(goal)}</p></div>'
         f'<p>{exercise_summary}</p><p class="small">{instructions}</p>'
         '<p class="small">左右方向键、下方按钮与页面目录均可用来翻页。</p>'))
     pages, qnum = [cover], 0
@@ -318,7 +315,7 @@ def catalog_and_sources():
     total = sum((c for c in counts), Counter())
     question_count = sum(total.values())
     cards = ''.join(f'<a class="card" href="{l["slug"]}.html"><small>{i:02d} · 考纲 {l["ids"]} · {sum(c.values())} 题</small>'
-                    f'<h2>{l["title"]}</h2><p>{l["sub"]}</p><div class="goal">{escape(l["goal"])}</div></a>' for i, (l, c) in enumerate(zip(LESSONS, counts), 1))
+                    f'<h2>{l["title"]}</h2><p>{l["sub"]}</p></a>' for i, (l, c) in enumerate(zip(LESSONS, counts), 1))
     chapter = ('<main class="catalog"><a class="back" href="../index.html">← 新课程总入口</a><header>'
                '<small>深国交 A1 数学 · 第 4 章</small><h1>数列</h1><p class="lead" lang="en">Sequences</p>'
                '</header><h2 class="section-title">基础过关</h2>'
@@ -327,8 +324,7 @@ def catalog_and_sources():
                '<div class="site-links"><a href="sources.html">考纲覆盖与教材来源</a></div><footer>每个课件均可独立离线打开。'
                '用方向键或按钮翻页，数值填好后按回车检查，横线处的答案可点击题目下方的“查看答案”核对。</footer></main>')
     write(OUT / 'index.html', '第4章 · 数列', chapter, extra_css='''
-    .card{display:flex;flex-direction:column}.card p{margin:0 0 1em}
-    .card .goal{margin-top:auto;padding-top:.7em;border-top:1px solid var(--line);color:var(--accent)}
+    .card p{margin:0}
     .catalog header{margin-bottom:0}.catalog .lead{margin:0}.catalog h1{margin-bottom:0}
     ''')
     write(COURSE / 'index.html', '深国交 A1 数学 · 新课程',
@@ -340,16 +336,16 @@ def catalog_and_sources():
         return f'<td>{c["简单题"]} / {c["难题"]} / {c["思考题"]}</td><td>{ratio:.0%}</td>'
 
     rows = ''.join(f'<tr><td><a href="{l["slug"]}.html">{i:02d} {l["title"]}</a></td><td>{l["ids"]}</td>'
-                   f'<td>{l["goal"]}</td>{breakdown(c)}</tr>'
+                   f'{breakdown(c)}</tr>'
                    for i, (l, c) in enumerate(zip(LESSONS, counts), 1))
     handouts = '../../reference/pdf/07-数列/'
     body = ('<main class="catalog guide"><a class="back" href="index.html">← 本章目录</a>'
             '<h1>数列 · 基础过关</h1>'
             '<p><a href="../../course-prompts/scie-a1-math-syllabus.md#4-数列">深国交 A1 数学考纲</a>　'
             '<a href="课件规划.md">本章规划与选题记录</a></p>'
-            '<h2>考纲覆盖与学习目标</h2><div class="table-scroll"><table><thead><tr><th>课次</th><th>考纲</th>'
-            '<th>学完能做什么</th><th>简单练习 / 难题 / 思考题</th><th>难题占比</th></tr></thead>'
-            f'<tbody>{rows}<tr><td>合计</td><td></td><td>{question_count} 题，含思考题</td>'
+            '<h2>考纲覆盖与题量</h2><div class="table-scroll"><table><thead><tr><th>课次</th><th>考纲</th>'
+            '<th>简单练习 / 难题 / 思考题</th><th>难题占比</th></tr></thead>'
+            f'<tbody>{rows}<tr><td>合计（{question_count} 题）</td><td></td>'
             f'{breakdown(total)}</tr></tbody></table></div>'
             f'<p>编号练习共 {total["简单题"] + total["难题"]} 道，其中难题 {total["难题"]} 道。'
             f'另有 {total["思考题"]} 道思考题，不计入难题比例。</p>'
