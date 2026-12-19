@@ -26,11 +26,8 @@ CSS = (ENGINE / 'style.css').read_text(encoding='utf-8') + '''
 .derivation-boxes .pair p{margin:.12em 0}.derivation-boxes .pair .sum-start{margin-top:1.4em}
 .fraction{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;white-space:nowrap;margin:0 .12em;font-size:.9em}
 .fraction>span:first-child{border-bottom:1px solid currentColor;padding:0 .15em .08em}.fraction>span:last-child{padding-top:.08em}
-.section-divider{padding-top:clamp(46px,14vh,140px)}.section-divider h1{border-left:5px solid var(--accent);padding-left:20px}
-.section-outline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:16px 0}.section-outline button{width:100%;text-align:left;font-size:17px;padding:8px 12px}
-.guide .knowledge-heading{margin-top:28px;border-left:4px solid var(--accent);background:var(--wash);padding:9px 12px}
 @media (min-width:701px){.derivation-boxes{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
-@media (max-width:700px){.page .callout{padding:12px 14px}.pair{padding:10px 12px}.page .callout p{margin:.55em 0}.entry input.wide{max-width:72vw}.section-outline{grid-template-columns:1fr}}
+@media (max-width:700px){.page .callout{padding:12px 14px}.pair{padding:10px 12px}.page .callout p{margin:.55em 0}.entry input.wide{max-width:72vw}}
 '''
 JS = (ENGINE / 'deck.js').read_text(encoding='utf-8')
 # S is the conventional variable for a supplied sum. Preserve the existing
@@ -40,22 +37,13 @@ JS = JS.replace('区间示例：[0,1)；并集用 ∪ 或 U；无穷大用 inf�
                 '含 n 的表达式也可直接填写，例如 (n+1)/2 或 2^(n-1)。')
 JS = JS.replace("return same(value,key.value??key)?'right':'wrong';",
                 "return [key.value??key,...(key.alternatives||[])].some(k=>same(value,k))?'right':'wrong';")
-JS = JS.replace(
-    'pages.forEach((p,i)=>{const o=document.createElement(\'option\');o.value=i;o.textContent=`${i+1} · ${p.kind} · ${p.title}`;jump.append(o)});',
-    '''let currentSection='', optionGroup=null;
-pages.forEach((p,i)=>{
- const section=p.section||'';
- if(section&&section!==currentSection){
-  optionGroup=document.createElement('optgroup');optionGroup.label=section;jump.append(optionGroup);currentSection=section;
- }
- const o=document.createElement('option');o.value=i;o.textContent=`${i+1} · ${p.label||p.kind} · ${p.title}`;(optionGroup||jump).append(o);
-});''')
+JS = JS.replace('o.textContent=`${i+1} · ${p.kind} · ${p.title}`;',
+                "o.textContent=p.kind==='空白页'?String(i+1):`${i+1} · ${p.kind} · ${p.title}`;")
 JS = JS.replace(
     'page.innerHTML=`<section class="page"><div class="tag" data-kind="${esc(p.kind)}">${esc(p.kind)}</div><h1>${esc(p.title)}</h1><div id="content"></div></section>`;',
-    '''const label=p.label||p.kind;
- const tag=p.section&&p.kind!=='知识点'?p.section+' · '+label:label;
- page.innerHTML=`<section class="page${p.kind==='知识点'?' section-divider':''}"><div class="tag" data-kind="${esc(p.kind)}">${esc(tag)}</div><h1>${esc(p.title)}</h1><div id="content"></div></section>`;''')
-JS = JS.replace(" $('#prev').disabled=index===0;", " page.querySelectorAll('[data-page-index]').forEach(button=>{button.onclick=()=>{index=Number(button.dataset.pageIndex);show()}});\n $('#prev').disabled=index===0;")
+    '''page.innerHTML=p.kind==='空白页'
+  ? '<section class="page"><div id="content"></div></section>'
+  : `<section class="page"><div class="tag" data-kind="${esc(p.kind)}">${esc(p.kind)}</div><h1>${esc(p.title)}</h1><div id="content"></div></section>`;''')
 ALGEBRA = (ENGINE / 'nerdamer.js').read_text(encoding='utf-8')
 
 
@@ -99,40 +87,17 @@ def make_deck(lesson):
     title, slug = lesson['title'], lesson['slug']
     exercises = [p for p in lesson['pages'] if p['kind'] == '练习']
     thinking_count = sum(p['kind'] == '思考题' for p in lesson['pages'])
-    knowledge_points = [(i, p['title']) for i, p in enumerate(lesson['pages'], 1) if p['kind'] == '知识点']
-    outline = ''
-    if knowledge_points:
-        outline = '<ol class="section-outline">' + ''.join(
-            f'<li><button type="button" data-page-index="{i}">{number}. {escape(name)}</button></li>'
-            for number, (i, name) in enumerate(knowledge_points, 1)) + '</ol>'
     exercise_summary = f'本课共 {len(exercises)} 道填空练习'
     if thinking_count:
         exercise_summary += f'、{thinking_count} 道思考题'
     cover = dict(kind='课件', title=title, body=(
         f'<p class="subtitle">{lesson["sub"]}</p>'
         f'<p class="small">第4章 · Sequences · 考纲 {lesson["ids"]}</p>'
-        + outline +
         f'<div class="callout"><p>{exercise_summary}。请在纸上保留简要演算，答题框只填最终答案。</p>'
         '<p>按回车或点击“检查本题”查看每空的对错。翻页时保留作答，可以修改后重新检查。</p></div>'
         '<p class="small">左右方向键、下方按钮与页面目录均可用来翻页。</p>'))
     pages, qnum = [cover], 0
-    section, section_number = '', 0
-    conclusion_taught = False
     for original in lesson['pages']:
-        kind = original['kind']
-        if kind == '知识点':
-            section_number += 1
-            section = f'{section_number}. {original["title"]}'
-            conclusion_taught = False
-            original['label'] = f'知识点 {section_number} / {len(knowledge_points)}'
-        elif section and kind == '练习':
-            original['label'] = '公式运用题' if conclusion_taught else '探索题'
-        elif section and kind == '思考题':
-            original['label'] = '探索题'
-        if section:
-            original['section'] = section
-        if kind in ('定义', '定理', '命题'):
-            conclusion_taught = True
         if original['kind'] == '练习':
             qnum += 1
             original['qnum'] = qnum
@@ -145,9 +110,6 @@ def make_deck(lesson):
             pages.append(dict(kind='思考题', title=original['title'], body=body))
         else:
             pages.append(original.copy())
-        for key in ('section', 'label'):
-            if key in original:
-                pages[-1][key] = original[key]
     data = dict(slug=slug, title=title, teacher='teacher-guide.html', pages=pages)
     encoded = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     body = (f'<header><strong>第 4 章 · {title}</strong>'
@@ -186,12 +148,9 @@ def teacher_guide():
                         + ''.join(f'<p><strong>{group}</strong>　{math_text(note)}</p>' for group, note in lesson['discussion'])
                         + '</div><p>课后请学生任选一个结论，改变题目中的一项条件，再独立说明结论何时成立以及理由。</p>')
         for q in lesson['pages']:
-            if q['kind'] == '知识点':
-                sections.append(f'<h3 class="knowledge-heading">{escape(q["section"])}</h3>')
-                continue
             if q['kind'] == '思考题':
                 sections.append(f'<article class="q"><h3>思考题 · {escape(q["title"])}</h3>'
-                                f'<div class="prompt">{math_text(q["text"])}</div><p class="small">{q.get("label", q["level"])} · {escape(q["purpose"])}</p>'
+                                f'<div class="prompt">{math_text(q["text"])}</div><p class="small">{q["level"]} · {escape(q["purpose"])}</p>'
                                 f'<details><summary>参考答案</summary>{math_text(q["solution"])}</details>'
                                 f'<p class="small"><strong>来源</strong>　{escape(q["source"])}</p></article>')
                 continue
@@ -201,7 +160,7 @@ def teacher_guide():
             prompt = math_text(q['text']).replace('___', '<span class="blank-print">　</span>')
             keys = '　'.join(f'第{j+1}空 <strong>{answer_text(k)}</strong>' for j, k in enumerate(q['keys']))
             sections.append(f'<article class="q" id="{slug}-q{number}"><h3>第 {number:02d} 题</h3>'
-                            f'<div class="prompt">{prompt}</div><p class="small">{q.get("label", q["level"])} · {escape(q["purpose"])}</p>'
+                            f'<div class="prompt">{prompt}</div><p class="small">{q["level"]} · {escape(q["purpose"])}</p>'
                             f'<details><summary>一级提示 · 关注条件</summary><p>{math_text(q["hints"][0])}</p></details>'
                             f'<details><summary>二级提示 · 推进一步</summary><p>{math_text(q["hints"][1])}</p></details>'
                             f'<details><summary>参考答案与解析</summary><p class="answer">{keys}</p>'
