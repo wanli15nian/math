@@ -264,7 +264,8 @@ def make_deck(lesson):
             page = dict(kind='练习', title=f'第 {qnum:02d} 题', qnum=qnum, text=math_text(original['text']))
             if 'section' in lesson:
                 stage = original['level'] if original['level'] != '综合题' else original['purpose']
-                page['title'] += f' · {stage}'
+                if stage:
+                    page['title'] += f' · {stage}'
             source = original.get('source')
             if original['level'] == '难题' and (not source or source.startswith(('自编', '新增题')) or '改编' in source):
                 raise ValueError(f'{slug} 第 {qnum} 题须注明教材或题库原题出处')
@@ -378,11 +379,12 @@ def training_answers(lesson):
             continue
         label, link = citation(q['source'])
         stage = q['purpose'] if q['level'] == '综合题' else q['level']
+        stage = f' · {stage}' if stage else ''
         keys = [answer_text(key) for key in q['keys']]
         values = keys[0] if len(keys) == 1 else '<ol>' + ''.join(f'<li>{k}</li>' for k in keys) + '</ol>'
         lines.extend([
             f'<article class="teacher-card" id="{slug}-q{q["qnum"]}">',
-            f'  <h2>第 {q["qnum"]:02d} 题 · {stage}</h2>',
+            f'  <h2>第 {q["qnum"]:02d} 题{stage}</h2>',
             f'  <div class="teacher-prompt question">{math_text(q["text"])}</div>',
             f'  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">{values}</div></div>',
             f'  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>{math_text(q["reason"])}</p></div></div>',
@@ -434,7 +436,7 @@ def source_index():
             if q['kind'] != '练习':
                 continue
             label, link = citation(q['source'])
-            group = q['purpose'] if q['level'] == '综合题' else f'{q["purpose"]} · {q["level"]}'
+            group = q['purpose'] if q['level'] in ('综合题', '') else f'{q["purpose"]} · {q["level"]}'
             number = len(items) + 1
             items.append(f'<li><a href="{slug}.html#page={page}">第 {number:02d} 题</a> · {group}　'
                          f'<a href="{link}">{escape(label)}</a></li>')

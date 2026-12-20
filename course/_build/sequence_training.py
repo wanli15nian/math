@@ -12,7 +12,7 @@ import training_13
 
 
 TRAINING = [
-    ('06-arithmetic-sums', '等差数列中的配对、分段与最值', '哪些项能配对？前 n 项和在哪里改变增减方向？', '4.2', training_06.TOPICS),
+    ('06-arithmetic-sums', '等差数列中的配对、分段与最值', '哪些项能配对？前 n 项和在哪里改变增减方向？', '4.2', training_06.GROUPS),
     ('07-geometric-sums', '等比数列中的反推、等积性质与无穷和', '判断公比的符号，比较有限和与无穷和。', '4.3', training_07.TOPICS),
     ('09-grouping-and-pairing', '变换与分组求和', '比较两列数的关系，选择合适的分组。', '4.1、4.5', training_09.TOPICS),
     ('10-telescoping', '裂项求和与连乘约分', '看清中间消去了什么，首尾还剩什么。', '4.5', training_10.TOPICS),
@@ -50,6 +50,15 @@ def make_training():
     lessons = []
     for slug, title, subtitle, ids, topics in TRAINING:
         pages = []
+        if isinstance(topics, list):
+            # Grouped lessons: one method per group, no method pages or rounds.
+            for topic, name, items in topics:
+                if pages:
+                    pages.append(blank_page())
+                add_set(pages, items, f'{topic} {name}', '')
+            lesson = L(slug, title, subtitle, ids, '', '', pages)
+            lessons.append(dict(lesson, section='分类题型'))
+            continue
         for topic, (first, method, second, last) in topics.items():
             if pages:
                 pages.append(blank_page())
