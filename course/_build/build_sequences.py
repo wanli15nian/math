@@ -6,6 +6,12 @@ import json
 import re
 
 from sequences_data import LESSONS
+from sequence_training import citation, make_review, make_training
+
+
+PRACTICE = make_training()
+REVIEW = make_review()
+ALL_LESSONS = [*LESSONS, *PRACTICE, REVIEW]
 
 
 COURSE = Path(__file__).resolve().parents[1]
@@ -174,7 +180,7 @@ def write(path, title, body, script='', deck=False, extra_css=''):
 
 def math_text(text):
     """Keep the math and layout markup used by lesson authors."""
-    return re.sub(r'<(?!/?(?:p|span|b|strong|em|sub|sup|div|br|table|tr|th|td)\b)', '&lt;', text)
+    return re.sub(r'<(?!/?(?:p|span|b|strong|em|sub|sup|div|br|table|tr|th|td|svg|circle|g|text)\b)', '&lt;', text)
 
 
 def is_numeric_blank(key):
@@ -191,7 +197,45 @@ def answer_text(key):
     text = escape(key.replace('-', '−'))
     text = re.sub(r'sqrt\((\d+)\)', r'√\1', text)
     text = re.sub(r'\^\(([^()]+)\)|\^([a-z]|\d+)', r'<sup>\1\2</sup>', text)
+    text = re.sub(r'\^\[([^\]]+)\]', r'<sup>\1</sup>', text)
     return re.sub(r'\*(?=[a-z√(])', '', text).replace('*', '×')
+
+
+TRAINING_CSS = """
+.sets{display:flex;gap:.6em;flex-wrap:wrap;font-size:17px;margin:1em 0}
+.vec{display:inline-block;position:relative;line-height:1.2;padding-top:.4em}
+.vec:before{content:"";position:absolute;top:.28em;height:1px;background:currentColor;width:100%}
+.vec:after{content:"";position:absolute;right:0;top:.18em;width:.19em;height:.19em;
+ border-top:1px solid;border-right:1px solid;transform:rotate(45deg)}
+.question,.page .callout,.answer-list .key{overflow-wrap:anywhere}
+@media(min-width:701px) and (max-height:760px){
+ .page:has(.explore-answer[open]){font-size:21px}
+ .page:has(.explore-answer[open]) h1{font-size:28px;margin-bottom:.25em}
+ .page:has(.explore-answer[open]) .work-note{margin:4px 0}
+ .explore-answer[open]{margin-top:8px;padding-top:5px}
+}
+@media(max-width:700px){.page h1{font-size:26px}.sets{font-size:15px}.sets button{padding:6px 9px}}
+"""
+
+
+def group_links(lesson):
+    groups = {}
+    number = 0
+    for index, p in enumerate(lesson['pages'], 1):
+        if p['kind'] == '练习':
+            number += 1
+            group = p['purpose']
+            if group not in groups:
+                groups[group] = (index, number)
+    buttons = []
+    for i, (group, (index, first)) in enumerate(groups.items(), 1):
+        name = group if group.startswith('第') else f'第 {i} 组'
+        last = first + sum(p.get('purpose') == group for p in lesson['pages']) - 1
+        # Include the review page if it precedes this group's first question.
+        if index > 1 and lesson['pages'][index-2]['kind'] == '回顾':
+            index -= 1
+        buttons.append(f'<button data-page="{index}">{name} · 第 {first}–{last} 题</button>')
+    return '<div class="sets">' + ''.join(buttons) + '</div>'
 
 
 def make_deck(lesson):
@@ -201,7 +245,7 @@ def make_deck(lesson):
     exercise_summary = f'本课共 {len(exercises)} 道填空练习'
     if thinking_count:
         exercise_summary += f'、{thinking_count} 道思考题'
-    chapter = header = '基础过关'
+    chapter = header = lesson.get('section', '基础过关')
     exercise_summary += '。'
     instructions = '请先在纸上作答。数值填入答题框，按回车或点击检查按钮核对。横线处点击“查看答案”自行核对。翻页时保留已填数值，可以修改后重新检查。'
     cover = dict(kind='课件', title=title, body=(
@@ -209,6 +253,8 @@ def make_deck(lesson):
         f'<p class="small">第4章 · {chapter} · 考纲 {lesson["ids"]}</p>'
         f'<p>{exercise_summary}</p><p class="small">{instructions}</p>'
         '<p class="small">左右方向键、下方按钮与页面目录均可用来翻页。</p>'))
+    if 'section' in lesson:
+        cover['body'] += group_links(lesson)
     pages, qnum = [cover], 0
     for original in lesson['pages']:
         if original['kind'] == '练习':
@@ -216,6 +262,9 @@ def make_deck(lesson):
             original['qnum'] = qnum
             assert original['text'].count('___') == len(original['keys']), (slug, qnum)
             page = dict(kind='练习', title=f'第 {qnum:02d} 题', qnum=qnum, text=math_text(original['text']))
+            if 'section' in lesson:
+                stage = original['level'] if original['level'] != '综合题' else original['purpose']
+                page['title'] += f' · {stage}'
             source = original.get('source')
             if original['level'] == '难题' and (not source or source.startswith(('自编', '新增题')) or '改编' in source):
                 raise ValueError(f'{slug} 第 {qnum} 题须注明教材或题库原题出处')
@@ -256,6 +305,17 @@ if(new URLSearchParams(location.search).get('answers')==='1'){
     extra_css = EXERCISE_CSS + ANSWER_CSS
     if any('class="answer-group"' in p['text'] for p in exercises):
         extra_css += ANSWER_GROUP_CSS
+    if 'section' in lesson:
+        extra_css += TRAINING_CSS
+        script += '''
+document.getElementById('page')?.addEventListener('click', event => {
+ const button=event.target.closest('[data-page]');
+ if(!button)return;
+ const select=document.getElementById('jump');
+ select.value=button.dataset.page;
+ select.dispatchEvent(new Event('change'));
+});
+'''
     write(OUT / (slug + '.html'), '第4章 · ' + title, body, script, deck=True,
           extra_css=extra_css)
     return data
@@ -307,20 +367,50 @@ def teacher_answers(lesson):
             f'<h1>{title} · 参考答案</h1>' + ''.join(sections) + '</main>')
 
 
+def count(lesson):
+    return sum(p['kind'] in ('练习', '思考题') for p in lesson['pages'])
+
+
+def cards(lessons):
+    return ''.join(f'<a class="card" href="{l["slug"]}.html"><small>{l["slug"][:2]} · 考纲 {l["ids"]} · {count(l)} 题</small>'
+                   f'<h2>{l["title"]}</h2><p>{l["sub"]}</p></a>' for l in lessons)
+
+
+def source_index():
+    details = []
+    for lesson in [*PRACTICE, REVIEW]:
+        slug = lesson['slug']
+        items = []
+        for page, q in enumerate(lesson['pages'], 2):
+            if q['kind'] != '练习':
+                continue
+            label, link = citation(q['source'])
+            group = q['purpose'] if q['level'] == '综合题' else f'{q["purpose"]} · {q["level"]}'
+            items.append(f'<li><a href="{slug}.html#page={page}">第 {q["qnum"]:02d} 题</a> · {group}　'
+                         f'<a href="{link}">{escape(label)}</a></li>')
+        details.append(f'<details id="sources-{slug[:2]}"><summary>{slug[:2]} {lesson["title"]} · '
+                       f'考纲 {lesson["ids"]} · {len(items)} 题</summary><ul>{"".join(items)}</ul></details>')
+    return ''.join(details)
+
+
 def catalog_and_sources():
-    counts = []
-    for lesson in LESSONS:
-        counts.append(Counter('思考题' if p['kind'] == '思考题' else p['level']
-                              for p in lesson['pages'] if p['kind'] in ('练习', '思考题')))
-    total = sum((c for c in counts), Counter())
+    counts = [Counter('思考题' if p['kind'] == '思考题' else p['level']
+                      for p in lesson['pages'] if p['kind'] in ('练习', '思考题')) for lesson in LESSONS]
+    total = sum(counts, Counter())
     question_count = sum(total.values())
-    cards = ''.join(f'<a class="card" href="{l["slug"]}.html"><small>{i:02d} · 考纲 {l["ids"]} · {sum(c.values())} 题</small>'
-                    f'<h2>{l["title"]}</h2><p>{l["sub"]}</p></a>' for i, (l, c) in enumerate(zip(LESSONS, counts), 1))
+    practice_count = sum(map(count, PRACTICE))
+    overall = question_count + practice_count + count(REVIEW)
     chapter = ('<main class="catalog"><a class="back" href="../index.html">← 新课程总入口</a><header>'
                '<small>深国交 A1 数学 · 第 4 章</small><h1>数列</h1><p class="lead" lang="en">Sequences</p>'
                '</header><h2 class="section-title">基础过关</h2>'
                f'<p>{len(LESSONS)} 课 · {question_count} 道课堂练习</p>'
-               f'<nav class="grid" aria-label="选择课件">{cards}</nav><h2 class="section-title">老师资料</h2>'
+               f'<nav class="grid" aria-label="基础过关">{cards(LESSONS)}</nav>'
+               '<h2 class="section-title">分类题型</h2>'
+               f'<p>{len(PRACTICE)} 课 · 19 个题型 · {practice_count} 题</p>'
+               f'<nav class="grid" aria-label="分类题型">{cards(PRACTICE)}</nav>'
+               '<h2 class="section-title">习题集（综合题）</h2>'
+               f'<nav class="grid" aria-label="综合题">{cards([REVIEW])}</nav>'
+               '<h2 class="section-title">老师资料</h2>'
                '<div class="site-links"><a href="sources.html">考纲覆盖与教材来源</a></div><footer>每个课件均可独立离线打开。'
                '用方向键或按钮翻页，数值填好后按回车检查，横线处的答案可点击题目下方的“查看答案”核对。</footer></main>')
     write(OUT / 'index.html', '第4章 · 数列', chapter, extra_css='''
@@ -330,7 +420,7 @@ def catalog_and_sources():
     write(COURSE / 'index.html', '深国交 A1 数学 · 新课程',
           '<main class="catalog"><header><small>深国交 A1 · 数学课程</small><h1>课程目录</h1></header>'
           '<nav class="grid"><a class="card" href="04-sequences/index.html"><small>第 4 章 · Sequences</small>'
-          f'<h2>数列</h2><p>基础过关 · {len(LESSONS)} 个课件 · {question_count} 道课堂练习</p></a></nav></main>')
+          f'<h2>数列</h2><p>基础过关、分类题型、综合题 · {len(ALL_LESSONS)} 个课件 · {overall} 题</p></a></nav></main>')
     def breakdown(c):
         ratio = c["难题"] / (c["简单题"] + c["难题"])
         return f'<td>{c["简单题"]} / {c["难题"]} / {c["思考题"]}</td><td>{ratio:.0%}</td>'
@@ -340,16 +430,20 @@ def catalog_and_sources():
                    for i, (l, c) in enumerate(zip(LESSONS, counts), 1))
     handouts = '../../reference/pdf/07-数列/'
     body = ('<main class="catalog guide"><a class="back" href="index.html">← 本章目录</a>'
-            '<h1>数列 · 基础过关</h1>'
+            '<h1>数列 · 考纲覆盖与教材来源</h1>'
             '<p><a href="../../course-prompts/scie-a1-math-syllabus.md#4-数列">深国交 A1 数学考纲</a>　'
             '<a href="课件规划.md">本章规划与选题记录</a></p>'
-            '<h2>考纲覆盖与题量</h2><div class="table-scroll"><table><thead><tr><th>课次</th><th>考纲</th>'
+            '<h2>基础过关</h2><div class="table-scroll"><table><thead><tr><th>课次</th><th>考纲</th>'
             '<th>简单练习 / 难题 / 思考题</th><th>难题占比</th></tr></thead>'
             f'<tbody>{rows}<tr><td>合计（{question_count} 题）</td><td></td>'
             f'{breakdown(total)}</tr></tbody></table></div>'
             f'<p>编号练习共 {total["简单题"] + total["难题"]} 道，其中难题 {total["难题"]} 道。'
             f'另有 {total["思考题"]} 道思考题，不计入难题比例。</p>'
-            '<p>本阶段覆盖 4.1、4.2、4.3 和 4.5 中的周期数列。4.4 等差与等比应用及其他题型安排在后续分类训练。</p>'
+            '<p>本阶段覆盖 4.1、4.2、4.3 和 4.5 中的周期数列。第 08 课集中练习 4.4。</p>'
+            '<h2>分类题型与综合题</h2>'
+            f'<p>分类训练 {practice_count} 题，综合题 {count(REVIEW)} 题。点击题号进入课件，点击出处查看原题。'
+            '查阅 PDF 需要保留仓库中的 reference 目录。</p>'
+            f'{source_index()}'
             '<h2 id="references">教材与练习</h2><ul>'
             '<li><a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=46">A1 教材第三册</a>'
             '第 6、7 讲的等差与等比数列，第 8 讲的周期求和。</li>'
@@ -366,16 +460,19 @@ def catalog_and_sources():
             '<p>只有简单基础练习可自编。难题全部取自教材、讲义或配套练习。'
             '深国交真题和模考题留作测试。</p>'
             '<p>数值判题使用 Nerdamer。</p></main>')
-    write(OUT / 'sources.html', '数列 · 课次规划与资料说明', body)
+    write(OUT / 'sources.html', '数列 · 课次规划与资料说明', body, '''
+const section=document.querySelector('details:target');
+if(section)section.open=true;
+''')
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for lesson in LESSONS:
+    for lesson in ALL_LESSONS:
         make_deck(lesson)
     catalog_and_sources()
-    question_count = sum(p['kind'] in ('练习', '思考题') for lesson in LESSONS for p in lesson['pages'])
-    print(f'Built {len(LESSONS)} lessons, {question_count} exercises and answer key: {OUT}')
+    question_count = sum(map(count, ALL_LESSONS))
+    print(f'Built {len(ALL_LESSONS)} lessons, {question_count} exercises and answer key: {OUT}')
 
 
 if __name__ == '__main__':
