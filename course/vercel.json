@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/course-prompts/:path*",
+      "destination": "https://github.com/wanli15nian/math/blob/main/course-prompts/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/reference/:path*",
+      "destination": "https://github.com/wanli15nian/math/blob/main/reference/:path*",
+      "permanent": false
+    }
+  ]
+}
