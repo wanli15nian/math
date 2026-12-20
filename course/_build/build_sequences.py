@@ -84,6 +84,43 @@ EXERCISE_CSS = '''
 }
 '''
 
+ARITHMETIC_CSS = '''
+.teacher-keys:has(>sup){display:block}
+.ap-pairs{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));grid-template-rows:2.1em auto;
+          max-width:27em;text-align:center;font-size:clamp(16px,5vw,1.15em);margin:.3em 0}
+.ap-pairs>span{grid-column:span 2;white-space:nowrap}
+.ap-pairs .ap-link{grid-area:1/2/2/14;align-self:end;height:100%;border:2px solid var(--accent);
+                   border-bottom:0;border-radius:.4em .4em 0 0}
+.ap-pairs .ap-link:nth-child(2){grid-column:4/12;height:66%}
+.ap-pairs .ap-link:nth-child(3){grid-column:6/10;height:32%}
+.deck main:has(.ap-pairs){padding-block:14px}
+.page:has(.ap-pairs) #content>p:last-child{margin-bottom:0}
+.page:has(.ap-pairs) .callout{margin:.3em 0;padding-block:.35em}
+@media(min-width:701px) and (max-height:780px){
+ .page .ap-pairs{grid-template-rows:1.65em auto;line-height:1.25;margin:.2em 0}
+ .page:has(.ap-pairs) .callout:last-child{margin-bottom:0}
+}
+.sum-rows{display:table;margin:.55em 0;font-size:1.15em;line-height:1.55}
+.sum-rows>div{display:table-row}
+.sum-rows>div>span{display:table-cell;white-space:nowrap}
+.sum-rows>div>span:first-child{text-align:center;padding-right:.4em}
+.sum-rows .cancel{color:#c32020}
+.sum-mean{margin-bottom:.45em}
+.sum-mean .fraction{font-family:Cambria,Georgia,serif}
+.page .sum-rows+.explore-answer{margin-top:.6em;padding-top:.3em}
+@media(max-width:700px){
+ .sum-rows{font-size:clamp(15px,4.7vw,22px)}
+ .page .sum-rows+.explore-answer .callout{font-size:18px}
+}
+@media(min-width:701px) and (max-height:950px){
+ .deck main:has(.sum-rows){padding-block:14px}
+ .page:has(.sum-rows) h1{margin-bottom:.3em}
+ .page:has(.sum-rows) #content>p{margin:.25em 0}
+ .page .sum-rows{margin:.3em 0;font-size:min(1.15em,3.6vh);line-height:1.4}
+ .page .sum-rows+.explore-answer .callout{margin:.35em 0 0}
+}
+'''
+
 ANSWER_GROUP_CSS = '''
 .question .answer-group{display:inline-block;white-space:nowrap}
 .question .answer-group .entry input.wide{max-width:52vw}
@@ -304,6 +341,10 @@ if(new URLSearchParams(location.search).get('answers')==='1'){
 '''
     script = ALGEBRA + '\nconst DATA=' + encoded + ';\n' + answer_view + deck_script() + '\n}'
     extra_css = EXERCISE_CSS + ANSWER_CSS
+    if slug == '02-arithmetic-progressions':
+        extra_css += ARITHMETIC_CSS
+    if any('teacher_kind' in p for p in pages):
+        script = script.replace("p.kind==='例题'", "p.kind==='例题'||p.teacher_kind")
     if any('class="answer-group"' in p['text'] for p in exercises):
         extra_css += ANSWER_GROUP_CSS
     if 'section' in lesson:
@@ -428,8 +469,9 @@ def teacher_answers(lesson):
             lines.append(teacher_card(f'{slug}-p{page}', f'思考题 · 第 {page} 页 · {q["title"]}', math_text(q['text']),
                                       escape(q['short_answer']), math_text(q['solution']), q.get('source')))
         for i, (label, prompt, answer, reason) in enumerate(q.get('teacher', []), 1):
-            lines.append(teacher_card(f'{slug}-p{page}' + (f'-{i}' if i > 1 else ''), f'例题 · 第 {page} 页 · {label}',
-                                      prompt, answer, f'<p>{reason}</p>', None))
+            category = q.get('teacher_kind', '例题')
+            lines.append(teacher_card(f'{slug}-p{page}' + (f'-{i}' if i > 1 else ''), f'{category} · 第 {page} 页 · {label}',
+                                      prompt, answer, reason if reason.startswith('<div') else f'<p>{reason}</p>', None))
     return '\n'.join([*lines, '</section>', '</main>', ''])
 
 
