@@ -97,7 +97,7 @@ JS = JS.replace(
   ? '<section class="page divider-page"><div class="divider-art" aria-hidden="true"><span class="rest-steam"></span><span class="rest-cup"></span></div><div id="content" hidden></div></section>'
   : `<section class="page"><div class="tag" data-kind="${esc(p.kind)}">${esc(p.kind)}</div><h1>${esc(p.title)}</h1><div id="content"></div></section>`;''')
 JS = JS.replace(':`#${DATA.slug}`);',
-                ":p.kind==='思考题'?`#${DATA.slug}-p${index+1}`:`#${DATA.slug}`);")
+                ":(p.kind==='思考题'||p.kind==='例题')?`#${DATA.slug}-p${index+1}`:`#${DATA.slug}`);")
 # Keep the shared navigation and grader. Sequence exercises can combine
 # paper answers with numeric inputs in any blank order.
 start = JS.index('  let j=0;', JS.index('function show()'))
@@ -302,7 +302,7 @@ if(new URLSearchParams(location.search).get('answers')==='1'){
 }else{
 '''
     script = ALGEBRA + '\nconst DATA=' + encoded + ';\n' + answer_view + deck_script() + '\n}'
-    extra_css = EXERCISE_CSS + ANSWER_CSS
+    extra_css = EXERCISE_CSS + (TRAINING_ANSWER_CSS if 'section' in lesson else ANSWER_CSS)
     if any('class="answer-group"' in p['text'] for p in exercises):
         extra_css += ANSWER_GROUP_CSS
     if 'section' in lesson:
@@ -345,7 +345,56 @@ ANSWER_CSS = """
 """
 
 
+TRAINING_ANSWER_CSS = """
+.answers{max-width:900px}
+.answers section{margin:28px 0;scroll-margin-top:16px}
+.teacher-card{margin:20px 0;padding:clamp(15px,3vw,26px);border:1px solid var(--line);border-radius:12px;background:var(--white);scroll-margin-top:16px;overflow-wrap:anywhere}
+.teacher-card:target{border-color:#bc783c;box-shadow:inset 4px 0 #bc783c}
+.teacher-card h2{font-size:20px;color:var(--accent);margin:0 0 16px}
+.teacher-card h3{font-size:15px;color:var(--muted);margin:0 0 8px}
+.teacher-prompt{font-size:20px;line-height:1.8}
+.teacher-card p{margin:.45em 0}
+.teacher-card p:first-child{margin-top:0}
+.teacher-card p:last-child{margin-bottom:0}
+.teacher-solution{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+.teacher-keys{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--accent);font-size:20px;font-weight:600}
+.teacher-keys ol{width:100%;padding-left:1.6em;margin:0}
+.teacher-keys li{padding-left:.25em;margin:.3em 0}
+.teacher-reason{font-size:17px;line-height:1.8}
+.teacher-source{margin-top:16px!important;font-size:14px;color:var(--muted)}
+.key{overflow-wrap:anywhere}
+@media(max-width:600px){.teacher-prompt,.teacher-keys{font-size:18px}.teacher-reason{font-size:16px}}
+@media print{.teacher-card{break-inside:avoid;border-radius:0;padding:12px 14px}.teacher-card h2{break-after:avoid}.teacher-source a{color:var(--muted)}}
+"""
+
+
+def training_answers(lesson):
+    slug = lesson['slug']
+    lines = ['', '<main class="catalog answers" id="top">',
+             f'<a class="back" href="{slug}.html">← 返回课件</a>',
+             f'<h1>{escape(lesson["title"])} · 参考答案</h1>', f'<section id="{slug}">']
+    for q in lesson['pages']:
+        if q['kind'] != '练习':
+            continue
+        label, link = citation(q['source'])
+        stage = q['purpose'] if q['level'] == '综合题' else q['level']
+        keys = [answer_text(key) for key in q['keys']]
+        values = keys[0] if len(keys) == 1 else '<ol>' + ''.join(f'<li>{k}</li>' for k in keys) + '</ol>'
+        lines.extend([
+            f'<article class="teacher-card" id="{slug}-q{q["qnum"]}">',
+            f'  <h2>第 {q["qnum"]:02d} 题 · {stage}</h2>',
+            f'  <div class="teacher-prompt question">{math_text(q["text"])}</div>',
+            f'  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">{values}</div></div>',
+            f'  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>{math_text(q["reason"])}</p></div></div>',
+            f'  <p class="teacher-source">出处：<a href="{link}" target="_blank" rel="noopener">{escape(label)}</a></p>',
+            '</article>',
+        ])
+    return '\n'.join([*lines, '</section>', '</main>', ''])
+
+
 def teacher_answers(lesson):
+    if 'section' in lesson:
+        return training_answers(lesson)
     slug = lesson['slug']
     title = escape(lesson['title'])
     sections = [f'<section id="{slug}"><dl>']
@@ -386,7 +435,8 @@ def source_index():
                 continue
             label, link = citation(q['source'])
             group = q['purpose'] if q['level'] == '综合题' else f'{q["purpose"]} · {q["level"]}'
-            items.append(f'<li><a href="{slug}.html#page={page}">第 {q["qnum"]:02d} 题</a> · {group}　'
+            number = len(items) + 1
+            items.append(f'<li><a href="{slug}.html#page={page}">第 {number:02d} 题</a> · {group}　'
                          f'<a href="{link}">{escape(label)}</a></li>')
         details.append(f'<details id="sources-{slug[:2]}"><summary>{slug[:2]} {lesson["title"]} · '
                        f'考纲 {lesson["ids"]} · {len(items)} 题</summary><ul>{"".join(items)}</ul></details>')
@@ -403,7 +453,7 @@ def catalog_and_sources():
     chapter = ('<main class="catalog"><a class="back" href="../index.html">← 新课程总入口</a><header>'
                '<small>深国交 A1 数学 · 第 4 章</small><h1>数列</h1><p class="lead" lang="en">Sequences</p>'
                '</header><h2 class="section-title">基础过关</h2>'
-               f'<p>{len(LESSONS)} 课 · {question_count} 道课堂练习</p>'
+               f'<p>{len(LESSONS)} 课 · {total["简单题"] + total["难题"]} 道练习 · {total["思考题"]} 道思考题</p>'
                f'<nav class="grid" aria-label="基础过关">{cards(LESSONS)}</nav>'
                '<h2 class="section-title">分类题型</h2>'
                f'<p>{len(PRACTICE)} 课 · 19 个题型 · {practice_count} 题</p>'
@@ -417,10 +467,21 @@ def catalog_and_sources():
     .card p{margin:0}
     .catalog header{margin-bottom:0}.catalog .lead{margin:0}.catalog h1{margin-bottom:0}
     ''')
-    write(COURSE / 'index.html', '深国交 A1 数学 · 新课程',
-          '<main class="catalog"><header><small>深国交 A1 · 数学课程</small><h1>课程目录</h1></header>'
-          '<nav class="grid"><a class="card" href="04-sequences/index.html"><small>第 4 章 · Sequences</small>'
-          f'<h2>数列</h2><p>基础过关、分类题型、综合题 · {len(ALL_LESSONS)} 个课件 · {overall} 题</p></a></nav></main>')
+    # Other chapters share the course index. Update just the sequences card.
+    index = COURSE / 'index.html'
+    card = ('<a class="card" href="04-sequences/index.html"><small>第 4 章 · Sequences</small>'
+            f'<h2>数列</h2><p>基础过关、分类题型、综合题 · {len(ALL_LESSONS)} 个课件 · {overall} 题</p></a>')
+    if index.exists():
+        html = index.read_text(encoding='utf-8')
+        html, changes = re.subn(r'<a class="card" href="04-sequences/index[.]html">.*?</a>', card, html, flags=re.S)
+        if not changes:
+            html = html.replace('<nav class="grid">', '<nav class="grid">' + card, 1)
+        index.write_text(html, encoding='utf-8')
+    else:
+        write(index, '深国交 A1 数学 · 新课程',
+              '<main class="catalog"><header><small>深国交 A1 · 数学课程</small><h1>课程目录</h1></header>'
+              f'<nav class="grid">{card}</nav></main>')
+
     def breakdown(c):
         ratio = c["难题"] / (c["简单题"] + c["难题"])
         return f'<td>{c["简单题"]} / {c["难题"]} / {c["思考题"]}</td><td>{ratio:.0%}</td>'
@@ -439,7 +500,7 @@ def catalog_and_sources():
             f'{breakdown(total)}</tr></tbody></table></div>'
             f'<p>编号练习共 {total["简单题"] + total["难题"]} 道，其中难题 {total["难题"]} 道。'
             f'另有 {total["思考题"]} 道思考题，不计入难题比例。</p>'
-            '<p>本阶段覆盖 4.1、4.2、4.3 和 4.5 中的周期数列。第 08 课集中练习 4.4。</p>'
+            '<p>基础过关覆盖 4.1 至 4.3。第 08 课集中练习 4.4，第 12 课练习 4.5 中的周期问题。</p>'
             '<h2>分类题型与综合题</h2>'
             f'<p>分类训练 {practice_count} 题，综合题 {count(REVIEW)} 题。点击题号进入课件，点击出处查看原题。'
             '查阅 PDF 需要保留仓库中的 reference 目录。</p>'
@@ -448,7 +509,7 @@ def catalog_and_sources():
             '<li><a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=46">A1 教材第三册</a>'
             '第 6、7 讲的等差与等比数列，第 8 讲的周期求和。</li>'
             f'<li><a href="{handouts}第1讲　数列的概念及简单表示法.pdf">数列讲义 1</a>'
-            '第 2 至 6 页的定义、通项、递推与前 n 项和，第 7 页的周期问题。</li>'
+            '第 2 至 6 页的定义、通项、递推与前 n 项和。</li>'
             f'<li><a href="{handouts}第2讲　等差数列及其前n项和.pdf#page=2">数列讲义 2</a>'
             '第 2 至 4、8 至 10 页的等差数列与求和练习。</li>'
             f'<li><a href="{handouts}第3讲　等比数列及其前n项和.pdf#page=2">数列讲义 3</a>'
@@ -456,13 +517,17 @@ def catalog_and_sources():
             f'<li>配套练习 <a href="{handouts}第1讲　高效演练分层突破.pdf">第 1 讲</a>、'
             f'<a href="{handouts}第4讲　高效演练分层突破.pdf#page=4">第 4 讲</a>、'
             f'<a href="{handouts}第5讲　高效演练分层突破.pdf#page=2">第 5 讲</a>，'
-            '由和或积还原项，用递推检验周期。</li></ul>'
-            '<p>只有简单基础练习可自编。难题全部取自教材、讲义或配套练习。'
+            '练习由和还原项、分组求和与实际应用。</li></ul>'
+            '<p>全章以 A1 教材为基础，三部分都先从这套教材选题。只有需要补充同类题或降低难度时，才从 reference/source 中的教材和习题选题。'
             '深国交真题和模考题留作测试。</p>'
             '<p>数值判题使用 Nerdamer。</p></main>')
     write(OUT / 'sources.html', '数列 · 课次规划与资料说明', body, '''
-const section=document.querySelector('details:target');
-if(section)section.open=true;
+function showSources(){
+ const section=document.getElementById(location.hash.slice(1));
+ if(section?.matches('details'))section.open=true;
+}
+showSources();
+window.addEventListener('hashchange',showSources);
 ''')
 
 

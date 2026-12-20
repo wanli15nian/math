@@ -31,7 +31,7 @@ RECALL = {
              '两边取常用对数得到 x lg a＝lg b。因 a≠1，lg a 不为零。</p>', kind='回顾'),
     'T18': P('从函数里读出一列数',
              '若 f(x＋T)＝f(x)，从任意一点 x 出发，每次移动 T，读到的函数值就相同。',
-             '<p>当周期 T 是正整数时，f(1)，f(2)，f(3)，… 就是以 T 为周期的数列。'
+             '<p>若正整数 T 满足对每个正整数 n 都有 a<sub>n＋T</sub>＝aₙ，就称 T 为这个数列的周期。</p><p>例如，当函数的周期 T 是正整数时，f(1)，f(2)，f(3)，… 每隔 T 项重复一次。'
              '也可以从其他位置开始，每次向右走一个单位。</p>', kind='回顾'),
 }
 
@@ -106,4 +106,4 @@ def citation(source):
         label = f'{subject}{"配套" if kind == "配" else "讲义"} {lecture}'
     if not path.is_file() or page < 1:
         raise ValueError(source)
-    return f'{label} · PDF 第 {page} 页 · {item}', f'../../reference/{path.relative_to(REFERENCE)}#page={page}'
+    return f'{label} · PDF 第 {page} 页 · {item}', f'../../reference/{path.relative_to(REFERENCE).as_posix()}#page={page}'
