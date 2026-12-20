@@ -191,9 +191,8 @@ L('02-arithmetic-progressions', '等差数列', '通项公式与前 n 项和', '
       '<p class="formula">a<sub>n</sub> = a₁ + (n − 1)d = dn + (a₁ − d) = An + B</p>'
       '<p>A = d，B = a₁ − d。</p>')),
     M('由通项判断等差数列',
-      '<p>通项能写成 An + B，就看相邻两项的差。</p>'
-      '<p class="formula">a<sub>n+1</sub> − a<sub>n</sub><br>'
-      '= [A(n + 1) + B] − (An + B)<br>= A</p>'
+      '<p>已知 <span class="formula">a<sub>n</sub>=An+B</span>，</p>'
+      '<p class="formula">a<sub>n+1</sub> − a<sub>n</sub> = [A(n + 1) + B] − (An + B) = A</p>'
       '<div class="callout"><p>差是常数 A，所以这是等差数列。</p></div>'),
     Q('简单题','已知 a<sub>n</sub>=7n+2。<p>公差 d=___</p><p>首项 a₁=___</p>',[7,9],'公差是 n 的系数7，a₁=7+2=9。','观察 n 的系数。','令 n=1 求首项。','常数项2不是首项。',purpose='从一般形式确定公差和首项'),
     Q('简单题','已知 a<sub>n</sub>=9−2n。<p>d=___</p><p>a₁₀=___</p>',[-2,-11],'公差是−2，a₁₀=9−20=−11。','n 的系数是多少？','把 n=10 代入。','公差有正负。',purpose='熟练使用一般形式'),
