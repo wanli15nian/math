@@ -186,11 +186,10 @@ L('02-arithmetic-progressions', '等差数列', '通项公式与前 n 项和', '
       '<p class="formula">a<sub>n</sub> = 4n − 1<br>'
       'a<sub>n</sub> = 3n + 3<br>'
       'a<sub>n</sub> = −2n + 26</p>'
-      '<p>只有 n 在变，其他的数都是固定的。</p>'
-      '<div class="callout"><p>所以都可以写成 <span class="formula">a<sub>n</sub> = An + B</span> 的形式。</p>'
-      '<p>其中 A 和 B 都是常数，公差是 A。</p></div>'
-      '<p class="formula">a<sub>n</sub> = a₁ + (n − 1)d<br>= dn + (a₁ − d)</p>'
-      '<p>所以 A = d，B = a₁ − d。</p>')),
+      '<div class="callout"><p>都可以写成 <span class="formula">a<sub>n</sub> = An + B</span> 的形式。</p>'
+      '<p>其中 A 和 B 都是常数，A实际上就是公差。</p></div>'
+      '<p class="formula">a<sub>n</sub> = a₁ + (n − 1)d = dn + (a₁ − d) = An + B</p>'
+      '<p>A = d，B = a₁ − d。</p>')),
     M('由通项判断等差数列',
       '<p>通项能写成 An + B，就看相邻两项的差。</p>'
       '<p class="formula">a<sub>n+1</sub> − a<sub>n</sub><br>'
