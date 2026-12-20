@@ -2,10 +2,8 @@
 from pathlib import Path
 
 from sequences_data import F, L, P, blank_page
-import training_05
 import training_06
 import training_07
-import training_08
 import training_09
 import training_10
 import training_11
@@ -14,10 +12,8 @@ import training_13
 
 
 TRAINING = [
-    ('05-patterns-and-partial-sums', '由规律与前 n 项和求通项', '从点阵、分式和累计量中找出第 n 项。', '4.1、4.5', training_05.TOPICS),
     ('06-arithmetic-sums', '等差数列中的配对、分段与最值', '哪些项能配对？前 n 项和在哪里改变增减方向？', '4.2', training_06.TOPICS),
     ('07-geometric-sums', '等比数列中的反推、等积性质与无穷和', '判断公比的符号，比较有限和与无穷和。', '4.3', training_07.TOPICS),
-    ('08-applications', '等差与等比的实际应用', '分清每一期的量、变化次数和总量。', '4.4', training_08.TOPICS),
     ('09-grouping-and-pairing', '变换与分组求和', '比较两列数的关系，选择合适的分组。', '4.1、4.5', training_09.TOPICS),
     ('10-telescoping', '裂项求和与连乘约分', '看清中间消去了什么，首尾还剩什么。', '4.5', training_10.TOPICS),
     ('11-recurrences', '由递推关系求通项', '把一步的关系写成从首项到第 n 项的关系。', '4.1、4.5', training_11.TOPICS),
