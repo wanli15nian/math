@@ -68,26 +68,26 @@
  .page .explore-answer .callout{margin-bottom:6px}
 }
 
-.answers{max-width:900px}
-.answers section{margin:32px 0;scroll-margin-top:16px}
-.answers h2{display:flex;align-items:center;justify-content:space-between;font-size:22px;break-after:avoid}
-.answers h2 a{font-size:14px;font-weight:400}
-.answers section:target h2{color:var(--accent)}
-.answer{display:grid;grid-template-columns:8em 1fr;align-items:center;gap:12px;
-        padding:9px 16px;scroll-margin-top:20vh;border-bottom:1px solid var(--line);background:var(--white);break-inside:avoid}
-.answer:nth-child(odd){background:var(--wash)}
-.answer:target{background:#ffedbd;box-shadow:inset 4px 0 #bc783c}
-.answer dt{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
-.answer dd{margin:0;display:flex;flex-wrap:wrap;gap:6px 0;min-width:0;font:21px/1.5 Cambria,Georgia,serif}
++.answers{max-width:900px}
+.answers section{margin:28px 0;scroll-margin-top:16px}
+.teacher-card{margin:20px 0;padding:clamp(15px,3vw,26px);border:1px solid var(--line);border-radius:12px;background:var(--white);scroll-margin-top:16px;overflow-wrap:anywhere}
+.teacher-card:target{border-color:#bc783c;box-shadow:inset 4px 0 #bc783c}
+.teacher-card h2{font-size:20px;color:var(--accent);margin:0 0 16px}
+.teacher-card h3{font-size:15px;color:var(--muted);margin:0 0 8px}
+.teacher-prompt{font-size:20px;line-height:1.8}
+.teacher-card p{margin:.45em 0}
+.teacher-card p:first-child{margin-top:0}
+.teacher-card p:last-child{margin-bottom:0}
+.teacher-solution{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+.teacher-keys{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--accent);font-size:20px;font-weight:600}
+.teacher-keys ol{width:100%;padding-left:1.6em;margin:0}
+.teacher-keys li{padding-left:.25em;margin:.3em 0}
+.teacher-reason{font-size:17px;line-height:1.8}
+.teacher-source{margin-top:16px!important;font-size:14px;color:var(--muted)}
 .key{overflow-wrap:anywhere}
-.key+.key{border-left:1px solid #afc5b9;margin-left:1em;padding-left:1em}
-@media(max-width:600px){
-  .answer{grid-template-columns:4.5em 1fr;gap:6px;padding:10px}
-  .answer dt{font-size:14px}
-  .answer dd{font-size:18px}
-  .key+.key{margin-left:.6em;padding-left:.6em}
-}
-@media print{.answers h2 a{display:none}.answer{padding:4px 12px}}
+@media(max-width:600px){.teacher-prompt,.teacher-keys{font-size:18px}.teacher-reason{font-size:16px}}
+@media print{.teacher-card{break-inside:avoid;border-radius:0;padding:12px 14px}.teacher-card h2{break-after:avoid}.teacher-source a{color:var(--muted)}}
+
 
 .sets{display:flex;gap:.6em;flex-wrap:wrap;font-size:17px;margin:1em 0}
 .vec{display:inline-block;position:relative;line-height:1.2;padding-top:.4em}
@@ -102,7 +102,112 @@
  .explore-answer[open]{margin-top:8px;padding-top:5px}
 }
 @media(max-width:700px){.page h1{font-size:26px}.sets{font-size:15px}.sets button{padding:6px 9px}}
-</style></head><body class=deck><header><strong>分类题型 · 由规律与前 n 项和求通项</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a id="teacher-link" href="?answers=1#05-patterns-and-partial-sums" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers"><main class="catalog answers" id="top"><a class="back" href="05-patterns-and-partial-sums.html">← 返回课件</a><h1>由规律与前 n 项和求通项 · 参考答案</h1><section id="05-patterns-and-partial-sums"><dl><div class="answer" id="05-patterns-and-partial-sums-q1"><dt>第 01 题</dt><dd><span class="key">5n−4</span></dd></div><div class="answer" id="05-patterns-and-partial-sums-q2"><dt>第 02 题</dt><dd><span class="key">√(4n−1)</span></dd></div><div class="answer" id="05-patterns-and-partial-sums-q3"><dt>第 03 题</dt><dd><span class="key">(2n＋1)/(n²＋1)</span></dd></div><div class="answer" id="05-patterns-and-partial-sums-q4"><dt>第 04 题</dt><dd><span class="key">n＝1 时为 4，n≥2 时为 2n＋1</span></dd></div><div class="answer" id="05-patterns-and-partial-sums-q5"><dt>第 05 题</dt><dd><span class="key">−2</span><span class="key">(−1)<sup>n＋1</sup>·(2n−1)</span><span class="key">n＝1 时为 6，n≥2 时为 2·3<sup>n−1</sup>＋2</span></dd></div><div class="answer" id="05-patterns-and-partial-sums-q6"><dt>第 06 题</dt><dd><span class="key">2</span><span class="key">2/(2n−1)</span></dd></div><div class="answer" id="05-patterns-and-partial-sums-q7"><dt>第 07 题</dt><dd><span class="key">(−2)<sup>n−1</sup></span></dd></div><div class="answer" id="05-patterns-and-partial-sums-q8"><dt>第 08 题</dt><dd><span class="key">−1/3</span></dd></div><div class="answer" id="05-patterns-and-partial-sums-q9"><dt>第 09 题</dt><dd><span class="key">3ⁿ</span></dd></div><div class="answer" id="05-patterns-and-partial-sums-q10"><dt>第 10 题</dt><dd><span class="key">n</span></dd></div><div class="answer" id="05-patterns-and-partial-sums-q11"><dt>第 11 题</dt><dd><span class="key">n(n＋3)/2</span></dd></div><div class="answer" id="05-patterns-and-partial-sums-q12"><dt>第 12 题</dt><dd><span class="key">n＋1</span><span class="key">首项 2/3，公比 1/3</span></dd></div><div class="answer" id="05-patterns-and-partial-sums-q13"><dt>第 13 题</dt><dd><span class="key">1</span><span class="key">2</span><span class="key">3</span><span class="key">4</span><span class="key">n</span></dd></div><div class="answer" id="05-patterns-and-partial-sums-q14"><dt>第 14 题</dt><dd><span class="key">首项 4，公差 2</span><span class="key">n＝1 时为 1/4，n≥2 时为 −1/[2n(n＋1)]</span></dd></div></dl></section></main></template><script>/*!
+</style></head><body class=deck><header><strong>分类题型 · 由规律与前 n 项和求通项</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a id="teacher-link" href="?answers=1#05-patterns-and-partial-sums" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers">
+<main class="catalog answers" id="top">
+<a class="back" href="05-patterns-and-partial-sums.html">← 返回课件</a>
+<h1>由规律与前 n 项和求通项 · 参考答案</h1>
+<section id="05-patterns-and-partial-sums">
+<article class="teacher-card" id="05-patterns-and-partial-sums-q1">
+  <h2>第 01 题 · 第一轮</h2>
+  <div class="teacher-prompt question">根据图形及相应的点数，写出点数构成的数列的一个通项公式。<svg role="img" aria-label="图中四组点数依次为 1、6、11、16，中心点周围有五条射线" viewBox="0 0 356 116" style="display:block;width:100%;max-width:21em;margin:.5em auto;fill:currentColor"><g transform="translate(26 42)"><circle r="3"/></g><g transform="translate(99 42)"><circle r="3"/><circle cy="-12" r="3"/><circle cx="11" cy="-4" r="3"/><circle cx="-11" cy="-4" r="3"/><circle cx="8" cy="9" r="3"/><circle cx="-8" cy="9" r="3"/></g><g transform="translate(193 42)"><circle r="3"/><circle cy="-12" r="3"/><circle cx="11" cy="-4" r="3"/><circle cx="-11" cy="-4" r="3"/><circle cx="8" cy="9" r="3"/><circle cx="-8" cy="9" r="3"/><circle cy="-24" r="3"/><circle cx="22" cy="-8" r="3"/><circle cx="-22" cy="-8" r="3"/><circle cx="16" cy="18" r="3"/><circle cx="-16" cy="18" r="3"/></g><g transform="translate(302 42)"><circle r="3"/><circle cy="-12" r="3"/><circle cx="11" cy="-4" r="3"/><circle cx="-11" cy="-4" r="3"/><circle cx="8" cy="9" r="3"/><circle cx="-8" cy="9" r="3"/><circle cy="-24" r="3"/><circle cx="22" cy="-8" r="3"/><circle cx="-22" cy="-8" r="3"/><circle cx="16" cy="18" r="3"/><circle cx="-16" cy="18" r="3"/><circle cy="-36" r="3"/><circle cx="33" cy="-12" r="3"/><circle cx="-33" cy="-12" r="3"/><circle cx="24" cy="27" r="3"/><circle cx="-24" cy="27" r="3"/></g><g text-anchor="middle" style="font-size:18px"><text x="26" y="100">1</text><text x="99" y="100">6</text><text x="193" y="100">11</text><text x="302" y="100">16</text></g></svg><p>aₙ＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">5n−4</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>保留中心的一点，每个方向再排 n−1 个点。这样共有 1＋5(n−1) 个点，前四幅图都符合。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　数列的概念及简单表示法.pdf#page=2" target="_blank" rel="noopener">数列讲义 1 · PDF 第 2 页 · 教材衍化第 2 题</a></p>
+</article>
+<article class="teacher-card" id="05-patterns-and-partial-sums-q2">
+  <h2>第 02 题 · 第二轮</h2>
+  <div class="teacher-prompt question">数列 √3，√7，√11，√15，… 的一个通项公式是<p>aₙ＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">√(4n−1)</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>先把各项平方，3，7，11，15 每次增加 4。取 3＋4(n−1) 的正平方根，能还原给出的每一项。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　数列的概念及简单表示法.pdf#page=3" target="_blank" rel="noopener">数列讲义 1 · PDF 第 3 页 · 考点一第 3 题</a></p>
+</article>
+<article class="teacher-card" id="05-patterns-and-partial-sums-q3">
+  <h2>第 03 题 · 挑战</h2>
+  <div class="teacher-prompt question">数列 {aₙ} 的前 4 项是 3/2，1，7/10，9/17。<p>写出这个数列的一个通项公式 aₙ＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">(2n＋1)/(n²＋1)</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>把第二项 1 写成 5/5，分子就依次是 3，5，7，9。分母 2，5，10，17 分别比 1²，2²，3²，4² 大 1。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　数列的概念及简单表示法.pdf#page=3" target="_blank" rel="noopener">数列讲义 1 · PDF 第 3 页 · 考点一第 2 题</a></p>
+</article>
+<article class="teacher-card" id="05-patterns-and-partial-sums-q4">
+  <h2>第 04 题 · 第一轮</h2>
+  <div class="teacher-prompt question">已知数列 {aₙ} 的前 n 项和 Sₙ＝n²＋2n＋1，n 为正整数。<p>求 aₙ＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">n＝1 时为 4，n≥2 时为 2n＋1</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>首项为 S₁＝4。n≥2 时，Sₙ−Sₙ₋₁＝(n＋1)²−n²＝2n＋1。这个式子在 n＝1 时只得到 3，首项要单列。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　数列的概念及简单表示法.pdf#page=5" target="_blank" rel="noopener">数列讲义 1 · PDF 第 5 页 · 考点二考法全练第 1 题</a></p>
+</article>
+<article class="teacher-card" id="05-patterns-and-partial-sums-q5">
+  <h2>第 05 题 · 第一轮</h2>
+  <div class="teacher-prompt question">已知数列 {aₙ} 的前 n 项和为 Sₙ。<p>（1）若 Sₙ＝(−1)<sup>n＋1</sup>·n，求 a₅＋a₆＝___ 及 aₙ＝___。</p><p>（2）若 Sₙ＝3<sup>n</sup>＋2n＋1，求 aₙ＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>−2</li><li>(−1)<sup>n＋1</sup>·(2n−1)</li><li>n＝1 时为 6，n≥2 时为 2·3<sup>n−1</sup>＋2</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>（1）S₆−S₄＝−6−(−4)＝−2。相邻的和异号，作差后大小为 n＋(n−1)，符号与 Sₙ 相同，首项也为 1。（2）作差得 3ⁿ−3ⁿ⁻¹＋2。首项 S₁＝6，与差式给出的 4 不同。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　高效演练分层突破.pdf#page=3" target="_blank" rel="noopener">数列配套 1 · PDF 第 3 页 · 基础 9</a></p>
+</article>
+<article class="teacher-card" id="05-patterns-and-partial-sums-q6">
+  <h2>第 06 题 · 第一轮</h2>
+  <div class="teacher-prompt question">设数列 {aₙ} 满足<p>a₁＋3a₂＋…＋(2n−1)aₙ＝2n。</p><p>求 a₁＝___ 及通项公式 aₙ＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>2</li><li>2/(2n−1)</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>令 n＝1 得 a₁＝2。对 n≥2，减去前 n−1 项的对应等式，留下 (2n−1)aₙ＝2n−2(n−1)＝2。首项也符合。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　数列的概念及简单表示法.pdf#page=4" target="_blank" rel="noopener">数列讲义 1 · PDF 第 4 页 · 考点二例 1（2）</a></p>
+</article>
+<article class="teacher-card" id="05-patterns-and-partial-sums-q7">
+  <h2>第 07 题 · 第二轮</h2>
+  <div class="teacher-prompt question">数列 {aₙ} 的前 n 项和 Sₙ＝(2/3)aₙ＋1/3。<p>求通项公式 aₙ＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">(−2)<sup>n−1</sup></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 a₁＝(2/3)a₁＋1/3 得 a₁＝1。相邻两式相减得 3aₙ＝2aₙ−2aₙ₋₁，即每一步乘 −2。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　数列的概念及简单表示法.pdf#page=5" target="_blank" rel="noopener">数列讲义 1 · PDF 第 5 页 · 考点二考法全练第 2 题</a></p>
+</article>
+<article class="teacher-card" id="05-patterns-and-partial-sums-q8">
+  <h2>第 08 题 · 第二轮</h2>
+  <div class="teacher-prompt question">已知等比数列 {aₙ} 的前 n 项和为<p>Sₙ＝a·2<sup>n−1</sup>＋1/6。</p><p>求 a＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">−1/3</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₁＝S₁＝a＋1/6。n≥2 时 aₙ＝Sₙ−Sₙ₋₁＝a·2^(n−2)。由等比数列定义，a 非零且公比为 2，所以 a₂＝2a₁，即 a＝2(a＋1/6)，解得 a＝−1/3。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第3讲　等比数列及其前n项和.pdf#page=6" target="_blank" rel="noopener">数列讲义 3 · PDF 第 6 页 · 考点二考法全练第 1 题</a></p>
+</article>
+<article class="teacher-card" id="05-patterns-and-partial-sums-q9">
+  <h2>第 09 题 · 第二轮</h2>
+  <div class="teacher-prompt question">设 Sₙ 是数列 {aₙ} 的前 n 项和。已知 a₁＝3，对每个正整数 n 有<p>a<sub>n＋1</sub>＝2Sₙ＋3。</p><p>求 aₙ＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">3ⁿ</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>n≥2 时，aₙ₊₁−aₙ＝2(Sₙ−Sₙ₋₁)＝2aₙ，故 aₙ₊₁＝3aₙ。另算 a₂＝2×3＋3＝9，也等于 3a₁。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/阅读与欣赏(六)　解决数列问题的七大常用技巧.pdf#page=2" target="_blank" rel="noopener">解决数列问题的七大常用技巧 · PDF 第 2 页 · 例 2</a></p>
+</article>
+<article class="teacher-card" id="05-patterns-and-partial-sums-q10">
+  <h2>第 10 题 · 第二轮</h2>
+  <div class="teacher-prompt question">已知 aₙ＝2<sup>n</sup>，记数列 {aₙbₙ} 的前 n 项和为 Sₙ。若<p>(Sₙ−2)/2<sup>n＋1</sup>＋1＝n，</p><p>求数列 {bₙ} 的通项公式 bₙ＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">n</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>先还原 Sₙ＝(n−1)·2ⁿ⁺¹＋2。n≥2 时作差得 aₙbₙ＝[2(n−1)−(n−2)]·2ⁿ＝n·2ⁿ。除以 2ⁿ，再检验 b₁＝S₁/2＝1。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　高效演练分层突破.pdf#page=4" target="_blank" rel="noopener">数列配套 1 · PDF 第 4 页 · 综合 3</a></p>
+</article>
+<article class="teacher-card" id="05-patterns-and-partial-sums-q11">
+  <h2>第 11 题 · 第二轮</h2>
+  <div class="teacher-prompt question">设数列 {aₙ} 的前 n 项和为 Sₙ，定义它的“优值”为<p>Hₙ＝(a₁＋2a₂＋…＋2<sup>n−1</sup>aₙ)/n。</p><p>已知 Hₙ＝2<sup>n</sup>，求 Sₙ＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">n(n＋3)/2</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>把分子写成 n·2ⁿ。n≥2 时作差得 2ⁿ⁻¹aₙ＝n·2ⁿ−(n−1)·2ⁿ⁻¹，故 aₙ＝n＋1。首项 2 也符合，原数列从 2 加到 n＋1。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第5讲　数列的综合应用.pdf#page=6" target="_blank" rel="noopener">数列讲义 5 · PDF 第 6 页 · 考点四例 4</a></p>
+</article>
+<article class="teacher-card" id="05-patterns-and-partial-sums-q12">
+  <h2>第 12 题 · 第二轮</h2>
+  <div class="teacher-prompt question">正项数列 {aₙ} 中，a₁＝2，点 Aₙ(√aₙ，√a<sub>n＋1</sub>) 在双曲线 y²−x²＝1 上。点 (bₙ，Tₙ) 在直线 y＝−x/2＋1 上，其中 Tₙ 为 {bₙ} 的前 n 项和。<p>（1）求 aₙ＝___。</p><p>（2）证明 {bₙ} 是等比数列。___</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>n＋1</li><li>首项 2/3，公比 1/3</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>代入双曲线方程得 aₙ₊₁−aₙ＝1，从 2 起累加。由 T₁＝b₁＝1−b₁/2 得 b₁＝2/3。相邻直线等式相减得 bₙ＝−(bₙ−bₙ₋₁)/2，即 bₙ＝bₙ₋₁/3，故各项非零且公比为 1/3。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=59" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 59 页 · 第 7 讲课后巩固 8</a></p>
+</article>
+<article class="teacher-card" id="05-patterns-and-partial-sums-q13">
+  <h2>第 13 题 · 挑战</h2>
+  <div class="teacher-prompt question">正项数列 {aₙ} 的前 n 项和满足<p>Sₙ＝aₙ²/2＋aₙ/2，n 为正整数。</p><p>（1）求 a₁＝___，a₂＝___，a₃＝___，a₄＝___。</p><p>（2）求 aₙ＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>1</li><li>2</li><li>3</li><li>4</li><li>n</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>令 n＝1，得 a₁(a₁−1)＝0，取正根 1。相邻两式相减并整理得 (aₙ＋aₙ₋₁)(aₙ−aₙ₋₁−1)＝0。两项都为正，故每次增加 1，得到前四项及通项。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　高效演练分层突破.pdf#page=4" target="_blank" rel="noopener">数列配套 1 · PDF 第 4 页 · 综合 5</a></p>
+</article>
+<article class="teacher-card" id="05-patterns-and-partial-sums-q14">
+  <h2>第 14 题 · 挑战</h2>
+  <div class="teacher-prompt question">数列 {aₙ} 中，a₁＝1/4，前 n 项和为 Sₙ，且<p>aₙ＝2Sₙ²/(2Sₙ−1)（n≥2）。</p><p>（1）证明 {1/Sₙ} 是等差数列。___</p><p>（2）求 aₙ＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>首项 4，公差 2</li><li>n＝1 时为 1/4，n≥2 时为 −1/[2n(n＋1)]</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>用 Sₙ−Sₙ₋₁ 替换 aₙ，整理得 Sₙ₋₁−Sₙ＝2SₙSₙ₋₁。若某个 Sₙ 为零，向前推会得到 S₁＝0，与 S₁＝1/4 矛盾。两边除以 SₙSₙ₋₁ 得 1/Sₙ−1/Sₙ₋₁＝2。故 Sₙ＝1/[2(n＋1)]，再作差并单列首项。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　等差数列及其前n项和.pdf#page=5" target="_blank" rel="noopener">数列讲义 2 · PDF 第 5 页 · 考点二例 2</a></p>
+</article>
+</section>
+</main>
+</template><script>/*!
 Copyright (c) 2015 Martin Donk
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -254,7 +359,7 @@ function show(){
 
  }
  $('#prev').disabled=index===0;$('#next').disabled=index===pages.length-1;jump.value=index;$('#count').textContent=`${index+1} / ${pages.length}`;
- $('#teacher-link').href=DATA.teacher+(p.kind==='练习'?`#${DATA.slug}-q${p.qnum}`:p.kind==='思考题'?`#${DATA.slug}-p${index+1}`:`#${DATA.slug}`);
+ $('#teacher-link').href=DATA.teacher+(p.kind==='练习'?`#${DATA.slug}-q${p.qnum}`:(p.kind==='思考题'||p.kind==='例题')?`#${DATA.slug}-p${index+1}`:`#${DATA.slug}`);
  page.scrollTop=0;
  try{history.replaceState(null,'',`#page=${index+1}`)}catch(e){}
 }

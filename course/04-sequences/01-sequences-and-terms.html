@@ -68,30 +68,254 @@
  .page .explore-answer .callout{margin-bottom:6px}
 }
 
-.answers{max-width:900px}
-.answers section{margin:32px 0;scroll-margin-top:16px}
-.answers h2{display:flex;align-items:center;justify-content:space-between;font-size:22px;break-after:avoid}
-.answers h2 a{font-size:14px;font-weight:400}
-.answers section:target h2{color:var(--accent)}
-.answer{display:grid;grid-template-columns:8em 1fr;align-items:center;gap:12px;
-        padding:9px 16px;scroll-margin-top:20vh;border-bottom:1px solid var(--line);background:var(--white);break-inside:avoid}
-.answer:nth-child(odd){background:var(--wash)}
-.answer:target{background:#ffedbd;box-shadow:inset 4px 0 #bc783c}
-.answer dt{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
-.answer dd{margin:0;display:flex;flex-wrap:wrap;gap:6px 0;min-width:0;font:21px/1.5 Cambria,Georgia,serif}
++.answers{max-width:900px}
+.answers section{margin:28px 0;scroll-margin-top:16px}
+.teacher-card{margin:20px 0;padding:clamp(15px,3vw,26px);border:1px solid var(--line);border-radius:12px;background:var(--white);scroll-margin-top:16px;overflow-wrap:anywhere}
+.teacher-card:target{border-color:#bc783c;box-shadow:inset 4px 0 #bc783c}
+.teacher-card h2{font-size:20px;color:var(--accent);margin:0 0 16px}
+.teacher-card h3{font-size:15px;color:var(--muted);margin:0 0 8px}
+.teacher-prompt{font-size:20px;line-height:1.8}
+.teacher-card p{margin:.45em 0}
+.teacher-card p:first-child{margin-top:0}
+.teacher-card p:last-child{margin-bottom:0}
+.teacher-solution{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+.teacher-keys{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--accent);font-size:20px;font-weight:600}
+.teacher-keys ol{width:100%;padding-left:1.6em;margin:0}
+.teacher-keys li{padding-left:.25em;margin:.3em 0}
+.teacher-reason{font-size:17px;line-height:1.8}
+.teacher-source{margin-top:16px!important;font-size:14px;color:var(--muted)}
 .key{overflow-wrap:anywhere}
-.key+.key{border-left:1px solid #afc5b9;margin-left:1em;padding-left:1em}
-@media(max-width:600px){
-  .answer{grid-template-columns:4.5em 1fr;gap:6px;padding:10px}
-  .answer dt{font-size:14px}
-  .answer dd{font-size:18px}
-  .key+.key{margin-left:.6em;padding-left:.6em}
-}
-@media print{.answers h2 a{display:none}.answer{padding:4px 12px}}
+@media(max-width:600px){.teacher-prompt,.teacher-keys{font-size:18px}.teacher-reason{font-size:16px}}
+@media print{.teacher-card{break-inside:avoid;border-radius:0;padding:12px 14px}.teacher-card h2{break-after:avoid}.teacher-source a{color:var(--muted)}}
+
 
 .question .answer-group{display:inline-block;white-space:nowrap}
 .question .answer-group .entry input.wide{max-width:52vw}
-</style></head><body class=deck><header><strong>基础过关 · 数列的基本概念</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a id="teacher-link" href="?answers=1#01-sequences-and-terms" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers"><main class="catalog answers" id="top"><a class="back" href="01-sequences-and-terms.html">← 返回课件</a><h1>数列的基本概念 · 参考答案</h1><section id="01-sequences-and-terms"><dl><div class="answer" id="01-sequences-and-terms-q1"><dt>第 01 题</dt><dd><span class="key">2</span><span class="key">23</span></dd></div><div class="answer" id="01-sequences-and-terms-q2"><dt>第 02 题</dt><dd><span class="key">8</span></dd></div><div class="answer" id="01-sequences-and-terms-q3"><dt>第 03 题</dt><dd><span class="key">10</span></dd></div><div class="answer" id="01-sequences-and-terms-q4"><dt>第 04 题</dt><dd><span class="key">(−1)<sup>n</sup></span></dd></div><div class="answer" id="01-sequences-and-terms-q5"><dt>第 05 题</dt><dd><span class="key">n<sup>2</sup>+1</span></dd></div><div class="answer" id="01-sequences-and-terms-q6"><dt>第 06 题</dt><dd><span class="key">(−1)<sup>n−1</sup>n/(n+2)</span></dd></div><div class="answer" id="01-sequences-and-terms-q7"><dt>第 07 题</dt><dd><span class="key">(2n−1)/2<sup>n</sup></span></dd></div><div class="answer" id="01-sequences-and-terms-q8"><dt>第 08 题</dt><dd><span class="key">(−1)<sup>n</sup>(2<sup>n</sup>−3)/2<sup>n</sup></span></dd></div><div class="answer" id="01-sequences-and-terms-q9"><dt>第 09 题</dt><dd><span class="key">7</span><span class="key">10</span><span class="key">13</span><span class="key">3n+1</span></dd></div><div class="answer" id="01-sequences-and-terms-q10"><dt>第 10 题</dt><dd><span class="key">2/(n+1)</span></dd></div><div class="answer" id="01-sequences-and-terms-q11"><dt>第 11 题</dt><dd><span class="key">aₙ₋₁＋aₙ₋₂</span></dd></div><div class="answer" id="01-sequences-and-terms-q12"><dt>第 12 题</dt><dd><span class="key">3</span><span class="key">1</span><span class="key">−2</span><span class="key">−4</span><span class="key">不能</span></dd></div><div class="answer" id="01-sequences-and-terms-q13"><dt>第 13 题</dt><dd><span class="key">1</span><span class="key">4</span></dd></div><div class="answer" id="01-sequences-and-terms-q14"><dt>第 14 题</dt><dd><span class="key">5</span><span class="key">2</span></dd></div><div class="answer" id="01-sequences-and-terms-q15"><dt>第 15 题</dt><dd><span class="key">2/3</span></dd></div><div class="answer" id="01-sequences-and-terms-q16"><dt>第 16 题</dt><dd><span class="key">1/32</span></dd></div><div class="answer" id="01-sequences-and-terms-q17"><dt>第 17 题</dt><dd><span class="key">3</span><span class="key">5</span></dd></div><div class="answer" id="01-sequences-and-terms-q18"><dt>第 18 题</dt><dd><span class="key">55</span></dd></div><div class="answer" id="01-sequences-and-terms-q19"><dt>第 19 题</dt><dd><span class="key">28</span></dd></div><div class="answer" id="01-sequences-and-terms-q20"><dt>第 20 题</dt><dd><span class="key">4</span><span class="key">6</span><span class="key">7</span></dd></div><div class="answer" id="01-sequences-and-terms-q21"><dt>第 21 题</dt><dd><span class="key">5</span></dd></div><div class="answer" id="01-sequences-and-terms-q22"><dt>第 22 题</dt><dd><span class="key">5</span><span class="key">2</span><span class="key">2</span></dd></div><div class="answer" id="01-sequences-and-terms-q23"><dt>第 23 题</dt><dd><span class="key">−6</span></dd></div><div class="answer" id="01-sequences-and-terms-q24"><dt>第 24 题</dt><dd><span class="key">43</span></dd></div><div class="answer" id="01-sequences-and-terms-q25"><dt>第 25 题</dt><dd><span class="key">0</span><span class="key">9</span><span class="key">9</span></dd></div><div class="answer" id="01-sequences-and-terms-q26"><dt>第 26 题</dt><dd><span class="key">5（n=1），2<sup>n−1</sup>（n≥2）</span></dd></div><div class="answer" id="01-sequences-and-terms-q27"><dt>第 27 题</dt><dd><span class="key">1/2</span></dd></div><div class="answer" id="01-sequences-and-terms-q28"><dt>第 28 题</dt><dd><span class="key">36</span></dd></div><div class="answer" id="01-sequences-and-terms-q29"><dt>第 29 题</dt><dd><span class="key">32</span></dd></div><div class="answer" id="01-sequences-and-terms-q30"><dt>第 30 题</dt><dd><span class="key">22</span><span class="key">16</span></dd></div><div class="answer" id="01-sequences-and-terms-q31"><dt>第 31 题</dt><dd><span class="key">24</span></dd></div></dl></section></main></template><script>/*!
+</style></head><body class=deck><header><strong>基础过关 · 数列的基本概念</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a id="teacher-link" href="?answers=1#01-sequences-and-terms" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers">
+<main class="catalog answers" id="top">
+<a class="back" href="01-sequences-and-terms.html">← 返回课件</a>
+<h1>数列的基本概念 · 参考答案</h1>
+<section id="01-sequences-and-terms">
+<article class="teacher-card" id="01-sequences-and-terms-q1">
+  <h2>第 01 题</h2>
+  <div class="teacher-prompt question">数列的通项公式为 a<sub>n</sub>=3n−1。<p>求 <span class="answer-group">a₁=___，</span><span class="answer-group">a₈=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>2</li><li>23</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>将 n＝1、8 分别代入通项公式，得 a₁＝3×1−1＝2，a₈＝3×8−1＝23。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q2">
+  <h2>第 02 题</h2>
+  <div class="teacher-prompt question">已知 aₙ＝4n−3。<p>aₙ＝29 时，<span class="answer-group">n＝___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">8</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>令 4n−3＝29，解得 4n＝32，所以 n＝8。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q3">
+  <h2>第 03 题</h2>
+  <div class="teacher-prompt question">在数列 −1，0，1/9，1/8，…，(n−2)/n²，…<p>0.08 是它的<span class="answer-group">第 ___ 项。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">10</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 (n−2)/n²＝0.08＝2/25 得 2n²−25n＋50＝0，即 (2n−5)(n−10)＝0。n 为正整数，故取 n＝10。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　数列的概念及简单表示法.pdf#page=3" target="_blank" rel="noopener">讲义 1 第 3 页 易错纠偏第 1 题</a></p>
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q4">
+  <h2>第 04 题</h2>
+  <div class="teacher-prompt question">数列 −1，1，−1，1，−1，1，… 依次按 −1、1 交替重复。<p>写出通项公式 <span class="answer-group">a<sub>n</sub>=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">(−1)<sup>n</sup></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>(−1)¹=−1，(−1)²=1，(−1)³=−1；奇数次幂为−1，偶数次幂为1，所以 aₙ=(−1)ⁿ。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q5">
+  <h2>第 05 题</h2>
+  <div class="teacher-prompt question">数列的前几项为 2，5，10，17，26，…<p>写出一种可能的通项公式 <span class="answer-group">a<sub>n</sub>=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">n<sup>2</sup>+1</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>例如 aₙ=n²+1，各项与对应平方相差1。只给出前几项时，可能还有别的通项公式。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q6">
+  <h2>第 06 题</h2>
+  <div class="teacher-prompt question">数列的规律为分子依次是 1，2，3，…，分母依次是 3，4，5，…，符号正负交替，首项为正：1/3，−2/4，3/5，−4/6，…<p>求 <span class="answer-group">a<sub>n</sub>=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">(−1)<sup>n−1</sup>n/(n+2)</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>分子为 n，分母 n+2，符号由 (−1)^(n−1) 表示。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q7">
+  <h2>第 07 题</h2>
+  <div class="teacher-prompt question">数列 1/2，3/4，5/8，7/16，… 的分子依次为正奇数，分母从 2 开始，每次翻倍。<p>通项 <span class="answer-group">a<sub>n</sub>=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">(2n−1)/2<sup>n</sup></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>第 n 个正奇数是 2n−1。分母从 2 开始，每往后一项就多乘一次 2，所以第 n 项的分母是 2ⁿ。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q8">
+  <h2>第 08 题</h2>
+  <div class="teacher-prompt question">已知数列 {aₙ} 的前几项为 1/2，1/4，−5/8，13/16，−29/32，61/64，…<p>写出数列的一个通项公式 aₙ＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">(−1)<sup>n</sup>(2<sup>n</sup>−3)/2<sup>n</sup></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>分母是 2ⁿ。分子可以写成 (−1)ⁿ(2ⁿ−3)，包括首项。代入前六个项号核对，这就是一种可能的通项。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　数列的概念及简单表示法.pdf#page=4" target="_blank" rel="noopener">讲义 1 第 4 页 考点一第 4 题</a></p>
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q9">
+  <h2>第 09 题</h2>
+  <div class="teacher-prompt question">已知一个数列的递推表示为 a₁=4，a<sub>n+1</sub>=a<sub>n</sub>+3（n≥1）。<p>（1）求 <span class="answer-group">a₂=___，</span><span class="answer-group">a₃=___，</span><span class="answer-group">a₄=___。</span></p><p>（2）写出同一个数列的通项公式 <span class="answer-group">a<sub>n</sub>=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>7</li><li>10</li><li>13</li><li>3n+1</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>逐次加3，得到7、10、13。从第1项到第 n 项增加3共 n−1 次，因此 aₙ=4+3(n−1)=3n+1。递推公式和通项公式表示的是同一个数列。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q10">
+  <h2>第 10 题</h2>
+  <div class="teacher-prompt question"><p>已知 a₁＝1，且</p><p class="formula">n a<sub>n−1</sub>＝(n＋1)aₙ（n≥2）。</p><p>求数列 {aₙ} 的通项公式 <span class="answer-group">aₙ＝___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">2/(n+1)</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>从 n＝2、3 开始看，3a₂＝2a₁，4a₃＝3a₂。照这样往前推，(n＋1)aₙ 始终等于 2a₁＝2。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　数列的概念及简单表示法.pdf#page=6" target="_blank" rel="noopener">讲义 1 第 6 页 考点三第 2 题</a></p>
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q11">
+  <h2>第 11 题</h2>
+  <div class="teacher-prompt question">已知 a₁＝2，a₂＝5，从第 3 项起，每一项等于前两项之和。<p>写出递推公式。</p><p>a<sub>n</sub>＝___（n≥3）。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">aₙ₋₁＋aₙ₋₂</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>第 n 项的前两项分别是第 n−1 项和第 n−2 项，将这两项相加即可。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q12">
+  <h2>第 12 题</h2>
+  <div class="teacher-prompt question">只知道 a<sub>n+1</sub>=a<sub>n</sub>−2（n≥1）。<p>从 5 开始：5，<span class="answer-group">___，</span><span class="answer-group">___。</span><br>从 0 开始：0，<span class="answer-group">___，</span><span class="answer-group">___。</span></p><p>仅凭递推公式能唯一确定数列吗？<span class="answer-group">___</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>3</li><li>1</li><li>−2</li><li>−4</li><li>不能</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>两列数都满足递推公式，但首项不同。还需给出初始条件。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q13">
+  <h2>第 13 题</h2>
+  <div class="teacher-prompt question">已知 a<sub>n</sub>=4n−3。<p>用递推公式表示同一数列。</p><p><span class="answer-group">a₁=___，</span><span class="answer-group">a<sub>n+1</sub>=a<sub>n</sub>+___</span>（n≥1）。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>1</li><li>4</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₁＝4×1−3＝1。相邻两项的差为 [4(n＋1)−3]−(4n−3)＝4，因此每一步加 4。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q14">
+  <h2>第 14 题</h2>
+  <div class="teacher-prompt question">已知 a<sub>n+1</sub>＝3aₙ−1，且 a₃＝14。<p><span class="answer-group">a₂＝___，</span><span class="answer-group">a₁＝___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>5</li><li>2</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 14＝3a₂−1 得 a₂＝5，再由 5＝3a₁−1 得 a₁＝2。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q15">
+  <h2>第 15 题</h2>
+  <div class="teacher-prompt question">在数列中，a₁＝1，且当 n≥2 时，<p>aₙ＝1＋<span class="fraction"><span>(−1)<sup>n</sup></span><span>a<sub>n−1</sub></span></span>。</p><p>求 <span class="answer-group">a₅＝___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">2/3</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>依次代入递推式，a₂＝1＋1/1＝2，a₃＝1−1/2＝1/2，a₄＝1＋1/(1/2)＝3，a₅＝1−1/3＝2/3。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　数列的概念及简单表示法.pdf#page=2" target="_blank" rel="noopener">讲义 1 第 2 页 教材衍化第 1 题（单选转填空）</a></p>
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q16">
+  <h2>第 16 题</h2>
+  <div class="teacher-prompt question">已知对任意正整数 m，n，都有 aₙ·aₘ＝a<sub>n+m</sub>，且 a₁＝1/2。<p>求 <span class="answer-group">a₅＝___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">1/32</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>令 m＝1，得 aₙ₊₁＝aₙa₁＝aₙ/2，所以 a₅＝(1/2)⁵＝1/32。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　高效演练分层突破.pdf#page=1" target="_blank" rel="noopener">配套 1 第 1 页 基础第 2 题（单选转填空）</a></p>
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q17">
+  <h2>第 17 题</h2>
+  <div class="teacher-prompt question">数列的前 5 项依次是 8，−3，4，−6，2。<p><span class="answer-group">S₄＝___，</span><span class="answer-group">S₅＝___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>3</li><li>5</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>前四项相加得 S₄＝8−3＋4−6＝3，再加第五项 2，得 S₅＝5。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q18">
+  <h2>第 18 题</h2>
+  <div class="teacher-prompt question">数列的通项公式为 aₙ＝n<sup>2</sup>。<p>求 <span class="answer-group">S₅＝___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">55</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>S₅＝1²＋2²＋3²＋4²＋5²＝55。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q19">
+  <h2>第 19 题</h2>
+  <div class="teacher-prompt question">已知 a₁＝10，a<sub>n+1</sub>＝aₙ−2（n≥1）。<p>求 <span class="answer-group">S₄＝___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">28</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>按递推关系得到前四项 10、8、6、4，相加得 S₄＝28。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q20">
+  <h2>第 20 题</h2>
+  <div class="teacher-prompt question">已知 S₁=4，S₂=10，S₃=17。<p>求 <span class="answer-group">a₁=___，</span><span class="answer-group">a₂=___，</span><span class="answer-group">a₃=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>4</li><li>6</li><li>7</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>首项 a₁＝S₁＝4，a₂＝S₂−S₁＝10−4＝6，a₃＝S₃−S₂＝17−10＝7。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q21">
+  <h2>第 21 题</h2>
+  <div class="teacher-prompt question">已知前 n 项和 S<sub>n</sub>=5n。<p>求通项公式 <span class="answer-group">a<sub>n</sub>=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">5</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₁＝S₁＝5。当 n≥2 时，aₙ＝5n−5(n−1)＝5，故所有项都等于 5。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q22">
+  <h2>第 22 题</h2>
+  <div class="teacher-prompt question">已知数列的前 n 项和 S<sub>n</sub>=2n+3（n≥1）。<p><span class="answer-group">a₁=___，</span><span class="answer-group">a₂=___，</span><span class="answer-group">a₁₀₀=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>5</li><li>2</li><li>2</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₁＝S₁＝5。当 n≥2 时，aₙ＝(2n＋3)−[2(n−1)＋3]＝2，因此 a₂＝a₁₀₀＝2。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q23">
+  <h2>第 23 题</h2>
+  <div class="teacher-prompt question">已知 S₆=25，S₇=19。<p><span class="answer-group">a₇=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">−6</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₇＝S₇−S₆＝19−25＝−6。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q24">
+  <h2>第 24 题</h2>
+  <div class="teacher-prompt question">已知 S₁₂=40，a₁₂=−3。<p><span class="answer-group">S₁₁=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">43</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 S₁₂＝S₁₁＋a₁₂ 得 S₁₁＝40−(−3)＝43。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q25">
+  <h2>第 25 题</h2>
+  <div class="teacher-prompt question">已知 S<sub>n</sub>=n+8（n≥1）。<p><span class="answer-group">S₀=___，</span><span class="answer-group">S₁=___，</span><span class="answer-group">a₁=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>0</li><li>9</li><li>9</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>S₀ 按定义为 0。和式只在 n≥1 时成立，代入 n＝1 得 S₁＝9，故 a₁＝9。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q26">
+  <h2>第 26 题</h2>
+  <div class="teacher-prompt question">已知数列的前 n 项和 S<sub>n</sub>=2<sup>n</sup>+3（n≥1）。<p>求通项 <span class="answer-group">a<sub>n</sub>=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">5（n=1），2<sup>n−1</sup>（n≥2）</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>首项 a₁＝S₁＝5。从第 2 项起，aₙ＝Sₙ−Sₙ₋₁。两式相减时，常数 3 抵消，得到 2ⁿ−2ⁿ⁻¹＝2ⁿ⁻¹。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　数列的概念及简单表示法.pdf#page=3" target="_blank" rel="noopener">讲义 1 第 3 页 易错纠偏第 2 题</a></p>
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q27">
+  <h2>第 27 题</h2>
+  <div class="teacher-prompt question">已知数列的前 n 项和 S<sub>n</sub>=a₁(4<sup>n</sup>−1)/3。<p>若 a₄=32，则 <span class="answer-group">a₁=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">1/2</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₄＝S₄−S₃＝a₁(4⁴−4³)/3＝64a₁＝32，故 a₁＝1/2。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　数列的概念及简单表示法.pdf#page=4" target="_blank" rel="noopener">讲义 1 第 4 页 考点二例 1（1） 湖南三市联考（单选转填空）</a></p>
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q28">
+  <h2>第 28 题</h2>
+  <div class="teacher-prompt question">已知 S₃=12，S₇=48。<p>求 <span class="answer-group">a₄+a₅+a₆+a₇=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">36</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₄＋a₅＋a₆＋a₇＝S₇−S₃＝48−12＝36。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q29">
+  <h2>第 29 题</h2>
+  <div class="teacher-prompt question">已知 S<sub>n</sub>=4n。<p>求 <span class="answer-group">a₅+a₆+…+a₁₂=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">32</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₅＋⋯＋a₁₂＝S₁₂−S₄＝4×12−4×4＝32。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q30">
+  <h2>第 30 题</h2>
+  <div class="teacher-prompt question">已知 S₄=15，S₅=21，S₉=37。<p>求 <span class="answer-group">a₅＋⋯＋a₉＝___。</span></p><p>求 <span class="answer-group">a₆＋⋯＋a₉＝___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>22</li><li>16</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>第一段和为 S₉−S₄＝37−15＝22。第二段从第 6 项起，和为 S₉−S₅＝37−21＝16。</p></div></div>
+
+</article>
+<article class="teacher-card" id="01-sequences-and-terms-q31">
+  <h2>第 31 题</h2>
+  <div class="teacher-prompt question">已知 a₇+a₈+a₉+a₁₀=18，S₁₀=42。<p><span class="answer-group">S₆=___。</span></p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">24</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>后四项之和为 S₁₀−S₆＝18，故 S₆＝42−18＝24。</p></div></div>
+
+</article>
+</section>
+</main>
+</template><script>/*!
 Copyright (c) 2015 Martin Donk
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -243,7 +467,7 @@ function show(){
 
  }
  $('#prev').disabled=index===0;$('#next').disabled=index===pages.length-1;jump.value=index;$('#count').textContent=`${index+1} / ${pages.length}`;
- $('#teacher-link').href=DATA.teacher+(p.kind==='练习'?`#${DATA.slug}-q${p.qnum}`:p.kind==='思考题'?`#${DATA.slug}-p${index+1}`:`#${DATA.slug}`);
+ $('#teacher-link').href=DATA.teacher+(p.kind==='练习'?`#${DATA.slug}-q${p.qnum}`:(p.kind==='思考题'||p.kind==='例题')?`#${DATA.slug}-p${index+1}`:`#${DATA.slug}`);
  page.scrollTop=0;
  try{history.replaceState(null,'',`#page=${index+1}`)}catch(e){}
 }

@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>简单题卷 | 第 8 章</title><style>
+    :root { color-scheme: light; --paper:#faf9f5; --ink:#213c40; --accent:#187d72; --muted:#536764; --line:#dbe2dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100dvh; display:grid; grid-template-rows:auto 1fr auto; background:var(--paper); color:var(--ink); font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+    header, footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 5vw; }
+    header { border-bottom:1px solid var(--line); }
+    footer { position:sticky; bottom:0; border-top:1px solid var(--line); background:var(--paper); }
+    nav, .controls { display:flex; align-items:center; gap:10px; }
+    button, select { color:inherit; font:inherit; background:var(--paper); border:1px solid #bdcdc6; border-radius:8px; padding:8px 12px; }
+    button, summary, select { cursor:pointer; }
+    button:hover:not(:disabled), .primary { background:#e6f0e8; }
+    button:disabled { cursor:default; opacity:.42; }
+    :focus-visible { outline:3px solid #ae6b29; outline-offset:3px; }
+    main { width:min(100%,1120px); margin:auto; padding:clamp(24px,5vw,64px); }
+    main:focus { outline:none; }
+    h1 { margin:0 0 18px; font-weight:550; line-height:1.23; font-size:clamp(34px,5vw,64px); }
+    h2 { margin:24px 0 8px; font-size:1.15em; }
+    p { margin:12px 0; line-height:1.75; }
+    .lesson { color:var(--accent); font-size:15px; margin-bottom:14px; }
+    .english, .note { color:var(--muted); }
+    .english { font-size:clamp(19px,3vw,29px); }
+    .copy { max-width:900px; font-size:clamp(20px,2.6vw,29px); }
+    .guide { max-width:840px; font-size:clamp(17px,2vw,20px); }
+    .blank { display:inline-block; width:85px; margin:0 .28em; height:1em; border-bottom:2px solid currentColor; }
+    .formula { margin:16px 0; padding:12px 16px; border-left:4px solid var(--accent); background:#ecf2eb; overflow-wrap:anywhere; }
+    .paired { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .card { padding:12px 18px; background:#ecf2eb; border-radius:8px; }
+    .card p { margin:6px 0; }
+    .symbols { font-family:Cambria,Georgia,"Microsoft YaHei",serif; }
+    .frac { display:inline-flex; vertical-align:middle; flex-direction:column; text-align:center; line-height:1.15; margin:.1em .25em; }
+    .frac span:first-child { border-bottom:1px solid; padding:0 .3em .13em; }
+    .frac span:last-child { padding-top:.13em; }
+    .counter { white-space:nowrap; font-variant-numeric:tabular-nums; }
+    select { max-width:210px; }
+    details { border-top:1px solid var(--line); padding:14px 0; }
+    summary { font-weight:600; }
+    dialog { max-width:min(90vw,460px); padding:25px; border:1px solid var(--line); border-radius:12px; background:var(--paper); color:var(--ink); }
+    dialog h2 { margin-top:0; }
+    dialog::backdrop { background:#213c4066; }
+    @media(max-width:620px) { header,footer { padding:10px 12px; } footer { flex-wrap:wrap; } .controls { gap:7px; } select { max-width:145px; } .paired { grid-template-columns:1fr; } }
+
+    header { flex-wrap:wrap; height:auto; min-height:66px; gap:8px; }
+    header nav, header div { flex-wrap:wrap; gap:8px; }
+    .entry { display:inline-flex; align-items:center; white-space:nowrap; vertical-align:middle; margin:0 .18em; }
+    .entry input { width:4.1em; max-width:65vw; padding:.1em .2em; border:1px solid #93aca5; border-bottom:2px solid #527970; border-radius:5px; background:#fff; color:var(--ink); font:inherit; line-height:1.3; text-align:center; }
+    .entry input:focus { outline:3px solid #86c2b6; outline-offset:2px; }
+    .entry .symbolic { width:8em; }
+    .entry b { font-size:.74em; margin-left:3px; }
+    .right { color:#12654e; }
+    .wrong { color:#a83d22; }
+    .pending { color:#74571b; }
+    .entry input.right { border-color:#2b8269; background:#eff9f4; }
+    .entry input.wrong { border-color:#ae4a32; background:#fff4f1; }
+    .entry input.pending { border-color:#997731; }
+    .marking { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:28px; font-size:17px; }
+    .marking button { background:#176b60; border-color:#176b60; color:white; font-weight:500; }
+    .marking button:hover:not(:disabled) { background:#10584e; }
+    .answer-note { font-size:16px; color:#526861; }
+    @media(max-width:650px) {
+      header { padding:10px 14px; }
+      header button { padding:7px 9px; font-size:14px; }
+      footer { flex-wrap:wrap; }
+      main { min-width:0; }
+      .entry input { width:3.4em; }
+      .entry .symbolic { width:7em; }
+    }
+
+.keyList {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 18px}.keyList p{margin:3px 0}.copy{font-size:clamp(20px,2.3vw,28px)}.entry input{width:4.6em} .marking button{scroll-margin-bottom:110px} main{overflow-wrap:anywhere} @media (min-width: 800px) and (max-height: 820px) { main {padding-block:18px} .copy h1 {font-size:40px;margin-bottom:10px} .copy p {line-height:1.55;margin:8px 0} .marking {margin-top:14px} .copy {font-size:clamp(21px, 3.3vh, 26px)} }
+    .guide .prompt {padding:8px 16px;border-left:3px solid var(--accent);background:#edf3ef;margin-bottom:18px}
+    .keyList p {overflow-wrap:normal}
+    @media(max-width:650px){footer button,select{font-size:14px;padding:7px 9px} header strong{font-size:14px}}
+
+:root{--paper:#faf9f4;--ink:#193e39;--muted:#566d65;--accent:#166f61;--line:#d9e3d9;--wash:#edf5eb;--white:#fffefb}
+body{display:block;height:auto;min-height:100dvh;line-height:1.65}
+a{color:var(--accent);text-underline-offset:4px}
+.deck{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.deck header,.deck footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 3vw;min-height:0;height:auto;flex-wrap:wrap;border-color:var(--line);letter-spacing:normal}
+.deck footer{position:static;z-index:auto}
+.deck header nav,.deck footer nav,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.deck header a{text-decoration:none;font-size:14px}
+.deck header strong{white-space:normal;font-size:15px}
+.deck main{width:100%;max-width:none;min-height:0;margin:0;overflow-y:auto;padding:clamp(18px,4vh,40px) max(5vw,calc((100vw - 1080px)/2));scrollbar-gutter:stable}
+.deck main:focus{outline:0}
+.copy,.page{max-width:1000px;margin:auto;font-size:clamp(21px,2.2vw,29px);line-height:1.7}
+.page h1,.copy h1{font-size:clamp(30px,3.8vw,48px);line-height:1.35;font-weight:600;margin:0 0 .65em;letter-spacing:normal}
+.copy p,.page p{margin:.65em 0;line-height:1.7;overflow-wrap:anywhere}
+.question{font-size:inherit;overflow-wrap:anywhere}
+.question p{margin:.65em 0}
+.tag,.eyebrow,.labelrow{font-size:16px;color:var(--accent);font-weight:700;letter-spacing:.08em;margin:0 0 10px}
+.callout,.formula{background:var(--wash);border-left:4px solid var(--accent);padding:14px 20px;margin:16px 0;border-radius:0}
+.callout p:first-child{margin-top:0}.callout p:last-child{margin-bottom:0}
+button,select{font:inherit;color:inherit;background:var(--white);border:1px solid #a7beb2;border-radius:8px;padding:8px 13px}
+button:hover:not(:disabled){background:var(--wash)}
+#start,.primary{background:var(--accent);color:white;padding:12px 22px}
+#jump{max-width:min(390px,50vw);font-size:14px}
+#count{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.entry input{width:5.1em;max-width:68vw;font-size:.9em;padding:4px 8px;border-bottom:2px solid var(--accent)}
+.entry b{font-size:15px}.marking{margin-top:22px}
+.explore-answer{margin-top:24px;border-top:1px solid var(--line);padding-top:10px;font-size:clamp(17px,1.8vw,22px)}
+.explore-answer summary{color:var(--accent);cursor:pointer;font-weight:600}
+.answer-note{font-size:15px;color:var(--muted)}
+.divider-page{height:100%;display:grid;place-items:center}
+.divider-art{position:relative;width:116px;height:112px;color:#789487}
+.rest-cup{position:absolute;left:16px;top:43px;width:76px;height:49px;border:2px solid currentColor;border-radius:3px 3px 24px 24px}
+.rest-cup::after{content:"";position:absolute;left:100%;top:7px;width:18px;height:25px;border:2px solid currentColor;border-left:0;border-radius:0 12px 12px 0}
+.divider-art::after{content:"";position:absolute;left:7px;right:7px;top:100px;height:2px;background:currentColor;border-radius:2px}
+.rest-steam::before,.rest-steam::after{content:"";position:absolute;top:15px;width:11px;height:19px;border-left:2px solid currentColor;border-radius:50%;transform:rotate(14deg)}
+.rest-steam::before{left:44px}.rest-steam::after{left:62px;top:8px}
+.answer-catalog{max-width:1080px;width:100%;margin:24px auto;padding:0 24px 40px;font-size:18px}
+.answer-catalog h1{font-size:clamp(27px,4vw,44px);margin:16px 0}
+.answer-catalog h2{font-size:23px;margin:0 0 14px}
+.answer-catalog h3{font-size:19px;margin:12px 0}
+.answer-catalog .q{padding:22px;background:var(--white);border:1px solid var(--line);border-radius:10px;margin:18px 0;scroll-margin-top:20px}
+.answer-catalog .q:target{border-color:var(--accent);box-shadow:0 0 0 2px #c2dcd0}
+.answer-catalog .prompt{font-size:20px;overflow-wrap:anywhere}
+.answer-catalog .prompt h1{font-size:25px}
+.answer-catalog .prompt .labelrow{font-size:15px}.answer-catalog .prompt .formula{font-size:inherit}
+.copy .tag{margin-bottom:10px}.copy .hero{padding-top:2vh}
+.answer-catalog .answer{color:#1d5d43}
+.answer-catalog .note{font-size:15px;overflow-wrap:anywhere}
+.teacher-nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0}
+.answer-catalog .guide{max-width:none}
+.answer-catalog .guide details> *{display:block}
+.answer-catalog .q svg{max-width:100%;height:auto}
+[hidden]{display:none!important}
+@media(max-width:700px){.deck header,.deck footer{padding:8px 12px}.deck main{padding:22px 18px}.copy,.page{font-size:21px}.page h1,.copy h1{font-size:30px}.entry input{width:4.3em}.deck footer button{font-size:14px;padding:8px}.answer-catalog{padding:0 15px 30px}.answer-catalog .q{padding:16px}.answer-catalog .prompt{font-size:18px}}
+@media print{.answer-catalog{max-width:none;margin:0;padding:0}.teacher-nav,.back,.deck header,.deck footer{display:none}.answer-catalog .q{break-inside:avoid}.deck{display:block;height:auto}.deck main{overflow:visible}}
+</style></head>
+<body>
+<div class="deck" id="deck"><header><strong>排列、组合与二项式定理 · 第 06 课</strong><nav aria-label="课件入口"><a href="index.html">本章目录</a><button id="home">封面</button><a id="teacher-link" href="?answers=1#top" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer></div>
+<template id="teacher-answers"><main class="answer-catalog" id="top"><a class="back" href="06-simple-practice.html">← 返回课件</a><h1>简单题卷 · 参考答案</h1><p class="note">第 8 章 · 第 06 课 · 26 道题</p><nav class="teacher-nav" aria-label="题号跳转"><a href="#q1">第1题</a><a href="#q2">第2题</a><a href="#q3">第3题</a><a href="#q4">第4题</a><a href="#q5">第5题</a><a href="#q6">第6题</a><a href="#q7">第7题</a><a href="#q8">第8题</a><a href="#q9">第9题</a><a href="#q10">第10题</a><a href="#q11">第11题</a><a href="#q12">第12题</a><a href="#q13">第13题</a><a href="#q14">第14题</a><a href="#q15">第15题</a><a href="#q16">第16题</a><a href="#q17">第17题</a><a href="#q18">第18题</a><a href="#q19">第19题</a><a href="#q20">第20题</a><a href="#q21">第21题</a><a href="#q22">第22题</a><a href="#q23">第23题</a><a href="#q24">第24题</a><a href="#q25">第25题</a><a href="#q26">第26题</a></nav><section class="q" id="q1"><h2>第1题</h2><div class="prompt"><p>甲、乙两人各从4门课程中选修2门。两人恰好选中同一门课，另一门各不相同，共有 <span class="blank" aria-label="填空"></span> 种选法。</p></div><p class="answer"><strong>答案</strong>　24</p><p><strong>解析</strong>　<strong>24</strong><br>共同课程有4种选择。甲的另一门有3种，乙的另一门有2种，共4 × 3 × 2 = 24种。</p><p class="note">教学提示　两人的共同课程有几种选择？　共同课程确定后，甲、乙各自的另一门能相同吗？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E6%8E%92%E5%88%97%E4%B8%8E%E7%BB%84%E5%90%88.pdf#page=5" target="_blank" rel="noopener">第2讲《排列与组合》PDF 第5页，选修课程第2题（1）</a></p></section>
+<section class="q" id="q2"><h2>第2题</h2><div class="prompt"><p>从5名班委中选出3人，分别担任学习委员、文娱委员和体育委员。甲、乙都不能担任文娱委员，共有 <span class="blank" aria-label="填空"></span> 种安排。</p></div><p class="answer"><strong>答案</strong>　36</p><p><strong>解析</strong>　<strong>36</strong><br>文娱委员有3人可选。余下两个职务依次有4人、3人可选，共3 × 4 × 3 = 36种。</p><p class="note">教学提示　哪个职务的限制最多？　先定文娱委员，再看其他两个职务。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E9%AB%98%E6%95%88%E6%BC%94%E7%BB%83%E5%88%86%E5%B1%82%E7%AA%81%E7%A0%B4.pdf#page=4" target="_blank" rel="noopener">第1讲《高效演练分层突破》PDF 第4页，基础14</a></p></section>
+<section class="q" id="q3"><h2>第3题</h2><div class="prompt"><p>用 0、1、2、3、4 组成数字不重复且大于3000的四位数，共有 <span class="blank" aria-label="填空"></span> 个。</p></div><p class="answer"><strong>答案</strong>　48</p><p><strong>解析</strong>　<strong>48</strong><br>千位为3或4。其余三个位置依次有4、3、2种选择，共2 × 4 × 3 × 2 = 48个。</p><p class="note">教学提示　千位可以填哪些数字？　千位确定后，后三位都可以用0吗？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E9%AB%98%E6%95%88%E6%BC%94%E7%BB%83%E5%88%86%E5%B1%82%E7%AA%81%E7%A0%B4.pdf#page=3" target="_blank" rel="noopener">第2讲《高效演练分层突破》PDF 第3页，基础10</a></p></section>
+<section class="q" id="q4"><h2>第4题</h2><div class="prompt"><p>线路有6个焊接点。只要有焊接点脱落，电路就会断开。已知这次断路由焊接点脱落引起，可能脱落的焊接点组合共有 <span class="blank" aria-label="填空"></span> 种。</p></div><p class="answer"><strong>答案</strong>　63</p><p><strong>解析</strong>　<strong>63</strong><br>六个点各有两种状态，共2⁶种。去掉全部完好的一种，剩63种。</p><p class="note">教学提示　每个焊接点有哪两种状态？　哪一种状态组合与已知情况矛盾？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E5%88%86%E7%B1%BB%E5%8A%A0%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E5%88%86%E6%AD%A5%E4%B9%98%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86.pdf#page=6" target="_blank" rel="noopener">第1讲《分类加法计数原理与分步乘法计数原理》PDF 第6页，焊接点第1题，图意改为文字</a></p></section>
+<section class="q" id="q5"><h2>第5题</h2><div class="prompt"><p>把编号1到6的六个小球放进三个不同的盒子，每盒恰好两个球。1号和2号球要在同一盒，共有 <span class="blank" aria-label="填空"></span> 种放法。</p></div><p class="answer"><strong>答案</strong>　18</p><p><strong>解析</strong>　<strong>18</strong><br>先选一盒放1号和2号，有3种。余下4球中选2个放入另一个指定盒，最后2球去处确定。共3 × C(4,2) = 18种。</p><p class="note">教学提示　1号和2号球所在的盒子还放得下别的球吗？　固定剩下两个盒子中的一个，选哪两个球放进去？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E9%AB%98%E6%95%88%E6%BC%94%E7%BB%83%E5%88%86%E5%B1%82%E7%AA%81%E7%A0%B4.pdf#page=5" target="_blank" rel="noopener">第2讲《高效演练分层突破》PDF 第5页，综合1</a></p></section>
+<section class="q" id="q6"><h2>第6题</h2><div class="prompt"><p>A、B、C、O 四个地点之间，每两地都有一条双向直达路。从 A 到 O，途中不重复经过任何地点，共有 <span class="blank" aria-label="填空"></span> 条路线。</p></div><p class="answer"><strong>答案</strong>　5</p><p><strong>解析</strong>　<strong>5</strong><br>直达1条，只经过B或C有2条，依次经过BC或CB有2条。共1 + 2 + 2 = 5条。</p><p class="note">教学提示　途中最多能经过几个其他地点？　分别数直达、经过一地和经过两地的路线。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E5%88%86%E7%B1%BB%E5%8A%A0%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E5%88%86%E6%AD%A5%E4%B9%98%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86.pdf#page=4" target="_blank" rel="noopener">第1讲《分类加法计数原理与分步乘法计数原理》PDF 第4页，路线第1题，图意改为文字</a></p></section>
+<section class="q" id="q7"><h2>第7题</h2><div class="prompt"><p>在 (1 + x)⁵ + (1 + x)⁶ + (1 + x)⁷ 的展开式中，x⁴ 的系数是 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　55</p><p><strong>解析</strong>　<strong>55</strong><br>系数相加得 C(5,4) + C(6,4) + C(7,4) = 5 + 15 + 35 = 55。</p><p class="note">教学提示　哪几个括号能产生四次项？　分别找出每个展开式中的四次项系数。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC3%E8%AE%B2%E3%80%80%E9%AB%98%E6%95%88%E6%BC%94%E7%BB%83%E5%88%86%E5%B1%82%E7%AA%81%E7%A0%B4.pdf#page=1" target="_blank" rel="noopener">第3讲《高效演练分层突破》PDF 第1页，基础2</a></p></section>
+<section class="q" id="q8"><h2>第8题</h2><div class="prompt"><p>在 (x + 1)⁵(x − 2) 的展开式中，x² 的系数是 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　-15</p><p><strong>解析</strong>　<strong>-15</strong><br>两部分分别贡献5和−2 × 10，合计−15。</p><p class="note">教学提示　后一个括号里有两个可选的项。　选x时，前面需要几次项？选−2时呢？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC3%E8%AE%B2%E3%80%80%E4%BA%8C%E9%A1%B9%E5%BC%8F%E5%AE%9A%E7%90%86.pdf#page=2" target="_blank" rel="noopener">第3讲《二项式定理》PDF 第2页，易错纠偏3</a></p></section>
+<section class="q" id="q9"><h2>第9题</h2><div class="prompt"><p>从 0、1、2、3、4、5、6 中选两个不同的数，分别记作 a 和 b。若 b ≠ 0，共有 <span class="blank" aria-label="填空"></span> 个有序数对 (a, b)。</p></div><p class="answer"><strong>答案</strong>　36</p><p><strong>解析</strong>　<strong>36</strong><br>先选 b，有 6 种。a 可以选除 b 以外的 6 个数，共 6 × 6 = 36 种。</p><p class="note">教学提示　哪个位置不能填 0？　选好 b 后，a 还能选 0 吗？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E9%AB%98%E6%95%88%E6%BC%94%E7%BB%83%E5%88%86%E5%B1%82%E7%AA%81%E7%A0%B4.pdf#page=1" target="_blank" rel="noopener">第1讲《高效演练分层突破》基础1（保留计数条件，改用有序数对） · PDF 第 1 页</a></p></section>
+<section class="q" id="q10"><h2>第10题</h2><div class="prompt"><p>用 4 种颜色给下图涂色。每块涂一种颜色，有公共边的两块颜色必须不同。共有 <span class="blank" aria-label="填空"></span> 种涂法。<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 248 158" width="240" style="display:block;max-width:100%;height:auto;margin:12px auto" role="img" aria-label="上排为 A、B，中间是 C，下排是 D"><g fill="none" stroke="#23645e" stroke-width="2.2" stroke-linejoin="round"><rect width="240" height="150"/><path d="M0 50H240M0 100H240M120 0V50"/></g><g font-size="20" font-family="Arial,sans-serif" text-anchor="middle" fill="#183f3b"><text x="60" y="32">A</text><text x="180" y="32">B</text><text x="120" y="82">C</text><text x="120" y="132">D</text></g></svg></p></div><p class="answer"><strong>答案</strong>　72</p><p><strong>解析</strong>　<strong>72</strong><br>按 A、B、C、D 的顺序，各有 4、3、2、3 种选择，共 72 种。</p><p class="note">教学提示　先看 A 和 B，它们能同色吗？　C 要避开几种颜色？D 呢？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E9%AB%98%E6%95%88%E6%BC%94%E7%BB%83%E5%88%86%E5%B1%82%E7%AA%81%E7%A0%B4.pdf#page=4" target="_blank" rel="noopener">第1讲《高效演练分层突破》基础15 · PDF 第 4 页</a></p></section>
+<section class="q" id="q11"><h2>第11题</h2><div class="prompt"><p>8 名运动员每人占一条跑道，跑道编号为 1 至 8。甲、乙、丙都要跑奇数号跑道，共有 <span class="blank" aria-label="填空"></span> 种安排。</p></div><p class="answer"><strong>答案</strong>　2880</p><p><strong>解析</strong>　<strong>2880</strong><br>先给三人分跑道，有 4 × 3 × 2 种。其余 5 人任排，共 24 × 5! = 2880 种。</p><p class="note">教学提示　一共有几条奇数号跑道？　甲、乙、丙选定后，剩下的人还有限制吗？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E9%AB%98%E6%95%88%E6%BC%94%E7%BB%83%E5%88%86%E5%B1%82%E7%AA%81%E7%A0%B4.pdf#page=5" target="_blank" rel="noopener">第1讲《高效演练分层突破》基础16 · PDF 第 5 页</a></p></section>
+<section class="q" id="q12"><h2>第12题</h2><div class="prompt"><p>一张图分为 A、B、C、D 四块。只有 A 和 D 不相邻，其余每两块都相邻。用 6 种颜色涂图，每块一种，相邻的颜色不同，共有 <span class="blank" aria-label="填空"></span> 种涂法。</p></div><p class="answer"><strong>答案</strong>　480</p><p><strong>解析</strong>　<strong>480</strong><br>B、C 依次有 6、5 种选择。A、D 各有 4 种，共 6 × 5 × 4 × 4 = 480 种。</p><p class="note">教学提示　哪两块与所有其他块都相邻？　涂好 B、C 后，A 和 D 的选择会互相影响吗？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E5%88%86%E7%B1%BB%E5%8A%A0%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E5%88%86%E6%AD%A5%E4%B9%98%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86.pdf#page=8" target="_blank" rel="noopener">第1讲《分类加法计数原理与分步乘法计数原理》考点三跟踪练习 1 · PDF 第 8 页</a></p></section>
+<section class="q" id="q13"><h2>第13题</h2><div class="prompt"><p>用 1、2、3、4、5 组成数字不重复的四位偶数，共能组成 <span class="blank" aria-label="填空"></span> 个。</p></div><p class="answer"><strong>答案</strong>　48</p><p><strong>解析</strong>　<strong>48</strong><br>个位有 2 种选择。其余三位有 4 × 3 × 2 种，共 48 个。</p><p class="note">教学提示　个位能填哪几个数？　定好个位后，从剩下的数里依次选三个。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E6%8E%92%E5%88%97%E4%B8%8E%E7%BB%84%E5%90%88.pdf#page=2" target="_blank" rel="noopener">第2讲《排列与组合》教材衍化 2 · PDF 第 2 页</a></p></section>
+<section class="q" id="q14"><h2>第14题</h2><div class="prompt"><p>《诗经》《尚书》《礼记》《周易》《春秋》各一本，分给甲、乙、丙、丁、戊，每人一本。甲、乙都不拿《诗经》，乙也不拿《春秋》。共有 <span class="blank" aria-label="填空"></span> 种分法。</p></div><p class="answer"><strong>答案</strong>　54</p><p><strong>解析</strong>　<strong>54</strong><br>乙有 3 种选法。剩下的 4 本中，甲也有 3 种选法。其余三人任分，共 3 × 3 × 3! = 54 种。</p><p class="note">教学提示　谁能选的书最少？　乙拿走一本后，甲在剩下的书里能选几本？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E9%AB%98%E6%95%88%E6%BC%94%E7%BB%83%E5%88%86%E5%B1%82%E7%AA%81%E7%A0%B4.pdf#page=1" target="_blank" rel="noopener">第2讲《高效演练分层突破》基础1 · PDF 第 1 页</a></p></section>
+<section class="q" id="q15"><h2>第15题</h2><div class="prompt"><p>6 个人排成一行。最左边只能站甲或乙，最右边不能站甲。共有 <span class="blank" aria-label="填空"></span> 种排法。</p></div><p class="answer"><strong>答案</strong>　216</p><p><strong>解析</strong>　<strong>216</strong><br>甲在左端有 5! 种。乙在左端，右端有 4 种选择，中间任排。共 120 + 4 × 24 = 216 种。</p><p class="note">教学提示　甲在最左边时，最右边还有限制吗？　乙在最左边时，最右边有几人可选？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E9%AB%98%E6%95%88%E6%BC%94%E7%BB%83%E5%88%86%E5%B1%82%E7%AA%81%E7%A0%B4.pdf#page=1" target="_blank" rel="noopener">第2讲《高效演练分层突破》基础4 · PDF 第 1 页</a></p></section>
+<section class="q" id="q16"><h2>第16题</h2><div class="prompt"><p>3 名男演员和 2 名女演员依次出场。两名女演员之间恰好有一名男演员，共有 <span class="blank" aria-label="填空"></span> 种出场顺序。</p></div><p class="answer"><strong>答案</strong>　36</p><p><strong>解析</strong>　<strong>36</strong><br>女演员的位置可为第 1、3 位，第 2、4 位或第 3、5 位。共 3 × 2! × 3! = 36 种。</p><p class="note">教学提示　第一位女演员最晚第几个出场？　确定两名女演员的位置后，两人能否互换？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E9%AB%98%E6%95%88%E6%BC%94%E7%BB%83%E5%88%86%E5%B1%82%E7%AA%81%E7%A0%B4.pdf#page=4" target="_blank" rel="noopener">第2讲《高效演练分层突破》基础13 · PDF 第 4 页</a></p></section>
+<section class="q" id="q17"><h2>第17题</h2><div class="prompt"><p>3 名男生和 4 名女生一起拍照，前排站 3 人，后排站 4 人。每排从左到右的位置都固定，共有 <span class="blank" aria-label="填空"></span> 种站法。</p></div><p class="answer"><strong>答案</strong>　5040</p><p><strong>解析</strong>　<strong>5040</strong><br>依次为前排、后排的七个位置选人，共 7! = 5040 种。</p><p class="note">教学提示　一共有多少个不同的位置？　先排前排，再排后排，和把七个位置排成一行有区别吗？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E6%8E%92%E5%88%97%E4%B8%8E%E7%BB%84%E5%90%88.pdf#page=3" target="_blank" rel="noopener">第2讲《排列与组合》考点一例 1（2） · PDF 第 3 页</a></p></section>
+<section class="q" id="q18"><h2>第18题</h2><div class="prompt"><p>3 名男生和 4 名女生排成一行，4 名女生必须站在一起，共有 <span class="blank" aria-label="填空"></span> 种排法。</p></div><p class="answer"><strong>答案</strong>　576</p><p><strong>解析</strong>　<strong>576</strong><br>女生整体和三名男生有 4! 种排法。女生内部也有 4! 种，共 576 种。</p><p class="note">教学提示　如果四名女生手拉手不分开，队伍分成几部分？　四名女生之间还能交换位置吗？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E6%8E%92%E5%88%97%E4%B8%8E%E7%BB%84%E5%90%88.pdf#page=3" target="_blank" rel="noopener">第2讲《排列与组合》考点一例 1（4） · PDF 第 3 页</a></p></section>
+<section class="q" id="q19"><h2>第19题</h2><div class="prompt"><p>3 名男生和 4 名女生排成一行，任意两名男生都不相邻，共有 <span class="blank" aria-label="填空"></span> 种排法。</p></div><p class="answer"><strong>答案</strong>　1440</p><p><strong>解析</strong>　<strong>1440</strong><br>女生有 4! 种排法，形成 5 个空隙。三个男生依次选不同的空隙，共 24 × 5 × 4 × 3 = 1440 种。</p><p class="note">教学提示　只排好四名女生，哪里可以站男生？　两端也能站人。每个空隙最多能站几名男生？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E6%8E%92%E5%88%97%E4%B8%8E%E7%BB%84%E5%90%88.pdf#page=3" target="_blank" rel="noopener">第2讲《排列与组合》考点一例 1（5） · PDF 第 3 页</a></p></section>
+<section class="q" id="q20"><h2>第20题</h2><div class="prompt"><p>从 35 种商品中抽查 3 种，其中一种已标为 A。<br>若必须抽到 A，有 <span class="blank" aria-label="填空"></span> 种选法。<br>若不能抽到 A，有 <span class="blank" aria-label="填空"></span> 种选法。</p></div><p class="answer"><strong>答案</strong>　第1空　561　第2空　5984</p><p><strong>解析</strong>　<strong>561，5984</strong><br>必须含 A 时，另选 2 种，有 C(34,2) = 561 种。不能含 A 时选 3 种，有 C(34,3) = 5984 种。</p><p class="note">教学提示　去掉 A 后，还有几种商品？　两种情况下分别还要从中选几种？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E6%8E%92%E5%88%97%E4%B8%8E%E7%BB%84%E5%90%88.pdf#page=4" target="_blank" rel="noopener">第2讲《排列与组合》考点二例 2（1）（2） · PDF 第 4 页</a></p></section>
+<section class="q" id="q21"><h2>第21题</h2><div class="prompt"><p>(x + 1/x)ⁿ 的展开式中，二项式系数之和为 64。展开式的常数项是 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　20</p><p><strong>解析</strong>　<strong>20</strong><br>2ⁿ = 64，所以 n = 6。各取 3 次，常数项为 C(6,3) = 20。</p><p class="note">教学提示　2 的几次方是 64？　选几次 x 和几次 1/x 才能正好抵消？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC3%E8%AE%B2%E3%80%80%E4%BA%8C%E9%A1%B9%E5%BC%8F%E5%AE%9A%E7%90%86.pdf#page=2" target="_blank" rel="noopener">第3讲《二项式定理》教材衍化 2 · PDF 第 2 页</a></p></section>
+<section class="q" id="q22"><h2>第22题</h2><div class="prompt"><p>(x² − 2/x)ⁿ 的展开式中，二项式系数之和为 32。展开式中各项的系数之和为 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　-1</p><p><strong>解析</strong>　<strong>-1</strong><br>2ⁿ = 32，所以 n = 5。令 x = 1，各项系数之和为 (1 − 2)⁵ = −1。</p><p class="note">教学提示　二项式系数之和能告诉你 n 是多少吗？　要得到各项系数之和，给 x 取什么值？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC3%E8%AE%B2%E3%80%80%E4%BA%8C%E9%A1%B9%E5%BC%8F%E5%AE%9A%E7%90%86.pdf#page=2" target="_blank" rel="noopener">第3讲《二项式定理》易错纠偏 1 · PDF 第 2 页</a></p></section>
+<section class="q" id="q23"><h2>第23题</h2><div class="prompt"><p>(1 + 2x²)(1 + x)⁴ 的展开式中，x³ 的系数是 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　12</p><p><strong>解析</strong>　<strong>12</strong><br>两个乘积分别给出 C(4,3) 和 2 × C(4,1)，合计 4 + 8 = 12。</p><p class="note">教学提示　从第一个括号取 1 时，后面要配几次项？　取 2x² 时，后面还要配几个 x？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC3%E8%AE%B2%E3%80%80%E4%BA%8C%E9%A1%B9%E5%BC%8F%E5%AE%9A%E7%90%86.pdf#page=3" target="_blank" rel="noopener">第3讲《二项式定理》考点一例 2（1） · PDF 第 3 页</a></p></section>
+<section class="q" id="q24"><h2>第24题</h2><div class="prompt"><p>(2x − 1)⁵ 展开后，把各项系数的绝对值相加，结果是 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　243</p><p><strong>解析</strong>　<strong>243</strong><br>取绝对值后正好得到 (2x + 1)⁵ 的各项系数。代入 x = 1，得 3⁵ = 243。</p><p class="note">教学提示　负号来自哪一项？　把括号中的减号换成加号后，哪些系数的大小会改变？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC3%E8%AE%B2%E3%80%80%E9%AB%98%E6%95%88%E6%BC%94%E7%BB%83%E5%88%86%E5%B1%82%E7%AA%81%E7%A0%B4.pdf#page=2" target="_blank" rel="noopener">第3讲《高效演练分层突破》基础9 · PDF 第 2 页</a></p></section>
+<section class="q" id="q25"><h2>第25题</h2><div class="prompt"><p>在 (1 − x)⁹ 的展开式中，去掉常数项，再把其余各项系数的绝对值相加，结果是 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　511</p><p><strong>解析</strong>　<strong>511</strong><br>全部绝对值之和为 2⁹ = 512，扣除常数项 1，得 511。</p><p class="note">教学提示　如果先保留常数项，总和是多少？　取绝对值后与 (1 + x)⁹ 的系数有什么关系？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC3%E8%AE%B2%E3%80%80%E4%BA%8C%E9%A1%B9%E5%BC%8F%E5%AE%9A%E7%90%86.pdf#page=5" target="_blank" rel="noopener">第3讲《二项式定理》考点二例 4（2） · PDF 第 5 页</a></p></section>
+<section class="q" id="q26"><h2>第26题</h2><div class="prompt"><p>把 (1 + x)¹⁰ 按 x 的升幂展开，从常数项起依次记系数为 a₁、a₂、…、a₁₁。若 a₁ 到 aₖ 严格递增，则 k 最大是 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　6</p><p><strong>解析</strong>　<strong>6</strong><br>系数从 C(10,0) 递增到 C(10,5)，此后递减。因此最多取前 6 项。</p><p class="note">教学提示　这 11 个系数中，最大的是哪一个？　常数项是第 1 项，x⁵ 是第几项？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC3%E8%AE%B2%E3%80%80%E9%AB%98%E6%95%88%E6%BC%94%E7%BB%83%E5%88%86%E5%B1%82%E7%AA%81%E7%A0%B4.pdf#page=4" target="_blank" rel="noopener">第3讲《高效演练分层突破》综合3 · PDF 第 4 页</a></p></section></main></template>
+<script>
+const PAGES=[
+  {
+    "label": "封面",
+    "html": "<section class=\"page copy\"><div class=\"tag\">分类题型</div><h1>简单题卷</h1><p class=\"english\">排列、组合与二项式定理</p><p>共26题，全部填空。填好后按回车或点击“检查本题”。</p><button class=\"primary\" id=\"start\">开始答题 →</button></section>"
+  },
+  {
+    "label": "第1题",
+    "q": 0,
+    "anchor": "q1",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第1题</h1><div class=\"question\"><p>甲、乙两人各从4门课程中选修2门。两人恰好选中同一门课，另一门各不相同，共有 <span class=\"blank\" aria-label=\"填空\"></span> 种选法。</p></div></section>"
+  },
+  {
+    "label": "第2题",
+    "q": 1,
+    "anchor": "q2",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第2题</h1><div class=\"question\"><p>从5名班委中选出3人，分别担任学习委员、文娱委员和体育委员。甲、乙都不能担任文娱委员，共有 <span class=\"blank\" aria-label=\"填空\"></span> 种安排。</p></div></section>"
+  },
+  {
+    "label": "第3题",
+    "q": 2,
+    "anchor": "q3",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第3题</h1><div class=\"question\"><p>用 0、1、2、3、4 组成数字不重复且大于3000的四位数，共有 <span class=\"blank\" aria-label=\"填空\"></span> 个。</p></div></section>"
+  },
+  {
+    "label": "第4题",
+    "q": 3,
+    "anchor": "q4",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第4题</h1><div class=\"question\"><p>线路有6个焊接点。只要有焊接点脱落，电路就会断开。已知这次断路由焊接点脱落引起，可能脱落的焊接点组合共有 <span class=\"blank\" aria-label=\"填空\"></span> 种。</p></div></section>"
+  },
+  {
+    "label": "第5题",
+    "q": 4,
+    "anchor": "q5",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第5题</h1><div class=\"question\"><p>把编号1到6的六个小球放进三个不同的盒子，每盒恰好两个球。1号和2号球要在同一盒，共有 <span class=\"blank\" aria-label=\"填空\"></span> 种放法。</p></div></section>"
+  },
+  {
+    "label": "第6题",
+    "q": 5,
+    "anchor": "q6",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第6题</h1><div class=\"question\"><p>A、B、C、O 四个地点之间，每两地都有一条双向直达路。从 A 到 O，途中不重复经过任何地点，共有 <span class=\"blank\" aria-label=\"填空\"></span> 条路线。</p></div></section>"
+  },
+  {
+    "label": "第7题",
+    "q": 6,
+    "anchor": "q7",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第7题</h1><div class=\"question\"><p>在 (1 + x)⁵ + (1 + x)⁶ + (1 + x)⁷ 的展开式中，x⁴ 的系数是 <span class=\"blank\" aria-label=\"填空\"></span>。</p></div></section>"
+  },
+  {
+    "label": "第8题",
+    "q": 7,
+    "anchor": "q8",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第8题</h1><div class=\"question\"><p>在 (x + 1)⁵(x − 2) 的展开式中，x² 的系数是 <span class=\"blank\" aria-label=\"填空\"></span>。</p></div></section>"
+  },
+  {
+    "label": "第9题",
+    "q": 8,
+    "anchor": "q9",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第9题</h1><div class=\"question\"><p>从 0、1、2、3、4、5、6 中选两个不同的数，分别记作 a 和 b。若 b ≠ 0，共有 <span class=\"blank\" aria-label=\"填空\"></span> 个有序数对 (a, b)。</p></div></section>"
+  },
+  {
+    "label": "第10题",
+    "q": 9,
+    "anchor": "q10",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第10题</h1><div class=\"question\"><p>用 4 种颜色给下图涂色。每块涂一种颜色，有公共边的两块颜色必须不同。共有 <span class=\"blank\" aria-label=\"填空\"></span> 种涂法。<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 248 158\" width=\"240\" style=\"display:block;max-width:100%;height:auto;margin:12px auto\" role=\"img\" aria-label=\"上排为 A、B，中间是 C，下排是 D\"><g fill=\"none\" stroke=\"#23645e\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><rect width=\"240\" height=\"150\"/><path d=\"M0 50H240M0 100H240M120 0V50\"/></g><g font-size=\"20\" font-family=\"Arial,sans-serif\" text-anchor=\"middle\" fill=\"#183f3b\"><text x=\"60\" y=\"32\">A</text><text x=\"180\" y=\"32\">B</text><text x=\"120\" y=\"82\">C</text><text x=\"120\" y=\"132\">D</text></g></svg></p></div></section>"
+  },
+  {
+    "label": "第11题",
+    "q": 10,
+    "anchor": "q11",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第11题</h1><div class=\"question\"><p>8 名运动员每人占一条跑道，跑道编号为 1 至 8。甲、乙、丙都要跑奇数号跑道，共有 <span class=\"blank\" aria-label=\"填空\"></span> 种安排。</p></div></section>"
+  },
+  {
+    "label": "第12题",
+    "q": 11,
+    "anchor": "q12",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第12题</h1><div class=\"question\"><p>一张图分为 A、B、C、D 四块。只有 A 和 D 不相邻，其余每两块都相邻。用 6 种颜色涂图，每块一种，相邻的颜色不同，共有 <span class=\"blank\" aria-label=\"填空\"></span> 种涂法。</p></div></section>"
+  },
+  {
+    "label": "第13题",
+    "q": 12,
+    "anchor": "q13",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第13题</h1><div class=\"question\"><p>用 1、2、3、4、5 组成数字不重复的四位偶数，共能组成 <span class=\"blank\" aria-label=\"填空\"></span> 个。</p></div></section>"
+  },
+  {
+    "label": "第14题",
+    "q": 13,
+    "anchor": "q14",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第14题</h1><div class=\"question\"><p>《诗经》《尚书》《礼记》《周易》《春秋》各一本，分给甲、乙、丙、丁、戊，每人一本。甲、乙都不拿《诗经》，乙也不拿《春秋》。共有 <span class=\"blank\" aria-label=\"填空\"></span> 种分法。</p></div></section>"
+  },
+  {
+    "label": "第15题",
+    "q": 14,
+    "anchor": "q15",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第15题</h1><div class=\"question\"><p>6 个人排成一行。最左边只能站甲或乙，最右边不能站甲。共有 <span class=\"blank\" aria-label=\"填空\"></span> 种排法。</p></div></section>"
+  },
+  {
+    "label": "第16题",
+    "q": 15,
+    "anchor": "q16",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第16题</h1><div class=\"question\"><p>3 名男演员和 2 名女演员依次出场。两名女演员之间恰好有一名男演员，共有 <span class=\"blank\" aria-label=\"填空\"></span> 种出场顺序。</p></div></section>"
+  },
+  {
+    "label": "第17题",
+    "q": 16,
+    "anchor": "q17",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第17题</h1><div class=\"question\"><p>3 名男生和 4 名女生一起拍照，前排站 3 人，后排站 4 人。每排从左到右的位置都固定，共有 <span class=\"blank\" aria-label=\"填空\"></span> 种站法。</p></div></section>"
+  },
+  {
+    "label": "第18题",
+    "q": 17,
+    "anchor": "q18",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第18题</h1><div class=\"question\"><p>3 名男生和 4 名女生排成一行，4 名女生必须站在一起，共有 <span class=\"blank\" aria-label=\"填空\"></span> 种排法。</p></div></section>"
+  },
+  {
+    "label": "第19题",
+    "q": 18,
+    "anchor": "q19",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第19题</h1><div class=\"question\"><p>3 名男生和 4 名女生排成一行，任意两名男生都不相邻，共有 <span class=\"blank\" aria-label=\"填空\"></span> 种排法。</p></div></section>"
+  },
+  {
+    "label": "第20题",
+    "q": 19,
+    "anchor": "q20",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第20题</h1><div class=\"question\"><p>从 35 种商品中抽查 3 种，其中一种已标为 A。<br>若必须抽到 A，有 <span class=\"blank\" aria-label=\"填空\"></span> 种选法。<br>若不能抽到 A，有 <span class=\"blank\" aria-label=\"填空\"></span> 种选法。</p></div></section>"
+  },
+  {
+    "label": "第21题",
+    "q": 20,
+    "anchor": "q21",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第21题</h1><div class=\"question\"><p>(x + 1/x)ⁿ 的展开式中，二项式系数之和为 64。展开式的常数项是 <span class=\"blank\" aria-label=\"填空\"></span>。</p></div></section>"
+  },
+  {
+    "label": "第22题",
+    "q": 21,
+    "anchor": "q22",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第22题</h1><div class=\"question\"><p>(x² − 2/x)ⁿ 的展开式中，二项式系数之和为 32。展开式中各项的系数之和为 <span class=\"blank\" aria-label=\"填空\"></span>。</p></div></section>"
+  },
+  {
+    "label": "第23题",
+    "q": 22,
+    "anchor": "q23",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第23题</h1><div class=\"question\"><p>(1 + 2x²)(1 + x)⁴ 的展开式中，x³ 的系数是 <span class=\"blank\" aria-label=\"填空\"></span>。</p></div></section>"
+  },
+  {
+    "label": "第24题",
+    "q": 23,
+    "anchor": "q24",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第24题</h1><div class=\"question\"><p>(2x − 1)⁵ 展开后，把各项系数的绝对值相加，结果是 <span class=\"blank\" aria-label=\"填空\"></span>。</p></div></section>"
+  },
+  {
+    "label": "第25题",
+    "q": 24,
+    "anchor": "q25",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第25题</h1><div class=\"question\"><p>在 (1 − x)⁹ 的展开式中，去掉常数项，再把其余各项系数的绝对值相加，结果是 <span class=\"blank\" aria-label=\"填空\"></span>。</p></div></section>"
+  },
+  {
+    "label": "第26题",
+    "q": 25,
+    "anchor": "q26",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第26题</h1><div class=\"question\"><p>把 (1 + x)¹⁰ 按 x 的升幂展开，从常数项起依次记系数为 a₁、a₂、…、a₁₁。若 a₁ 到 aₖ 严格递增，则 k 最大是 <span class=\"blank\" aria-label=\"填空\"></span>。</p></div></section>"
+  }
+];
+const QUESTIONS=[
+  {
+    "keys": [
+      24
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　24</p><p><strong>解析</strong>　<strong>24</strong><br>共同课程有4种选择。甲的另一门有3种，乙的另一门有2种，共4 × 3 × 2 = 24种。</p>"
+  },
+  {
+    "keys": [
+      36
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　36</p><p><strong>解析</strong>　<strong>36</strong><br>文娱委员有3人可选。余下两个职务依次有4人、3人可选，共3 × 4 × 3 = 36种。</p>"
+  },
+  {
+    "keys": [
+      48
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　48</p><p><strong>解析</strong>　<strong>48</strong><br>千位为3或4。其余三个位置依次有4、3、2种选择，共2 × 4 × 3 × 2 = 48个。</p>"
+  },
+  {
+    "keys": [
+      63
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　63</p><p><strong>解析</strong>　<strong>63</strong><br>六个点各有两种状态，共2⁶种。去掉全部完好的一种，剩63种。</p>"
+  },
+  {
+    "keys": [
+      18
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　18</p><p><strong>解析</strong>　<strong>18</strong><br>先选一盒放1号和2号，有3种。余下4球中选2个放入另一个指定盒，最后2球去处确定。共3 × C(4,2) = 18种。</p>"
+  },
+  {
+    "keys": [
+      5
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　5</p><p><strong>解析</strong>　<strong>5</strong><br>直达1条，只经过B或C有2条，依次经过BC或CB有2条。共1 + 2 + 2 = 5条。</p>"
+  },
+  {
+    "keys": [
+      55
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　55</p><p><strong>解析</strong>　<strong>55</strong><br>系数相加得 C(5,4) + C(6,4) + C(7,4) = 5 + 15 + 35 = 55。</p>"
+  },
+  {
+    "keys": [
+      -15
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　-15</p><p><strong>解析</strong>　<strong>-15</strong><br>两部分分别贡献5和−2 × 10，合计−15。</p>"
+  },
+  {
+    "keys": [
+      36
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　36</p><p><strong>解析</strong>　<strong>36</strong><br>先选 b，有 6 种。a 可以选除 b 以外的 6 个数，共 6 × 6 = 36 种。</p>"
+  },
+  {
+    "keys": [
+      72
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　72</p><p><strong>解析</strong>　<strong>72</strong><br>按 A、B、C、D 的顺序，各有 4、3、2、3 种选择，共 72 种。</p>"
+  },
+  {
+    "keys": [
+      2880
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　2880</p><p><strong>解析</strong>　<strong>2880</strong><br>先给三人分跑道，有 4 × 3 × 2 种。其余 5 人任排，共 24 × 5! = 2880 种。</p>"
+  },
+  {
+    "keys": [
+      480
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　480</p><p><strong>解析</strong>　<strong>480</strong><br>B、C 依次有 6、5 种选择。A、D 各有 4 种，共 6 × 5 × 4 × 4 = 480 种。</p>"
+  },
+  {
+    "keys": [
+      48
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　48</p><p><strong>解析</strong>　<strong>48</strong><br>个位有 2 种选择。其余三位有 4 × 3 × 2 种，共 48 个。</p>"
+  },
+  {
+    "keys": [
+      54
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　54</p><p><strong>解析</strong>　<strong>54</strong><br>乙有 3 种选法。剩下的 4 本中，甲也有 3 种选法。其余三人任分，共 3 × 3 × 3! = 54 种。</p>"
+  },
+  {
+    "keys": [
+      216
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　216</p><p><strong>解析</strong>　<strong>216</strong><br>甲在左端有 5! 种。乙在左端，右端有 4 种选择，中间任排。共 120 + 4 × 24 = 216 种。</p>"
+  },
+  {
+    "keys": [
+      36
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　36</p><p><strong>解析</strong>　<strong>36</strong><br>女演员的位置可为第 1、3 位，第 2、4 位或第 3、5 位。共 3 × 2! × 3! = 36 种。</p>"
+  },
+  {
+    "keys": [
+      5040
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　5040</p><p><strong>解析</strong>　<strong>5040</strong><br>依次为前排、后排的七个位置选人，共 7! = 5040 种。</p>"
+  },
+  {
+    "keys": [
+      576
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　576</p><p><strong>解析</strong>　<strong>576</strong><br>女生整体和三名男生有 4! 种排法。女生内部也有 4! 种，共 576 种。</p>"
+  },
+  {
+    "keys": [
+      1440
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　1440</p><p><strong>解析</strong>　<strong>1440</strong><br>女生有 4! 种排法，形成 5 个空隙。三个男生依次选不同的空隙，共 24 × 5 × 4 × 3 = 1440 种。</p>"
+  },
+  {
+    "keys": [
+      561,
+      5984
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　第1空　561　第2空　5984</p><p><strong>解析</strong>　<strong>561，5984</strong><br>必须含 A 时，另选 2 种，有 C(34,2) = 561 种。不能含 A 时选 3 种，有 C(34,3) = 5984 种。</p>"
+  },
+  {
+    "keys": [
+      20
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　20</p><p><strong>解析</strong>　<strong>20</strong><br>2ⁿ = 64，所以 n = 6。各取 3 次，常数项为 C(6,3) = 20。</p>"
+  },
+  {
+    "keys": [
+      -1
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　-1</p><p><strong>解析</strong>　<strong>-1</strong><br>2ⁿ = 32，所以 n = 5。令 x = 1，各项系数之和为 (1 − 2)⁵ = −1。</p>"
+  },
+  {
+    "keys": [
+      12
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　12</p><p><strong>解析</strong>　<strong>12</strong><br>两个乘积分别给出 C(4,3) 和 2 × C(4,1)，合计 4 + 8 = 12。</p>"
+  },
+  {
+    "keys": [
+      243
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　243</p><p><strong>解析</strong>　<strong>243</strong><br>取绝对值后正好得到 (2x + 1)⁵ 的各项系数。代入 x = 1，得 3⁵ = 243。</p>"
+  },
+  {
+    "keys": [
+      511
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　511</p><p><strong>解析</strong>　<strong>511</strong><br>全部绝对值之和为 2⁹ = 512，扣除常数项 1，得 511。</p>"
+  },
+  {
+    "keys": [
+      6
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　6</p><p><strong>解析</strong>　<strong>6</strong><br>系数从 C(10,0) 递增到 C(10,5)，此后递减。因此最多取前 6 项。</p>"
+  }
+];
+function normalize(value) {
+  return value.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, power => '^' + power.normalize('NFKC'))
+    .normalize('NFKC').replace(/[−–]/g, '-').replace(/[×·⋅]/g, '*').trim();
+}
+function evaluateEntry(value, key) {
+  const text = normalize(value);
+  if (!text) return "pending";
+  const fraction = /^([+-]?\d+)\s*\/\s*([+-]?\d+)$/.exec(text);
+  const decimal = /^([+-]?)(\d*)\.(\d+)$/.exec(text);
+  let top, bottom;
+  if (fraction) {
+    top = BigInt(fraction[1]);
+    bottom = BigInt(fraction[2]);
+  } else if (decimal) {
+    top = BigInt(decimal[1] + decimal[2] + decimal[3]);
+    bottom = 10n ** BigInt(decimal[3].length);
+  } else if (/^[+-]?\d+$/.test(text)) {
+    top = BigInt(text);
+    bottom = 1n;
+  } else return "wrong";
+  const [whole, digits = ''] = String(key).split('.');
+  return bottom !== 0n && top * 10n ** BigInt(digits.length) === BigInt(whole + digits) * bottom ? "right" : "wrong";
+}
+
+
+const deck = document.getElementById('deck');
+const page = document.getElementById('page');
+const jump = document.getElementById('jump');
+const teacher = document.getElementById('teacher-link');
+let index = 0;
+const work = QUESTIONS.map(q=>({values:q.keys.map(()=>''),checked:false}));
+function answerFields(qIndex){
+  const q=QUESTIONS[qIndex];
+  const record=work[qIndex];
+  const blanks=[...page.querySelectorAll('.blank')];
+  const inputs=[];
+  const actions=document.createElement('div');
+  actions.className='marking';
+  actions.innerHTML='<button type="button">检查本题</button><span role="status"></span>';
+  const feedback=actions.querySelector('span');
+  blanks.forEach((blank,j)=>{
+    const key=q.keys[j];
+    if (typeof key === 'string' && /[a-z]/i.test(key)) return;
+    const field=document.createElement('label');
+    field.className='entry';
+    field.innerHTML='<input type="text" maxlength="48" autocomplete="off" spellcheck="false"><b aria-hidden="true"></b>';
+    const input=field.querySelector('input');
+    input.setAttribute('aria-label','第'+(qIndex+1)+'题第'+(j+1)+'空');
+    input.value=record.values[j];
+    input.addEventListener('input',()=>{
+      record.values[j]=input.value;
+      record.checked=false;
+      showFeedback();
+    });
+    input.addEventListener('keydown',event=>{
+      if(event.key!=='Enter'||event.isComposing)return;
+      event.preventDefault();
+      const next=inputs[inputs.findIndex(item=>item.input===input)+1];
+      if(next)next.input.focus();else checkQuestion();
+    });
+    blank.replaceWith(field);
+    inputs.push({input,j,key});
+  });
+  function showFeedback(){
+    const messages=[];
+    for(const {input,j,key} of inputs){
+      const mark=record.checked?evaluateEntry(record.values[j],key):'';
+      input.classList.remove('right','wrong','pending');
+      if(mark)input.classList.add(mark);
+      input.setAttribute('aria-invalid',String(mark==='wrong'));
+      input.nextElementSibling.textContent={right:'✓',wrong:'×',pending:'?'}[mark]||'';
+      input.nextElementSibling.className=mark;
+      if(mark&&mark!=='right')messages.push('第'+(j+1)+'空'+(mark==='wrong'?'再试试':'未填写'));
+    }
+    feedback.textContent=record.checked?(messages.join('，')||'回答正确'):'';
+  }
+  function checkQuestion(){record.checked=true;showFeedback();}
+  if(inputs.length){
+    page.querySelector('.page').append(actions);
+    actions.querySelector('button').addEventListener('click',checkQuestion);
+    showFeedback();
+  }
+  if(inputs.length<blanks.length){
+    const note=document.createElement('p');
+    note.className='answer-note';
+    note.textContent='横线处请在纸上作答，完成后自行核对。';
+    page.querySelector('.page').append(note);
+    page.querySelector('.page').insertAdjacentHTML('beforeend','<details class="explore-answer"><summary>查看答案</summary><div class="callout">'+q.solution+'</div></details>');
+  }
+}
+function goTo(target){
+  index=Math.min(PAGES.length-1,Math.max(0,target));
+  const item=PAGES[index];
+  page.innerHTML=item.html;
+  if(item.q!==undefined)answerFields(item.q);
+  document.getElementById('prev').disabled=index===0;
+  document.getElementById('next').disabled=index===PAGES.length-1;
+  jump.value=String(index);
+  document.getElementById('count').textContent=(index+1)+' / '+PAGES.length;
+  teacher.href='?answers=1#'+(item.anchor||'top');
+  document.getElementById('start')?.addEventListener('click',()=>goTo(1));
+  page.scrollTop=0;
+  page.focus({preventScroll:true});
+}
+if(new URLSearchParams(location.search).get('answers')==='1'){
+  document.title+=' · 参考答案';
+  document.body.replaceChildren(document.getElementById('teacher-answers').content.cloneNode(true));
+  requestAnimationFrame(()=>document.getElementById(location.hash.slice(1)||'top')?.scrollIntoView());
+}else{
+  jump.replaceChildren(...PAGES.map((item,i)=>new Option(item.label,String(i))));
+  document.getElementById('prev').onclick=()=>goTo(index-1);
+  document.getElementById('next').onclick=()=>goTo(index+1);
+  document.getElementById('home').onclick=()=>goTo(0);
+  jump.onchange=()=>goTo(Number(jump.value));
+  document.addEventListener('keydown',event=>{
+    if(event.target.closest('input,textarea,select')||event.altKey||event.ctrlKey||event.metaKey)return;
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+      event.preventDefault();
+      goTo(index+(event.key==='ArrowLeft'?-1:1));
+    }
+  });
+  goTo(0);
+}
+
+</script></body></html>

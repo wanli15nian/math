@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>排列与组合 | 第 8 章</title><style>
+    :root { color-scheme: light; --paper:#faf9f5; --ink:#213c40; --accent:#187d72; --muted:#536764; --line:#dbe2dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100dvh; display:grid; grid-template-rows:auto 1fr auto; background:var(--paper); color:var(--ink); font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+    header, footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 5vw; }
+    header { border-bottom:1px solid var(--line); }
+    footer { position:sticky; bottom:0; border-top:1px solid var(--line); background:var(--paper); }
+    nav, .controls { display:flex; align-items:center; gap:10px; }
+    button, select { color:inherit; font:inherit; background:var(--paper); border:1px solid #bdcdc6; border-radius:8px; padding:8px 12px; }
+    button, summary, select { cursor:pointer; }
+    button:hover:not(:disabled), .primary { background:#e6f0e8; }
+    button:disabled { cursor:default; opacity:.42; }
+    :focus-visible { outline:3px solid #ae6b29; outline-offset:3px; }
+    main { width:min(100%,1120px); margin:auto; padding:clamp(24px,5vw,64px); }
+    main:focus { outline:none; }
+    h1 { margin:0 0 18px; font-weight:550; line-height:1.23; font-size:clamp(34px,5vw,64px); }
+    h2 { margin:24px 0 8px; font-size:1.15em; }
+    p { margin:12px 0; line-height:1.75; }
+    .lesson { color:var(--accent); font-size:15px; margin-bottom:14px; }
+    .english, .note { color:var(--muted); }
+    .english { font-size:clamp(19px,3vw,29px); }
+    .copy { max-width:900px; font-size:clamp(20px,2.6vw,29px); }
+    .guide { max-width:840px; font-size:clamp(17px,2vw,20px); }
+    .blank { display:inline-block; width:85px; margin:0 .28em; height:1em; border-bottom:2px solid currentColor; }
+    .formula { margin:16px 0; padding:12px 16px; border-left:4px solid var(--accent); background:#ecf2eb; overflow-wrap:anywhere; }
+    .paired { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .card { padding:12px 18px; background:#ecf2eb; border-radius:8px; }
+    .card p { margin:6px 0; }
+    .symbols { font-family:Cambria,Georgia,"Microsoft YaHei",serif; }
+    .frac { display:inline-flex; vertical-align:middle; flex-direction:column; text-align:center; line-height:1.15; margin:.1em .25em; }
+    .frac span:first-child { border-bottom:1px solid; padding:0 .3em .13em; }
+    .frac span:last-child { padding-top:.13em; }
+    .counter { white-space:nowrap; font-variant-numeric:tabular-nums; }
+    select { max-width:210px; }
+    details { border-top:1px solid var(--line); padding:14px 0; }
+    summary { font-weight:600; }
+    dialog { max-width:min(90vw,460px); padding:25px; border:1px solid var(--line); border-radius:12px; background:var(--paper); color:var(--ink); }
+    dialog h2 { margin-top:0; }
+    dialog::backdrop { background:#213c4066; }
+    @media(max-width:620px) { header,footer { padding:10px 12px; } footer { flex-wrap:wrap; } .controls { gap:7px; } select { max-width:145px; } .paired { grid-template-columns:1fr; } }
+
+    header { flex-wrap:wrap; height:auto; min-height:66px; gap:8px; }
+    header nav, header div { flex-wrap:wrap; gap:8px; }
+    .entry { display:inline-flex; align-items:center; white-space:nowrap; vertical-align:middle; margin:0 .18em; }
+    .entry input { width:4.1em; max-width:65vw; padding:.1em .2em; border:1px solid #93aca5; border-bottom:2px solid #527970; border-radius:5px; background:#fff; color:var(--ink); font:inherit; line-height:1.3; text-align:center; }
+    .entry input:focus { outline:3px solid #86c2b6; outline-offset:2px; }
+    .entry .symbolic { width:8em; }
+    .entry b { font-size:.74em; margin-left:3px; }
+    .right { color:#12654e; }
+    .wrong { color:#a83d22; }
+    .pending { color:#74571b; }
+    .entry input.right { border-color:#2b8269; background:#eff9f4; }
+    .entry input.wrong { border-color:#ae4a32; background:#fff4f1; }
+    .entry input.pending { border-color:#997731; }
+    .marking { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:28px; font-size:17px; }
+    .marking button { background:#176b60; border-color:#176b60; color:white; font-weight:500; }
+    .marking button:hover:not(:disabled) { background:#10584e; }
+    .answer-note { font-size:16px; color:#526861; }
+    @media(max-width:650px) {
+      header { padding:10px 14px; }
+      header button { padding:7px 9px; font-size:14px; }
+      footer { flex-wrap:wrap; }
+      main { min-width:0; }
+      .entry input { width:3.4em; }
+      .entry .symbolic { width:7em; }
+    }
+
+    header strong {font-size:17px;font-weight:600;letter-spacing:normal;white-space:nowrap}
+    header strong span {color:var(--accent);margin-right:12px}
+    @media(max-width:650px){header strong{font-size:14px}header strong span{margin-right:6px}}
+
+:root{--paper:#faf9f4;--ink:#193e39;--muted:#566d65;--accent:#166f61;--line:#d9e3d9;--wash:#edf5eb;--white:#fffefb}
+body{display:block;height:auto;min-height:100dvh;line-height:1.65}
+a{color:var(--accent);text-underline-offset:4px}
+.deck{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.deck header,.deck footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 3vw;min-height:0;height:auto;flex-wrap:wrap;border-color:var(--line);letter-spacing:normal}
+.deck footer{position:static;z-index:auto}
+.deck header nav,.deck footer nav,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.deck header a{text-decoration:none;font-size:14px}
+.deck header strong{white-space:normal;font-size:15px}
+.deck main{width:100%;max-width:none;min-height:0;margin:0;overflow-y:auto;padding:clamp(18px,4vh,40px) max(5vw,calc((100vw - 1080px)/2));scrollbar-gutter:stable}
+.deck main:focus{outline:0}
+.copy,.page{max-width:1000px;margin:auto;font-size:clamp(21px,2.2vw,29px);line-height:1.7}
+.page h1,.copy h1{font-size:clamp(30px,3.8vw,48px);line-height:1.35;font-weight:600;margin:0 0 .65em;letter-spacing:normal}
+.copy p,.page p{margin:.65em 0;line-height:1.7;overflow-wrap:anywhere}
+.question{font-size:inherit;overflow-wrap:anywhere}
+.question p{margin:.65em 0}
+.tag,.eyebrow,.labelrow{font-size:16px;color:var(--accent);font-weight:700;letter-spacing:.08em;margin:0 0 10px}
+.callout,.formula{background:var(--wash);border-left:4px solid var(--accent);padding:14px 20px;margin:16px 0;border-radius:0}
+.callout p:first-child{margin-top:0}.callout p:last-child{margin-bottom:0}
+button,select{font:inherit;color:inherit;background:var(--white);border:1px solid #a7beb2;border-radius:8px;padding:8px 13px}
+button:hover:not(:disabled){background:var(--wash)}
+#start,.primary{background:var(--accent);color:white;padding:12px 22px}
+#jump{max-width:min(390px,50vw);font-size:14px}
+#count{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.entry input{width:5.1em;max-width:68vw;font-size:.9em;padding:4px 8px;border-bottom:2px solid var(--accent)}
+.entry b{font-size:15px}.marking{margin-top:22px}
+.explore-answer{margin-top:24px;border-top:1px solid var(--line);padding-top:10px;font-size:clamp(17px,1.8vw,22px)}
+.explore-answer summary{color:var(--accent);cursor:pointer;font-weight:600}
+.answer-note{font-size:15px;color:var(--muted)}
+.divider-page{height:100%;display:grid;place-items:center}
+.divider-art{position:relative;width:116px;height:112px;color:#789487}
+.rest-cup{position:absolute;left:16px;top:43px;width:76px;height:49px;border:2px solid currentColor;border-radius:3px 3px 24px 24px}
+.rest-cup::after{content:"";position:absolute;left:100%;top:7px;width:18px;height:25px;border:2px solid currentColor;border-left:0;border-radius:0 12px 12px 0}
+.divider-art::after{content:"";position:absolute;left:7px;right:7px;top:100px;height:2px;background:currentColor;border-radius:2px}
+.rest-steam::before,.rest-steam::after{content:"";position:absolute;top:15px;width:11px;height:19px;border-left:2px solid currentColor;border-radius:50%;transform:rotate(14deg)}
+.rest-steam::before{left:44px}.rest-steam::after{left:62px;top:8px}
+.answer-catalog{max-width:1080px;width:100%;margin:24px auto;padding:0 24px 40px;font-size:18px}
+.answer-catalog h1{font-size:clamp(27px,4vw,44px);margin:16px 0}
+.answer-catalog h2{font-size:23px;margin:0 0 14px}
+.answer-catalog h3{font-size:19px;margin:12px 0}
+.answer-catalog .q{padding:22px;background:var(--white);border:1px solid var(--line);border-radius:10px;margin:18px 0;scroll-margin-top:20px}
+.answer-catalog .q:target{border-color:var(--accent);box-shadow:0 0 0 2px #c2dcd0}
+.answer-catalog .prompt{font-size:20px;overflow-wrap:anywhere}
+.answer-catalog .prompt h1{font-size:25px}
+.answer-catalog .prompt .labelrow{font-size:15px}.answer-catalog .prompt .formula{font-size:inherit}
+.copy .tag{margin-bottom:10px}.copy .hero{padding-top:2vh}
+.answer-catalog .answer{color:#1d5d43}
+.answer-catalog .note{font-size:15px;overflow-wrap:anywhere}
+.teacher-nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0}
+.answer-catalog .guide{max-width:none}
+.answer-catalog .guide details> *{display:block}
+.answer-catalog .q svg{max-width:100%;height:auto}
+[hidden]{display:none!important}
+@media(max-width:700px){.deck header,.deck footer{padding:8px 12px}.deck main{padding:22px 18px}.copy,.page{font-size:21px}.page h1,.copy h1{font-size:30px}.entry input{width:4.3em}.deck footer button{font-size:14px;padding:8px}.answer-catalog{padding:0 15px 30px}.answer-catalog .q{padding:16px}.answer-catalog .prompt{font-size:18px}}
+@media print{.answer-catalog{max-width:none;margin:0;padding:0}.teacher-nav,.back,.deck header,.deck footer{display:none}.answer-catalog .q{break-inside:avoid}.deck{display:block;height:auto}.deck main{overflow:visible}}
+</style></head>
+<body>
+<div class="deck" id="deck"><header><strong>排列、组合与二项式定理 · 第 02 课</strong><nav aria-label="课件入口"><a href="index.html">本章目录</a><button id="home">封面</button><a id="teacher-link" href="?answers=1#top" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer></div>
+<template id="teacher-answers"><main class="answer-catalog" id="top"><a class="back" href="02-permutations-combinations.html">← 返回课件</a><h1>排列与组合 · 参考答案</h1><p class="note">第 8 章 · 第 02 课 · 18 道题</p><nav class="teacher-nav" aria-label="题号跳转"><a href="#q1">第1题</a><a href="#q2">第2题</a><a href="#q3">第3题</a><a href="#q4">第4题</a><a href="#q5">第5题</a><a href="#q6">第6题</a><a href="#q7">第7题</a><a href="#q8">第8题</a><a href="#q9">第9题</a><a href="#q10">第10题</a><a href="#q11">第11题</a><a href="#q12">第12题</a><a href="#q13">第13题</a><a href="#q14">第14题</a><a href="#q15">第15题</a><a href="#q16">第16题</a><a href="#q17">第17题</a><a href="#q18">第18题</a></nav><section class="q" id="q1"><h2>第1题</h2><div class="prompt"><p>四位同学甲、乙、丙、丁面前有一把椅子。选一人坐下，有<span class="blank" aria-label="填空"></span>种坐法。</p></div><p class="answer"><strong>答案</strong>　4</p><p><strong>解析</strong>　4种。四个人都可以坐这个位置。</p><p class="note">教学提示　谁可以坐这把椅子？　把四个人的名字依次写下来。</p><p class="note">题目来源　本课新增题</p></section>
+<section class="q" id="q2"><h2>第2题</h2><div class="prompt"><p>还是这四位同学，现在有左、右两个座位。每人最多坐一个位置，有<span class="blank" aria-label="填空"></span>种坐法。</p></div><p class="answer"><strong>答案</strong>　12</p><p><strong>解析</strong>　12种。左座有4种选法。无论谁坐左座，右座都有3种选法。</p><p class="note">教学提示　如果甲坐左边，谁能坐右边？　再把左边的人换成乙，右边的选择有几种？</p><p class="note">题目来源　本课新增题</p></section>
+<section class="q" id="q3"><h2>第3题</h2><div class="prompt"><p>在右边再加一把椅子。四位同学坐左、中、右三个位置，每个位置坐一人，共有<span class="blank" aria-label="填空"></span>种坐法。</p></div><p class="answer"><strong>答案</strong>　24</p><p><strong>解析</strong>　24种。依次坐下时有4、3、2种选择，共4 × 3 × 2种。</p><p class="note">教学提示　坐好两个人以后，站着的还有几人？　前两个位置的每一种坐法，又可以接上几种选择？</p><p class="note">题目来源　本课新增题</p></section>
+<section class="q" id="q4"><h2>第4题</h2><div class="prompt"><p>有3名男生和4名女生，从中选5人排成一排，共有<span class="blank" aria-label="填空"></span>种排法。</p></div><p class="answer"><strong>答案</strong>　2520</p><p><strong>解析</strong>　2520种。7个人都可以站第一个位置，依次填5个位置，得到7 × 6 × 5 × 4 × 3。</p><p class="note">教学提示　第一个位置有多少人可以站？　画5个空格，每一格写上还可选的人数。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E6%8E%92%E5%88%97%E4%B8%8E%E7%BB%84%E5%90%88.pdf#page=3" target="_blank" rel="noopener">讲义10-2「考点一」例题第（1）问 · PDF 第 3 页</a></p></section>
+<section class="q" id="q5"><h2>第5题</h2><div class="prompt"><p>6名同学站成一排照相，甲既不站最左边，也不站最右边。共有 <span class="blank" aria-label="填空"></span> 种站法。</p></div><p class="answer"><strong>答案</strong>　480</p><p><strong>解析</strong>　480种。甲能站中间4个位置中的一个。甲站好后，其余5人排入剩下的5个位置，共4 × 5! = 480种。</p><p class="note">教学提示　哪位同学可选的位置最少？　固定甲的位置后，其余人还有位置限制吗？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E6%8E%92%E5%88%97%E4%B8%8E%E7%BB%84%E5%90%88.pdf#page=4" target="_blank" rel="noopener">讲义10-2《排列与组合》“考点一”照相题，保留原条件 · PDF 第 4 页</a></p></section>
+<section class="q" id="q6"><h2>第6题</h2><div class="prompt"><p>5件不同的产品摆成一排，要求产品A与产品B相邻。共有 <span class="blank" aria-label="填空"></span> 种摆法。</p></div><p class="answer"><strong>答案</strong>　48</p><p><strong>解析</strong>　48种。把相邻的A、B看作一段，它和另外3件产品共有4!种顺序。段内有AB、BA两种，共4! × 2 = 48种。</p><p class="note">教学提示　如果把相邻的A和B一起挪动，一共要挪动几个单位？　同一个位置放AB和放BA，会得到几种摆法？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E6%8E%92%E5%88%97%E4%B8%8E%E7%BB%84%E5%90%88.pdf#page=2" target="_blank" rel="noopener">由讲义10-2“易错纠偏”第2题改编，先保留相邻条件 · PDF 第 2 页</a></p></section>
+<section class="q" id="q7"><h2>第7题</h2><div class="prompt"><p>仍是这5件产品。要求A与B相邻，而且A与C不相邻。共有 <span class="blank" aria-label="填空"></span> 种摆法。</p></div><p class="answer"><strong>答案</strong>　36</p><p><strong>解析</strong>　36种。从上一题的48种中去掉A也紧挨C的摆法。此时A两侧必须是B和C，三件的次序只有BAC、CAB。把这三件当成一段，和另两件共有3! × 2 = 12种，所以48 − 12 = 36。</p><p class="note">教学提示　在上一题的摆法中，哪些会因新条件被排除？　如果A同时挨着B和C，连续三件产品只能按哪两种次序放？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E6%8E%92%E5%88%97%E4%B8%8E%E7%BB%84%E5%90%88.pdf#page=2" target="_blank" rel="noopener">讲义10-2“易错纠偏”第2题，保留完整条件 · PDF 第 2 页</a></p></section>
+<section class="q" id="q8"><h2>第8题</h2><div class="prompt"><p>3本不同的数学书和3本不同的语文书排在同一层书架上。要求同类的书都不相邻。共有 <span class="blank" aria-label="填空"></span> 种放法。</p></div><p class="answer"><strong>答案</strong>　72</p><p><strong>解析</strong>　72种。科目必须交替出现，可以从数学或语文开始。每种科目顺序中，数学书有3!种排法，语文书也有3!种，共2 × 3! × 3! = 72。</p><p class="note">教学提示　最左边放数学书后，第二、三本该是什么科目？　先定科目的顺序，再想每一科的三本书能怎样交换。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E6%8E%92%E5%88%97%E4%B8%8E%E7%BB%84%E5%90%88.pdf#page=4" target="_blank" rel="noopener">讲义10-2“考点一”同类书不相邻题，单选改填空 · PDF 第 4 页</a></p></section>
+<section class="q" id="q9"><h2>第9题</h2><div class="prompt"><p>6把椅子摆成一排，3个人各坐一把。要求任何两人都不相邻。共有 <span class="blank" aria-label="填空"></span> 种坐法。</p></div><p class="answer"><strong>答案</strong>　24</p><p><strong>解析</strong>　24种。给椅子从左到右编号，能坐的三把只有135、136、146、246四组。每组选定后，3人有3!种坐法，共4 × 6 = 24种。</p><p class="note">教学提示　只记下有人坐的椅子编号，你能写出一组吗？　按最左边有人坐的椅子分类，它可以是1号或2号。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E6%8E%92%E5%88%97%E4%B8%8E%E7%BB%84%E5%90%88.pdf#page=1" target="_blank" rel="noopener">讲义10-2“教材衍化”第1题，单选改填空 · PDF 第 1 页</a></p></section>
+<section class="q" id="q10"><h2>第10题</h2><div class="prompt"><p>甲、乙、丙、丁四位同学中，选两人组队，队员不分职务。共有<span class="blank" aria-label="填空"></span>支不同的两人队。</p></div><p class="answer"><strong>答案</strong>　6</p><p><strong>解析</strong>　6支。甲乙、甲丙、甲丁、乙丙、乙丁、丙丁。</p><p class="note">教学提示　含甲的队伍有哪些？　再检查其余队伍，乙甲和甲乙算同一队。</p><p class="note">题目来源　本课新增题</p></section>
+<section class="q" id="q11"><h2>第11题</h2><div class="prompt"><p>从5张不同的照片里选3张一起交给老师，只记录交了哪几张。共有<span class="blank" aria-label="填空"></span>种选法。</p></div><p class="answer"><strong>答案</strong>　10</p><p><strong>解析</strong>　10种。按拿起的先后有5 × 4 × 3种。每组三张照片都可以按3 × 2 × 1种顺序拿起，所以60 ÷ 6 = 10。</p><p class="note">教学提示　拿出同样的三张照片，换个顺序交，结果会变吗？　给选定的三张照片起名为甲、乙、丙。它们有几种拿取顺序？</p><p class="note">题目来源　本课新增题</p></section>
+<section class="q" id="q12"><h2>第12题</h2><div class="prompt"><p>歌单上有5首不同的歌。选出2首作为候选曲目，只登记歌名，共有 <span class="blank" aria-label="填空"></span> 种选法。</p></div><p class="answer"><strong>答案</strong>　10</p><p><strong>解析</strong>　10种。每一对歌名只算一次，5 × 4 ÷ 2 = 10。</p><p class="note">教学提示　先登记哪一首，会改变最后的候选曲目吗？　如果按登记顺序来数，一对歌名会数几次？</p><p class="note">题目来源　本课新增题</p></section>
+<section class="q" id="q13"><h2>第13题</h2><div class="prompt"><p>现在要从这5首歌里选一首作开场曲，另一首作闭幕曲。共有 <span class="blank" aria-label="填空"></span> 种安排。</p></div><p class="answer"><strong>答案</strong>　20</p><p><strong>解析</strong>　20种。开场有5种选择，闭幕剩4种。两首歌交换用途，得到另一种安排。</p><p class="note">教学提示　一张完整节目单要注明什么？　开场曲确定以后，闭幕还剩几种选择？</p><p class="note">题目来源　本课新增题</p></section>
+<section class="q" id="q14"><h2>第14题</h2><div class="prompt"><p>班里有6位同学报名主持。选一人负责开场，另一人负责闭幕，报名先后不影响安排。共有<span class="blank" aria-label="填空"></span>种安排。</p></div><p class="answer"><strong>答案</strong>　30</p><p><strong>解析</strong>　30种。开场人有6种选择，闭幕人有5种选择。对调两人的职务会改变安排。</p><p class="note">教学提示　最后交给老师的名单需要注明什么？　把甲开场、乙闭幕换成乙开场、甲闭幕，两份安排相同吗？</p><p class="note">题目来源　本课新增题</p></section>
+<section class="q" id="q15"><h2>第15题</h2><div class="prompt"><p>从5位同学中选3人成队，并在队里指定1人当队长。不同的组队方案共有 <span class="blank" aria-label="填空"></span> 种。</p></div><p class="answer"><strong>答案</strong>　30</p><p><strong>解析</strong>　30种。先选队员再选队长，有 C(5,3) × 3 = 30 种。也可以先定队长，再选两名普通队员，有5 × C(4,2) = 30种。</p><p class="note">教学提示　同一支三人队，换队长算另一个方案吗？　每一份确定的三人名单能产生几种方案？</p><p class="note">题目来源　本课新增题</p></section>
+<section class="q" id="q16"><h2>第16题</h2><div class="prompt"><p>从4名男同学和3名女同学中选3人参加活动，要求男、女生都有。共有 <span class="blank" aria-label="填空"></span> 种选法。</p></div><p class="answer"><strong>答案</strong>　30</p><p><strong>解析</strong>　30种。两男一女有 C(4,2) × 3 = 18种，一男两女有4 × C(3,2) = 12种，两类合计30种。</p><p class="note">教学提示　一队有3人，男生人数可以是几？　先数2男1女，再数1男2女。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E6%8E%92%E5%88%97%E4%B8%8E%E7%BB%84%E5%90%88.pdf#page=2" target="_blank" rel="noopener">讲义10-2《排列与组合》“教材衍化”第3题，单选改填空 · PDF 第 2 页</a></p></section>
+<section class="q" id="q17"><h2>第17题</h2><div class="prompt"><p>从7位同学里选5位组队，共有<span class="blank" aria-label="填空"></span>种选法。请想一想，只记下留在队外的人，能确定这支队伍吗？</p></div><p class="answer"><strong>答案</strong>　21</p><p><strong>解析</strong>　21种。队外两人唯一确定队内五人，反过来也一样。选队外两人有7 × 6 ÷ 2 = 21种。</p><p class="note">教学提示　知道哪两个人留在队外，还能找回完整队员名单吗？　数一数有多少种不同的队外两人名单。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC2%E8%AE%B2%E3%80%80%E6%8E%92%E5%88%97%E4%B8%8E%E7%BB%84%E5%90%88.pdf#page=1" target="_blank" rel="noopener">根据讲义10-2的组合数性质改编 · PDF 第 1 页</a></p></section>
+<section class="q" id="q18"><h2>第18题</h2><div class="prompt"><p>把一个小组里所有不同的两人队都列出来，正好有28队。小组共有<span class="blank" aria-label="填空"></span>人。</p></div><p class="answer"><strong>答案</strong>　8</p><p><strong>解析</strong>　8人，8 × 7 ÷ 2 = 28。每多一人，他都可以和原来的每一人组成一支新队，所以人数一旦增加，队数也会增加。</p><p class="note">教学提示　如果有7人，会有多少支两人队？　再加入一个人，能增加多少支队？</p><p class="note">题目来源　本课新增题</p></section><h2>思考题</h2><section class="q" id="page-29"><h2>第 29 页 · 用自己的话解释（思考）</h2><div class="prompt"><div class="tag">思考</div><h1>用自己的话解释</h1><p>排位置时，为什么每一步都少一个选择？</p><p>组队时，为什么要除以每一组的排法数？</p></div><p class="answer"><strong>参考答案与解析</strong>　排列中每个对象最多使用一次，每填一个位置，可选对象就少一个。组合只记录选中了谁，每组 r 个对象被排列数重复计算 r! 次，因此除以 r!。</p></section>
+<section class="q" id="page-30"><h2>第 30 页 · 回看两种数法（思考）</h2><div class="prompt"><div class="tag">思考</div><h1>回看两种数法</h1><p>选一道你能用两种方法数的题。说说每种方法先确定什么，再确定什么。为什么它们数到的是同一批结果？</p></div><p class="answer"><strong>参考答案与解析</strong>　以第15题为例，先选3人再选队长，有 C(5,3) × 3 = 30 种；先定队长再选其余2人，有 5 × C(4,2) = 30 种。每个结果都唯一对应队员名单和队长。</p></section></main></template>
+<script>
+const PAGES=[
+  {
+    "label": "封面",
+    "html": "<section class=\"page copy\"><div class=\"tag\">基础过关</div><h1>排列与组合</h1><p class=\"english\">Permutations and Combinations</p><button class=\"primary\" id=\"start\">开始学习 →</button></section>"
+  },
+  {
+    "label": "第1题",
+    "q": 0,
+    "anchor": "q1",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第1题</h1><div class=\"question\"><p>四位同学甲、乙、丙、丁面前有一把椅子。选一人坐下，有<span class=\"blank\" aria-label=\"填空\"></span>种坐法。</p></div></section>"
+  },
+  {
+    "label": "第2题",
+    "q": 1,
+    "anchor": "q2",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第2题</h1><div class=\"question\"><p>还是这四位同学，现在有左、右两个座位。每人最多坐一个位置，有<span class=\"blank\" aria-label=\"填空\"></span>种坐法。</p></div></section>"
+  },
+  {
+    "label": "第3题",
+    "q": 2,
+    "anchor": "q3",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第3题</h1><div class=\"question\"><p>在右边再加一把椅子。四位同学坐左、中、右三个位置，每个位置坐一人，共有<span class=\"blank\" aria-label=\"填空\"></span>种坐法。</p></div></section>"
+  },
+  {
+    "label": "定义 · 坐几个位置，就乘几个数",
+    "html": "<section class=\"page copy\"><div class=\"tag\">定义</div><h1>坐几个位置，就乘几个数</h1><p>四个人坐两个位置，选择数依次是 <strong>4、3</strong>。</p><p>坐三个位置，再乘一个 <strong>2</strong>。每坐下一人，下一个位置就少一人可选。</p><div class=\"callout\"><p>这样选出不同的人，按位置排好，就得到一个<strong>排列</strong>（permutation）。交换两人的位置，会得到另一个排列。</p></div></section>"
+  },
+  {
+    "label": "第4题",
+    "q": 3,
+    "anchor": "q4",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第4题</h1><div class=\"question\"><p>有3名男生和4名女生，从中选5人排成一排，共有<span class=\"blank\" aria-label=\"填空\"></span>种排法。</p></div></section>"
+  },
+  {
+    "label": "推导 · 把刚才的乘法写短一点",
+    "html": "<section class=\"page copy\"><div class=\"tag\">推导</div><h1>把刚才的乘法写短一点</h1><p>7人排5个位置，乘到第五个数就够了。</p><div class=\"formula symbols\">7 × 6 × 5 × 4 × 3</div><p>7! 还多乘了 2 × 1。把这两项除掉，刚才的乘积就可以写成 <strong>7! / 2!</strong>。</p><p>这里的2，正好是排完后剩下的人数。</p></section>"
+  },
+  {
+    "label": "公式 · 排列数",
+    "html": "<section class=\"page copy\"><div class=\"tag\">公式</div><h1>排列数</h1><p>从 <i>n</i> 个人中选 <i>r</i> 人排成一排，从 <i>n</i> 开始往下连乘 <i>r</i> 个数。排完还剩 <i>n − r</i> 人，去掉这部分的阶乘即可。</p><div class=\"formula symbols\">P(n, r) = n! / (n − r)!</div><p class=\"note\">P(n, r) 表示排法的总数。讲义中也写作 A<sub>n</sub><sup>r</sup>。本课每个对象最多取一次，1 ≤ r ≤ n。</p></section>"
+  },
+  {
+    "label": "第5题",
+    "q": 4,
+    "anchor": "q5",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第5题</h1><div class=\"question\"><p>6名同学站成一排照相，甲既不站最左边，也不站最右边。共有 <span class=\"blank\" aria-label=\"填空\"></span> 种站法。</p></div></section>"
+  },
+  {
+    "label": "休息",
+    "html": "<div class=\"divider-page\"><div class=\"divider-art\" role=\"img\" aria-label=\"热茶\"><span class=\"rest-steam\"></span><span class=\"rest-cup\"></span></div></div>"
+  },
+  {
+    "label": "第6题",
+    "q": 5,
+    "anchor": "q6",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第6题</h1><div class=\"question\"><p>5件不同的产品摆成一排，要求产品A与产品B相邻。共有 <span class=\"blank\" aria-label=\"填空\"></span> 种摆法。</p></div></section>"
+  },
+  {
+    "label": "第7题",
+    "q": 6,
+    "anchor": "q7",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第7题</h1><div class=\"question\"><p>仍是这5件产品。要求A与B相邻，而且A与C不相邻。共有 <span class=\"blank\" aria-label=\"填空\"></span> 种摆法。</p></div></section>"
+  },
+  {
+    "label": "第8题",
+    "q": 7,
+    "anchor": "q8",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第8题</h1><div class=\"question\"><p>3本不同的数学书和3本不同的语文书排在同一层书架上。要求同类的书都不相邻。共有 <span class=\"blank\" aria-label=\"填空\"></span> 种放法。</p></div></section>"
+  },
+  {
+    "label": "第9题",
+    "q": 8,
+    "anchor": "q9",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第9题</h1><div class=\"question\"><p>6把椅子摆成一排，3个人各坐一把。要求任何两人都不相邻。共有 <span class=\"blank\" aria-label=\"填空\"></span> 种坐法。</p></div></section>"
+  },
+  {
+    "label": "休息",
+    "html": "<div class=\"divider-page\"><div class=\"divider-art\" role=\"img\" aria-label=\"热茶\"><span class=\"rest-steam\"></span><span class=\"rest-cup\"></span></div></div>"
+  },
+  {
+    "label": "第10题",
+    "q": 9,
+    "anchor": "q10",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第10题</h1><div class=\"question\"><p>甲、乙、丙、丁四位同学中，选两人组队，队员不分职务。共有<span class=\"blank\" aria-label=\"填空\"></span>支不同的两人队。</p></div></section>"
+  },
+  {
+    "label": "定义 · 组合",
+    "html": "<section class=\"page copy\"><div class=\"tag\">定义</div><h1>组合</h1><p>回看四个人坐两个位置的记录。甲乙和乙甲是两种坐法，组队时都对应甲和乙这一队。</p><div class=\"formula\">甲乙、乙甲　→　同一支队<br>甲丙、丙甲　→　同一支队</div><div class=\"callout\"><p>每一队都恰好写了两次，因此队数是坐法数的一半。只记录选中了谁，这样选出的一组叫作<strong>组合</strong>（combination）。</p></div></section>"
+  },
+  {
+    "label": "第11题",
+    "q": 10,
+    "anchor": "q11",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第11题</h1><div class=\"question\"><p>从5张不同的照片里选3张一起交给老师，只记录交了哪几张。共有<span class=\"blank\" aria-label=\"填空\"></span>种选法。</p></div></section>"
+  },
+  {
+    "label": "公式 · 组合数",
+    "html": "<section class=\"page copy\"><div class=\"tag\">公式</div><h1>组合数</h1><div class=\"formula symbols\">C(n, r) = <span class=\"frac\"><span>P(n, r)</span><span>r!</span></span> = <span class=\"frac\"><span>n!</span><span>r! (n − r)!</span></span></div><p>按顺序数，每组 <i>r</i> 个对象都算了 <i>r</i>! 次，所以排列数除以 <i>r</i>!。</p><p>例如选中甲、乙、丙三张照片，按顺序拿有 3! = 6 种，都是同一组：</p><div class=\"formula\">甲乙丙　甲丙乙<br>乙甲丙　乙丙甲<br>丙甲乙　丙乙甲</div></section>"
+  },
+  {
+    "label": "第12题",
+    "q": 11,
+    "anchor": "q12",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第12题</h1><div class=\"question\"><p>歌单上有5首不同的歌。选出2首作为候选曲目，只登记歌名，共有 <span class=\"blank\" aria-label=\"填空\"></span> 种选法。</p></div></section>"
+  },
+  {
+    "label": "第13题",
+    "q": 12,
+    "anchor": "q13",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第13题</h1><div class=\"question\"><p>现在要从这5首歌里选一首作开场曲，另一首作闭幕曲。共有 <span class=\"blank\" aria-label=\"填空\"></span> 种安排。</p></div></section>"
+  },
+  {
+    "label": "第14题",
+    "q": 13,
+    "anchor": "q14",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第14题</h1><div class=\"question\"><p>班里有6位同学报名主持。选一人负责开场，另一人负责闭幕，报名先后不影响安排。共有<span class=\"blank\" aria-label=\"填空\"></span>种安排。</p></div></section>"
+  },
+  {
+    "label": "休息",
+    "html": "<div class=\"divider-page\"><div class=\"divider-art\" role=\"img\" aria-label=\"热茶\"><span class=\"rest-steam\"></span><span class=\"rest-cup\"></span></div></div>"
+  },
+  {
+    "label": "第15题",
+    "q": 14,
+    "anchor": "q15",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第15题</h1><div class=\"question\"><p>从5位同学中选3人成队，并在队里指定1人当队长。不同的组队方案共有 <span class=\"blank\" aria-label=\"填空\"></span> 种。</p></div></section>"
+  },
+  {
+    "label": "方法 · 先选人，再定职务",
+    "html": "<section class=\"page copy\"><div class=\"tag\">方法</div><h1>先选人，再定职务</h1><p>三位队员的名字确定后，队长还没定。每一份名单都对应三种队长安排。</p><div class=\"formula\">组队方案数 = 三人名单数 × 每份名单可选的队长数</div><p>如果先定队长，剩下两位普通队员只需合在一起选。</p></section>"
+  },
+  {
+    "label": "第16题",
+    "q": 15,
+    "anchor": "q16",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第16题</h1><div class=\"question\"><p>从4名男同学和3名女同学中选3人参加活动，要求男、女生都有。共有 <span class=\"blank\" aria-label=\"填空\"></span> 种选法。</p></div></section>"
+  },
+  {
+    "label": "第17题",
+    "q": 16,
+    "anchor": "q17",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第17题</h1><div class=\"question\"><p>从7位同学里选5位组队，共有<span class=\"blank\" aria-label=\"填空\"></span>种选法。请想一想，只记下留在队外的人，能确定这支队伍吗？</p></div></section>"
+  },
+  {
+    "label": "第18题",
+    "q": 17,
+    "anchor": "q18",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第18题</h1><div class=\"question\"><p>把一个小组里所有不同的两人队都列出来，正好有28队。小组共有<span class=\"blank\" aria-label=\"填空\"></span>人。</p></div></section>"
+  },
+  {
+    "label": "思考 · 用自己的话解释",
+    "anchor": "page-29",
+    "html": "<section class=\"page copy\"><div class=\"tag\">思考</div><h1>用自己的话解释</h1><p>排位置时，为什么每一步都少一个选择？</p><p>组队时，为什么要除以每一组的排法数？</p><details class=\"explore-answer\"><summary>查看答案</summary><div class=\"callout\"><p>排列中每个对象最多使用一次，每填一个位置，可选对象就少一个。组合只记录选中了谁，每组 r 个对象被排列数重复计算 r! 次，因此除以 r!。</p></div></details></section>"
+  },
+  {
+    "label": "思考 · 回看两种数法",
+    "anchor": "page-30",
+    "html": "<section class=\"page copy\"><div class=\"tag\">思考</div><h1>回看两种数法</h1><p>选一道你能用两种方法数的题。说说每种方法先确定什么，再确定什么。为什么它们数到的是同一批结果？</p><details class=\"explore-answer\"><summary>查看答案</summary><div class=\"callout\"><p>以第15题为例，先选3人再选队长，有 C(5,3) × 3 = 30 种；先定队长再选其余2人，有 5 × C(4,2) = 30 种。每个结果都唯一对应队员名单和队长。</p></div></details></section>"
+  }
+];
+const QUESTIONS=[
+  {
+    "keys": [
+      4
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　4</p><p><strong>解析</strong>　4种。四个人都可以坐这个位置。</p>"
+  },
+  {
+    "keys": [
+      12
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　12</p><p><strong>解析</strong>　12种。左座有4种选法。无论谁坐左座，右座都有3种选法。</p>"
+  },
+  {
+    "keys": [
+      24
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　24</p><p><strong>解析</strong>　24种。依次坐下时有4、3、2种选择，共4 × 3 × 2种。</p>"
+  },
+  {
+    "keys": [
+      2520
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　2520</p><p><strong>解析</strong>　2520种。7个人都可以站第一个位置，依次填5个位置，得到7 × 6 × 5 × 4 × 3。</p>"
+  },
+  {
+    "keys": [
+      480
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　480</p><p><strong>解析</strong>　480种。甲能站中间4个位置中的一个。甲站好后，其余5人排入剩下的5个位置，共4 × 5! = 480种。</p>"
+  },
+  {
+    "keys": [
+      48
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　48</p><p><strong>解析</strong>　48种。把相邻的A、B看作一段，它和另外3件产品共有4!种顺序。段内有AB、BA两种，共4! × 2 = 48种。</p>"
+  },
+  {
+    "keys": [
+      36
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　36</p><p><strong>解析</strong>　36种。从上一题的48种中去掉A也紧挨C的摆法。此时A两侧必须是B和C，三件的次序只有BAC、CAB。把这三件当成一段，和另两件共有3! × 2 = 12种，所以48 − 12 = 36。</p>"
+  },
+  {
+    "keys": [
+      72
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　72</p><p><strong>解析</strong>　72种。科目必须交替出现，可以从数学或语文开始。每种科目顺序中，数学书有3!种排法，语文书也有3!种，共2 × 3! × 3! = 72。</p>"
+  },
+  {
+    "keys": [
+      24
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　24</p><p><strong>解析</strong>　24种。给椅子从左到右编号，能坐的三把只有135、136、146、246四组。每组选定后，3人有3!种坐法，共4 × 6 = 24种。</p>"
+  },
+  {
+    "keys": [
+      6
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　6</p><p><strong>解析</strong>　6支。甲乙、甲丙、甲丁、乙丙、乙丁、丙丁。</p>"
+  },
+  {
+    "keys": [
+      10
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　10</p><p><strong>解析</strong>　10种。按拿起的先后有5 × 4 × 3种。每组三张照片都可以按3 × 2 × 1种顺序拿起，所以60 ÷ 6 = 10。</p>"
+  },
+  {
+    "keys": [
+      10
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　10</p><p><strong>解析</strong>　10种。每一对歌名只算一次，5 × 4 ÷ 2 = 10。</p>"
+  },
+  {
+    "keys": [
+      20
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　20</p><p><strong>解析</strong>　20种。开场有5种选择，闭幕剩4种。两首歌交换用途，得到另一种安排。</p>"
+  },
+  {
+    "keys": [
+      30
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　30</p><p><strong>解析</strong>　30种。开场人有6种选择，闭幕人有5种选择。对调两人的职务会改变安排。</p>"
+  },
+  {
+    "keys": [
+      30
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　30</p><p><strong>解析</strong>　30种。先选队员再选队长，有 C(5,3) × 3 = 30 种。也可以先定队长，再选两名普通队员，有5 × C(4,2) = 30种。</p>"
+  },
+  {
+    "keys": [
+      30
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　30</p><p><strong>解析</strong>　30种。两男一女有 C(4,2) × 3 = 18种，一男两女有4 × C(3,2) = 12种，两类合计30种。</p>"
+  },
+  {
+    "keys": [
+      21
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　21</p><p><strong>解析</strong>　21种。队外两人唯一确定队内五人，反过来也一样。选队外两人有7 × 6 ÷ 2 = 21种。</p>"
+  },
+  {
+    "keys": [
+      8
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　8</p><p><strong>解析</strong>　8人，8 × 7 ÷ 2 = 28。每多一人，他都可以和原来的每一人组成一支新队，所以人数一旦增加，队数也会增加。</p>"
+  }
+];
+
+function normalize(value) {
+  return value.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, power => '^' + power.normalize('NFKC'))
+    .normalize('NFKC').replace(/[−–]/g, '-').replace(/[×·⋅]/g, '*').trim();
+}
+// Match a product of numbers and powers of a and b, in any factor order.
+function monomial(text) {
+  if (/\d\s+\d/.test(text)) return null;
+  const expr = text.replace(/\s+/g, '').replace(/\*\*/g, '^').replace(/^\+/, '');
+  const token = /(\d+|[ab])(?:\^(\d+))?/y;
+  let pos = 0, coefficient = 1, a = 0, b = 0;
+  while (pos < expr.length) {
+    token.lastIndex = pos;
+    const part = token.exec(expr);
+    if (!part) return null;
+    const power = Number(part[2] ?? 1);
+    if (power > 12) return null;
+    if (part[1] === 'a') a += power;
+    else if (part[1] === 'b') b += power;
+    else coefficient *= Number(part[1]) ** power;
+    pos = token.lastIndex;
+    if (expr[pos] === '*' && ++pos === expr.length) return null;
+  }
+  return [coefficient, a, b].join(',');
+}
+function evaluateEntry(value, key) {
+  const text = normalize(value);
+  if (!text) return 'pending';
+  let correct;
+  if (typeof key === 'number') {
+    correct = /^[+-]?\d+(?:\.0+)?$/.test(text) && Number(text) === key;
+  } else if (/^\d+$/.test(key)) {
+    correct = text === key;
+  } else {
+    correct = monomial(text) === monomial(key);
+  }
+  return correct ? 'right' : 'wrong';
+}
+
+
+const deck = document.getElementById('deck');
+const page = document.getElementById('page');
+const jump = document.getElementById('jump');
+const teacher = document.getElementById('teacher-link');
+let index = 0;
+const work = QUESTIONS.map(q=>({values:q.keys.map(()=>''),checked:false}));
+function answerFields(qIndex){
+  const q=QUESTIONS[qIndex];
+  const record=work[qIndex];
+  const blanks=[...page.querySelectorAll('.blank')];
+  const inputs=[];
+  const actions=document.createElement('div');
+  actions.className='marking';
+  actions.innerHTML='<button type="button">检查本题</button><span role="status"></span>';
+  const feedback=actions.querySelector('span');
+  blanks.forEach((blank,j)=>{
+    const key=q.keys[j];
+    if (typeof key === 'string' && /[a-z]/i.test(key)) return;
+    const field=document.createElement('label');
+    field.className='entry';
+    field.innerHTML='<input type="text" maxlength="48" autocomplete="off" spellcheck="false"><b aria-hidden="true"></b>';
+    const input=field.querySelector('input');
+    input.setAttribute('aria-label','第'+(qIndex+1)+'题第'+(j+1)+'空');
+    input.value=record.values[j];
+    input.addEventListener('input',()=>{
+      record.values[j]=input.value;
+      record.checked=false;
+      showFeedback();
+    });
+    input.addEventListener('keydown',event=>{
+      if(event.key!=='Enter'||event.isComposing)return;
+      event.preventDefault();
+      const next=inputs[inputs.findIndex(item=>item.input===input)+1];
+      if(next)next.input.focus();else checkQuestion();
+    });
+    blank.replaceWith(field);
+    inputs.push({input,j,key});
+  });
+  function showFeedback(){
+    const messages=[];
+    for(const {input,j,key} of inputs){
+      const mark=record.checked?evaluateEntry(record.values[j],key):'';
+      input.classList.remove('right','wrong','pending');
+      if(mark)input.classList.add(mark);
+      input.setAttribute('aria-invalid',String(mark==='wrong'));
+      input.nextElementSibling.textContent={right:'✓',wrong:'×',pending:'?'}[mark]||'';
+      input.nextElementSibling.className=mark;
+      if(mark&&mark!=='right')messages.push('第'+(j+1)+'空'+(mark==='wrong'?'再试试':'未填写'));
+    }
+    feedback.textContent=record.checked?(messages.join('，')||'回答正确'):'';
+  }
+  function checkQuestion(){record.checked=true;showFeedback();}
+  if(inputs.length){
+    page.querySelector('.page').append(actions);
+    actions.querySelector('button').addEventListener('click',checkQuestion);
+    showFeedback();
+  }
+  if(inputs.length<blanks.length){
+    const note=document.createElement('p');
+    note.className='answer-note';
+    note.textContent='横线处请在纸上作答，完成后自行核对。';
+    page.querySelector('.page').append(note);
+    page.querySelector('.page').insertAdjacentHTML('beforeend','<details class="explore-answer"><summary>查看答案</summary><div class="callout">'+q.solution+'</div></details>');
+  }
+}
+function goTo(target){
+  index=Math.min(PAGES.length-1,Math.max(0,target));
+  const item=PAGES[index];
+  page.innerHTML=item.html;
+  if(item.q!==undefined)answerFields(item.q);
+  document.getElementById('prev').disabled=index===0;
+  document.getElementById('next').disabled=index===PAGES.length-1;
+  jump.value=String(index);
+  document.getElementById('count').textContent=(index+1)+' / '+PAGES.length;
+  teacher.href='?answers=1#'+(item.anchor||'top');
+  document.getElementById('start')?.addEventListener('click',()=>goTo(1));
+  page.scrollTop=0;
+  page.focus({preventScroll:true});
+}
+if(new URLSearchParams(location.search).get('answers')==='1'){
+  document.title+=' · 参考答案';
+  document.body.replaceChildren(document.getElementById('teacher-answers').content.cloneNode(true));
+  requestAnimationFrame(()=>document.getElementById(location.hash.slice(1)||'top')?.scrollIntoView());
+}else{
+  jump.replaceChildren(...PAGES.map((item,i)=>new Option(item.label,String(i))));
+  document.getElementById('prev').onclick=()=>goTo(index-1);
+  document.getElementById('next').onclick=()=>goTo(index+1);
+  document.getElementById('home').onclick=()=>goTo(0);
+  jump.onchange=()=>goTo(Number(jump.value));
+  document.addEventListener('keydown',event=>{
+    if(event.target.closest('input,textarea,select')||event.altKey||event.ctrlKey||event.metaKey)return;
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+      event.preventDefault();
+      goTo(index+(event.key==='ArrowLeft'?-1:1));
+    }
+  });
+  goTo(0);
+}
+
+</script></body></html>

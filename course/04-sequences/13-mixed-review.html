@@ -68,26 +68,26 @@
  .page .explore-answer .callout{margin-bottom:6px}
 }
 
-.answers{max-width:900px}
-.answers section{margin:32px 0;scroll-margin-top:16px}
-.answers h2{display:flex;align-items:center;justify-content:space-between;font-size:22px;break-after:avoid}
-.answers h2 a{font-size:14px;font-weight:400}
-.answers section:target h2{color:var(--accent)}
-.answer{display:grid;grid-template-columns:8em 1fr;align-items:center;gap:12px;
-        padding:9px 16px;scroll-margin-top:20vh;border-bottom:1px solid var(--line);background:var(--white);break-inside:avoid}
-.answer:nth-child(odd){background:var(--wash)}
-.answer:target{background:#ffedbd;box-shadow:inset 4px 0 #bc783c}
-.answer dt{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
-.answer dd{margin:0;display:flex;flex-wrap:wrap;gap:6px 0;min-width:0;font:21px/1.5 Cambria,Georgia,serif}
++.answers{max-width:900px}
+.answers section{margin:28px 0;scroll-margin-top:16px}
+.teacher-card{margin:20px 0;padding:clamp(15px,3vw,26px);border:1px solid var(--line);border-radius:12px;background:var(--white);scroll-margin-top:16px;overflow-wrap:anywhere}
+.teacher-card:target{border-color:#bc783c;box-shadow:inset 4px 0 #bc783c}
+.teacher-card h2{font-size:20px;color:var(--accent);margin:0 0 16px}
+.teacher-card h3{font-size:15px;color:var(--muted);margin:0 0 8px}
+.teacher-prompt{font-size:20px;line-height:1.8}
+.teacher-card p{margin:.45em 0}
+.teacher-card p:first-child{margin-top:0}
+.teacher-card p:last-child{margin-bottom:0}
+.teacher-solution{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+.teacher-keys{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--accent);font-size:20px;font-weight:600}
+.teacher-keys ol{width:100%;padding-left:1.6em;margin:0}
+.teacher-keys li{padding-left:.25em;margin:.3em 0}
+.teacher-reason{font-size:17px;line-height:1.8}
+.teacher-source{margin-top:16px!important;font-size:14px;color:var(--muted)}
 .key{overflow-wrap:anywhere}
-.key+.key{border-left:1px solid #afc5b9;margin-left:1em;padding-left:1em}
-@media(max-width:600px){
-  .answer{grid-template-columns:4.5em 1fr;gap:6px;padding:10px}
-  .answer dt{font-size:14px}
-  .answer dd{font-size:18px}
-  .key+.key{margin-left:.6em;padding-left:.6em}
-}
-@media print{.answers h2 a{display:none}.answer{padding:4px 12px}}
+@media(max-width:600px){.teacher-prompt,.teacher-keys{font-size:18px}.teacher-reason{font-size:16px}}
+@media print{.teacher-card{break-inside:avoid;border-radius:0;padding:12px 14px}.teacher-card h2{break-after:avoid}.teacher-source a{color:var(--muted)}}
+
 
 .sets{display:flex;gap:.6em;flex-wrap:wrap;font-size:17px;margin:1em 0}
 .vec{display:inline-block;position:relative;line-height:1.2;padding-top:.4em}
@@ -102,7 +102,98 @@
  .explore-answer[open]{margin-top:8px;padding-top:5px}
 }
 @media(max-width:700px){.page h1{font-size:26px}.sets{font-size:15px}.sets button{padding:6px 9px}}
-</style></head><body class=deck><header><strong>习题集（综合题） · 数列综合题</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a id="teacher-link" href="?answers=1#13-mixed-review" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers"><main class="catalog answers" id="top"><a class="back" href="13-mixed-review.html">← 返回课件</a><h1>数列综合题 · 参考答案</h1><section id="13-mixed-review"><dl><div class="answer" id="13-mixed-review-q1"><dt>第 01 题</dt><dd><span class="key">3</span></dd></div><div class="answer" id="13-mixed-review-q2"><dt>第 02 题</dt><dd><span class="key">8</span></dd></div><div class="answer" id="13-mixed-review-q3"><dt>第 03 题</dt><dd><span class="key">10</span></dd></div><div class="answer" id="13-mixed-review-q4"><dt>第 04 题</dt><dd><span class="key">8</span></dd></div><div class="answer" id="13-mixed-review-q5"><dt>第 05 题</dt><dd><span class="key">3121</span><span class="key">1020</span></dd></div><div class="answer" id="13-mixed-review-q6"><dt>第 06 题</dt><dd><span class="key">4</span></dd></div><div class="answer" id="13-mixed-review-q7"><dt>第 07 题</dt><dd><span class="key">1/3−(−1)<sup>n</sup>/(2n＋3)</span></dd></div><div class="answer" id="13-mixed-review-q8"><dt>第 08 题</dt><dd><span class="key">13/6</span></dd></div><div class="answer" id="13-mixed-review-q9"><dt>第 09 题</dt><dd><span class="key">√3</span></dd></div><div class="answer" id="13-mixed-review-q10"><dt>第 10 题</dt><dd><span class="key">π/3</span><span class="key">6</span></dd></div><div class="answer" id="13-mixed-review-q11"><dt>第 11 题</dt><dd><span class="key">8</span><span class="key">x⁴，35x/8，1/(256x²)</span><span class="key">7x<sup>5/2</sup>，7x<sup>7/4</sup></span></dd></div><div class="answer" id="13-mixed-review-q12"><dt>第 12 题</dt><dd><span class="key">k≥2/27</span></dd></div></dl></section></main></template><script>/*!
+</style></head><body class=deck><header><strong>习题集（综合题） · 数列综合题</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a id="teacher-link" href="?answers=1#13-mixed-review" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers">
+<main class="catalog answers" id="top">
+<a class="back" href="13-mixed-review.html">← 返回课件</a>
+<h1>数列综合题 · 参考答案</h1>
+<section id="13-mixed-review">
+<article class="teacher-card" id="13-mixed-review-q1">
+  <h2>第 01 题 · 第 1 组</h2>
+  <div class="teacher-prompt question">各项均为正数的等比数列 {aₙ} 中，a₄ 与 a₁₄ 的等比中项为 2√2。<p>求 log₂ a₇＋log₂ a₁₁＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">3</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由等比中项条件得 a₄a₁₄＝(2√2)²＝8。因 7＋11＝4＋14，故 a₇a₁₁＝8，所求为 log₂8＝3。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第3讲　高效演练分层突破.pdf#page=1" target="_blank" rel="noopener">数列配套 3 · PDF 第 1 页 · 基础第 2 题</a></p>
+</article>
+<article class="teacher-card" id="13-mixed-review-q2">
+  <h2>第 02 题 · 第 1 组</h2>
+  <div class="teacher-prompt question">从集合 {1，2，3，…，10} 中任取三个不同的数，使这三个数成等比数列。<p>这样的等比数列共有 ___ 个。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">8</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>先按从小到大排列三个数 x＜y＜z，要求 y²＝xz≤100 且 x、z 都在 1 至 10。逐个检查 y＝2,…,9，只有 (1,2,4)、(1,3,9)、(2,4,8)、(4,6,9) 四组成立。各组正序、倒序都成等比数列，故共有 8 个。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/第1讲　高效演练分层突破.pdf#page=1" target="_blank" rel="noopener">计数配套 1 · PDF 第 1 页 · 基础第 4 题</a></p>
+</article>
+<article class="teacher-card" id="13-mixed-review-q3">
+  <h2>第 03 题 · 第 1 组</h2>
+  <div class="teacher-prompt question">在数列 {aₙ} 中，a₁＝1，a<sub>n＋1</sub>−aₙ＝sin[(n＋1)π/2]。<p>记 Sₙ 为数列的前 n 项和，求 S₁₈＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">10</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由递推式可得前六项 1、1、0、0、1、1，且每四步增量之和为 0，故数列按 1、1、0、0 循环。18＝4×4＋2，S₁₈＝4×2＋1＋1＝10。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　数列的概念及简单表示法.pdf#page=8" target="_blank" rel="noopener">数列讲义 1 · PDF 第 8 页 · 考点四跟踪第 2 题</a></p>
+</article>
+<article class="teacher-card" id="13-mixed-review-q4">
+  <h2>第 04 题 · 第 1 组</h2>
+  <div class="teacher-prompt question">数列 {aₙ} 满足 (a<sub>n＋1</sub>−aₙ)/n＝2，a₁＝20。<p>求 aₙ/n 的最小值 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">8</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 aₙ₊₁−aₙ＝2n，累加得 aₙ＝20＋n(n−1)。故 aₙ/n＝n−1＋20/n。由 (n−4)(n−5)≥0（n 为正整数）可得 n−1＋20/n≥8，等号在 n＝4 或 5 时成立。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　高效演练分层突破.pdf#page=3" target="_blank" rel="noopener">数列配套 1 · PDF 第 3 页 · 综合第 1 题</a></p>
+</article>
+<article class="teacher-card" id="13-mixed-review-q5">
+  <h2>第 05 题 · 第 2 组</h2>
+  <div class="teacher-prompt question">五只猴子分一堆桃子，无法平分成五份，便先去睡觉。夜里第一只猴子起来吃掉一个桃子，把余下的平分成五份，藏起自己的一份。<p>其余四只猴子先后起来，每只都从当时剩下的桃子里吃掉一个，再把余下的平分成五份，藏起一份。</p><p>最初至少有 ___ 个桃子，最后至少剩下 ___ 个桃子。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>3121</li><li>1020</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>设最初有 N 个桃子，第 i 只猴子分完余下 Nᵢ 个，则 Nᵢ＝4(Nᵢ₋₁−1)/5，所以 Nᵢ＋4＝(4/5)(Nᵢ₋₁＋4)。五次后 N₅＋4＝4⁵(N＋4)/5⁵。因 N₅ 为整数且 4 与 5 互质，N＋4 必须为 5⁵ 的倍数。最小正数 N＝3125−4＝3121，此时依次剩 2496、1996、1596、1276、1020 个，各次都满足分配条件，因此最后至少剩 1020 个。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第5讲　数列的综合应用.pdf#page=3" target="_blank" rel="noopener">数列讲义 5 · PDF 第 3 页 · 考点二第 2 题</a></p>
+</article>
+<article class="teacher-card" id="13-mixed-review-q6">
+  <h2>第 06 题 · 第 2 组</h2>
+  <div class="teacher-prompt question">函数 f(x)＝a<sup>x</sup>＋b（a＞0，a≠1）的图像经过点 P(1，3)，Q(2，5)。对正整数 n，<p>aₙ＝[f(n)−1] / [f(n)·f(n＋1)]。</p><p>记数列 {aₙ} 的前 n 项和为 Sₙ。当 Sₙ＝10/33 时，n＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">4</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 a＋b＝3、a²＋b＝5 得 a²−a＝2，取正根 a＝2、b＝1。于是 f(n)＝2ⁿ＋1，f(n＋1)−f(n)＝2ⁿ＝f(n)−1，所以 aₙ＝1/f(n)−1/f(n＋1)。求和得 Sₙ＝1/3−1/(2^(n＋1)＋1)＝10/33，解得 2^(n＋1)＋1＝33，即 n＝4。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第4讲　高效演练分层突破.pdf#page=1" target="_blank" rel="noopener">数列配套 4 · PDF 第 1 页 · 基础第 4 题</a></p>
+</article>
+<article class="teacher-card" id="13-mixed-review-q7">
+  <h2>第 07 题 · 第 2 组</h2>
+  <div class="teacher-prompt question">已知数列 {aₙ} 的通项公式为 aₙ＝2<sup>2n＋1</sup>。令<p>bₙ＝(−1)<sup>n−1</sup> × <span class="fraction"><span>4(n＋1)</span><span>(log₂ aₙ)(log₂ a<sub>n＋1</sub>)</span></span>。</p><p>求数列 {bₙ} 的前 n 项和 Tₙ＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">1/3−(−1)<sup>n</sup>/(2n＋3)</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>两个对数分别等于 2n＋1 和 2n＋3。去掉交替符号后，分式等于 1/(2n＋1)＋1/(2n＋3)。带回符号，相邻项中相同的分数恰好抵消。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/阅读与欣赏(六)　解决数列问题的七大常用技巧.pdf#page=4" target="_blank" rel="noopener">解决数列问题的七大常用技巧 · PDF 第 4 页 · 例 6</a></p>
+</article>
+<article class="teacher-card" id="13-mixed-review-q8">
+  <h2>第 08 题 · 第 2 组</h2>
+  <div class="teacher-prompt question">等比数列 {aₙ} 的首项为 3/2，公比为 −1/2，前 n 项和为 Sₙ。<p>对任意正整数 n，都有 A≤2Sₙ−1/Sₙ≤B。</p><p>求 B−A 的最小值 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">13/6</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>等比求和得 Sₙ＝1−(−1/2)ⁿ。奇数 n 时 1＜Sₙ≤3/2，偶数 n 时 3/4≤Sₙ＜1，故 Sₙ 的最小、最大值分别为 3/4、3/2。函数 g(x)＝2x−1/x 在 x＞0 时严格递增，故 A 最大可取 g(3/4)＝1/6，B 最小可取 g(3/2)＝7/3，所以 B−A 最小为 13/6。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第3讲　高效演练分层突破.pdf#page=5" target="_blank" rel="noopener">数列配套 3 · PDF 第 5 页 · 综合第 4 题</a></p>
+</article>
+<article class="teacher-card" id="13-mixed-review-q9">
+  <h2>第 09 题 · 第 3 组</h2>
+  <div class="teacher-prompt question">在 △ABC 中，角 A，B，C 依次成等差数列，对边分别为 a，b，c。<p>若 <span class="vec">BA</span> · <span class="vec">BC</span>＝20，b＝7，求 △ABC 的内切圆半径 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">√3</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 2B＝A＋C 得 B＝60°。数量积给出 ac＝40，由余弦定理得 (a＋c)²＝169。三角形面积为 10√3，除以半周长 10 即得半径。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/05-三角函数、解三角形/第7讲　高效演练分层突破.pdf#page=5" target="_blank" rel="noopener">三角配套 7 · PDF 第 5 页 · 综合第 1 题</a></p>
+</article>
+<article class="teacher-card" id="13-mixed-review-q10">
+  <h2>第 10 题 · 第 3 组</h2>
+  <div class="teacher-prompt question">△ABC 中，角 A，B，C 的对边分别为 a，b，c。向量 <b>m</b>＝(sin A，sin B)，<b>n</b>＝(cos B，cos A)，且 <b>m</b> · <b>n</b>＝sin 2C。<p>（1）求 C＝___。</p><p>（2）若 sin A，sin C，sin B 成等差数列，且 <span class="vec">CA</span> · (<span class="vec">AB</span>−<span class="vec">AC</span>)＝18，求 c＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>π/3</li><li>6</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>数量积等于 sin(A＋B)＝sin C，故 cos C＝1/2。正弦定理给出 a＋b＝2c。括号内向量为从 C 指向 B 的向量，故 ab＝36。代入 c²＝(a＋b)²−3ab 得 c＝6。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/06-平面向量、复数/第3讲　平面向量的数量积及应用举例.pdf#page=9" target="_blank" rel="noopener">向量讲义 3 · PDF 第 9 页 · 考点三石家庄模拟题</a></p>
+</article>
+<article class="teacher-card" id="13-mixed-review-q11">
+  <h2>第 11 题 · 第 3 组</h2>
+  <div class="teacher-prompt question">已知 (√x ＋ <span class="fraction"><span>1</span><span>2 ∜x</span></span>)<sup>n</sup> 的展开式中，前三项的系数成等差数列。<p>（1）求 n＝___。</p><p>（2）求展开式中的有理项 ___。</p><p>（3）求展开式中系数最大的项 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>8</li><li>x⁴，35x/8，1/(256x²)</li><li>7x<sup>5/2</sup>，7x<sup>7/4</sup></li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>前三个系数为 1、n/2、n(n−1)/8，解得 n＝8，另一根 1 不足三项。第 r＋1 项中 x 的指数为 4−3r/4，r＝0、4、8 时为整数。系数为 C(8,r)/2ʳ，r＝2、3 时同为最大值 7。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/第3讲　高效演练分层突破.pdf#page=5" target="_blank" rel="noopener">计数配套 3 · PDF 第 5 页 · 综合第 6 题</a></p>
+</article>
+<article class="teacher-card" id="13-mixed-review-q12">
+  <h2>第 12 题 · 第 3 组</h2>
+  <div class="teacher-prompt question">已知 aₙ＝3<sup>n</sup>（n 为正整数），记数列 {aₙ} 的前 n 项和为 Tₙ。<p>若对任意正整数 n，不等式 (Tₙ＋3/2)k≥3n−6 恒成立，求实数 k 的取值范围 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">k≥2/27</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 Tₙ＋3/2＝3ⁿ⁺¹/2 得 k≥(2n−4)/3ⁿ。前两项非正，从第三项起，后一项与前一项之比为 (n−1)/[3(n−2)]，小于 1。故第三项给出最强限制。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第5讲　高效演练分层突破.pdf#page=5" target="_blank" rel="noopener">数列配套 5 · PDF 第 5 页 · 综合第 3 题</a></p>
+</article>
+</section>
+</main>
+</template><script>/*!
 Copyright (c) 2015 Martin Donk
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -254,7 +345,7 @@ function show(){
 
  }
  $('#prev').disabled=index===0;$('#next').disabled=index===pages.length-1;jump.value=index;$('#count').textContent=`${index+1} / ${pages.length}`;
- $('#teacher-link').href=DATA.teacher+(p.kind==='练习'?`#${DATA.slug}-q${p.qnum}`:p.kind==='思考题'?`#${DATA.slug}-p${index+1}`:`#${DATA.slug}`);
+ $('#teacher-link').href=DATA.teacher+(p.kind==='练习'?`#${DATA.slug}-q${p.qnum}`:(p.kind==='思考题'||p.kind==='例题')?`#${DATA.slug}-p${index+1}`:`#${DATA.slug}`);
  page.scrollTop=0;
  try{history.replaceState(null,'',`#page=${index+1}`)}catch(e){}
 }

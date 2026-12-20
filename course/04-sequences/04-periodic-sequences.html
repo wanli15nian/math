@@ -68,27 +68,286 @@
  .page .explore-answer .callout{margin-bottom:6px}
 }
 
-.answers{max-width:900px}
-.answers section{margin:32px 0;scroll-margin-top:16px}
-.answers h2{display:flex;align-items:center;justify-content:space-between;font-size:22px;break-after:avoid}
-.answers h2 a{font-size:14px;font-weight:400}
-.answers section:target h2{color:var(--accent)}
-.answer{display:grid;grid-template-columns:8em 1fr;align-items:center;gap:12px;
-        padding:9px 16px;scroll-margin-top:20vh;border-bottom:1px solid var(--line);background:var(--white);break-inside:avoid}
-.answer:nth-child(odd){background:var(--wash)}
-.answer:target{background:#ffedbd;box-shadow:inset 4px 0 #bc783c}
-.answer dt{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
-.answer dd{margin:0;display:flex;flex-wrap:wrap;gap:6px 0;min-width:0;font:21px/1.5 Cambria,Georgia,serif}
++.answers{max-width:900px}
+.answers section{margin:28px 0;scroll-margin-top:16px}
+.teacher-card{margin:20px 0;padding:clamp(15px,3vw,26px);border:1px solid var(--line);border-radius:12px;background:var(--white);scroll-margin-top:16px;overflow-wrap:anywhere}
+.teacher-card:target{border-color:#bc783c;box-shadow:inset 4px 0 #bc783c}
+.teacher-card h2{font-size:20px;color:var(--accent);margin:0 0 16px}
+.teacher-card h3{font-size:15px;color:var(--muted);margin:0 0 8px}
+.teacher-prompt{font-size:20px;line-height:1.8}
+.teacher-card p{margin:.45em 0}
+.teacher-card p:first-child{margin-top:0}
+.teacher-card p:last-child{margin-bottom:0}
+.teacher-solution{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+.teacher-keys{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--accent);font-size:20px;font-weight:600}
+.teacher-keys ol{width:100%;padding-left:1.6em;margin:0}
+.teacher-keys li{padding-left:.25em;margin:.3em 0}
+.teacher-reason{font-size:17px;line-height:1.8}
+.teacher-source{margin-top:16px!important;font-size:14px;color:var(--muted)}
 .key{overflow-wrap:anywhere}
-.key+.key{border-left:1px solid #afc5b9;margin-left:1em;padding-left:1em}
-@media(max-width:600px){
-  .answer{grid-template-columns:4.5em 1fr;gap:6px;padding:10px}
-  .answer dt{font-size:14px}
-  .answer dd{font-size:18px}
-  .key+.key{margin-left:.6em;padding-left:.6em}
-}
-@media print{.answers h2 a{display:none}.answer{padding:4px 12px}}
-</style></head><body class=deck><header><strong>基础过关 · 周期数列</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a id="teacher-link" href="?answers=1#04-periodic-sequences" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers"><main class="catalog answers" id="top"><a class="back" href="04-periodic-sequences.html">← 返回课件</a><h1>周期数列 · 参考答案</h1><section id="04-periodic-sequences"><dl><div class="answer" id="04-periodic-sequences-q1"><dt>第 01 题</dt><dd><span class="key">4</span><span class="key">7</span></dd></div><div class="answer" id="04-periodic-sequences-q2"><dt>第 02 题</dt><dd><span class="key">3</span><span class="key">−1</span></dd></div><div class="answer" id="04-periodic-sequences-q3"><dt>第 03 题</dt><dd><span class="key">8</span><span class="key">9</span></dd></div><div class="answer" id="04-periodic-sequences-q4"><dt>第 04 题</dt><dd><span class="key">5</span><span class="key">8</span><span class="key">2</span></dd></div><div class="answer" id="04-periodic-sequences-p8"><dt>思考题 第 8 页</dt><dd><span class="key">3、6、9 都是周期，周期有无穷多个。</span></dd></div><div class="answer" id="04-periodic-sequences-q5"><dt>第 05 题</dt><dd><span class="key">是</span></dd></div><div class="answer" id="04-periodic-sequences-q6"><dt>第 06 题</dt><dd><span class="key">2</span><span class="key">5</span><span class="key">不是</span></dd></div><div class="answer" id="04-periodic-sequences-q7"><dt>第 07 题</dt><dd><span class="key">2</span></dd></div><div class="answer" id="04-periodic-sequences-q8"><dt>第 08 题</dt><dd><span class="key">15</span><span class="key">−4</span></dd></div><div class="answer" id="04-periodic-sequences-q9"><dt>第 09 题</dt><dd><span class="key">1</span></dd></div><div class="answer" id="04-periodic-sequences-q10"><dt>第 10 题</dt><dd><span class="key">2</span></dd></div><div class="answer" id="04-periodic-sequences-q11"><dt>第 11 题</dt><dd><span class="key">2</span></dd></div><div class="answer" id="04-periodic-sequences-q12"><dt>第 12 题</dt><dd><span class="key">3</span></dd></div><div class="answer" id="04-periodic-sequences-q13"><dt>第 13 题</dt><dd><span class="key">4</span></dd></div><div class="answer" id="04-periodic-sequences-p22"><dt>思考题 第 22 页</dt><dd><span class="key">不能，a₂ = 2，a₄ = 8。</span></dd></div><div class="answer" id="04-periodic-sequences-q14"><dt>第 14 题</dt><dd><span class="key">3</span></dd></div><div class="answer" id="04-periodic-sequences-p25"><dt>思考题 第 25 页</dt><dd><span class="key">不能。第 7 项可以是任意数，例如 3 或 0。</span></dd></div><div class="answer" id="04-periodic-sequences-q15"><dt>第 15 题</dt><dd><span class="key">4</span></dd></div><div class="answer" id="04-periodic-sequences-q16"><dt>第 16 题</dt><dd><span class="key">3</span></dd></div><div class="answer" id="04-periodic-sequences-q17"><dt>第 17 题</dt><dd><span class="key">5</span><span class="key">2</span><span class="key">1</span><span class="key">4</span><span class="key">4</span></dd></div><div class="answer" id="04-periodic-sequences-q18"><dt>第 18 题</dt><dd><span class="key">3</span><span class="key">4</span><span class="key">2</span></dd></div><div class="answer" id="04-periodic-sequences-q19"><dt>第 19 题</dt><dd><span class="key">1</span><span class="key">4</span></dd></div><div class="answer" id="04-periodic-sequences-q20"><dt>第 20 题</dt><dd><span class="key">5</span><span class="key">3</span><span class="key">−2</span></dd></div><div class="answer" id="04-periodic-sequences-q21"><dt>第 21 题</dt><dd><span class="key">−3</span><span class="key">11</span></dd></div><div class="answer" id="04-periodic-sequences-q22"><dt>第 22 题</dt><dd><span class="key">54</span><span class="key">58</span></dd></div><div class="answer" id="04-periodic-sequences-q23"><dt>第 23 题</dt><dd><span class="key">0</span><span class="key">3</span></dd></div><div class="answer" id="04-periodic-sequences-q24"><dt>第 24 题</dt><dd><span class="key">5</span></dd></div><div class="answer" id="04-periodic-sequences-q25"><dt>第 25 题</dt><dd><span class="key">1346</span></dd></div><div class="answer" id="04-periodic-sequences-q26"><dt>第 26 题</dt><dd><span class="key">−4</span></dd></div><div class="answer" id="04-periodic-sequences-q27"><dt>第 27 题</dt><dd><span class="key">3</span><span class="key">2</span><span class="key">3</span><span class="key">216</span></dd></div><div class="answer" id="04-periodic-sequences-q28"><dt>第 28 题</dt><dd><span class="key">−8</span><span class="key">8</span></dd></div><div class="answer" id="04-periodic-sequences-q29"><dt>第 29 题</dt><dd><span class="key">0</span></dd></div><div class="answer" id="04-periodic-sequences-q30"><dt>第 30 题</dt><dd><span class="key">−1</span></dd></div><div class="answer" id="04-periodic-sequences-q31"><dt>第 31 题</dt><dd><span class="key">5</span><span class="key">4</span><span class="key">4</span></dd></div><div class="answer" id="04-periodic-sequences-q32"><dt>第 32 题</dt><dd><span class="key">−2</span></dd></div></dl></section></main></template><script>/*!
+@media(max-width:600px){.teacher-prompt,.teacher-keys{font-size:18px}.teacher-reason{font-size:16px}}
+@media print{.teacher-card{break-inside:avoid;border-radius:0;padding:12px 14px}.teacher-card h2{break-after:avoid}.teacher-source a{color:var(--muted)}}
+
+</style></head><body class=deck><header><strong>基础过关 · 周期数列</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a id="teacher-link" href="?answers=1#04-periodic-sequences" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers">
+<main class="catalog answers" id="top">
+<a class="back" href="04-periodic-sequences.html">← 返回课件</a>
+<h1>周期数列 · 参考答案</h1>
+<section id="04-periodic-sequences">
+<article class="teacher-card" id="04-periodic-sequences-q1">
+  <h2>第 01 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始，按 4，7 的顺序不断重复。<p>4，7，4，7，___，___，…</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>4</li><li>7</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>每两项 4、7 为一组，第 5、6 项为新一组的第 1、2 项，依次为 4、7。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q2">
+  <h2>第 02 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始，按 3，3，−1 的顺序不断重复。<p>第 5 项是 ___，第 6 项是 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>3</li><li>−1</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>按三项一组排列，第 5 项对应组内第 2 项 3，第 6 项对应第 3 项 −1。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q3">
+  <h2>第 03 题</h2>
+  <div class="teacher-prompt question">数列的一个周期是 4，且 a₁＝8，a₂＝0，a₃＝9，a₄＝−3。<p>a₅＝___，a₇＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>8</li><li>9</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 aₙ₊₄＝aₙ，得 a₅＝a₁＝8，a₇＝a₃＝9。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q4">
+  <h2>第 04 题</h2>
+  <div class="teacher-prompt question">对每个正整数 n，都有 a<sub>n+3</sub>＝aₙ。<p>已知 a₄＝5，a₅＝8，a₆＝2。</p><p>a₁＝___，a₂＝___，a₃＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>5</li><li>8</li><li>2</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 aₙ₊₃＝aₙ，得 a₁＝a₄＝5，a₂＝a₅＝8，a₃＝a₆＝2。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-p8">
+  <h2>思考题 · 第 8 页 · 一个数列可以有几个周期？</h2>
+  <div class="teacher-prompt question"><p>从第 1 项开始，按 1，4，6 的顺序不断重复。</p><div class="cycles"><span>1　4　6</span><span>1　4　6</span><span>1　4　6</span>…</div><p>3 是一个周期。6 呢？9 呢？</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">3、6、9 都是周期，周期有无穷多个。</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>向后移 3 项，到了下一组的相同位置。</p><p>移 6 项、9 项，就是移两组、三组，项值也不变。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q5">
+  <h2>第 05 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始不断重复 2，5。<p>4 是这个数列的周期吗？___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">是</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>向后移 4 项正好跨过两组，无论从哪一项开始，项值都不变。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q6">
+  <h2>第 06 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始不断重复 2，5。<p>若向后移 3 项，a₁＝___，a₄＝___。</p><p>3 是周期吗？___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>2</li><li>5</li><li>不是</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>从第 1 项向后移 3 项，项值从 2 变成了 5。只要有一个位置不符合，3 就不是周期。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q7">
+  <h2>第 07 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始不断重复 5，0，3，−1。<p>4，6，8 中共有 ___ 个数是这个数列的周期。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">2</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>每组长 4，移动 4 或 8 项后各项不变。移动 6 项时 a₁＝5、a₇＝3，不满足周期条件。因此共有 2 个。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q8">
+  <h2>第 08 题</h2>
+  <div class="teacher-prompt question">已知 5 是一个数列的周期。<p>向后移 3 个这样的周期，就是向后移 ___ 项。</p><p>若 a₂＝−4，则 a₁₇＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>15</li><li>−4</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>三个周期共 3×5＝15 项，17＝2＋15，故 a₁₇＝a₂＝−4。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q9">
+  <h2>第 09 题</h2>
+  <div class="teacher-prompt question">每一项都是 9 的无限数列，最小正周期是 ___。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">1</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>每项都是 9，移动 1 项后项值已经保持不变，最小正周期为 1。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q10">
+  <h2>第 10 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始不断重复 −1，1。<p>最小正周期是 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">2</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>移动 2 项后项值不变，移动 1 项后 −1、1 互换，因此最小正周期为 2。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q11">
+  <h2>第 11 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始不断重复 6，2，6，2，6，2。<p>最小正周期是 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">2</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>给出的六项实际由三组 6、2 组成，移动 2 项保持项值，移动 1 项会改变项值，故最小正周期为 2。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q12">
+  <h2>第 12 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始不断重复 3，3，1，3，3，1。<p>最小正周期是 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">3</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>重复的最短一组是 3、3、1，移动 1 或 2 项均有位置发生改变，因此最小正周期为 3。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q13">
+  <h2>第 13 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始不断重复 1，1，−1，−1。<p>最小正周期是 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">4</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>移动 4 项后项值不变。移动 1 项时 a₂≠a₃，移动 2 项时 a₁≠a₃，移动 3 项时 a₁≠a₄，故最小正周期为 4。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-p22">
+  <h2>思考题 · 第 22 页 · 相同的数再次出现</h2>
+  <div class="teacher-prompt question"><p>从第 1 项开始不断重复 5，2，5，8。</p><p>a₁＝a₃＝5。能据此断定 2 是周期吗？</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">不能，a₂ = 2，a₄ = 8。</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>不能。再往后看一项，a₂＝2，a₄＝8。</p><p>从第 2 项出发，移 2 项就变了。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q14">
+  <h2>第 14 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始不断重复 2，2，2，5。<p>最早在哪个位置出现 a<sub>n+1</sub>≠aₙ？n＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">3</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₁＝a₂＝a₃＝2，a₄＝5，第一次相邻项不同发生在第 3、4 项之间，即 n＝3。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-p25">
+  <h2>思考题 · 第 25 页 · 只知道前六项</h2>
+  <div class="teacher-prompt question"><p>一个无限数列的前六项是 3，1，3，1，3，1。</p><p>能确定 2 是它的周期吗？第 7 项可以怎样取？</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">不能。第 7 项可以是任意数，例如 3 或 0。</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>如果一直按 3，1 重复，第 7 项就是 3。</p><p>但题目没有规定后面的项，第 7 项也可以是 0。此时 a₇≠a₅。</p><p>前六项相同，两种接法却给出不同的结论。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q15">
+  <h2>第 15 题</h2>
+  <div class="teacher-prompt question">一个数列的前五项是 8，6，4，8，6。<p>如果 3 是它的周期，那么第 6 项必须是 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">4</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>若 3 是周期，则 a₆＝a₃＝4。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q16">
+  <h2>第 16 题</h2>
+  <div class="teacher-prompt question">一个无限数列的前六项是 8，6，4，8，6，2。<p>要说明 3 不是周期，比较 aₙ 和 a<sub>n+3</sub> 时，最小的反例是 n＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">3</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₁＝a₄＝8，a₂＝a₅＝6，但 a₃＝4 与 a₆＝2 不等，因此第一个反例为 n＝3。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-p29">
+  <h2>例题 · 第 29 页 · 怎样确认数列会重复？</h2>
+  <div class="teacher-prompt question"><p>已知 a₁＝2，a₂＝5，且 a<sub>n+2</sub>＝7−aₙ（n≥1）。判断 4 是否为周期。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">4 是周期。</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由递推式得 a₃＝5、a₄＝2、a₅＝2、a₆＝5。第 5、6 项与首两项完全相同，且之后采用同一个递推规则。也可直接算出 a<sub>n+4</sub>＝7−(7−aₙ)＝aₙ，因此 4 是周期。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q17">
+  <h2>第 17 题</h2>
+  <div class="teacher-prompt question">已知 a₁＝1，a₂＝4，且 a<sub>n+2</sub>＝6−aₙ（n≥1）。<p>a₃＝___，a₄＝___，a₅＝___，a₆＝___。</p><p>最小正周期是 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>5</li><li>2</li><li>1</li><li>4</li><li>4</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>递推得 a₃＝5、a₄＝2、a₅＝1、a₆＝4。又 aₙ₊₄＝6−(6−aₙ)＝aₙ，前四项各不相同，因此最小正周期为 4。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q18">
+  <h2>第 18 题</h2>
+  <div class="teacher-prompt question">已知 a₁＝4，a<sub>n+1</sub>＝7−aₙ（n≥1）。<p>a₂＝___，a₃＝___。</p><p>最小正周期是 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>3</li><li>4</li><li>2</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₂＝7−4＝3，a₃＝7−3＝4。由 aₙ₊₂＝7−(7−aₙ)＝aₙ 且 a₁≠a₂，最小正周期为 2。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q19">
+  <h2>第 19 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始，按 6，1，4 的顺序不断重复。<p>a₂₀＝___，a₂₁＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>1</li><li>4</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>20＝6×3＋2，21＝7×3，因此 a₂₀ 为组内第 2 项 1，a₂₁ 为组内第 3 项 4。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q20">
+  <h2>第 20 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始，按 10，0，−2，5 的顺序不断重复。<p>前 23 项有 ___ 个完整的组，还剩 ___ 项。</p><p>a₂₃＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>5</li><li>3</li><li>−2</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>23＝5×4＋3，故有 5 个完整组和 3 项余项，第 23 项等于组内第 3 项 −2。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q21">
+  <h2>第 21 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始，按 2，−3，4 的顺序不断重复。<p>求 a₁₄＝___，S₁₄＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>−3</li><li>11</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>14＝4×3＋2，所以 a₁₄＝−3。每组和为 2−3＋4＝3，前 14 项和为 4×3＋2−3＝11。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q22">
+  <h2>第 22 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始，按 4，−2，7 的顺序不断重复。<p>求 S₁₈＝___，S₁₉＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>54</li><li>58</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>每三项之和为 4−2＋7＝9。S₁₈＝6×9＝54，S₁₉＝54＋4＝58。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q23">
+  <h2>第 23 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始，按 3，−3，0 的顺序不断重复。<p>求 S₂₀＝___，S₂₂＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>0</li><li>3</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>每三项之和为 0。20＝6×3＋2，剩下 3−3，故 S₂₀＝0。22＝7×3＋1，故 S₂₂＝3。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q24">
+  <h2>第 24 题</h2>
+  <div class="teacher-prompt question">已知 a₁＝1，a₂＝3，a₃＝2，且 a<sub>n+2</sub>＝a<sub>n+1</sub>−aₙ。<p>求 S₂₀₀₂＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">5</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>递推得 1、3、2、−1、−3、−2、1、3、…，初始两项重现后按相同规则重复。每六项和为 0，2002＝333×6＋4，故 S₂₀₀₂＝1＋3＋2−1＝5。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=62" target="_blank" rel="noopener">主教材第三册 第8讲 第69页 变式3（2）</a></p>
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q25">
+  <h2>第 25 题</h2>
+  <div class="teacher-prompt question">斐波那契数列的前几项为 1，1，2，3，5，8，13，21，34，55，…<p>F(1)＝F(2)＝1，F(n)＝F(n−1)＋F(n−2)（n≥3）。</p><p>把每一项除以 2 所得的余数依次组成数列 {aₙ}。求它的前 2019 项和 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">1346</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>模 2 的余数仍满足相邻两项相加取余的递推，依次为 1、1、0、1、1、0、…，每组三项和为 2。2019＝673×3，故和为 1346。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第5讲　高效演练分层突破.pdf#page=2" target="_blank" rel="noopener">配套 5 第 2 页 基础第 5 题（单选转填空）</a></p>
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q26">
+  <h2>第 26 题</h2>
+  <div class="teacher-prompt question">若数列满足 a<sub>n+1</sub>＝aₙ＋a<sub>n+2</sub>（n 为正整数），则称它为“凸数列”。<p>已知 {bₙ} 为“凸数列”，且 b₁＝1，b₂＝−2。求前 2019 项和 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">−4</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 bₙ₊₂＝bₙ₊₁−bₙ 得前六项 1、−2、−3、−1、2、3，之后初始两项重现，周期为 6。每组和为 0，2019＝336×6＋3，故和为 1−2−3＝−4。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第4讲　高效演练分层突破.pdf#page=4" target="_blank" rel="noopener">配套 4 第 4 页 综合第 4 题</a></p>
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q27">
+  <h2>第 27 题</h2>
+  <div class="teacher-prompt question">已知 a₁＝2，a<sub>n+1</sub>＝5−aₙ。<p>a₂＝___，a₃＝___，a₄＝___。</p><p>前 6 项的积为 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>3</li><li>2</li><li>3</li><li>216</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₂＝3，a₃＝2，a₄＝3，之后交替重复 2、3。前六项积为 (2×3)³＝216。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q28">
+  <h2>第 28 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始，按 −1，2，1 的顺序不断重复。<p>前 9 项的积为 ___，前 10 项的积为 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>−8</li><li>8</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>每组三项积为 −1×2×1＝−2，前九项积为 (−2)³＝−8，再乘第十项 −1，得到 8。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q29">
+  <h2>第 29 题</h2>
+  <div class="teacher-prompt question">从第 1 项开始，按 2，0，5 的顺序不断重复。<p>第 1 项到第 8 项的积为 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">0</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>每组中都含有 0，前八项也含有 0，所以乘积为 0。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q30">
+  <h2>第 30 题</h2>
+  <div class="teacher-prompt question">已知数列满足 a₁＝3，aₙ−aₙa<sub>n+1</sub>＝1。<p>Aₙ 表示前 n 项的积。求 A₂₀₁₉＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">−1</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 aₙ₊₁＝1−1/aₙ 得前三项 3、2/3、−1/2，第四项又为 3，因此每三项重复。每组积为 −1，2019＝673×3，故 A₂₀₁₉＝(−1)⁶⁷³＝−1。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　高效演练分层突破.pdf#page=4" target="_blank" rel="noopener">配套 1 第 4 页 综合第 4 题（新疆一诊）</a></p>
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q31">
+  <h2>第 31 题</h2>
+  <div class="teacher-prompt question">已知 a<sub>n+1</sub>＝9−aₙ（n≥1），且 a₅＝4。<p>a₄＝___，a₃＝___，a₁＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>5</li><li>4</li><li>4</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>向前使用 aₙ＝9−aₙ₊₁，得 a₄＝5，a₃＝4，a₂＝5，a₁＝4。</p></div></div>
+
+</article>
+<article class="teacher-card" id="04-periodic-sequences-q32">
+  <h2>第 32 题</h2>
+  <div class="teacher-prompt question">数列满足 a<sub>n+1</sub>＝<span class="fraction"><span>1＋aₙ</span><span>1−aₙ</span></span>，且 a₂₀₂₀＝3。<p>求 a₁＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">−2</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>令 f(x)＝(1＋x)/(1−x)。由 3 出发依次得到 −2、−1/3、1/2、3，四项循环。因 2020 是 4 的倍数，a₁＝a₂₀₂₁＝f(3)＝−2。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第1讲　数列的概念及简单表示法.pdf#page=7" target="_blank" rel="noopener">讲义 1 第 7 页 考点四例 4（单选转填空）</a></p>
+</article>
+</section>
+</main>
+</template><script>/*!
 Copyright (c) 2015 Martin Donk
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -240,7 +499,7 @@ function show(){
 
  }
  $('#prev').disabled=index===0;$('#next').disabled=index===pages.length-1;jump.value=index;$('#count').textContent=`${index+1} / ${pages.length}`;
- $('#teacher-link').href=DATA.teacher+(p.kind==='练习'?`#${DATA.slug}-q${p.qnum}`:p.kind==='思考题'?`#${DATA.slug}-p${index+1}`:`#${DATA.slug}`);
+ $('#teacher-link').href=DATA.teacher+(p.kind==='练习'?`#${DATA.slug}-q${p.qnum}`:(p.kind==='思考题'||p.kind==='例题')?`#${DATA.slug}-p${index+1}`:`#${DATA.slug}`);
  page.scrollTop=0;
  try{history.replaceState(null,'',`#page=${index+1}`)}catch(e){}
 }

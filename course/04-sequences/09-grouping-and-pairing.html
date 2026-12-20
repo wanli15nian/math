@@ -68,26 +68,26 @@
  .page .explore-answer .callout{margin-bottom:6px}
 }
 
-.answers{max-width:900px}
-.answers section{margin:32px 0;scroll-margin-top:16px}
-.answers h2{display:flex;align-items:center;justify-content:space-between;font-size:22px;break-after:avoid}
-.answers h2 a{font-size:14px;font-weight:400}
-.answers section:target h2{color:var(--accent)}
-.answer{display:grid;grid-template-columns:8em 1fr;align-items:center;gap:12px;
-        padding:9px 16px;scroll-margin-top:20vh;border-bottom:1px solid var(--line);background:var(--white);break-inside:avoid}
-.answer:nth-child(odd){background:var(--wash)}
-.answer:target{background:#ffedbd;box-shadow:inset 4px 0 #bc783c}
-.answer dt{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
-.answer dd{margin:0;display:flex;flex-wrap:wrap;gap:6px 0;min-width:0;font:21px/1.5 Cambria,Georgia,serif}
++.answers{max-width:900px}
+.answers section{margin:28px 0;scroll-margin-top:16px}
+.teacher-card{margin:20px 0;padding:clamp(15px,3vw,26px);border:1px solid var(--line);border-radius:12px;background:var(--white);scroll-margin-top:16px;overflow-wrap:anywhere}
+.teacher-card:target{border-color:#bc783c;box-shadow:inset 4px 0 #bc783c}
+.teacher-card h2{font-size:20px;color:var(--accent);margin:0 0 16px}
+.teacher-card h3{font-size:15px;color:var(--muted);margin:0 0 8px}
+.teacher-prompt{font-size:20px;line-height:1.8}
+.teacher-card p{margin:.45em 0}
+.teacher-card p:first-child{margin-top:0}
+.teacher-card p:last-child{margin-bottom:0}
+.teacher-solution{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+.teacher-keys{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--accent);font-size:20px;font-weight:600}
+.teacher-keys ol{width:100%;padding-left:1.6em;margin:0}
+.teacher-keys li{padding-left:.25em;margin:.3em 0}
+.teacher-reason{font-size:17px;line-height:1.8}
+.teacher-source{margin-top:16px!important;font-size:14px;color:var(--muted)}
 .key{overflow-wrap:anywhere}
-.key+.key{border-left:1px solid #afc5b9;margin-left:1em;padding-left:1em}
-@media(max-width:600px){
-  .answer{grid-template-columns:4.5em 1fr;gap:6px;padding:10px}
-  .answer dt{font-size:14px}
-  .answer dd{font-size:18px}
-  .key+.key{margin-left:.6em;padding-left:.6em}
-}
-@media print{.answers h2 a{display:none}.answer{padding:4px 12px}}
+@media(max-width:600px){.teacher-prompt,.teacher-keys{font-size:18px}.teacher-reason{font-size:16px}}
+@media print{.teacher-card{break-inside:avoid;border-radius:0;padding:12px 14px}.teacher-card h2{break-after:avoid}.teacher-source a{color:var(--muted)}}
+
 
 .sets{display:flex;gap:.6em;flex-wrap:wrap;font-size:17px;margin:1em 0}
 .vec{display:inline-block;position:relative;line-height:1.2;padding-top:.4em}
@@ -102,7 +102,168 @@
  .explore-answer[open]{margin-top:8px;padding-top:5px}
 }
 @media(max-width:700px){.page h1{font-size:26px}.sets{font-size:15px}.sets button{padding:6px 9px}}
-</style></head><body class=deck><header><strong>分类题型 · 变换与分组求和</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a id="teacher-link" href="?answers=1#09-grouping-and-pairing" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers"><main class="catalog answers" id="top"><a class="back" href="09-grouping-and-pairing.html">← 返回课件</a><h1>变换与分组求和 · 参考答案</h1><section id="09-grouping-and-pairing"><dl><div class="answer" id="09-grouping-and-pairing-q1"><dt>第 01 题</dt><dd><span class="key">75</span></dd></div><div class="answer" id="09-grouping-and-pairing-q2"><dt>第 02 题</dt><dd><span class="key">4(4<sup>n</sup>−1)/3−3n(n＋1)/2＋2n</span></dd></div><div class="answer" id="09-grouping-and-pairing-q3"><dt>第 03 题</dt><dd><span class="key">32</span></dd></div><div class="answer" id="09-grouping-and-pairing-q4"><dt>第 04 题</dt><dd><span class="key">[10(10<sup>n</sup>−1)−9n]/81</span></dd></div><div class="answer" id="09-grouping-and-pairing-q5"><dt>第 05 题</dt><dd><span class="key">6</span></dd></div><div class="answer" id="09-grouping-and-pairing-q6"><dt>第 06 题</dt><dd><span class="key">a＝1 时为 n(1−n)/2，a≠1 时为 a(1−a<sup>n</sup>)/(1−a)−n(n＋1)/2</span></dd></div><div class="answer" id="09-grouping-and-pairing-q7"><dt>第 07 题</dt><dd><span class="key">2</span><span class="key">10</span><span class="key">n(n＋3)/2</span></dd></div><div class="answer" id="09-grouping-and-pairing-q8"><dt>第 08 题</dt><dd><span class="key">55</span></dd></div><div class="answer" id="09-grouping-and-pairing-q9"><dt>第 09 题</dt><dd><span class="key">(9<sup>n</sup>−1)/2</span></dd></div><div class="answer" id="09-grouping-and-pairing-q10"><dt>第 10 题</dt><dd><span class="key">(27<sup>10</sup>−1)/26</span></dd></div><div class="answer" id="09-grouping-and-pairing-q11"><dt>第 11 题</dt><dd><span class="key">2n−1</span><span class="key">n²＋(3<sup>n</sup>−1)/2</span></dd></div><div class="answer" id="09-grouping-and-pairing-q12"><dt>第 12 题</dt><dd><span class="key">990</span></dd></div><div class="answer" id="09-grouping-and-pairing-q13"><dt>第 13 题</dt><dd><span class="key">1123</span></dd></div><div class="answer" id="09-grouping-and-pairing-q14"><dt>第 14 题</dt><dd><span class="key">−76</span></dd></div><div class="answer" id="09-grouping-and-pairing-q15"><dt>第 15 题</dt><dd><span class="key">20</span><span class="key">231</span></dd></div><div class="answer" id="09-grouping-and-pairing-q16"><dt>第 16 题</dt><dd><span class="key">−100</span></dd></div><div class="answer" id="09-grouping-and-pairing-q17"><dt>第 17 题</dt><dd><span class="key">−2019</span></dd></div><div class="answer" id="09-grouping-and-pairing-q18"><dt>第 18 题</dt><dd><span class="key">3(2<sup>1009</sup>−1)</span></dd></div><div class="answer" id="09-grouping-and-pairing-q19"><dt>第 19 题</dt><dd><span class="key">3n−2</span><span class="key">2</span><span class="key">n(3n−1)/2＋(4<sup>n</sup>−1)/3</span></dd></div><div class="answer" id="09-grouping-and-pairing-q20"><dt>第 20 题</dt><dd><span class="key">是，bₙ＝3/2<sup>n</sup></span><span class="key">3−3/2<sup>n</sup></span></dd></div><div class="answer" id="09-grouping-and-pairing-q21"><dt>第 21 题</dt><dd><span class="key">2n−3</span><span class="key">2n</span></dd></div><div class="answer" id="09-grouping-and-pairing-q22"><dt>第 22 题</dt><dd><span class="key">110</span></dd></div></dl></section></main></template><script>/*!
+</style></head><body class=deck><header><strong>分类题型 · 变换与分组求和</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a id="teacher-link" href="?answers=1#09-grouping-and-pairing" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers">
+<main class="catalog answers" id="top">
+<a class="back" href="09-grouping-and-pairing.html">← 返回课件</a>
+<h1>变换与分组求和 · 参考答案</h1>
+<section id="09-grouping-and-pairing">
+<article class="teacher-card" id="09-grouping-and-pairing-q1">
+  <h2>第 01 题 · 第一轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 的通项公式为 aₙ＝2n＋1，前 n 项和为 Sₙ。<p>数列 {Sₙ/n} 的前 10 项和为 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">75</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>原数列首项为 3、公差为 2，Sₙ＝n(n＋2)，所以 Sₙ/n＝n＋2。所求是 3＋4＋⋯＋12＝10(3＋12)/2＝75。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=67" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 67 页 · 第 8 讲课后巩固 1</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q2">
+  <h2>第 02 题 · 第一轮</h2>
+  <div class="teacher-prompt question">已知 aₙ＝4<sup>n</sup>−3n＋2，求数列 {aₙ} 的前 n 项和 Sₙ＝___。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">4(4<sup>n</sup>−1)/3−3n(n＋1)/2＋2n</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>从第 1 项到第 n 项，4 的幂之和为 4(4ⁿ−1)/3，项号之和为 n(n＋1)/2。常数 2 也出现了 n 次。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=61" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 61 页 · 第 8 讲例 2</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q3">
+  <h2>第 03 题 · 第一轮</h2>
+  <div class="teacher-prompt question">若数列 {aₙ} 满足 1/a<sub>n＋1</sub>−2/aₙ＝0，就称它为“梦想数列”。<p>已知正项数列 {1/bₙ} 为“梦想数列”，且 b₁＋b₂＋b₃＝1。</p><p>b₆＋b₇＋b₈＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">32</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>将 aₙ＝1/bₙ 代入定义，得 bₙ₊₁＝2bₙ。因此 b₆＋b₇＋b₈＝2⁵(b₁＋b₂＋b₃)＝32。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第5讲　高效演练分层突破.pdf#page=3" target="_blank" rel="noopener">数列配套 5 · PDF 第 3 页 · 基础 7</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q4">
+  <h2>第 04 题 · 第二轮</h2>
+  <div class="teacher-prompt question">求和 1＋11＋111＋⋯＋11…1＝___，其中末项由 n 个 1 组成。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">[10(10<sup>n</sup>−1)−9n]/81</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>每一项乘 9 后变成 10ᵏ−1。把 10 到 10ⁿ 的等比和减去 n，再除以 9，得 [10(10ⁿ−1)−9n]/81。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=62" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 62 页 · 第 8 讲变式 2（2）</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q5">
+  <h2>第 05 题 · 第二轮</h2>
+  <div class="teacher-prompt question">数列 {aₙ} 的通项为 aₙ＝(2<sup>n</sup>−1)/2<sup>n</sup>。<p>若它的前 n 项和 Sₙ＝321/64，则 n＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">6</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>aₙ＝1−1/2ⁿ，故 Sₙ＝n−(1−1/2ⁿ)＝n−1＋1/2ⁿ。S₆＝5＋1/64＝321/64；各项均为正，前项和严格递增，故唯一的 n 为 6。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第4讲　高效演练分层突破.pdf#page=1" target="_blank" rel="noopener">数列配套 4 · PDF 第 1 页 · 基础 2</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q6">
+  <h2>第 06 题 · 第二轮</h2>
+  <div class="teacher-prompt question">求和 Sₙ＝(a−1)＋(a²−2)＋(a³−3)＋⋯＋(a<sup>n</sup>−n)＝___。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">a＝1 时为 n(1−n)/2，a≠1 时为 a(1−a<sup>n</sup>)/(1−a)−n(n＋1)/2</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>把 a 至 aⁿ 的和减去 1 至 n 的和。a＝1 时第一部分等于 n。a≠1 时第一部分为 a(1−aⁿ)/(1−a)，a＝0 时直接得 0 也符合。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=61" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 61 页 · 第 8 讲变式 2（1）</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q7">
+  <h2>第 07 题 · 第二轮</h2>
+  <div class="teacher-prompt question">等差数列的前三项依次为 a、4、3a，前 n 项和为 Sₙ，且 Sₖ＝110。<p>（1）求 a＝___，k＝___。</p><p>（2）设 bₙ＝Sₙ/n，证明 {bₙ} 是等差数列，并求它的前 n 项和 Tₙ＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>2</li><li>10</li><li>n(n＋3)/2</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a＋3a＝8，所以 a＝2，公差为 2，Sₙ＝n(n＋1)。由 k(k＋1)＝110 得正整数 k＝10。bₙ＝n＋1，相邻差恒为 1，其和等于 n(n＋1)/2＋n。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=53" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 53 页 · 第 6 讲课后巩固 9</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q8">
+  <h2>第 08 题 · 挑战</h2>
+  <div class="teacher-prompt question">等比数列 {aₙ} 的前 n 项和为 Sₙ，a₄−a₁＝78，S₃＝39。<p>设 bₙ＝log₃aₙ，求 {bₙ} 的前 10 项和 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">55</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₄−a₁＝(q−1)S₃，所以 q−1＝78/39＝2，q＝3。再由 S₃＝a₁(1＋3＋9)＝39 得 a₁＝3。于是 aₙ＝3ⁿ，bₙ＝log₃3ⁿ＝n，前十项和为 55。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=59" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 59 页 · 第 7 讲课后巩固 4</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q9">
+  <h2>第 09 题 · 挑战</h2>
+  <div class="teacher-prompt question">数列 {aₙ} 满足 a₁＋a₂＋a₃＋⋯＋aₙ＝3<sup>n</sup>−1（n 为正整数）。<p>a₁²＋a₂²＋a₃²＋⋯＋aₙ²＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">(9<sup>n</sup>−1)/2</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>作差得 aₙ＝2×3ⁿ⁻¹，首项 2 也符合。每项平方后得到 4×9ⁿ⁻¹，所以所求为 1＋9＋⋯＋9ⁿ⁻¹ 的 4 倍。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=59" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 59 页 · 第 7 讲课后巩固 6</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q10">
+  <h2>第 10 题 · 挑战</h2>
+  <div class="teacher-prompt question">数列 {aₙ}、{bₙ} 满足 a₁＝b₁＝1，且对所有正整数 n，<p>a<sub>n＋1</sub>−aₙ＝b<sub>n＋1</sub>/bₙ＝3。</p><p>数列 {b<sub>aₙ</sub>} 的前 10 项和为 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">(27<sup>10</sup>−1)/26</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>aₙ＝3n−2，bₙ＝3ⁿ⁻¹。代入项号得 b₍ₐₙ₎＝3³ⁿ⁻³＝27ⁿ⁻¹，十项和即首项为 1、公比为 27 的等比和。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第3讲　高效演练分层突破.pdf#page=4" target="_blank" rel="noopener">数列配套 3 · PDF 第 4 页 · 综合 2</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q11">
+  <h2>第 11 题 · 第一轮</h2>
+  <div class="teacher-prompt question">数列 {aₙ} 是等差数列，{bₙ} 是等比数列，且 b₂＝3，b₃＝9，a₁＝b₁，a₁₄＝b₄。<p>求 aₙ＝___。若 cₙ＝aₙ＋bₙ，求 {cₙ} 的前 n 项和 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>2n−1</li><li>n²＋(3<sup>n</sup>−1)/2</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 b₃/b₂＝3 得 b₁＝1，b₄＝27。a₁ 到 a₁₄ 共 13 步，公差为 2。把前 n 个正奇数之和 n² 与 1＋3＋⋯＋3ⁿ⁻¹ 相加。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第4讲　高效演练分层突破.pdf#page=2" target="_blank" rel="noopener">数列配套 4 · PDF 第 2 页 · 基础 8</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q12">
+  <h2>第 12 题 · 第一轮</h2>
+  <div class="teacher-prompt question">数列 {aₙ} 满足 a₁＝2，a₂＝2，且对每个正整数 n，a<sub>n＋2</sub>−aₙ＝1＋(−1)<sup>n</sup>。<p>前 60 项和 S₆₀＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">990</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>n 为奇数时 aₙ₊₂−aₙ＝0，三十个奇数项均为 2。n 为偶数时相差 2，三十个偶数项为 2、4、…、60。两组和为 30×2＋30(2＋60)/2＝990。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第4讲　高效演练分层突破.pdf#page=1" target="_blank" rel="noopener">数列配套 4 · PDF 第 1 页 · 基础 3</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q13">
+  <h2>第 13 题 · 第一轮</h2>
+  <div class="teacher-prompt question">数列 {aₙ} 中 a₁＝a₂＝1。n 为奇数时 a<sub>n＋2</sub>＝aₙ＋2，n 为偶数时 a<sub>n＋2</sub>＝2aₙ。<p>前 20 项和为 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">1123</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>十个奇数项依次为 1、3、…、19，和为 100。十个偶数项依次为 1、2、…、2⁹，和为 2¹⁰−1＝1023。合计 1123。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第4讲　数列求和.pdf#page=1" target="_blank" rel="noopener">数列讲义 4 · PDF 第 1 页 · 考点一跟踪第 1 题</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q14">
+  <h2>第 14 题 · 第一轮</h2>
+  <div class="teacher-prompt question">已知数列 {aₙ} 的前 n 项和 Sₙ＝1−5＋9−13＋⋯＋(−1)<sup>n−1</sup>(4n−3)。<p>S₁₅＋S₂₂−S₃₁＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">−76</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>将相邻两项配对，每对和为 −4，所以 S₂ₘ＝−4m，S₂ₘ₊₁＝−4m＋(8m＋1)＝4m＋1。因此 S₁₅＝29、S₂₂＝−44、S₃₁＝61，所求为 −76。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=62" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 62 页 · 第 8 讲变式 3（1）</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q15">
+  <h2>第 15 题 · 第二轮</h2>
+  <div class="teacher-prompt question">数列 {aₙ} 的前 n 项和为 Sₙ，a₁＝1，且对每个正整数 n，aₙ＋a<sub>n＋1</sub>＝2n＋1。<p>a₂₀＝___，S₂₁＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>20</li><li>231</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₂＝3−1＝2。若 aₙ＝n，则 aₙ₊₁＝2n＋1−n＝n＋1，故由初值知 aₙ＝n。于是 a₂₀＝20，S₂₁＝21×22/2＝231。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　高效演练分层突破.pdf#page=2" target="_blank" rel="noopener">数列配套 2 · PDF 第 2 页 · 基础 8</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q16">
+  <h2>第 16 题 · 第二轮</h2>
+  <div class="teacher-prompt question">已知 f(n)＝n² cos(nπ)，且 aₙ＝f(n)＋f(n＋1)。<p>a₁＋a₂＋a₃＋⋯＋a₁₀₀＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">−100</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>f(n)＝(−1)ⁿn²。于是 aₙ＝(−1)^(n+1)(2n＋1)，奇偶相邻两项之和为 −2。前一百项有五十对，故和为 −100。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=67" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 67 页 · 第 8 讲课后巩固 4</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q17">
+  <h2>第 17 题 · 第二轮</h2>
+  <div class="teacher-prompt question">当 n 是正奇数时 f(n)＝n²，当 n 是正偶数时 f(n)＝−n²。已知 aₙ＝f(n)＋f(n＋1)。<p>a₁＋a₂＋⋯＋a₂₀₁₇＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">−2019</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>奇数 n 时 aₙ＝n²−(n＋1)²＝−(2n＋1)，偶数 n 时 aₙ＝(2n＋1)。每个奇偶相邻对之和为 2，前 2016 项共 1008 对，最后 a₂₀₁₇＝−4035，故和为 2016−4035＝−2019。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=62" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 62 页 · 第 8 讲例 3</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q18">
+  <h2>第 18 题 · 第二轮</h2>
+  <div class="teacher-prompt question">数列 {aₙ} 满足 a₁＝1，a<sub>n＋1</sub>·aₙ＝2<sup>n</sup>（n 为正整数）。<p>前 2018 项和 S₂₀₁₈＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">3(2<sup>1009</sup>−1)</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由相邻两式相除得 aₙ₊₂＝2aₙ。第一对之和为 1＋2＝3，以后每一对之和都加倍，共有 1009 对。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第4讲　高效演练分层突破.pdf#page=4" target="_blank" rel="noopener">数列配套 4 · PDF 第 4 页 · 综合 2</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q19">
+  <h2>第 19 题 · 挑战</h2>
+  <div class="teacher-prompt question">已知 {aₙ} 是等差数列，且 lg a₁＝0，lg a₄＝1。<p>（1）求 aₙ＝___。</p><p>（2）若 a₁、aₖ、a₆ 是等比数列 {bₙ} 的前三项，求 k＝___，以及数列 {aₙ＋bₙ} 的前 n 项和 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>3n−2</li><li>2</li><li>n(3n−1)/2＋(4<sup>n</sup>−1)/3</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₁＝1，a₄＝10，公差为 3。由 aₖ²＝a₁a₆＝16 且 aₖ＞0 得 aₖ＝4，故 k＝2。把公差为 3 的等差和与公比为 4 的等比和相加。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第4讲　高效演练分层突破.pdf#page=3" target="_blank" rel="noopener">数列配套 4 · PDF 第 3 页 · 基础 10</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q20">
+  <h2>第 20 题 · 挑战</h2>
+  <div class="teacher-prompt question">数列 {aₙ} 满足 a₁＝1，aₙa<sub>n＋1</sub>＝(1/2)<sup>n</sup>。记前 2n 项和为 T<sub>2n</sub>，令 bₙ＝a<sub>2n</sub>＋a<sub>2n−1</sub>（n 为正整数）。<p>（1）判断 {bₙ} 是否为等比数列，并求 bₙ＝___。</p><p>（2）求 T<sub>2n</sub>＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>是，bₙ＝3/2<sup>n</sup></li><li>3−3/2<sup>n</sup></li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>各项非零，相邻两式相除得 aₙ₊₂＝aₙ/2。故 bₙ₊₁＝bₙ/2，且 b₁＝3/2，确为等比数列。前 2n 项恰好合成 n 对，故 T₂ₙ＝3(1−1/2ⁿ)。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第3讲　高效演练分层突破.pdf#page=5" target="_blank" rel="noopener">数列配套 3 · PDF 第 5 页 · 综合 6</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q21">
+  <h2>第 21 题 · 挑战</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 各项均为整数，前 n 项和为 Sₙ。已知 a₁＝−1，且 a₂、a₃、S₄＋1 成等比数列。<p>（1）求 aₙ＝___。</p><p>（2）求数列 {(−1)<sup>n</sup>·aₙ} 的前 2n 项和 T<sub>2n</sub>＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>2n−3</li><li>2n</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 (2d−1)²＝(d−1)(6d−3) 得 d＝2 或 1/2。公差只能是整数，故 d＝2。每对 −a₂ₖ₋₁＋a₂ₖ 都等于 2，共 n 对。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第4讲　数列求和.pdf#page=2" target="_blank" rel="noopener">数列讲义 4 · PDF 第 2 页 · 考点一跟踪第 2 题</a></p>
+</article>
+<article class="teacher-card" id="09-grouping-and-pairing-q22">
+  <h2>第 22 题 · 挑战</h2>
+  <div class="teacher-prompt question">数列 {aₙ} 满足 a₁＝2，4a₃＝a₆，且 {aₙ/n} 是等差数列。<p>数列 {(−1)<sup>n</sup>aₙ} 的前 10 项和为 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">110</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>令 bₙ＝aₙ/n，则 b₁＝2，由 4a₃＝a₆ 得 2b₃＝b₆。设 bₙ 公差为 d，则 2(2＋2d)＝2＋5d，故 d＝2，bₙ＝2n，aₙ＝2n²。第 2k−1、2k 项带符号相加为 2[(2k)²−(2k−1)²]＝8k−2，对 k＝1 至 5 求和得 110。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第4讲　高效演练分层突破.pdf#page=4" target="_blank" rel="noopener">数列配套 4 · PDF 第 4 页 · 综合 1</a></p>
+</article>
+</section>
+</main>
+</template><script>/*!
 Copyright (c) 2015 Martin Donk
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -254,7 +415,7 @@ function show(){
 
  }
  $('#prev').disabled=index===0;$('#next').disabled=index===pages.length-1;jump.value=index;$('#count').textContent=`${index+1} / ${pages.length}`;
- $('#teacher-link').href=DATA.teacher+(p.kind==='练习'?`#${DATA.slug}-q${p.qnum}`:p.kind==='思考题'?`#${DATA.slug}-p${index+1}`:`#${DATA.slug}`);
+ $('#teacher-link').href=DATA.teacher+(p.kind==='练习'?`#${DATA.slug}-q${p.qnum}`:(p.kind==='思考题'||p.kind==='例题')?`#${DATA.slug}-p${index+1}`:`#${DATA.slug}`);
  page.scrollTop=0;
  try{history.replaceState(null,'',`#page=${index+1}`)}catch(e){}
 }

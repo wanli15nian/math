@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>计数探索 | 第 8 章</title><style>
+:root{color-scheme:light;--ink:#213c40;--muted:#70807e;--accent:#187d72;--paper:#faf9f5}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif}button,select{font:inherit;color:inherit}button{cursor:pointer;background:transparent;border:1px solid #ccd7d2;border-radius:8px;padding:10px 18px}button:hover{background:#e9efea}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cc9850;outline-offset:4px}button:disabled{opacity:.3;cursor:default}header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid #e0e5df;font-size:14px;letter-spacing:1px}header div{display:flex;gap:12px}main{max-width:1120px;margin:auto;padding:28px 48px 32px;min-height:calc(100dvh - 154px)}.eyebrow{color:var(--accent);font-size:15px;letter-spacing:3px;margin:0 0 22px}h1{font-size:clamp(34px,4vw,60px);font-weight:500;line-height:1.3;margin:0 0 30px}h2{font-size:30px;font-weight:500}p{line-height:1.85;margin:16px 0}.question{font-size:clamp(22px,2.5vw,31px)}.question p{margin:18px 0}.blank{display:inline-block;width:100px;border-bottom:2px solid var(--ink);margin:0 10px;height:1em}.sub{color:var(--muted);font-size:16px}.hero{padding-top:9vh}.hero h1{font-size:clamp(48px,6vw,78px)}.english{font-size:30px;color:var(--muted);letter-spacing:3px}.line{width:70px;height:4px;background:var(--accent);margin:30px 0}footer{position:sticky;bottom:0;background:var(--paper);border-top:1px solid #dfe5de;width:100%;padding:17px 5vw;display:flex;align-items:center;justify-content:space-between;gap:12px}footer div{display:flex;gap:12px;align-items:center}select{max-width:210px;background:transparent;padding:8px;border:1px solid #ccd7d2;border-radius:6px}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.3;margin:0 7px}.frac span:first-child{border-bottom:1.5px solid;padding:0 9px 3px}.frac span:last-child{padding-top:3px}.math{font-family:Georgia,"Microsoft YaHei",serif;font-size:1.12em}.grid{display:grid;grid-template-columns:repeat(3,64px);width:max-content;border-top:2px solid;border-left:2px solid;margin:25px 0}.grid span{height:64px;border-right:2px solid;border-bottom:2px solid}.tree{width:100%;height:clamp(210px,43vh,400px);max-height:400px;display:block}.tree text{font-size:20px;fill:var(--ink)}.tree path{stroke:#95afa5;stroke-width:2;fill:none}.tree rect{fill:#edf2eb;stroke:#c7d7ca}.guide{font-size:19px;max-width:900px}.guide details{border-top:1px solid #dbe2dc;padding:16px 0}.guide summary{cursor:pointer;font-weight:bold}.guide details p{padding:0 15px}.guide h2{margin-top:35px}.gate{position:fixed;inset:0;background:#213c4066;display:grid;place-items:center;z-index:2}.gate[hidden]{display:none}.box{background:var(--paper);padding:35px;max-width:480px;margin:20px;border-radius:14px}.progress{position:fixed;bottom:0;left:0;height:3px;background:var(--accent)}@media(max-width:650px){header{padding:0 20px}main{padding:24px}footer{padding:12px 16px}footer .sub{display:none}button{padding:9px 12px}select{max-width:140px}.tree text{font-size:22px}}@media print{header,footer,.gate,.progress{display:none}main{padding:0}.guide details> *{display:block}}
+
+    header { flex-wrap:wrap; height:auto; min-height:66px; gap:8px; }
+    header nav, header div { flex-wrap:wrap; gap:8px; }
+    .entry { display:inline-flex; align-items:center; white-space:nowrap; vertical-align:middle; margin:0 .18em; }
+    .entry input { width:4.1em; max-width:65vw; padding:.1em .2em; border:1px solid #93aca5; border-bottom:2px solid #527970; border-radius:5px; background:#fff; color:var(--ink); font:inherit; line-height:1.3; text-align:center; }
+    .entry input:focus { outline:3px solid #86c2b6; outline-offset:2px; }
+    .entry .symbolic { width:8em; }
+    .entry b { font-size:.74em; margin-left:3px; }
+    .right { color:#12654e; }
+    .wrong { color:#a83d22; }
+    .pending { color:#74571b; }
+    .entry input.right { border-color:#2b8269; background:#eff9f4; }
+    .entry input.wrong { border-color:#ae4a32; background:#fff4f1; }
+    .entry input.pending { border-color:#997731; }
+    body { height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+    main { min-height:0; width:100%; overflow:auto; margin:0 auto; }
+    footer { position:static; }
+    .marking { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:28px; font-size:17px; }
+    .marking button { background:#176b60; border-color:#176b60; color:white; font-weight:500; }
+    .marking button:hover:not(:disabled) { background:#10584e; }
+    .answer-note { font-size:16px; color:#526861; }
+    @media(max-width:650px) {
+      header { padding:10px 14px; }
+      header button { padding:7px 9px; font-size:14px; }
+      footer { flex-wrap:wrap; }
+      main { min-width:0; }
+      .entry input { width:3.4em; }
+      .entry .symbolic { width:7em; }
+    }
+
+    header strong {font-size:17px;font-weight:600;letter-spacing:normal;white-space:nowrap}
+    header strong span {color:var(--accent);margin-right:12px}
+    @media(max-width:650px){header strong{font-size:14px}header strong span{margin-right:6px}}
+
+:root{--paper:#faf9f4;--ink:#193e39;--muted:#566d65;--accent:#166f61;--line:#d9e3d9;--wash:#edf5eb;--white:#fffefb}
+body{display:block;height:auto;min-height:100dvh;line-height:1.65}
+a{color:var(--accent);text-underline-offset:4px}
+.deck{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.deck header,.deck footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 3vw;min-height:0;height:auto;flex-wrap:wrap;border-color:var(--line);letter-spacing:normal}
+.deck footer{position:static;z-index:auto}
+.deck header nav,.deck footer nav,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.deck header a{text-decoration:none;font-size:14px}
+.deck header strong{white-space:normal;font-size:15px}
+.deck main{width:100%;max-width:none;min-height:0;margin:0;overflow-y:auto;padding:clamp(18px,4vh,40px) max(5vw,calc((100vw - 1080px)/2));scrollbar-gutter:stable}
+.deck main:focus{outline:0}
+.copy,.page{max-width:1000px;margin:auto;font-size:clamp(21px,2.2vw,29px);line-height:1.7}
+.page h1,.copy h1{font-size:clamp(30px,3.8vw,48px);line-height:1.35;font-weight:600;margin:0 0 .65em;letter-spacing:normal}
+.copy p,.page p{margin:.65em 0;line-height:1.7;overflow-wrap:anywhere}
+.question{font-size:inherit;overflow-wrap:anywhere}
+.question p{margin:.65em 0}
+.tag,.eyebrow,.labelrow{font-size:16px;color:var(--accent);font-weight:700;letter-spacing:.08em;margin:0 0 10px}
+.callout,.formula{background:var(--wash);border-left:4px solid var(--accent);padding:14px 20px;margin:16px 0;border-radius:0}
+.callout p:first-child{margin-top:0}.callout p:last-child{margin-bottom:0}
+button,select{font:inherit;color:inherit;background:var(--white);border:1px solid #a7beb2;border-radius:8px;padding:8px 13px}
+button:hover:not(:disabled){background:var(--wash)}
+#start,.primary{background:var(--accent);color:white;padding:12px 22px}
+#jump{max-width:min(390px,50vw);font-size:14px}
+#count{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.entry input{width:5.1em;max-width:68vw;font-size:.9em;padding:4px 8px;border-bottom:2px solid var(--accent)}
+.entry b{font-size:15px}.marking{margin-top:22px}
+.explore-answer{margin-top:24px;border-top:1px solid var(--line);padding-top:10px;font-size:clamp(17px,1.8vw,22px)}
+.explore-answer summary{color:var(--accent);cursor:pointer;font-weight:600}
+.answer-note{font-size:15px;color:var(--muted)}
+.divider-page{height:100%;display:grid;place-items:center}
+.divider-art{position:relative;width:116px;height:112px;color:#789487}
+.rest-cup{position:absolute;left:16px;top:43px;width:76px;height:49px;border:2px solid currentColor;border-radius:3px 3px 24px 24px}
+.rest-cup::after{content:"";position:absolute;left:100%;top:7px;width:18px;height:25px;border:2px solid currentColor;border-left:0;border-radius:0 12px 12px 0}
+.divider-art::after{content:"";position:absolute;left:7px;right:7px;top:100px;height:2px;background:currentColor;border-radius:2px}
+.rest-steam::before,.rest-steam::after{content:"";position:absolute;top:15px;width:11px;height:19px;border-left:2px solid currentColor;border-radius:50%;transform:rotate(14deg)}
+.rest-steam::before{left:44px}.rest-steam::after{left:62px;top:8px}
+.answer-catalog{max-width:1080px;width:100%;margin:24px auto;padding:0 24px 40px;font-size:18px}
+.answer-catalog h1{font-size:clamp(27px,4vw,44px);margin:16px 0}
+.answer-catalog h2{font-size:23px;margin:0 0 14px}
+.answer-catalog h3{font-size:19px;margin:12px 0}
+.answer-catalog .q{padding:22px;background:var(--white);border:1px solid var(--line);border-radius:10px;margin:18px 0;scroll-margin-top:20px}
+.answer-catalog .q:target{border-color:var(--accent);box-shadow:0 0 0 2px #c2dcd0}
+.answer-catalog .prompt{font-size:20px;overflow-wrap:anywhere}
+.answer-catalog .prompt h1{font-size:25px}
+.answer-catalog .prompt .labelrow{font-size:15px}.answer-catalog .prompt .formula{font-size:inherit}
+.copy .tag{margin-bottom:10px}.copy .hero{padding-top:2vh}
+.answer-catalog .answer{color:#1d5d43}
+.answer-catalog .note{font-size:15px;overflow-wrap:anywhere}
+.teacher-nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0}
+.answer-catalog .guide{max-width:none}
+.answer-catalog .guide details> *{display:block}
+.answer-catalog .q svg{max-width:100%;height:auto}
+[hidden]{display:none!important}
+@media(max-width:700px){.deck header,.deck footer{padding:8px 12px}.deck main{padding:22px 18px}.copy,.page{font-size:21px}.page h1,.copy h1{font-size:30px}.entry input{width:4.3em}.deck footer button{font-size:14px;padding:8px}.answer-catalog{padding:0 15px 30px}.answer-catalog .q{padding:16px}.answer-catalog .prompt{font-size:18px}}
+@media print{.answer-catalog{max-width:none;margin:0;padding:0}.teacher-nav,.back,.deck header,.deck footer{display:none}.answer-catalog .q{break-inside:avoid}.deck{display:block;height:auto}.deck main{overflow:visible}}
+</style></head>
+<body>
+<div class="deck" id="deck"><header><strong>排列、组合与二项式定理 · 第 01 课</strong><nav aria-label="课件入口"><a href="index.html">本章目录</a><button id="home">封面</button><a id="teacher-link" href="?answers=1#top" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer></div>
+<template id="teacher-answers"><main class="answer-catalog" id="top"><a class="back" href="01-counting.html">← 返回课件</a><h1>计数探索 · 参考答案</h1><p class="note">第 8 章 · 第 01 课 · 14 道题</p><nav class="teacher-nav" aria-label="题号跳转"><a href="#q1">第1题</a><a href="#q2">第2题</a><a href="#q3">第3题</a><a href="#q4">第4题</a><a href="#q5">第5题</a><a href="#q6">第6题</a><a href="#q7">第7题</a><a href="#q8">第8题</a><a href="#q9">第9题</a><a href="#q10">第10题</a><a href="#q11">第11题</a><a href="#q12">第12题</a><a href="#q13">第13题</a><a href="#q14">第14题</a></nav><section class="q" id="q1"><h2>第1题</h2><div class="prompt"><p>有红、黄、蓝3支不同颜色的笔。</p><p>从中选出2支，一共有<span class="blank" aria-label="填空"></span>种不同的选法。</p></div><p class="answer"><strong>答案</strong>　3</p><p><strong>解析</strong>　可以选红和黄、红和蓝、黄和蓝，共3种。选取的先后顺序不影响结果。</p><p class="note">教学提示　先选红笔，另一支可以选什么颜色？　含红笔的选法数完后，还有哪种选法不含红笔？</p><p class="note">题目来源　本课新增题</p></section>
+<section class="q" id="q2"><h2>第2题</h2><div class="prompt"><p>用1、2、3、4、5这五个数字组成两位数，数字可以重复使用。</p><p>一共可以组成<span class="blank" aria-label="填空"></span>个不同的两位数。</p></div><p class="answer"><strong>答案</strong>　25</p><p><strong>解析</strong>　十位可选1、2、3、4、5，选好十位后，个位仍有5种选择，共5 × 5 = 25个。</p><p class="note">教学提示　先让十位是1，可以写出哪些两位数？　分别让十位是1、2、3、4、5，检查每组是否有遗漏。</p><p class="note">题目来源　本课新增题</p></section>
+<section class="q" id="q3"><h2>第3题</h2><div class="prompt"><p>用1、2、3、4、5这五个数字组成两位数，每个数字最多使用一次。</p><p>一共可以组成<span class="blank" aria-label="填空"></span>个不同的两位数。</p></div><p class="answer"><strong>答案</strong>　20</p><p><strong>解析</strong>　十位有5种选择，个位要与十位不同，剩4种，共5 × 4 = 20个。也可从上一题的25个数中去掉11、22、33、44、55。</p><p class="note">教学提示　和上一题相比，哪一个条件变了？　上一题中的哪些两位数现在不能用了？</p><p class="note">题目来源　本课新增题</p></section>
+<section class="q" id="q4"><h2>第4题</h2><div class="prompt"><p>书架的第一层有4本不同的语文书，第二层有5本不同的数学书，第三层有6本不同的体育书。</p><p>（1）从书架上任取一本书，有<span class="blank" aria-label="填空"></span>种取法。</p><p>（2）从每层书架上各取一本书，有<span class="blank" aria-label="填空"></span>种取法。</p></div><p class="answer"><strong>答案</strong>　第1空　15　第2空　120</p><p><strong>解析</strong>　任取一本：4 + 5 + 6 = 15。每层各取一本：4 × 5 × 6 = 120。</p><p class="note">教学提示　两问各要取几本书？　第一问把三层的选择合起来；第二问先固定第一层的一本，再看后两层。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E5%88%86%E7%B1%BB%E5%8A%A0%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E5%88%86%E6%AD%A5%E4%B9%98%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86.pdf#page=3" target="_blank" rel="noopener">讲义10-1《分类加法计数原理与分步乘法计数原理》易错纠偏第3题 · PDF 第 3 页</a></p></section>
+<section class="q" id="q5"><h2>第5题</h2><div class="prompt"><p>某公园有4个门，从一个门进入，从另一个门出去，共有<span class="blank" aria-label="填空"></span>种不同的走法。</p></div><p class="answer"><strong>答案</strong>　12</p><p><strong>解析</strong>　入口有4种选择。每个入口对应3个不同的出口，4 × 3 = 12。</p><p class="note">教学提示　进门和出门能是同一个门吗？　固定从A门进，可以从哪几个门出？再换入口。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E5%88%86%E7%B1%BB%E5%8A%A0%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E5%88%86%E6%AD%A5%E4%B9%98%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86.pdf#page=1" target="_blank" rel="noopener">讲义10-1《分类加法计数原理与分步乘法计数原理》教材衍化第1题（单选改填空） · PDF 第 1 页</a></p></section>
+<section class="q" id="q6"><h2>第6题</h2><div class="prompt"><p>如图，从 <i>A</i> 城到 <i>B</i> 城有3条路；从 <i>B</i> 城到 <i>D</i> 城有4条路；从 <i>A</i> 城到 <i>C</i> 城有4条路，从 <i>C</i> 城到 <i>D</i> 城有5条路。</p><div><svg viewBox="0 0 760 240" role="img" aria-label="城市路线图：A到B有3条路，B到D有4条路，A到C有4条路，C到D有5条路" style="display:block;width:100%;max-height:220px;margin:12px auto"><g fill="none" stroke="#95afa5" stroke-width="3"><path d="M90 120 L380 38 L670 120 L380 202 Z"/></g><g fill="#faf9f5"><rect x="185" y="52" width="100" height="36"/><rect x="480" y="52" width="100" height="36"/><rect x="185" y="153" width="100" height="36"/><rect x="480" y="153" width="100" height="36"/></g><g fill="#213c40" font-size="24" text-anchor="middle"><text x="235" y="78">3条路</text><text x="530" y="78">4条路</text><text x="235" y="179">4条路</text><text x="530" y="179">5条路</text></g><g fill="#edf2eb" stroke="#187d72" stroke-width="2"><circle cx="90" cy="120" r="27"/><circle cx="380" cy="38" r="27"/><circle cx="670" cy="120" r="27"/><circle cx="380" cy="202" r="27"/></g><g fill="#213c40" font-family="Georgia,serif" font-style="italic" font-size="28" text-anchor="middle"><text x="90" y="130">A</text><text x="380" y="48">B</text><text x="670" y="130">D</text><text x="380" y="212">C</text></g></svg></div><p>某旅客从 <i>A</i> 城经过 <i>B</i> 城或 <i>C</i> 城到达 <i>D</i> 城，共有<span class="blank" aria-label="填空"></span>条不同的路线。</p></div><p class="answer"><strong>答案</strong>　32</p><p><strong>解析</strong>　经过B城有3 × 4条路线，经过C城有4 × 5条路线。不同路线共有3 × 4 + 4 × 5 = 32（条）。</p><p class="note">教学提示　一条完整路线会经过哪个中间城市？　分别数经过B城和经过C城的路线，再合起来。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E5%88%86%E7%B1%BB%E5%8A%A0%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E5%88%86%E6%AD%A5%E4%B9%98%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86.pdf#page=1" target="_blank" rel="noopener">讲义10-1《分类加法计数原理与分步乘法计数原理》教材衍化第2题 · PDF 第 1 页</a></p></section>
+<section class="q" id="q7"><h2>第7题</h2><div class="prompt"><p>将4封不同的信投入3个不同的信箱，共有<span class="blank" aria-label="填空"></span>种投法。</p></div><p class="answer"><strong>答案</strong>　81</p><p><strong>解析</strong>　按固定顺序处理4封信，每封信有3个信箱可选：3 × 3 × 3 × 3 = 81。信箱可以空着。</p><p class="note">教学提示　一封信放好后，下一封还有哪些选择？　把信编号为1、2、3、4，逐封考虑。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E5%88%86%E7%B1%BB%E5%8A%A0%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E5%88%86%E6%AD%A5%E4%B9%98%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86.pdf#page=4" target="_blank" rel="noopener">讲义10-1《分类加法计数原理与分步乘法计数原理》考点二例题第（1）问（单选改填空） · PDF 第 4 页</a></p></section>
+<section class="q" id="q8"><h2>第8题</h2><div class="prompt"><p>有6名同学报名参加3个不同的智力竞赛项目。</p><p>（1）每个项目恰好安排一人，每人最多参加一个项目，共有<span class="blank" aria-label="填空"></span>种报名方案。</p><p>（2）每个项目恰好安排一人，每人可以参加多个项目，共有<span class="blank" aria-label="填空"></span>种报名方案。</p><p>（3）每人恰好参加一个项目，每个项目的人数不限，共有<span class="blank" aria-label="填空"></span>种报名方案。</p></div><p class="answer"><strong>答案</strong>　第1空　120　第2空　216　第3空　729</p><p><strong>解析</strong>　（1）按项目依次选人：6 × 5 × 4 = 120。（2）每个项目都有6人可选：6 × 6 × 6 = 216。（3）按学生依次选项目：3 × 3 × 3 × 3 × 3 × 3 = 729。</p><p class="note">教学提示　每一问，是给项目选人，还是给每个人选项目？　逐步选择后，下一步的选择数量会不会减少？第三问共有6步。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E5%88%86%E7%B1%BB%E5%8A%A0%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E5%88%86%E6%AD%A5%E4%B9%98%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86.pdf#page=5" target="_blank" rel="noopener">讲义10-1《分类加法计数原理与分步乘法计数原理》考点二例题第（3）问、迁移探究2、1 · PDF 第 5 页</a></p></section>
+<section class="q" id="q9"><h2>第9题</h2><div class="prompt"><p>从0、1、2、3、4、5这六个数字中，任取两个不同的数字相加，其和为偶数的不同取法共有<span class="blank" aria-label="填空"></span>种。</p></div><p class="answer"><strong>答案</strong>　6</p><p><strong>解析</strong>　两偶或两奇。偶数对：{0,2}、{0,4}、{2,4}；奇数对：{1,3}、{1,5}、{3,5}，共6种。</p><p class="note">教学提示　什么样的两个数相加会得到偶数？　分别列出两偶、两奇的数字对。交换先后算同一种。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E5%88%86%E7%B1%BB%E5%8A%A0%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E5%88%86%E6%AD%A5%E4%B9%98%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86.pdf#page=2" target="_blank" rel="noopener">讲义10-1《分类加法计数原理与分步乘法计数原理》易错纠偏第1题（单选改填空） · PDF 第 2 页</a></p></section>
+<section class="q" id="q10"><h2>第10题</h2><div class="prompt"><p>在所有两位正整数中：</p><p>（1）个位数字大于十位数字的两位数共有<span class="blank" aria-label="填空"></span>个。</p><p>（2）个位数字不小于十位数字的两位数共有<span class="blank" aria-label="填空"></span>个。</p></div><p class="answer"><strong>答案</strong>　第1空　36　第2空　45</p><p><strong>解析</strong>　十位从1到9，第一问分别有8、7、6、5、4、3、2、1、0种，共36。第二问多出11、22、…、99这9个，共45。</p><p class="note">教学提示　先固定十位，个位能选什么？　第一问按十位从1到9依次计数；第二问多出了哪些数字相等的数？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E5%88%86%E7%B1%BB%E5%8A%A0%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E5%88%86%E6%AD%A5%E4%B9%98%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86.pdf#page=3" target="_blank" rel="noopener">讲义10-1《分类加法计数原理与分步乘法计数原理》考点一例题第（2）问及迁移探究2 · PDF 第 3 页</a></p></section>
+<section class="q" id="q11"><h2>第11题</h2><div class="prompt"><p>某班联欢会原定的6个节目已经排好顺序，现增加3个不同的新节目。</p><p>在保持原有6个节目相对顺序不变的条件下，将新节目插入节目单，共有<span class="blank" aria-label="填空"></span>种不同的安排方式。</p></div><p class="answer"><strong>答案</strong>　504</p><p><strong>解析</strong>　把新节目命名为A、B、C，按此顺序插入。依次有7、8、9个位置，共7 × 8 × 9 = 504。逆序移除C、B、A可唯一还原插入过程，因此没有重复。</p><p class="note">教学提示　先只插入一个新节目，可以放在哪些位置？　插入A后共有7个节目；再插入B、C时，空位数如何变化？新节目之间可以相邻。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E5%88%86%E7%B1%BB%E5%8A%A0%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86%E4%B8%8E%E5%88%86%E6%AD%A5%E4%B9%98%E6%B3%95%E8%AE%A1%E6%95%B0%E5%8E%9F%E7%90%86.pdf#page=2" target="_blank" rel="noopener">讲义10-1《分类加法计数原理与分步乘法计数原理》易错纠偏第2题 · PDF 第 2 页</a></p></section>
+<section class="q" id="q12"><h2>第12题</h2><div class="prompt"><p>若一个四位数的各位数字之和为6，则称其为“六合数”，例如2013。</p><p>首位为2的“六合数”共有<span class="blank" aria-label="填空"></span>个。</p></div><p class="answer"><strong>答案</strong>　15</p><p><strong>解析</strong>　后三位数字之和为4。百位取0、1、2、3、4时，十位和个位分别有5、4、3、2、1种，共15。零可以出现在后三位。</p><p class="note">教学提示　首位为2以后，后三位数字之和是多少？　固定百位为0、1、2、3、4，分别数十位、个位。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E9%AB%98%E6%95%88%E6%BC%94%E7%BB%83%E5%88%86%E5%B1%82%E7%AA%81%E7%A0%B4.pdf#page=3" target="_blank" rel="noopener">第1讲《高效演练分层突破》基础第10题（单选改填空） · PDF 第 3 页</a></p></section>
+<section class="q" id="q13"><h2>第13题</h2><div class="prompt"><p>将下图9个方格中的6个涂成黑色，使每行、每列都恰好有两个黑色方格。</p><div class="grid" role="img" aria-label="三行三列的九个空白方格"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p>不同的涂色方式共有<span class="blank" aria-label="填空"></span>种。</p></div><p class="answer"><strong>答案</strong>　6</p><p><strong>解析</strong>　每行每列恰有一个白格。第一行白格有3列可选，第二行须换列，有2种，第三行仅剩1列：3 × 2 × 1 = 6。</p><p class="note">教学提示　除了涂黑的格子，还能观察哪些格子？　每行每列各留下几个白格？先确定第一行白格所在的列。</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E9%AB%98%E6%95%88%E6%BC%94%E7%BB%83%E5%88%86%E5%B1%82%E7%AA%81%E7%A0%B4.pdf#page=1" target="_blank" rel="noopener">第1讲《高效演练分层突破》基础第5题（单选改填空） · PDF 第 1 页</a></p></section>
+<section class="q" id="q14"><h2>第14题</h2><div class="prompt"><p>从集合 {1, 2, 3, 4, 5, 6, 7, 8, 9, 10} 中选出5个不同的数，使其中任意两个数之和都不等于11。</p><p>满足条件的选法共有<span class="blank" aria-label="填空"></span>种。</p></div><p class="answer"><strong>答案</strong>　32</p><p><strong>解析</strong>　把数配成{1,10}、{2,9}、{3,8}、{4,7}、{5,6}。每对至多选1个；要选满5个，就须每对恰选1个。因此2 × 2 × 2 × 2 × 2 = 32。</p><p class="note">教学提示　哪些数字不能同时被选中？　把和为11的数配成5对。要选满5个，每一对必须选几个？</p><p class="note">题目来源　<a href="../../reference/pdf/10-计数原理、概率、随机变量及其分布/%E7%AC%AC1%E8%AE%B2%E3%80%80%E9%AB%98%E6%95%88%E6%BC%94%E7%BB%83%E5%88%86%E5%B1%82%E7%AA%81%E7%A0%B4.pdf#page=4" target="_blank" rel="noopener">第1讲《高效演练分层突破》基础第13题 · PDF 第 4 页</a></p></section><h2>思考题</h2><section class="q" id="page-20"><h2>第 20 页 · 本课结束（思考）</h2><div class="prompt"><div class="tag">思考</div><div class="hero"><h1>今天的探索到这里。</h1><div class="line"></div><p class="question">选一道题，说说你是怎样想的。</p><p class="sub">可以回到任意一题，继续检查自己的过程。</p></div></div><p class="answer"><strong>参考答案与解析</strong>　以第6题为例，经过 B 城和经过 C 城是两类不同路线，每一类中的两段路线需要分步完成，故 3 × 4 + 4 × 5 = 32。</p></section></main></template>
+<script>
+const PAGES=[
+  {
+    "label": "封面",
+    "html": "<section class=\"page copy\"><div class=\"tag\">基础过关</div><div class=\"hero\"><h1>计数探索</h1><div class=\"english\">Counting</div><div class=\"line\"></div><p class=\"sub\">从一个问题出发，数清每一种可能。</p><p class=\"sub\">14道题 · 先独立思考，再交流</p><button id=\"start\">开始探索 →</button></div></section>"
+  },
+  {
+    "label": "第1题",
+    "q": 0,
+    "anchor": "q1",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第1题</h1><div class=\"question\"><p>有红、黄、蓝3支不同颜色的笔。</p><p>从中选出2支，一共有<span class=\"blank\" aria-label=\"填空\"></span>种不同的选法。</p></div></section>"
+  },
+  {
+    "label": "第2题",
+    "q": 1,
+    "anchor": "q2",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第2题</h1><div class=\"question\"><p>用1、2、3、4、5这五个数字组成两位数，数字可以重复使用。</p><p>一共可以组成<span class=\"blank\" aria-label=\"填空\"></span>个不同的两位数。</p></div></section>"
+  },
+  {
+    "label": "第3题",
+    "q": 2,
+    "anchor": "q3",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第3题</h1><div class=\"question\"><p>用1、2、3、4、5这五个数字组成两位数，每个数字最多使用一次。</p><p>一共可以组成<span class=\"blank\" aria-label=\"填空\"></span>个不同的两位数。</p></div></section>"
+  },
+  {
+    "label": "休息",
+    "html": "<div class=\"divider-page\"><div class=\"divider-art\" role=\"img\" aria-label=\"热茶\"><span class=\"rest-steam\"></span><span class=\"rest-cup\"></span></div></div>"
+  },
+  {
+    "label": "第4题",
+    "q": 3,
+    "anchor": "q4",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第4题</h1><div class=\"question\"><p>书架的第一层有4本不同的语文书，第二层有5本不同的数学书，第三层有6本不同的体育书。</p><p>（1）从书架上任取一本书，有<span class=\"blank\" aria-label=\"填空\"></span>种取法。</p><p>（2）从每层书架上各取一本书，有<span class=\"blank\" aria-label=\"填空\"></span>种取法。</p></div></section>"
+  },
+  {
+    "label": "第5题",
+    "q": 4,
+    "anchor": "q5",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第5题</h1><div class=\"question\"><p>某公园有4个门，从一个门进入，从另一个门出去，共有<span class=\"blank\" aria-label=\"填空\"></span>种不同的走法。</p></div></section>"
+  },
+  {
+    "label": "例子 · 从哪个门进，从哪个门出",
+    "html": "<section class=\"page copy\"><div class=\"tag\">例子</div><h1>从哪个门进，从哪个门出</h1><svg class=\"tree\" viewBox=\"0 0 950 490\" role=\"img\" aria-label=\"从四个入口分别连向其余三个出口的树状图\"><path d=\"M90 245 L300 61.25\"/><rect x=\"300\" y=\"38.25\" width=\"150\" height=\"46\" rx=\"8\"/><text x=\"375\" y=\"68.25\" text-anchor=\"middle\">A门进</text><path d=\"M450 61.25 L660 27.25\"/><text x=\"680\" y=\"34.25\">B门出</text><path d=\"M450 61.25 L660 61.25\"/><text x=\"680\" y=\"68.25\">C门出</text><path d=\"M450 61.25 L660 95.25\"/><text x=\"680\" y=\"102.25\">D门出</text><path d=\"M90 245 L300 183.75\"/><rect x=\"300\" y=\"160.75\" width=\"150\" height=\"46\" rx=\"8\"/><text x=\"375\" y=\"190.75\" text-anchor=\"middle\">B门进</text><path d=\"M450 183.75 L660 149.75\"/><text x=\"680\" y=\"156.75\">A门出</text><path d=\"M450 183.75 L660 183.75\"/><text x=\"680\" y=\"190.75\">C门出</text><path d=\"M450 183.75 L660 217.75\"/><text x=\"680\" y=\"224.75\">D门出</text><path d=\"M90 245 L300 306.25\"/><rect x=\"300\" y=\"283.25\" width=\"150\" height=\"46\" rx=\"8\"/><text x=\"375\" y=\"313.25\" text-anchor=\"middle\">C门进</text><path d=\"M450 306.25 L660 272.25\"/><text x=\"680\" y=\"279.25\">A门出</text><path d=\"M450 306.25 L660 306.25\"/><text x=\"680\" y=\"313.25\">B门出</text><path d=\"M450 306.25 L660 340.25\"/><text x=\"680\" y=\"347.25\">D门出</text><path d=\"M90 245 L300 428.75\"/><rect x=\"300\" y=\"405.75\" width=\"150\" height=\"46\" rx=\"8\"/><text x=\"375\" y=\"435.75\" text-anchor=\"middle\">D门进</text><path d=\"M450 428.75 L660 394.75\"/><text x=\"680\" y=\"401.75\">A门出</text><path d=\"M450 428.75 L660 428.75\"/><text x=\"680\" y=\"435.75\">B门出</text><path d=\"M450 428.75 L660 462.75\"/><text x=\"680\" y=\"469.75\">C门出</text><text x=\"30\" y=\"252\">起点</text></svg><p class=\"sub\">将四个门记为A、B、C、D。一条完整路径代表一种走法。<br>这叫树状图（Tree Diagram），可以用它整理，也可以用自己的方式。</p></section>"
+  },
+  {
+    "label": "第6题",
+    "q": 5,
+    "anchor": "q6",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第6题</h1><div class=\"question\"><p>如图，从 <i>A</i> 城到 <i>B</i> 城有3条路；从 <i>B</i> 城到 <i>D</i> 城有4条路；从 <i>A</i> 城到 <i>C</i> 城有4条路，从 <i>C</i> 城到 <i>D</i> 城有5条路。</p><div><svg viewBox=\"0 0 760 240\" role=\"img\" aria-label=\"城市路线图：A到B有3条路，B到D有4条路，A到C有4条路，C到D有5条路\" style=\"display:block;width:100%;max-height:220px;margin:12px auto\"><g fill=\"none\" stroke=\"#95afa5\" stroke-width=\"3\"><path d=\"M90 120 L380 38 L670 120 L380 202 Z\"/></g><g fill=\"#faf9f5\"><rect x=\"185\" y=\"52\" width=\"100\" height=\"36\"/><rect x=\"480\" y=\"52\" width=\"100\" height=\"36\"/><rect x=\"185\" y=\"153\" width=\"100\" height=\"36\"/><rect x=\"480\" y=\"153\" width=\"100\" height=\"36\"/></g><g fill=\"#213c40\" font-size=\"24\" text-anchor=\"middle\"><text x=\"235\" y=\"78\">3条路</text><text x=\"530\" y=\"78\">4条路</text><text x=\"235\" y=\"179\">4条路</text><text x=\"530\" y=\"179\">5条路</text></g><g fill=\"#edf2eb\" stroke=\"#187d72\" stroke-width=\"2\"><circle cx=\"90\" cy=\"120\" r=\"27\"/><circle cx=\"380\" cy=\"38\" r=\"27\"/><circle cx=\"670\" cy=\"120\" r=\"27\"/><circle cx=\"380\" cy=\"202\" r=\"27\"/></g><g fill=\"#213c40\" font-family=\"Georgia,serif\" font-style=\"italic\" font-size=\"28\" text-anchor=\"middle\"><text x=\"90\" y=\"130\">A</text><text x=\"380\" y=\"48\">B</text><text x=\"670\" y=\"130\">D</text><text x=\"380\" y=\"212\">C</text></g></svg></div><p>某旅客从 <i>A</i> 城经过 <i>B</i> 城或 <i>C</i> 城到达 <i>D</i> 城，共有<span class=\"blank\" aria-label=\"填空\"></span>条不同的路线。</p></div></section>"
+  },
+  {
+    "label": "第7题",
+    "q": 6,
+    "anchor": "q7",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第7题</h1><div class=\"question\"><p>将4封不同的信投入3个不同的信箱，共有<span class=\"blank\" aria-label=\"填空\"></span>种投法。</p></div></section>"
+  },
+  {
+    "label": "第8题",
+    "q": 7,
+    "anchor": "q8",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第8题</h1><div class=\"question\"><p>有6名同学报名参加3个不同的智力竞赛项目。</p><p>（1）每个项目恰好安排一人，每人最多参加一个项目，共有<span class=\"blank\" aria-label=\"填空\"></span>种报名方案。</p><p>（2）每个项目恰好安排一人，每人可以参加多个项目，共有<span class=\"blank\" aria-label=\"填空\"></span>种报名方案。</p><p>（3）每人恰好参加一个项目，每个项目的人数不限，共有<span class=\"blank\" aria-label=\"填空\"></span>种报名方案。</p></div></section>"
+  },
+  {
+    "label": "休息",
+    "html": "<div class=\"divider-page\"><div class=\"divider-art\" role=\"img\" aria-label=\"热茶\"><span class=\"rest-steam\"></span><span class=\"rest-cup\"></span></div></div>"
+  },
+  {
+    "label": "第9题",
+    "q": 8,
+    "anchor": "q9",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第9题</h1><div class=\"question\"><p>从0、1、2、3、4、5这六个数字中，任取两个不同的数字相加，其和为偶数的不同取法共有<span class=\"blank\" aria-label=\"填空\"></span>种。</p></div></section>"
+  },
+  {
+    "label": "第10题",
+    "q": 9,
+    "anchor": "q10",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第10题</h1><div class=\"question\"><p>在所有两位正整数中：</p><p>（1）个位数字大于十位数字的两位数共有<span class=\"blank\" aria-label=\"填空\"></span>个。</p><p>（2）个位数字不小于十位数字的两位数共有<span class=\"blank\" aria-label=\"填空\"></span>个。</p></div></section>"
+  },
+  {
+    "label": "第11题",
+    "q": 10,
+    "anchor": "q11",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第11题</h1><div class=\"question\"><p>某班联欢会原定的6个节目已经排好顺序，现增加3个不同的新节目。</p><p>在保持原有6个节目相对顺序不变的条件下，将新节目插入节目单，共有<span class=\"blank\" aria-label=\"填空\"></span>种不同的安排方式。</p></div></section>"
+  },
+  {
+    "label": "休息",
+    "html": "<div class=\"divider-page\"><div class=\"divider-art\" role=\"img\" aria-label=\"热茶\"><span class=\"rest-steam\"></span><span class=\"rest-cup\"></span></div></div>"
+  },
+  {
+    "label": "第12题",
+    "q": 11,
+    "anchor": "q12",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第12题</h1><div class=\"question\"><p>若一个四位数的各位数字之和为6，则称其为“六合数”，例如2013。</p><p>首位为2的“六合数”共有<span class=\"blank\" aria-label=\"填空\"></span>个。</p></div></section>"
+  },
+  {
+    "label": "第13题",
+    "q": 12,
+    "anchor": "q13",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第13题</h1><div class=\"question\"><p>将下图9个方格中的6个涂成黑色，使每行、每列都恰好有两个黑色方格。</p><div class=\"grid\" role=\"img\" aria-label=\"三行三列的九个空白方格\"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p>不同的涂色方式共有<span class=\"blank\" aria-label=\"填空\"></span>种。</p></div></section>"
+  },
+  {
+    "label": "第14题",
+    "q": 13,
+    "anchor": "q14",
+    "html": "<section class=\"page copy\"><div class=\"tag\">练习</div><h1>第14题</h1><div class=\"question\"><p>从集合 {1, 2, 3, 4, 5, 6, 7, 8, 9, 10} 中选出5个不同的数，使其中任意两个数之和都不等于11。</p><p>满足条件的选法共有<span class=\"blank\" aria-label=\"填空\"></span>种。</p></div></section>"
+  },
+  {
+    "label": "思考 · 本课结束",
+    "anchor": "page-20",
+    "html": "<section class=\"page copy\"><div class=\"tag\">思考</div><div class=\"hero\"><h1>今天的探索到这里。</h1><div class=\"line\"></div><p class=\"question\">选一道题，说说你是怎样想的。</p><p class=\"sub\">可以回到任意一题，继续检查自己的过程。</p></div><details class=\"explore-answer\"><summary>查看答案</summary><div class=\"callout\"><p>以第6题为例，经过 B 城和经过 C 城是两类不同路线，每一类中的两段路线需要分步完成，故 3 × 4 + 4 × 5 = 32。</p></div></details></section>"
+  }
+];
+const QUESTIONS=[
+  {
+    "keys": [
+      3
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　3</p><p><strong>解析</strong>　可以选红和黄、红和蓝、黄和蓝，共3种。选取的先后顺序不影响结果。</p>"
+  },
+  {
+    "keys": [
+      25
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　25</p><p><strong>解析</strong>　十位可选1、2、3、4、5，选好十位后，个位仍有5种选择，共5 × 5 = 25个。</p>"
+  },
+  {
+    "keys": [
+      20
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　20</p><p><strong>解析</strong>　十位有5种选择，个位要与十位不同，剩4种，共5 × 4 = 20个。也可从上一题的25个数中去掉11、22、33、44、55。</p>"
+  },
+  {
+    "keys": [
+      15,
+      120
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　第1空　15　第2空　120</p><p><strong>解析</strong>　任取一本：4 + 5 + 6 = 15。每层各取一本：4 × 5 × 6 = 120。</p>"
+  },
+  {
+    "keys": [
+      12
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　12</p><p><strong>解析</strong>　入口有4种选择。每个入口对应3个不同的出口，4 × 3 = 12。</p>"
+  },
+  {
+    "keys": [
+      32
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　32</p><p><strong>解析</strong>　经过B城有3 × 4条路线，经过C城有4 × 5条路线。不同路线共有3 × 4 + 4 × 5 = 32（条）。</p>"
+  },
+  {
+    "keys": [
+      81
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　81</p><p><strong>解析</strong>　按固定顺序处理4封信，每封信有3个信箱可选：3 × 3 × 3 × 3 = 81。信箱可以空着。</p>"
+  },
+  {
+    "keys": [
+      120,
+      216,
+      729
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　第1空　120　第2空　216　第3空　729</p><p><strong>解析</strong>　（1）按项目依次选人：6 × 5 × 4 = 120。（2）每个项目都有6人可选：6 × 6 × 6 = 216。（3）按学生依次选项目：3 × 3 × 3 × 3 × 3 × 3 = 729。</p>"
+  },
+  {
+    "keys": [
+      6
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　6</p><p><strong>解析</strong>　两偶或两奇。偶数对：{0,2}、{0,4}、{2,4}；奇数对：{1,3}、{1,5}、{3,5}，共6种。</p>"
+  },
+  {
+    "keys": [
+      36,
+      45
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　第1空　36　第2空　45</p><p><strong>解析</strong>　十位从1到9，第一问分别有8、7、6、5、4、3、2、1、0种，共36。第二问多出11、22、…、99这9个，共45。</p>"
+  },
+  {
+    "keys": [
+      504
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　504</p><p><strong>解析</strong>　把新节目命名为A、B、C，按此顺序插入。依次有7、8、9个位置，共7 × 8 × 9 = 504。逆序移除C、B、A可唯一还原插入过程，因此没有重复。</p>"
+  },
+  {
+    "keys": [
+      15
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　15</p><p><strong>解析</strong>　后三位数字之和为4。百位取0、1、2、3、4时，十位和个位分别有5、4、3、2、1种，共15。零可以出现在后三位。</p>"
+  },
+  {
+    "keys": [
+      6
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　6</p><p><strong>解析</strong>　每行每列恰有一个白格。第一行白格有3列可选，第二行须换列，有2种，第三行仅剩1列：3 × 2 × 1 = 6。</p>"
+  },
+  {
+    "keys": [
+      32
+    ],
+    "solution": "<p class=\"answer\"><strong>答案</strong>　32</p><p><strong>解析</strong>　把数配成{1,10}、{2,9}、{3,8}、{4,7}、{5,6}。每对至多选1个；要选满5个，就须每对恰选1个。因此2 × 2 × 2 × 2 × 2 = 32。</p>"
+  }
+];
+function normalize(value) {
+  return value.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, power => '^' + power.normalize('NFKC'))
+    .normalize('NFKC').replace(/[−–]/g, '-').replace(/[×·⋅]/g, '*').trim();
+}
+// Match a product of numbers and powers of a and b, in any factor order.
+function monomial(text) {
+  if (/\d\s+\d/.test(text)) return null;
+  const expr = text.replace(/\s+/g, '').replace(/\*\*/g, '^').replace(/^\+/, '');
+  const token = /(\d+|[ab])(?:\^(\d+))?/y;
+  let pos = 0, coefficient = 1, a = 0, b = 0;
+  while (pos < expr.length) {
+    token.lastIndex = pos;
+    const part = token.exec(expr);
+    if (!part) return null;
+    const power = Number(part[2] ?? 1);
+    if (power > 12) return null;
+    if (part[1] === 'a') a += power;
+    else if (part[1] === 'b') b += power;
+    else coefficient *= Number(part[1]) ** power;
+    pos = token.lastIndex;
+    if (expr[pos] === '*' && ++pos === expr.length) return null;
+  }
+  return [coefficient, a, b].join(',');
+}
+function evaluateEntry(value, key) {
+  const text = normalize(value);
+  if (!text) return 'pending';
+  let correct;
+  if (typeof key === 'number') {
+    correct = /^[+-]?\d+(?:\.0+)?$/.test(text) && Number(text) === key;
+  } else if (/^\d+$/.test(key)) {
+    correct = text === key;
+  } else {
+    correct = monomial(text) === monomial(key);
+  }
+  return correct ? 'right' : 'wrong';
+}
+
+
+const deck = document.getElementById('deck');
+const page = document.getElementById('page');
+const jump = document.getElementById('jump');
+const teacher = document.getElementById('teacher-link');
+let index = 0;
+const work = QUESTIONS.map(q=>({values:q.keys.map(()=>''),checked:false}));
+function answerFields(qIndex){
+  const q=QUESTIONS[qIndex];
+  const record=work[qIndex];
+  const blanks=[...page.querySelectorAll('.blank')];
+  const inputs=[];
+  const actions=document.createElement('div');
+  actions.className='marking';
+  actions.innerHTML='<button type="button">检查本题</button><span role="status"></span>';
+  const feedback=actions.querySelector('span');
+  blanks.forEach((blank,j)=>{
+    const key=q.keys[j];
+    if (typeof key === 'string' && /[a-z]/i.test(key)) return;
+    const field=document.createElement('label');
+    field.className='entry';
+    field.innerHTML='<input type="text" maxlength="48" autocomplete="off" spellcheck="false"><b aria-hidden="true"></b>';
+    const input=field.querySelector('input');
+    input.setAttribute('aria-label','第'+(qIndex+1)+'题第'+(j+1)+'空');
+    input.value=record.values[j];
+    input.addEventListener('input',()=>{
+      record.values[j]=input.value;
+      record.checked=false;
+      showFeedback();
+    });
+    input.addEventListener('keydown',event=>{
+      if(event.key!=='Enter'||event.isComposing)return;
+      event.preventDefault();
+      const next=inputs[inputs.findIndex(item=>item.input===input)+1];
+      if(next)next.input.focus();else checkQuestion();
+    });
+    blank.replaceWith(field);
+    inputs.push({input,j,key});
+  });
+  function showFeedback(){
+    const messages=[];
+    for(const {input,j,key} of inputs){
+      const mark=record.checked?evaluateEntry(record.values[j],key):'';
+      input.classList.remove('right','wrong','pending');
+      if(mark)input.classList.add(mark);
+      input.setAttribute('aria-invalid',String(mark==='wrong'));
+      input.nextElementSibling.textContent={right:'✓',wrong:'×',pending:'?'}[mark]||'';
+      input.nextElementSibling.className=mark;
+      if(mark&&mark!=='right')messages.push('第'+(j+1)+'空'+(mark==='wrong'?'再试试':'未填写'));
+    }
+    feedback.textContent=record.checked?(messages.join('，')||'回答正确'):'';
+  }
+  function checkQuestion(){record.checked=true;showFeedback();}
+  if(inputs.length){
+    page.querySelector('.page').append(actions);
+    actions.querySelector('button').addEventListener('click',checkQuestion);
+    showFeedback();
+  }
+  if(inputs.length<blanks.length){
+    const note=document.createElement('p');
+    note.className='answer-note';
+    note.textContent='横线处请在纸上作答，完成后自行核对。';
+    page.querySelector('.page').append(note);
+    page.querySelector('.page').insertAdjacentHTML('beforeend','<details class="explore-answer"><summary>查看答案</summary><div class="callout">'+q.solution+'</div></details>');
+  }
+}
+function goTo(target){
+  index=Math.min(PAGES.length-1,Math.max(0,target));
+  const item=PAGES[index];
+  page.innerHTML=item.html;
+  if(item.q!==undefined)answerFields(item.q);
+  document.getElementById('prev').disabled=index===0;
+  document.getElementById('next').disabled=index===PAGES.length-1;
+  jump.value=String(index);
+  document.getElementById('count').textContent=(index+1)+' / '+PAGES.length;
+  teacher.href='?answers=1#'+(item.anchor||'top');
+  document.getElementById('start')?.addEventListener('click',()=>goTo(1));
+  page.scrollTop=0;
+  page.focus({preventScroll:true});
+}
+if(new URLSearchParams(location.search).get('answers')==='1'){
+  document.title+=' · 参考答案';
+  document.body.replaceChildren(document.getElementById('teacher-answers').content.cloneNode(true));
+  requestAnimationFrame(()=>document.getElementById(location.hash.slice(1)||'top')?.scrollIntoView());
+}else{
+  jump.replaceChildren(...PAGES.map((item,i)=>new Option(item.label,String(i))));
+  document.getElementById('prev').onclick=()=>goTo(index-1);
+  document.getElementById('next').onclick=()=>goTo(index+1);
+  document.getElementById('home').onclick=()=>goTo(0);
+  jump.onchange=()=>goTo(Number(jump.value));
+  document.addEventListener('keydown',event=>{
+    if(event.target.closest('input,textarea,select')||event.altKey||event.ctrlKey||event.metaKey)return;
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+      event.preventDefault();
+      goTo(index+(event.key==='ArrowLeft'?-1:1));
+    }
+  });
+  goTo(0);
+}
+
+</script></body></html>

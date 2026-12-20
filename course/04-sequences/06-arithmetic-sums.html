@@ -68,26 +68,26 @@
  .page .explore-answer .callout{margin-bottom:6px}
 }
 
-.answers{max-width:900px}
-.answers section{margin:32px 0;scroll-margin-top:16px}
-.answers h2{display:flex;align-items:center;justify-content:space-between;font-size:22px;break-after:avoid}
-.answers h2 a{font-size:14px;font-weight:400}
-.answers section:target h2{color:var(--accent)}
-.answer{display:grid;grid-template-columns:8em 1fr;align-items:center;gap:12px;
-        padding:9px 16px;scroll-margin-top:20vh;border-bottom:1px solid var(--line);background:var(--white);break-inside:avoid}
-.answer:nth-child(odd){background:var(--wash)}
-.answer:target{background:#ffedbd;box-shadow:inset 4px 0 #bc783c}
-.answer dt{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
-.answer dd{margin:0;display:flex;flex-wrap:wrap;gap:6px 0;min-width:0;font:21px/1.5 Cambria,Georgia,serif}
++.answers{max-width:900px}
+.answers section{margin:28px 0;scroll-margin-top:16px}
+.teacher-card{margin:20px 0;padding:clamp(15px,3vw,26px);border:1px solid var(--line);border-radius:12px;background:var(--white);scroll-margin-top:16px;overflow-wrap:anywhere}
+.teacher-card:target{border-color:#bc783c;box-shadow:inset 4px 0 #bc783c}
+.teacher-card h2{font-size:20px;color:var(--accent);margin:0 0 16px}
+.teacher-card h3{font-size:15px;color:var(--muted);margin:0 0 8px}
+.teacher-prompt{font-size:20px;line-height:1.8}
+.teacher-card p{margin:.45em 0}
+.teacher-card p:first-child{margin-top:0}
+.teacher-card p:last-child{margin-bottom:0}
+.teacher-solution{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+.teacher-keys{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--accent);font-size:20px;font-weight:600}
+.teacher-keys ol{width:100%;padding-left:1.6em;margin:0}
+.teacher-keys li{padding-left:.25em;margin:.3em 0}
+.teacher-reason{font-size:17px;line-height:1.8}
+.teacher-source{margin-top:16px!important;font-size:14px;color:var(--muted)}
 .key{overflow-wrap:anywhere}
-.key+.key{border-left:1px solid #afc5b9;margin-left:1em;padding-left:1em}
-@media(max-width:600px){
-  .answer{grid-template-columns:4.5em 1fr;gap:6px;padding:10px}
-  .answer dt{font-size:14px}
-  .answer dd{font-size:18px}
-  .key+.key{margin-left:.6em;padding-left:.6em}
-}
-@media print{.answers h2 a{display:none}.answer{padding:4px 12px}}
+@media(max-width:600px){.teacher-prompt,.teacher-keys{font-size:18px}.teacher-reason{font-size:16px}}
+@media print{.teacher-card{break-inside:avoid;border-radius:0;padding:12px 14px}.teacher-card h2{break-after:avoid}.teacher-source a{color:var(--muted)}}
+
 
 .sets{display:flex;gap:.6em;flex-wrap:wrap;font-size:17px;margin:1em 0}
 .vec{display:inline-block;position:relative;line-height:1.2;padding-top:.4em}
@@ -102,7 +102,322 @@
  .explore-answer[open]{margin-top:8px;padding-top:5px}
 }
 @media(max-width:700px){.page h1{font-size:26px}.sets{font-size:15px}.sets button{padding:6px 9px}}
-</style></head><body class=deck><header><strong>分类题型 · 等差数列中的配对、分段与最值</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a id="teacher-link" href="?answers=1#06-arithmetic-sums" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers"><main class="catalog answers" id="top"><a class="back" href="06-arithmetic-sums.html">← 返回课件</a><h1>等差数列中的配对、分段与最值 · 参考答案</h1><section id="06-arithmetic-sums"><dl><div class="answer" id="06-arithmetic-sums-q1"><dt>第 01 题</dt><dd><span class="key">14</span></dd></div><div class="answer" id="06-arithmetic-sums-q2"><dt>第 02 题</dt><dd><span class="key">810</span></dd></div><div class="answer" id="06-arithmetic-sums-q3"><dt>第 03 题</dt><dd><span class="key">180</span></dd></div><div class="answer" id="06-arithmetic-sums-q4"><dt>第 04 题</dt><dd><span class="key">25</span></dd></div><div class="answer" id="06-arithmetic-sums-q5"><dt>第 05 题</dt><dd><span class="key">100</span></dd></div><div class="answer" id="06-arithmetic-sums-q6"><dt>第 06 题</dt><dd><span class="key">24</span></dd></div><div class="answer" id="06-arithmetic-sums-q7"><dt>第 07 题</dt><dd><span class="key">7</span></dd></div><div class="answer" id="06-arithmetic-sums-q8"><dt>第 08 题</dt><dd><span class="key">9</span></dd></div><div class="answer" id="06-arithmetic-sums-q9"><dt>第 09 题</dt><dd><span class="key">52</span></dd></div><div class="answer" id="06-arithmetic-sums-q10"><dt>第 10 题</dt><dd><span class="key">1</span></dd></div><div class="answer" id="06-arithmetic-sums-q11"><dt>第 11 题</dt><dd><span class="key">13/14</span></dd></div><div class="answer" id="06-arithmetic-sums-q12"><dt>第 12 题</dt><dd><span class="key">5/3</span></dd></div><div class="answer" id="06-arithmetic-sums-q13"><dt>第 13 题</dt><dd><span class="key">(2n−1)/(3n−1)</span></dd></div><div class="answer" id="06-arithmetic-sums-q14"><dt>第 14 题</dt><dd><span class="key">149/24</span></dd></div><div class="answer" id="06-arithmetic-sums-q15"><dt>第 15 题</dt><dd><span class="key">17</span></dd></div><div class="answer" id="06-arithmetic-sums-q16"><dt>第 16 题</dt><dd><span class="key">不能唯一确定。d≠0 时 k＝11，d＝0 时任意整数 k≥3 均可。</span></dd></div><div class="answer" id="06-arithmetic-sums-q17"><dt>第 17 题</dt><dd><span class="key">4n−3</span><span class="key">存在，c＝−1/2</span></dd></div><div class="answer" id="06-arithmetic-sums-q18"><dt>第 18 题</dt><dd><span class="key">60</span></dd></div><div class="answer" id="06-arithmetic-sums-q19"><dt>第 19 题</dt><dd><span class="key">100</span></dd></div><div class="answer" id="06-arithmetic-sums-q20"><dt>第 20 题</dt><dd><span class="key">4</span></dd></div><div class="answer" id="06-arithmetic-sums-q21"><dt>第 21 题</dt><dd><span class="key">3</span></dd></div><div class="answer" id="06-arithmetic-sums-q22"><dt>第 22 题</dt><dd><span class="key">5</span></dd></div><div class="answer" id="06-arithmetic-sums-q23"><dt>第 23 题</dt><dd><span class="key">2</span></dd></div><div class="answer" id="06-arithmetic-sums-q24"><dt>第 24 题</dt><dd><span class="key">−2018</span></dd></div><div class="answer" id="06-arithmetic-sums-q25"><dt>第 25 题</dt><dd><span class="key">100</span></dd></div><div class="answer" id="06-arithmetic-sums-q26"><dt>第 26 题</dt><dd><span class="key">13</span></dd></div><div class="answer" id="06-arithmetic-sums-q27"><dt>第 27 题</dt><dd><span class="key">16</span></dd></div><div class="answer" id="06-arithmetic-sums-q28"><dt>第 28 题</dt><dd><span class="key">−(m＋n)</span></dd></div><div class="answer" id="06-arithmetic-sums-q29"><dt>第 29 题</dt><dd><span class="key">2n−1</span></dd></div><div class="answer" id="06-arithmetic-sums-q30"><dt>第 30 题</dt><dd><span class="key">2</span><span class="key">n²</span><span class="key">5</span><span class="key">4</span></dd></div><div class="answer" id="06-arithmetic-sums-q31"><dt>第 31 题</dt><dd><span class="key">−5≤d＜−30/7</span></dd></div><div class="answer" id="06-arithmetic-sums-q32"><dt>第 32 题</dt><dd><span class="key">7 或 8</span></dd></div><div class="answer" id="06-arithmetic-sums-q33"><dt>第 33 题</dt><dd><span class="key">0</span><span class="key">−10</span></dd></div><div class="answer" id="06-arithmetic-sums-q34"><dt>第 34 题</dt><dd><span class="key">57</span></dd></div><div class="answer" id="06-arithmetic-sums-q35"><dt>第 35 题</dt><dd><span class="key">8</span></dd></div><div class="answer" id="06-arithmetic-sums-q36"><dt>第 36 题</dt><dd><span class="key">5 或 6</span></dd></div><div class="answer" id="06-arithmetic-sums-q37"><dt>第 37 题</dt><dd><span class="key">8 或 9</span></dd></div><div class="answer" id="06-arithmetic-sums-q38"><dt>第 38 题</dt><dd><span class="key">S₈</span></dd></div><div class="answer" id="06-arithmetic-sums-q39"><dt>第 39 题</dt><dd><span class="key">−21</span><span class="key">−17</span><span class="key">4n−25</span><span class="key">S₆</span></dd></div><div class="answer" id="06-arithmetic-sums-q40"><dt>第 40 题</dt><dd><span class="key">5</span><span class="key">9</span></dd></div><div class="answer" id="06-arithmetic-sums-q41"><dt>第 41 题</dt><dd><span class="key">4029</span></dd></div><div class="answer" id="06-arithmetic-sums-q42"><dt>第 42 题</dt><dd><span class="key">12</span></dd></div><div class="answer" id="06-arithmetic-sums-q43"><dt>第 43 题</dt><dd><span class="key">10−2n</span><span class="key">1≤n≤10，n 为整数</span></dd></div><div class="answer" id="06-arithmetic-sums-q44"><dt>第 44 题</dt><dd><span class="key">504a₁</span><span class="key">1007 或 1008</span><span class="key">{2，3，…，2015}</span></dd></div></dl></section></main></template><script>/*!
+</style></head><body class=deck><header><strong>分类题型 · 等差数列中的配对、分段与最值</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a id="teacher-link" href="?answers=1#06-arithmetic-sums" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers">
+<main class="catalog answers" id="top">
+<a class="back" href="06-arithmetic-sums.html">← 返回课件</a>
+<h1>等差数列中的配对、分段与最值 · 参考答案</h1>
+<section id="06-arithmetic-sums">
+<article class="teacher-card" id="06-arithmetic-sums-q1">
+  <h2>第 01 题 · 第一轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 中，a₂＋a₆＋a₁₀＋a₁₄＝56。<p>求 a₈＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">14</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>利用等差数列的对称性，a₂＋a₁₄＝2a₈，a₆＋a₁₀＝2a₈，故 4a₈＝56，得 a₈＝14。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=48" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 48 页 · 第 6 讲例题 2（3）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q2">
+  <h2>第 02 题 · 第一轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 中，a₃＋a₄＋a₅＋a₆＋a₇＝450。<p>求前 9 项和 S₉＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">810</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>五个连续项的和为 5a₅＝450，故 a₅＝90。前九项的中间项也是 a₅，所以 S₉＝9×90＝810。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=48" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 48 页 · 第 6 讲例题 2（2）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q3">
+  <h2>第 03 题 · 第一轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 中，a₃＋a₄＋a₅＋a₆＋a₇＝450。<p>求 a₂＋a₈＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">180</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 a₃＋a₄＋a₅＋a₆＋a₇＝5a₅＝450 得 a₅＝90。又 a₂＋a₈＝2a₅，故为 180。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　等差数列及其前n项和.pdf#page=2" target="_blank" rel="noopener">数列讲义 2 · PDF 第 2 页 · 教材衍化第 2 题</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q4">
+  <h2>第 04 题 · 第一轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 的前 n 项和为 Sₙ。已知 a₂＋a₃＋a₄＝15，a₇＝13。<p>求 S₅＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">25</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₂＋a₃＋a₄＝3a₃＝15，故 a₃＝5。前五项的和为 5a₃＝25。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　等差数列及其前n项和.pdf#page=4" target="_blank" rel="noopener">数列讲义 2 · PDF 第 4 页 · 考点一跟踪第 1 题</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q5">
+  <h2>第 05 题 · 第一轮</h2>
+  <div class="teacher-prompt question">记 Sₙ 为等差数列 {aₙ} 的前 n 项和。若 a₃＝5，a₇＝13，则 S₁₀＝___。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">100</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>d＝(13−5)/(7−3)＝2，a₁＝5−2×2＝1，故 S₁₀＝10×1＋10×9×2/2＝100。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　高效演练分层突破.pdf#page=2" target="_blank" rel="noopener">数列配套 2 · PDF 第 2 页 · 基础 6</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q6">
+  <h2>第 06 题 · 第一轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 中，a₁＋3a₈＋a₁₅＝120。<p>求 2a₉−a₁₀＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">24</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₁＋a₁₅＝2a₈，所以 5a₈＝120，a₈＝24。又 a₈＋a₁₀＝2a₉，故 2a₉−a₁₀＝a₈＝24。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=48" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 48 页 · 第 6 讲变式 2（1）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q7">
+  <h2>第 07 题 · 第二轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 的前 n 项和为 Sₙ。已知 a₃＋a₅＋a₇＋a₉＋a₁₁＝55，S₃＝3。<p>求 a₅＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">7</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>左式为 5a₇＝55，所以 a₇＝11。由 S₃＝3a₂＝3 得 a₂＝1，故 d＝(11−1)/5＝2，a₅＝1＋3×2＝7。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　高效演练分层突破.pdf#page=1" target="_blank" rel="noopener">数列配套 2 · PDF 第 1 页 · 基础 2</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q8">
+  <h2>第 08 题 · 第二轮</h2>
+  <div class="teacher-prompt question">记 Sₙ 为等差数列 {aₙ} 的前 n 项和，公差 d≠0。若 S₁₁＝132，a₃＋aₖ＝24，则正整数 k＝___。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">9</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 S₁₁＝11a₆＝132 得 a₆＝12。a₃＋aₖ＝2a₆，把各项表示为 a₆＋(n−6)d，得 (k−9)d＝0。d≠0，故 k＝9。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=52" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 52 页 · 第 6 讲课后巩固 3</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q9">
+  <h2>第 09 题 · 第二轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 中，3(a₃＋a₅)＋2(a₇＋a₁₀＋a₁₃)＝48。<p>求前 13 项的和 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">52</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>原式等于 6a₄＋6a₁₀＝6(a₄＋a₁₀)＝12a₇＝48，故 a₇＝4。S₁₃＝13a₇＝52。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=52" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 52 页 · 第 6 讲课后巩固 2</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q10">
+  <h2>第 10 题 · 第二轮</h2>
+  <div class="teacher-prompt question">公差不为 0 的等差数列 {aₙ} 中，4a₃＋a₁₁−3a₅＝10。<p>求 a₄/5＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">1</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>设首项为 a₁、公差为 d，左边为 4(a₁＋2d)＋(a₁＋10d)−3(a₁＋4d)＝2a₁＋6d＝2a₄，故 a₄＝5，a₄/5＝1。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　等差数列及其前n项和.pdf#page=6" target="_blank" rel="noopener">数列讲义 2 · PDF 第 6 页 · 考点三角度一例 3（1）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q11">
+  <h2>第 11 题 · 第二轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ}、{bₙ} 的前 n 项和分别为 Sₙ、Tₙ。若 aₙ/bₙ＝(2n＋3)/(3n−1)，则 S₉/T₉＝___。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">13/14</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>前九项的平均数分别是 a₅、b₅，因此 S₉/T₉＝a₅/b₅＝(2×5＋3)/(3×5−1)＝13/14。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=49" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 49 页 · 第 6 讲例题 3（2）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q12">
+  <h2>第 12 题 · 第二轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ}、{bₙ} 的前 n 项和分别为 Sₙ、Tₙ。若 Sₙ/Tₙ＝(3n＋2)/(2n−1)，则 a₆/b₆＝___。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">5/3</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>前十一项的平均数分别为 a₆、b₆，所以 a₆/b₆＝S₁₁/T₁₁＝(3×11＋2)/(2×11−1)＝35/21＝5/3。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=49" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 49 页 · 第 6 讲例题 3（1）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q13">
+  <h2>第 13 题 · 第二轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ}、{bₙ} 的前 n 项和分别为 Sₙ、Tₙ。若 Sₙ/Tₙ＝2n/(3n＋1)，则 aₙ/bₙ＝___。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">(2n−1)/(3n−1)</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>前 2n−1 项的平均数分别是 aₙ、bₙ。把和的比值中的 n 换成 2n−1，得到 (4n−2)/(6n−2)。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=52" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 52 页 · 第 6 讲课后巩固 6</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q14">
+  <h2>第 14 题 · 第二轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ}、{bₙ} 的前 n 项和分别为 Sₙ、Tₙ，且 Sₙ/Tₙ＝(7n＋2)/(n＋3)。<p>求 (a₂＋a₂₀)/(b₇＋b₁₅)＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">149/24</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₂＋a₂₀＝2a₁₁，b₇＋b₁₅＝2b₁₁。比值等于 a₁₁/b₁₁＝S₂₁/T₂₁＝(7×21＋2)/(21＋3)＝149/24。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　等差数列及其前n项和.pdf#page=9" target="_blank" rel="noopener">数列讲义 2 · PDF 第 9 页 · 考点三跟踪第 3 题</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q15">
+  <h2>第 15 题 · 挑战</h2>
+  <div class="teacher-prompt question">一个等差数列共有奇数项，奇数项的和为 72，偶数项的和为 64。<p>这个数列共有 ___ 项。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">17</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>设共有 2m＋1 项。奇数项与偶数项分别成等差数列，两组平均数都是原数列中间项 aₘ₊₁。因此 (m＋1)aₘ₊₁＝72，maₘ₊₁＝64，两式相减得 aₘ₊₁＝8，m＝8，共 17 项。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=49" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 49 页 · 第 6 讲变式 3（2）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q16">
+  <h2>第 16 题 · 挑战</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 中，a₁＋aₖ＝10，a₂＋a₅＋a₈＋a<sub>k−2</sub>＝20。<p>求 k＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">不能唯一确定。d≠0 时 k＝11，d＝0 时任意整数 k≥3 均可。</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>把第二式减去第一式的两倍，得 (11−k)d＝0。公差非零时 k＝11。题设也允许各项都为 5，此时只需 k−2≥1。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=48" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 48 页 · 第 6 讲变式 2（3）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q17">
+  <h2>第 17 题 · 挑战</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 的公差大于零，前 n 项和为 Sₙ，且 a₃a₄＝117，a₂＋a₅＝22。<p>（1）求通项公式 aₙ＝___。</p><p>（2）若 bₙ＝Sₙ/(n＋c)，是否存在非零实数 c 使 {bₙ} 为等差数列？若存在，求出 c，否则说明理由。___</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>4n−3</li><li>存在，c＝−1/2</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₃＋a₄＝22，且 a₃＜a₄，故 a₃＝9，a₄＝13。于是 Sₙ＝n(2n−1)。若 bₙ＝An＋B，则 (n＋c)(An＋B)＝2n²−n 恒成立。比较系数得 A＝2，Bc＝0，B＋2c＝−1。因 c≠0，故 B＝0，c＝−1/2。此时 bₙ＝2n，满足要求。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=50" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 50 页 · 第 6 讲变式 4</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q18">
+  <h2>第 18 题 · 第一轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 的前 n 项和为 Sₙ。若 S₁₀＝10，S₂₀＝30，则 S₃₀＝___。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">60</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>连续每十项的和构成等差数列，前两组的和为 10、30−10＝20，第三组的和为 30，所以 S₃₀＝30＋30＝60。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=48" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 48 页 · 第 6 讲变式 2（4）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q19">
+  <h2>第 19 题 · 第一轮</h2>
+  <div class="teacher-prompt question">一个等差数列的前 10 项和为 30，前 30 项和为 210。<p>求前 20 项和 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">100</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>设 10 项一组，第一组和为 30，前三十项中三组和组成等差数列。三组和为 210，故中间一组和为 210/3＝70。S₂₀＝30＋70＝100。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　等差数列及其前n项和.pdf#page=7" target="_blank" rel="noopener">数列讲义 2 · PDF 第 7 页 · 考点三角度二例 4（1）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q20">
+  <h2>第 20 题 · 第一轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 的前 n 项和为 Sₙ。已知 a₂＋a₃＝10，S₆＝54。<p>求公差 d＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">4</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₂＋a₃＝2a₁＋3d＝10，S₆＝6a₁＋15d＝54。第二式减第一式的 3 倍得 6d＝24，故 d＝4。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　高效演练分层突破.pdf#page=1" target="_blank" rel="noopener">数列配套 2 · PDF 第 1 页 · 基础 1</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q21">
+  <h2>第 21 题 · 第一轮</h2>
+  <div class="teacher-prompt question">已知等差数列共有 10 项，其中奇数项之和为 15，偶数项之和为 30。<p>则其公差是 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">3</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>将相邻的奇、偶项配为五对，每对偶数项减奇数项都等于 d，因此 5d＝30−15＝15，得 d＝3。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=49" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 49 页 · 第 6 讲例题 3（3）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q22">
+  <h2>第 22 题 · 第一轮</h2>
+  <div class="teacher-prompt question">一个等差数列的前 12 项和为 354，前 12 项中偶数项的和与奇数项的和之比为 32∶27。<p>求公差 d＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">5</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>设奇数项和为 27k、偶数项和为 32k，则 59k＝354，k＝6。每对偶数项减奇数项为 d，共六对，故 6d＝(32−27)×6＝30，得 d＝5。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　等差数列及其前n项和.pdf#page=6" target="_blank" rel="noopener">数列讲义 2 · PDF 第 6 页 · 考点三角度一例 3（2）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q23">
+  <h2>第 23 题 · 第二轮</h2>
+  <div class="teacher-prompt question">记 Sₙ 为等差数列 {aₙ} 的前 n 项和。若 S₃/3−S₂/2＝1，则公差 d＝___。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">2</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>等差数列前 n 项平均数 Sₙ/n＝a₁＋(n−1)d/2。因此 S₃/3−S₂/2＝d/2＝1，得 d＝2。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=52" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 52 页 · 第 6 讲课后巩固 1</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q24">
+  <h2>第 24 题 · 第二轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 中，a₁＝−2018，前 n 项和为 Sₙ。若 S₁₂/12−S₁₀/10＝2，则 S₂₀₁₈＝___。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">−2018</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 Sₙ/n＝a₁＋(n−1)d/2，得 S₁₂/12−S₁₀/10＝d＝2。于是 a₂₀₁₈＝−2018＋2017×2＝2016，S₂₀₁₈＝2018(−2018＋2016)/2＝−2018。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　等差数列及其前n项和.pdf#page=7" target="_blank" rel="noopener">数列讲义 2 · PDF 第 7 页 · 考点三角度二例 4（2）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q25">
+  <h2>第 25 题 · 第二轮</h2>
+  <div class="teacher-prompt question">已知等差数列 {aₙ} 的前 n 项和为 Sₙ，且 a₈−a₅＝9，S₈−S₅＝66。<p>则 a₃₃＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">100</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₈−a₅＝3d＝9，得 d＝3。S₈−S₅＝a₆＋a₇＋a₈＝3a₇＝66，故 a₇＝22。a₃₃＝22＋26×3＝100。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　等差数列及其前n项和.pdf#page=8" target="_blank" rel="noopener">数列讲义 2 · PDF 第 8 页 · 考点三跟踪第 1 题（单选转填空）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q26">
+  <h2>第 26 题 · 第二轮</h2>
+  <div class="teacher-prompt question">一个等差数列前 3 项的和为 34，最后 3 项的和为 146，所有项的和为 390。<p>这个数列共有 ___ 项。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">13</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>设末项为 aₙ。前三项与后三项对称相加，得 3(a₁＋aₙ)＝34＋146＝180，故首末项和为 60。由 390＝n×60/2 得 n＝13。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=48" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 48 页 · 第 6 讲变式 2（2）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q27">
+  <h2>第 27 题 · 第二轮</h2>
+  <div class="teacher-prompt question">一个等差数列前 5 项的和为 25，最后 5 项的和为 135，所有项的和为 256。<p>这个数列共有 ___ 项。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">16</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>前五项与后五项对称相加，得 5(a₁＋aₙ)＝25＋135＝160，故首末项和为 32。由 256＝n×32/2 得 n＝16。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=48" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 48 页 · 第 6 讲例题 2（5）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q28">
+  <h2>第 28 题 · 挑战</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 中，Sₙ＝m，Sₘ＝n，其中 m≠n，m、n 为正数，Sₖ 表示前 k 项和。<p>求 S<sub>m＋n</sub>＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">−(m＋n)</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由两段的平均数之差得 (m−n)d/2＝n/m−m/n，故 d＝−2(m＋n)/(mn)。前 n 项后再接 m 项，这 m 项的和比 Sₘ 多 mnd。故总和为 m＋n＋mnd＝−(m＋n)。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=49" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 49 页 · 第 6 讲变式 3（3）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q29">
+  <h2>第 29 题 · 挑战</h2>
+  <div class="teacher-prompt question">设数列的前 n 项和为 Sₙ。若 Sₙ/S<sub>2n</sub> 为常数，则称它为“精致数列”。等差数列 {bₙ} 的首项为 1，公差不为 0。<p>若 {bₙ} 为“精致数列”，求 bₙ＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">2n−1</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>后 n 项的和比前 n 项多 n²d，故 S₂ₙ/Sₙ＝2＋n²d/Sₙ 为常数。因 d≠0 且 S₁＝1，必有 Sₙ＝n²。于是 bₙ＝2n−1，首项也符合，代回原比值恒为 1/4。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　高效演练分层突破.pdf#page=4" target="_blank" rel="noopener">数列配套 2 · PDF 第 4 页 · 综合 4</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q30">
+  <h2>第 30 题 · 挑战</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 的公差 d＞0，前 n 项和为 Sₙ，a₁＝1，S₂S₃＝36。<p>（1）求 d＝___，Sₙ＝___。</p><p>（2）求正整数 m＝___，k＝___，使 aₘ＋a<sub>m＋1</sub>＋⋯＋a<sub>m＋k</sub>＝65。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>2</li><li>n²</li><li>5</li><li>4</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>(2＋d)(3＋3d)＝36，得 d＝2 或 −5，取正根 2。于是 aₙ＝2n−1，Sₙ＝n²。这一段有 k＋1 项，其和为 (k＋1)(2m＋k−1)＝65。第二因数不小于第一因数，且第一因数至少为 2，只能依次取 5 和 13。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　高效演练分层突破.pdf#page=5" target="_blank" rel="noopener">数列配套 2 · PDF 第 5 页 · 综合 6</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q31">
+  <h2>第 31 题 · 第一轮</h2>
+  <div class="teacher-prompt question">首项为 30 的等差数列 {aₙ}，从第 8 项开始为负数。<p>公差 d 的取值范围是 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">−5≤d＜−30/7</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>第 7 项可以为零，第 8 项必须小于零。由 30＋6d≥0 和 30＋7d＜0 得所求范围。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　等差数列及其前n项和.pdf#page=2" target="_blank" rel="noopener">数列讲义 2 · PDF 第 2 页 · 易错纠偏第 2 题</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q32">
+  <h2>第 32 题 · 第一轮</h2>
+  <div class="teacher-prompt question">数列 {aₙ} 满足 a<sub>n＋1</sub>＝aₙ−5/7，且 a₁＝5。设其前 n 项和为 Sₙ。<p>使 Sₙ 取得最大值的 n 为 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">7 或 8</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₈＝5−7×5/7＝0。前七项为正，第九项起为负，因此 S₇＝S₈，二者同为最大值。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=52" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 52 页 · 第 6 讲课后巩固 4</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q33">
+  <h2>第 33 题 · 第一轮</h2>
+  <div class="teacher-prompt question">设 Sₙ 为等差数列 {aₙ} 的前 n 项和。若 a₂＝−3，S₅＝−10，则 a₅＝___，Sₙ 的最小值为 ___。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>0</li><li>−10</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>S₅＝5a₃＝−10，所以 a₃＝−2，d＝a₃−a₂＝1，aₙ＝n−5，a₅＝0。前四项为负，第五项为零，从第六项起为正，故 S₄＝S₅＝−10 为最小值。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第5讲　高效演练分层突破.pdf#page=2" target="_blank" rel="noopener">数列配套 5 · PDF 第 2 页 · 基础 6</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q34">
+  <h2>第 34 题 · 第一轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 的前 n 项和为 Sₙ。已知 a₅＋a₇＝4，a₆＋a₈＝−2。<p>求 Sₙ 的最大值 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">57</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由对称性 a₆＝2，a₇＝−1，公差 d＝−3，a₁＝17。前六项为正，第七项起为负，故最大值 S₆＝6(17＋2)/2＝57。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=51" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 51 页 · 第 6 讲例题 5</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q35">
+  <h2>第 35 题 · 第二轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 的前 n 项和为 Sₙ。已知 a₆＋a₈＝6，S₉−S₆＝3。<p>Sₙ 取得最大值时，n＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">8</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₆＋a₈＝2a₇＝6，故 a₇＝3。S₉−S₆＝a₇＋a₈＋a₉＝3a₈＝3，故 a₈＝1，d＝−2，a₉＝−1。前八项为正，从第九项起为负，故 S₈ 最大。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　等差数列及其前n项和.pdf#page=8" target="_blank" rel="noopener">数列讲义 2 · PDF 第 8 页 · 考点三角度三例 5</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q36">
+  <h2>第 36 题 · 第二轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 的公差 d＜0，前 n 项和为 Sₙ。若 S₆＝5a₁＋10d，则 Sₙ 取最大值时，n＝___。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">5 或 6</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>右边等于 S₅，所以 a₆＝S₆−S₅＝0。公差为负，故前五项为正，此后从第七项起为负。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=51" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 51 页 · 第 6 讲变式 5</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q37">
+  <h2>第 37 题 · 第二轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 的首项 a₁＞0，前 n 项和为 Sₙ。若 S₅＝S₁₂，则 Sₙ 最大时，n＝___。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">8 或 9</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>S₁₂−S₅＝a₆＋⋯＋a₁₂＝7a₉＝0。由 a₁＞0 得 d＜0，故 S₈ 和 S₉ 并列最大。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=51" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 51 页 · 第 6 讲变式 6（1）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q38">
+  <h2>第 38 题 · 第二轮</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 的前 n 项和为 Sₙ。若 S₁₅＞0，S₁₆＜0，则 Sₙ 的最大值是 ___。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">S₈</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 S₁₅＝15a₈＞0 知 a₈＞0，由 S₁₆＝8(a₈＋a₉)＜0 知 a₉＜0。故前八项为正，以后各项为负。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　等差数列及其前n项和.pdf#page=9" target="_blank" rel="noopener">数列讲义 2 · PDF 第 9 页 · 考点三跟踪第 2 题</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q39">
+  <h2>第 39 题 · 第二轮</h2>
+  <div class="teacher-prompt question">数列 {aₙ} 满足 a₃＝−13，aₙ＝a<sub>n−1</sub>＋4（n 为大于 1 的整数）。<p>（1）求 a₁＝___，a₂＝___，aₙ＝___。</p><p>（2）设 Sₙ 是前 n 项和。S₁，S₂，S₃，… 中哪一项最小？___</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>−21</li><li>−17</li><li>4n−25</li><li>S₆</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>从 a₃ 连减两次 4 得到 a₂、a₁，故 aₙ＝−21＋4(n−1)。a₆＝−1，a₇＝3，和从第七项起增大。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　高效演练分层突破.pdf#page=5" target="_blank" rel="noopener">数列配套 2 · PDF 第 5 页 · 综合 5</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q40">
+  <h2>第 40 题 · 挑战</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 中，a₅＞0，a₄＋a₇＜0，前 n 项和为 Sₙ。<p>（1）当 Sₙ 取最大值时，n＝___。</p><p>（2）使 Sₙ＞0 的最大正整数 n＝___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>5</li><li>9</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₄＋a₇＝a₅＋a₆＜0 且 a₅＞0，故 a₆＜0，d＜0，前五项为正、之后为负，S₅ 最大。又 S₉＝9a₅＞0，S₁₀＝5(a₅＋a₆)＜0，之后继续减小，所以最大正整数 n＝9。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=51" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 51 页 · 第 6 讲例题 6</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q41">
+  <h2>第 41 题 · 挑战</h2>
+  <div class="teacher-prompt question">等差数列 {aₙ} 的首项 a₁＜0，a₂₀₁₅＋a₂₀₁₆＞0，a₂₀₁₅a₂₀₁₆＜0。<p>使前 n 项和 Sₙ＜0 成立的最大正整数 n 是 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">4029</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₁＜0 且相邻两项异号，必有 d＞0、a₂₀₁₅＜0＜a₂₀₁₆。于是 S₄₀₂₉＝4029a₂₀₁₅＜0，S₄₀₃₀＝2015(a₂₀₁₅＋a₂₀₁₆)＞0，之后和持续增大，故最大 n 为 4029。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=51" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 51 页 · 第 6 讲变式 6（2）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q42">
+  <h2>第 42 题 · 挑战</h2>
+  <div class="teacher-prompt question">设等差数列 {aₙ} 的前 n 项和为 Sₙ，若 S₆＞S₇＞S₅，则满足 SₖS<sub>k＋1</sub>＜0 的正整数 k＝___。</div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">12</div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>S₆＞S₇ 推出 a₇＜0，S₇＞S₅ 推出 a₆＋a₇＞0，从而 a₆＞0 且 d＜0。S₁₂＝6(a₆＋a₇)＞0，S₁₃＝13a₇＜0，递减数列的前项和在此处唯一发生正负变号，故 k＝12。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/阅读与欣赏(六)　解决数列问题的七大常用技巧.pdf#page=1" target="_blank" rel="noopener">解决数列问题的七大常用技巧 · PDF 第 1 页 · 例 1（2）</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q43">
+  <h2>第 43 题 · 挑战</h2>
+  <div class="teacher-prompt question">记 Sₙ 为等差数列 {aₙ} 的前 n 项和。已知 S₉＝−a₅。<p>（1）若 a₃＝4，求 aₙ＝___。</p><p>（2）若 a₁＞0，求使 Sₙ≥aₙ 的 n 的取值范围 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>10−2n</li><li>1≤n≤10，n 为整数</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>S₉＝9a₅，故 a₅＝0。第一问由 a₃＝4 得 d＝−2。第二问由 a₁＞0 得 d＜0，故 Sₖ＝k(k−9)d/2。取 S₀＝0，Sₙ≥aₙ 等价于 Sₙ₋₁≥0，即 0≤n−1≤9。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/pdf/07-数列/第2讲　高效演练分层突破.pdf#page=2" target="_blank" rel="noopener">数列配套 2 · PDF 第 2 页 · 基础 9</a></p>
+</article>
+<article class="teacher-card" id="06-arithmetic-sums-q44">
+  <h2>第 44 题 · 挑战</h2>
+  <div class="teacher-prompt question">设等差数列 {aₙ} 的前 n 项和为 Sₙ，若 a₁＜0，S₂₀₁₅＝0。<p>（1）求 Sₙ 的最小值 ___ 及此时 n 的值 ___。</p><p>（2）求使 aₙ＞Sₙ 的 n 的取值集合 ___。</p></div>
+  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>504a₁</li><li>1007 或 1008</li><li>{2，3，…，2015}</li></ol></div></div>
+  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₁₀₀₈＝S₂₀₁₅/2015＝0，故 d＞0。最小值为 S₁₀₀₇＝S₁₀₀₈＝1008a₁/2。取 S₀＝0，aₙ＞Sₙ 等价于 Sₙ₋₁＜0。和先降后升，第 2015 项和回到零，故 1≤n−1≤2014。</p></div></div>
+  <p class="teacher-source">出处：<a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=53" target="_blank" rel="noopener">A1 教材第 3 册 · PDF 第 53 页 · 第 6 讲课后巩固 8</a></p>
+</article>
+</section>
+</main>
+</template><script>/*!
 Copyright (c) 2015 Martin Donk
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -254,7 +569,7 @@ function show(){
 
  }
  $('#prev').disabled=index===0;$('#next').disabled=index===pages.length-1;jump.value=index;$('#count').textContent=`${index+1} / ${pages.length}`;
- $('#teacher-link').href=DATA.teacher+(p.kind==='练习'?`#${DATA.slug}-q${p.qnum}`:p.kind==='思考题'?`#${DATA.slug}-p${index+1}`:`#${DATA.slug}`);
+ $('#teacher-link').href=DATA.teacher+(p.kind==='练习'?`#${DATA.slug}-q${p.qnum}`:(p.kind==='思考题'||p.kind==='例题')?`#${DATA.slug}-p${index+1}`:`#${DATA.slug}`);
  page.scrollTop=0;
  try{history.replaceState(null,'',`#page=${index+1}`)}catch(e){}
 }
