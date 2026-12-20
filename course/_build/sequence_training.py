@@ -13,11 +13,11 @@ import training_13
 
 TRAINING = [
     ('06-arithmetic-sums', '等差数列中的配对、分段与最值', '哪些项能配对？前 n 项和在哪里改变增减方向？', '4.2', training_06.GROUPS),
-    ('07-geometric-sums', '等比数列中的反推、等积性质与无穷和', '判断公比的符号，比较有限和与无穷和。', '4.3', training_07.TOPICS),
-    ('09-grouping-and-pairing', '变换与分组求和', '比较两列数的关系，选择合适的分组。', '4.1、4.5', training_09.TOPICS),
-    ('10-telescoping', '裂项求和与连乘约分', '看清中间消去了什么，首尾还剩什么。', '4.5', training_10.TOPICS),
-    ('11-recurrences', '由递推关系求通项', '把一步的关系写成从首项到第 n 项的关系。', '4.1、4.5', training_11.TOPICS),
-    ('12-periods-and-sums', '周期中的远项与求和', '确认重复从哪里开始，再计算远处的项与整段的和。', '4.5', training_12.TOPICS),
+    ('07-geometric-sums', '等比数列中的反推、等积性质与无穷和', '判断公比的符号，比较有限和与无穷和。', '4.3', training_07.GROUPS),
+    ('09-grouping-and-pairing', '变换与分组求和', '比较两列数的关系，选择合适的分组。', '4.1、4.5', training_09.GROUPS),
+    ('10-telescoping', '裂项求和与连乘约分', '看清中间消去了什么，首尾还剩什么。', '4.5', training_10.GROUPS),
+    ('11-recurrences', '由递推关系求通项', '把一步的关系写成从首项到第 n 项的关系。', '4.1、4.5', training_11.GROUPS),
+    ('12-periods-and-sums', '周期中的远项与求和', '确认重复从哪里开始，再计算远处的项与整段的和。', '4.5', training_12.GROUPS),
 ]
 
 RECALL = {
@@ -31,14 +31,6 @@ RECALL = {
              '也可以从其他位置开始，每次向右走一个单位。</p>', kind='回顾'),
 }
 
-BOUNDARY = P('哪些等比数列没有无穷和？',
-             '<p>若部分和趋于一个定值，相邻两个部分和的差 aₙ 就必须趋于 0。'
-             '等比数列首项非零，|q|≥1 时，各项的绝对值不会变小，所以不存在有限的无穷和。</p>',
-             '<p>q＝−1 时，部分和在 a₁ 和 0 之间来回跳。q＝1 时，Sₙ＝na₁。</p>'
-             '<p>若 |q|＜1，算到第 n 项后，剩下的和为 S−Sₙ＝a<sub>n＋1</sub>/(1−q)。'
-             '剩下的第一项决定从哪里接着加。</p>', kind='方法')
-
-
 def add_set(pages, items, group, stage):
     for source, prompt, keys, reason in items:
         keys = [key.replace('−', '-').replace('－', '-') for key in keys]
@@ -48,30 +40,18 @@ def add_set(pages, items, group, stage):
 
 def make_training():
     lessons = []
-    for slug, title, subtitle, ids, topics in TRAINING:
-        pages = []
-        if isinstance(topics, list):
-            # Grouped lessons: one method per group, no method pages or rounds.
-            for topic, name, items in topics:
-                if pages:
-                    pages.append(blank_page())
-                add_set(pages, items, f'{topic} {name}', '')
-            lesson = L(slug, title, subtitle, ids, '', '', pages)
-            lessons.append(dict(lesson, section='分类题型'))
-            continue
-        for topic, (first, method, second, last) in topics.items():
+    for slug, title, subtitle, ids, groups in TRAINING:
+        pages, recalled, methods = [], set(), []
+        for topic, name, (statement, explanation), items in groups:
             if pages:
                 pages.append(blank_page())
-            if topic in RECALL:
+            if topic in RECALL and topic not in recalled:
                 pages.append(RECALL[topic])
-            add_set(pages, first, topic, '第一轮')
-            pages.append(P(*method, kind='方法'))
-            if topic == 'T08':
-                pages.append(BOUNDARY)
-            add_set(pages, second, topic, '第二轮')
-            add_set(pages, last, topic, '挑战')
+                recalled.add(topic)
+            add_set(pages, items, f'{topic} {name}', '')
+            methods.append(dict(purpose=f'{topic} {name}', name=name, statement=statement, explanation=explanation))
         lesson = L(slug, title, subtitle, ids, '', '', pages)
-        lessons.append(dict(lesson, section='分类题型'))
+        lessons.append(dict(lesson, section='分类题型', methods=methods))
     return lessons
 
 

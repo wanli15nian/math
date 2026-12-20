@@ -279,7 +279,7 @@ def make_deck(lesson):
             body += f'<div class="callout">{math_text(original["solution"])}</div></details>'
             pages.append(dict(kind='思考题', title=original['title'], body=body))
         else:
-            pages.append(original.copy())
+            pages.append({k: v for k, v in original.items() if k != 'teacher'})
     teacher = '?answers=1'
     data = dict(slug=slug, title=title, teacher=teacher, pages=pages)
     encoded = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
@@ -303,7 +303,7 @@ if(new URLSearchParams(location.search).get('answers')==='1'){
 }else{
 '''
     script = ALGEBRA + '\nconst DATA=' + encoded + ';\n' + answer_view + deck_script() + '\n}'
-    extra_css = EXERCISE_CSS + (TRAINING_ANSWER_CSS if 'section' in lesson else ANSWER_CSS)
+    extra_css = EXERCISE_CSS + ANSWER_CSS
     if any('class="answer-group"' in p['text'] for p in exercises):
         extra_css += ANSWER_GROUP_CSS
     if 'section' in lesson:
@@ -324,30 +324,6 @@ document.getElementById('page')?.addEventListener('click', event => {
 
 ANSWER_CSS = """
 .answers{max-width:900px}
-.answers section{margin:32px 0;scroll-margin-top:16px}
-.answers h2{display:flex;align-items:center;justify-content:space-between;font-size:22px;break-after:avoid}
-.answers h2 a{font-size:14px;font-weight:400}
-.answers section:target h2{color:var(--accent)}
-.answer{display:grid;grid-template-columns:8em 1fr;align-items:center;gap:12px;
-        padding:9px 16px;scroll-margin-top:20vh;border-bottom:1px solid var(--line);background:var(--white);break-inside:avoid}
-.answer:nth-child(odd){background:var(--wash)}
-.answer:target{background:#ffedbd;box-shadow:inset 4px 0 #bc783c}
-.answer dt{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
-.answer dd{margin:0;display:flex;flex-wrap:wrap;gap:6px 0;min-width:0;font:21px/1.5 Cambria,Georgia,serif}
-.key{overflow-wrap:anywhere}
-.key+.key{border-left:1px solid #afc5b9;margin-left:1em;padding-left:1em}
-@media(max-width:600px){
-  .answer{grid-template-columns:4.5em 1fr;gap:6px;padding:10px}
-  .answer dt{font-size:14px}
-  .answer dd{font-size:18px}
-  .key+.key{margin-left:.6em;padding-left:.6em}
-}
-@media print{.answers h2 a{display:none}.answer{padding:4px 12px}}
-"""
-
-
-TRAINING_ANSWER_CSS = """
-.answers{max-width:900px}
 .answers section{margin:28px 0;scroll-margin-top:16px}
 .teacher-card{margin:20px 0;padding:clamp(15px,3vw,26px);border:1px solid var(--line);border-radius:12px;background:var(--white);scroll-margin-top:16px;overflow-wrap:anywhere}
 .teacher-card:target{border-color:#bc783c;box-shadow:inset 4px 0 #bc783c}
@@ -366,56 +342,95 @@ TRAINING_ANSWER_CSS = """
 .key{overflow-wrap:anywhere}
 @media(max-width:600px){.teacher-prompt,.teacher-keys{font-size:18px}.teacher-reason{font-size:16px}}
 @media print{.teacher-card{break-inside:avoid;border-radius:0;padding:12px 14px}.teacher-card h2{break-after:avoid}.teacher-source a{color:var(--muted)}}
+.method-nav{margin:18px 0 8px;padding:14px 22px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.method-nav h2{font-size:17px;margin:0 0 6px;color:var(--muted)}
+.method-nav ol{margin:0;padding-left:1.4em;font-size:16px;line-height:1.9}
+.teacher-method{margin:40px 0 18px;padding:clamp(16px,3vw,28px);border-radius:12px;background:var(--wash);scroll-margin-top:16px;font-size:17px;line-height:1.85;overflow-wrap:anywhere}
+.teacher-method h2{font-size:23px;margin:0 0 4px;color:var(--ink)}
+.teacher-method .method-span{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.teacher-method .callout{background:var(--white);margin:12px 0 16px}
+.teacher-method .callout p:first-child{margin-top:0}.teacher-method .callout p:last-child{margin-bottom:0}
+.method-body p{margin:.6em 0}
+@media print{.method-nav{display:none}.teacher-method{break-inside:avoid;background:none;border:1px solid var(--line)}}
 """
 
 
-def training_answers(lesson):
+def method_sections(lesson):
+    """Each group's method, keyed by the purpose of its first question."""
     slug = lesson['slug']
-    lines = ['', '<main class="catalog answers" id="top">',
-             f'<a class="back" href="{slug}.html">← 返回课件</a>',
-             f'<h1>{escape(lesson["title"])} · 参考答案</h1>', f'<section id="{slug}">']
-    for q in lesson['pages']:
-        if q['kind'] != '练习':
-            continue
-        label, link = citation(q['source'])
-        stage = q['purpose'] if q['level'] == '综合题' else q['level']
-        stage = f' · {stage}' if stage else ''
-        keys = [answer_text(key) for key in q['keys']]
-        values = keys[0] if len(keys) == 1 else '<ol>' + ''.join(f'<li>{k}</li>' for k in keys) + '</ol>'
-        lines.extend([
-            f'<article class="teacher-card" id="{slug}-q{q["qnum"]}">',
-            f'  <h2>第 {q["qnum"]:02d} 题{stage}</h2>',
-            f'  <div class="teacher-prompt question">{math_text(q["text"])}</div>',
-            f'  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">{values}</div></div>',
-            f'  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>{math_text(q["reason"])}</p></div></div>',
-            f'  <p class="teacher-source">出处：<a href="{link}" target="_blank" rel="noopener">{escape(label)}</a></p>',
-            '</article>',
-        ])
-    return '\n'.join([*lines, '</section>', '</main>', ''])
+    questions = [q for q in lesson['pages'] if q['kind'] == '练习']
+    sections, links = {}, []
+    for i, m in enumerate(lesson.get('methods', []), 1):
+        numbers = [q['qnum'] for q in questions if q['purpose'] == m['purpose']]
+        span = f'第 {numbers[0]} 题' if len(numbers) == 1 else f'第 {numbers[0]}–{numbers[-1]} 题'
+        anchor = f'{slug}-g{i}'
+        links.append(f'<li><a href="#{anchor}">第 {i} 组　{escape(m["name"])}</a>（{span}）</li>')
+        sections[m['purpose']] = '\n'.join([
+            f'<section class="teacher-method" id="{anchor}">',
+            f'  <h2>第 {i} 组　{escape(m["name"])}</h2>',
+            f'  <p class="method-span">{span} · 方法讲解</p>',
+            f'  <div class="callout">{math_text(m["statement"])}</div>',
+            f'  <div class="method-body">{math_text(m["explanation"])}</div>',
+            '</section>'])
+    nav = f'<nav class="method-nav" aria-label="本课各组解法"><h2>本课各组解法</h2><ol>{"".join(links)}</ol></nav>' if links else ''
+    return nav, sections
+
+
+BOOK_NUMBERS = {'1': '一', '3': '三', '4': '四'}
+
+
+def source_link(source):
+    """Label and PDF link of a question's source; None for questions written for the course."""
+    if not source or source.startswith(('自编', '新增')):
+        return None
+    if ':' in source:
+        return citation(source)
+    if m := re.fullmatch(r'教材(\d) (第\d+讲 第(\d+)页 .*?)(?:（原题）)?', source):
+        book, rest, page = m.groups()
+        return f'主教材第{BOOK_NUMBERS[book]}册 {rest}', citation(f'主{book}:{page}:')[1]
+    if m := re.fullmatch(r'数列(讲义|配套) (\d+) 第 (\d+) 页[， ](.*?)(?:（原题）)?', source):
+        kind, lecture, page, rest = m.groups()
+        label = f'{kind} {lecture} 第 {page} 页 {rest.replace("，", " ")}'
+        return label, citation(f'{kind[0]}{lecture}:{page}:')[1]
+    raise ValueError(f'无法识别的出处：{source}')
+
+
+def teacher_card(anchor, heading, prompt, answer, reason, source):
+    cite = source_link(source)
+    return '\n'.join([
+        f'<article class="teacher-card" id="{anchor}">',
+        f'  <h2>{heading}</h2>',
+        f'  <div class="teacher-prompt question">{prompt}</div>',
+        f'  <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">{answer}</div></div>',
+        f'  <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason">{reason}</div></div>',
+        *([f'  <p class="teacher-source">出处：<a href="{cite[1]}" target="_blank" rel="noopener">{escape(cite[0])}</a></p>']
+          if cite else []),
+        '</article>'])
 
 
 def teacher_answers(lesson):
-    if 'section' in lesson:
-        return training_answers(lesson)
-    slug = lesson['slug']
-    title = escape(lesson['title'])
-    sections = [f'<section id="{slug}"><dl>']
+    slug, training = lesson['slug'], 'section' in lesson
+    nav, sections = method_sections(lesson)
+    lines = ['', '<main class="catalog answers" id="top">',
+             f'<a class="back" href="{slug}.html">← 返回课件</a>',
+             f'<h1>{escape(lesson["title"])} · 参考答案</h1>', *([nav] if nav else []), f'<section id="{slug}">']
     for page, q in enumerate(lesson['pages'], 2):
-        if q['kind'] == '思考题':
-            anchor = f'{slug}-p{page}'
-            label = f'思考题 第 {page} 页'
-            keys = [escape(q['short_answer'])]
-        elif q['kind'] == '练习':
-            anchor = f'{slug}-q{q["qnum"]}'
-            label = f'第 {q["qnum"]:02d} 题'
-            keys = [answer_text(k) for k in q['keys']]
-        else:
-            continue
-        values = ''.join(f'<span class="key">{key}</span>' for key in keys)
-        sections.append(f'<div class="answer" id="{anchor}"><dt>{label}</dt><dd>{values}</dd></div>')
-    sections.append('</dl></section>')
-    return (f'<main class="catalog answers" id="top"><a class="back" href="{slug}.html">← 返回课件</a>'
-            f'<h1>{title} · 参考答案</h1>' + ''.join(sections) + '</main>')
+        if q['kind'] == '练习':
+            if q['purpose'] in sections:
+                lines.append(sections.pop(q['purpose']))
+            stage = (q['purpose'] if q['level'] == '综合题' else q['level']) if training else ''
+            keys = [answer_text(key) for key in q['keys']]
+            answer = keys[0] if len(keys) == 1 else '<ol>' + ''.join(f'<li>{k}</li>' for k in keys) + '</ol>'
+            reason = q.get('reason') or q['solution']
+            lines.append(teacher_card(f'{slug}-q{q["qnum"]}', f'第 {q["qnum"]:02d} 题' + (f' · {stage}' if stage else ''),
+                                      math_text(q['text']), answer, f'<p>{math_text(reason)}</p>', q.get('source')))
+        elif q['kind'] == '思考题':
+            lines.append(teacher_card(f'{slug}-p{page}', f'思考题 · 第 {page} 页 · {q["title"]}', math_text(q['text']),
+                                      escape(q['short_answer']), math_text(q['solution']), q.get('source')))
+        for i, (label, prompt, answer, reason) in enumerate(q.get('teacher', []), 1):
+            lines.append(teacher_card(f'{slug}-p{page}' + (f'-{i}' if i > 1 else ''), f'例题 · 第 {page} 页 · {label}',
+                                      prompt, answer, f'<p>{reason}</p>', None))
+    return '\n'.join([*lines, '</section>', '</main>', ''])
 
 
 def count(lesson):
@@ -451,6 +466,7 @@ def catalog_and_sources():
     total = sum(counts, Counter())
     question_count = sum(total.values())
     practice_count = sum(map(count, PRACTICE))
+    group_count = sum(len({p['purpose'] for p in l['pages'] if p['kind'] == '练习'}) for l in PRACTICE)
     overall = question_count + practice_count + count(REVIEW)
     chapter = ('<main class="catalog"><a class="back" href="../index.html">← 新课程总入口</a><header>'
                '<small>深国交 A1 数学 · 第 4 章</small><h1>数列</h1><p class="lead" lang="en">Sequences</p>'
@@ -458,7 +474,7 @@ def catalog_and_sources():
                f'<p>{len(LESSONS)} 课 · {total["简单题"] + total["难题"]} 道练习 · {total["思考题"]} 道思考题</p>'
                f'<nav class="grid" aria-label="基础过关">{cards(LESSONS)}</nav>'
                '<h2 class="section-title">分类题型</h2>'
-               f'<p>{len(PRACTICE)} 课 · 15 个题型 · {practice_count} 题</p>'
+               f'<p>{len(PRACTICE)} 课 · {group_count} 组 · {practice_count} 题</p>'
                f'<nav class="grid" aria-label="分类题型">{cards(PRACTICE)}</nav>'
                '<h2 class="section-title">习题集（综合题）</h2>'
                f'<nav class="grid" aria-label="综合题">{cards([REVIEW])}</nav>'

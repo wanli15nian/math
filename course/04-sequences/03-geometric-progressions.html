@@ -68,7 +68,7 @@
  .page .explore-answer .callout{margin-bottom:6px}
 }
 
-+.answers{max-width:900px}
+.answers{max-width:900px}
 .answers section{margin:28px 0;scroll-margin-top:16px}
 .teacher-card{margin:20px 0;padding:clamp(15px,3vw,26px);border:1px solid var(--line);border-radius:12px;background:var(--white);scroll-margin-top:16px;overflow-wrap:anywhere}
 .teacher-card:target{border-color:#bc783c;box-shadow:inset 4px 0 #bc783c}
@@ -87,7 +87,16 @@
 .key{overflow-wrap:anywhere}
 @media(max-width:600px){.teacher-prompt,.teacher-keys{font-size:18px}.teacher-reason{font-size:16px}}
 @media print{.teacher-card{break-inside:avoid;border-radius:0;padding:12px 14px}.teacher-card h2{break-after:avoid}.teacher-source a{color:var(--muted)}}
-
+.method-nav{margin:18px 0 8px;padding:14px 22px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.method-nav h2{font-size:17px;margin:0 0 6px;color:var(--muted)}
+.method-nav ol{margin:0;padding-left:1.4em;font-size:16px;line-height:1.9}
+.teacher-method{margin:40px 0 18px;padding:clamp(16px,3vw,28px);border-radius:12px;background:var(--wash);scroll-margin-top:16px;font-size:17px;line-height:1.85;overflow-wrap:anywhere}
+.teacher-method h2{font-size:23px;margin:0 0 4px;color:var(--ink)}
+.teacher-method .method-span{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.teacher-method .callout{background:var(--white);margin:12px 0 16px}
+.teacher-method .callout p:first-child{margin-top:0}.teacher-method .callout p:last-child{margin-bottom:0}
+.method-body p{margin:.6em 0}
+@media print{.method-nav{display:none}.teacher-method{break-inside:avoid;background:none;border:1px solid var(--line)}}
 </style></head><body class=deck><header><strong>基础过关 · 等比数列</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a id="teacher-link" href="?answers=1#03-geometric-progressions" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers">
 <main class="catalog answers" id="top">
 <a class="back" href="03-geometric-progressions.html">← 返回课件</a>
@@ -98,56 +107,48 @@
   <div class="teacher-prompt question"><p>①　2，6，18，54，162，486，1458，…</p><p>②　16，8，4，2，1，1/2，1/4，…</p><p>③　1，−2，4，−8，16，−32，64，…</p><p>④　−64，32，−16，8，−4，2，−1，…</p><p>⑤　7，7，7，7，7，7，7，…</p><p>有什么规律？</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">每次乘的数依次为 3、1/2、−2、−1/2、1。</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>① 每次乘 3。　② 每次乘 1/2。</p><p>③ 每次乘 −2。　④ 每次乘 −1/2。<br>⑤ 每次乘 1，所以每一项都相同。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q1">
   <h2>第 01 题</h2>
   <div class="teacher-prompt question">等比数列 4，12，36，108，324，972，… 的公比 q＝___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">3</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>相邻两项的商为 12/4＝3，即公比为 3。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q2">
   <h2>第 02 题</h2>
   <div class="teacher-prompt question">等比数列 48，24，12，6，3，3/2，… 的公比 q＝___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">1/2</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>相邻两项的商为 24/48＝1/2，即公比为 1/2。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q3">
   <h2>第 03 题</h2>
   <div class="teacher-prompt question">等比数列 3，−6，12，−24，48，−96，… 的公比 q＝___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">−2</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>相邻两项的商为 −6/3＝−2，即公比为 −2。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q4">
   <h2>第 04 题</h2>
   <div class="teacher-prompt question">等比数列 −5，−5，−5，−5，−5，−5，… 的公比 q＝___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">1</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>相邻两项的商为 (−5)/(−5)＝1，即公比为 1。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q5">
   <h2>第 05 题</h2>
   <div class="teacher-prompt question">观察下面两个无穷数列。<p>甲　3，6，9，12，15，18，…</p><p>乙　3，6，12，24，48，96，…</p><p>甲、乙各是什么数列？</p><p>甲是 ___，乙是 ___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>等差数列</li><li>等比数列</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>甲每次加 3，相邻两项的差固定，所以是等差数列，公差为 3。乙每次乘 2，相邻两项的商固定，所以是等比数列，公比为 2。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q6">
   <h2>第 06 题</h2>
   <div class="teacher-prompt question">下面的数列每四项一组，不断重复。<p>1，−1，−1，1，1，−1，−1，1，…</p><p>这是等比数列吗？___</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">不是</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>第 2 项除以第 1 项得 −1，第 3 项除以第 2 项得 1。两个商不同。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q7">
   <h2>第 07 题</h2>
   <div class="teacher-prompt question">一个数列的首项是 5，从第二项起每一项都等于 0。<p>5，0，0，0，0，0，…</p><p>这是等比数列吗？___</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">不是</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>第 2 项除以第 1 项得 0，公比不能为 0。再往后，0÷0 也没有意义。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q8">
   <h2>第 08 题</h2>
@@ -161,126 +162,108 @@
   <div class="teacher-prompt question"><p>已知等比数列的首项 a₁ 和公比 q。</p><p>从 a₁ 到 aₙ 要乘几次 q？怎样写出 aₙ？</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">乘 n−1 次，aₙ = a₁qⁿ⁻¹。</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₂＝a₁q</p><p>a₃＝a₁q²</p><p>a₄＝a₁q³</p><p>从第 1 项到第 n 项走了 n−1 步。</p><p>aₙ＝a₁q<sup>n−1</sup></p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q9">
   <h2>第 09 题</h2>
   <div class="teacher-prompt question">等比数列 a₁＝2，q＝4。<p>从首项到第 3 项要乘 ___ 次 4，a₃＝___。</p><p>从首项到第 4 项要乘 ___ 次 4，a₄＝___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>2</li><li>32</li><li>3</li><li>128</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>从第 1 项到第 3 项乘 2 次 4，a₃＝2×4²＝32。从第 1 项到第 4 项乘 3 次 4，a₄＝2×4³＝128。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-p15">
   <h2>思考题 · 第 15 页 · 从第 m 项出发</h2>
   <div class="teacher-prompt question"><p>已知等比数列的第 m 项 aₘ 和公比 q。</p><p>aₙ＝？</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">aₙ = aₘqⁿ⁻ᵐ</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>向后走一步乘 q，向前走一步除以 q。</p><p>例如 a₇＝a₄q³，a₂＝a₄÷q²＝a₄q<sup>−2</sup>。</p><p>从第 m 项到第 n 项，指数为 n−m。</p><p>aₙ＝aₘq<sup>n−m</sup></p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q10">
   <h2>第 10 题</h2>
   <div class="teacher-prompt question">等比数列 a₄＝12，q＝2。<p>a₂＝___，a₅＝___，a₇＝___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>3</li><li>24</li><li>96</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>从第 4 项向前两步，a₂＝12÷2²＝3。向后一步，a₅＝12×2＝24。向后三步，a₇＝12×2³＝96。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q11">
   <h2>第 11 题</h2>
   <div class="teacher-prompt question">已知 aₙ＝−2<sup>n</sup>。求首项 a₁＝___，公比 q＝___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>−2</li><li>2</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>首项为 −2¹＝−2，相邻两项的商为 (−2^(n+1))/(−2^n)＝2。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q12">
   <h2>第 12 题</h2>
   <div class="teacher-prompt question">已知 aₙ＝(−2)<sup>n</sup>。求首项 a₁＝___，公比 q＝___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>−2</li><li>−2</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>首项为 (−2)¹＝−2，相邻两项的商为 (−2)^(n+1)/(−2)^n＝−2。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q13">
   <h2>第 13 题</h2>
   <div class="teacher-prompt question">等比数列 a₆＝−4，q＝−1/2。<p>a₄＝___，a₉＝___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>−16</li><li>1/2</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₄＝(−4)/(−1/2)²＝−16，a₉＝(−4)×(−1/2)³＝1/2。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q14">
   <h2>第 14 题</h2>
   <div class="teacher-prompt question">等比数列 a₅＝7，q＝1/3。用第 5 项写出通项公式 aₙ＝___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">7(1/3)<sup>n−5</sup></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>从第 5 项出发，指数是目标项号与 5 的差 n−5。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q15">
   <h2>第 15 题</h2>
   <div class="teacher-prompt question">等比数列 a₁＝2，q＝−2。若 aₙ＝−64，则 n＝___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">6</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 2(−2)^(n−1)＝−64 得 (−2)^(n−1)＝−32＝(−2)⁵，因此 n＝6。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q16">
   <h2>第 16 题</h2>
   <div class="teacher-prompt question">等比数列满足 a₃＝−12，a₄＝6。<p>q＝___，a₁＝___，aₙ＝___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>−1/2</li><li>−48</li><li>−48(−1/2)<sup>n−1</sup></li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>q＝a₄/a₃＝−1/2。由 a₃＝a₁q² 得 a₁＝−48，再代入通项公式。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q17">
   <h2>第 17 题</h2>
   <div class="teacher-prompt question">等比数列 a₁＝6，q＝1。求 S₈＝___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">48</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>q＝1 时每项都为 6，所以 S₈＝8×6＝48。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q18">
   <h2>第 18 题</h2>
   <div class="teacher-prompt question">等比数列 a₁＝2，q＝3。求 S₄＝___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">80</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>S₄＝2(1−3⁴)/(1−3)＝80。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q19">
   <h2>第 19 题</h2>
   <div class="teacher-prompt question">等比数列 a₁＝64，q＝1/2。求 S₆＝___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">126</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>S₆＝64[1−(1/2)⁶]/(1−1/2)＝126。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q20">
   <h2>第 20 题</h2>
   <div class="teacher-prompt question">等比数列 a₁＝2，q＝−2。求 S₅＝___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">22</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>S₅＝2[1−(−2)⁵]/[1−(−2)]＝22。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q21">
   <h2>第 21 题</h2>
   <div class="teacher-prompt question">等比数列 a₁＝7，q＝−1。<p>S₆＝___，S₇＝___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>0</li><li>7</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>每两项 7、−7 的和为 0。前六项共三对，S₆＝0，S₇＝S₆＋7＝7。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q22">
   <h2>第 22 题</h2>
   <div class="teacher-prompt question">等比数列 a₁＝8，q＝1/2。<p>写出 aₙ＝___，Sₙ＝___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>8(1/2)<sup>n−1</sup></li><li>16(1−(1/2)<sup>n</sup>)</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>分别把 a₁＝8、q＝1/2 代入通项和有限和公式。注意指数一个是 n−1，一个是 n。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q23">
   <h2>第 23 题</h2>
   <div class="teacher-prompt question">等比数列 q＝2，S₅＝93。求 a₁＝___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">3</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>S₅＝a₁(2⁵−1)/(2−1)＝31a₁＝93，故 a₁＝3。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q24">
   <h2>第 24 题</h2>
   <div class="teacher-prompt question">等比数列 a₁＝2，q＝2，Sₙ＝62。求 n＝___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">5</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>62＝2(2ⁿ−1)，故 2ⁿ＝32，解得 n＝5。</p></div></div>
-
 </article>
 <article class="teacher-card" id="03-geometric-progressions-q25">
   <h2>第 25 题</h2>

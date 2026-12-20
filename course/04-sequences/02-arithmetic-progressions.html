@@ -68,7 +68,7 @@
  .page .explore-answer .callout{margin-bottom:6px}
 }
 
-+.answers{max-width:900px}
+.answers{max-width:900px}
 .answers section{margin:28px 0;scroll-margin-top:16px}
 .teacher-card{margin:20px 0;padding:clamp(15px,3vw,26px);border:1px solid var(--line);border-radius:12px;background:var(--white);scroll-margin-top:16px;overflow-wrap:anywhere}
 .teacher-card:target{border-color:#bc783c;box-shadow:inset 4px 0 #bc783c}
@@ -87,7 +87,16 @@
 .key{overflow-wrap:anywhere}
 @media(max-width:600px){.teacher-prompt,.teacher-keys{font-size:18px}.teacher-reason{font-size:16px}}
 @media print{.teacher-card{break-inside:avoid;border-radius:0;padding:12px 14px}.teacher-card h2{break-after:avoid}.teacher-source a{color:var(--muted)}}
-
+.method-nav{margin:18px 0 8px;padding:14px 22px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.method-nav h2{font-size:17px;margin:0 0 6px;color:var(--muted)}
+.method-nav ol{margin:0;padding-left:1.4em;font-size:16px;line-height:1.9}
+.teacher-method{margin:40px 0 18px;padding:clamp(16px,3vw,28px);border-radius:12px;background:var(--wash);scroll-margin-top:16px;font-size:17px;line-height:1.85;overflow-wrap:anywhere}
+.teacher-method h2{font-size:23px;margin:0 0 4px;color:var(--ink)}
+.teacher-method .method-span{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.teacher-method .callout{background:var(--white);margin:12px 0 16px}
+.teacher-method .callout p:first-child{margin-top:0}.teacher-method .callout p:last-child{margin-bottom:0}
+.method-body p{margin:.6em 0}
+@media print{.method-nav{display:none}.teacher-method{break-inside:avoid;background:none;border:1px solid var(--line)}}
 </style></head><body class=deck><header><strong>基础过关 · 等差数列</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a id="teacher-link" href="?answers=1#02-arithmetic-progressions" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers">
 <main class="catalog answers" id="top">
 <a class="back" href="02-arithmetic-progressions.html">← 返回课件</a>
@@ -98,91 +107,78 @@
   <div class="teacher-prompt question"><p>3，7，11，15，…</p><p>5，2，−1，−4，…</p><p>4，4，4，4，…</p><p>这三个数列有什么共同规律？</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">相邻两项的差固定，分别为 4、−3、0。</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>第一列每次增加4。</p><p>第二列每次减少3。</p><p>第三列每项都相同。</p><p>每个数列中，相邻两项的差都是一个固定的数。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q1">
   <h2>第 01 题</h2>
   <div class="teacher-prompt question">等差数列 2，8，14，20，… 的公差 d=___，下一项是 ___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>6</li><li>26</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>公差 d＝8−2＝6，下一项为 20＋6＝26。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q2">
   <h2>第 02 题</h2>
   <div class="teacher-prompt question">等差数列 11，7，3，−1，… 的公差 d=___，下一项是 ___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>−4</li><li>−5</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>公差 d＝7−11＝−4，下一项为 −1−4＝−5。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q3">
   <h2>第 03 题</h2>
   <div class="teacher-prompt question">数列的每一项都等于 −6。<p>它是等差数列吗？___</p><p>后一项减去前一项，差为 ___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>是</li><li>0</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>每一项减去前一项都得到 0，公差可以为 0。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q4">
   <h2>第 04 题</h2>
   <div class="teacher-prompt question">数列 1，4，7，10，14 中，<p>a₄−a₃=___，a₅−a₄=___。</p><p>这个数列是等差数列吗？___</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>3</li><li>4</li><li>不是</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>最后两次的差不同。等差数列要求每一次的差都相同。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q5">
   <h2>第 05 题</h2>
   <div class="teacher-prompt question">等差数列 a₁=1，d=5。<p>a₅=___</p><p>a₁₀=___</p><p>a₁₀₀=___</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>21</li><li>46</li><li>496</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 aₙ＝1＋5(n−1)，代入 n＝5、10、100 分别得到 21、46、496。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-p10">
   <h2>思考题 · 第 10 页 · 已知首项和公差</h2>
   <div class="teacher-prompt question"><p>已知等差数列的 a₁ 和 d，怎样计算 a<sub>n</sub>？</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">aₙ = a₁ + (n−1)d</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₂＝a₁＋d，a₃＝a₁＋2d，a₄＝a₁＋3d。</p><p>从第 1 项走到第 n 项，共走 n−1 步，每步加 d。</p><p>a<sub>n</sub>=a₁+(n−1)d</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q6">
   <h2>第 06 题</h2>
   <div class="teacher-prompt question">等差数列 a₁₀₀=100，d=2。<p>a₁₀=___</p><p>a₂₀=___</p><p>a₂₀₀=___</p><p>a₃₀₀=___</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>−80</li><li>−60</li><li>300</li><li>500</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 aₙ＝a₁₀₀＋(n−100)d＝100＋2(n−100)，分别代入 10、20、200、300 得 −80、−60、300、500。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-p12">
   <h2>思考题 · 第 12 页 · 已知任意一项和公差</h2>
   <div class="teacher-prompt question"><p>已知等差数列的第 m 项 a<sub>m</sub> 和公差 d，a<sub>n</sub> 的通项公式是什么？</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">aₙ = aₘ + (n−m)d</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>向后走一步加 d，向前走一步减 d。</p><p>从第 m 项到第 n 项，下标变化了 n−m，项值变化了 (n−m)d。</p><p>a<sub>n</sub>=a<sub>m</sub>+(n−m)d</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-p14">
   <h2>例题 · 第 14 页 · 例1</h2>
   <div class="teacher-prompt question"><p>已知 a₁₀=26，a₂₀=56，求 d。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">d＝3</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 a₂₀＝a₁₀＋10d，得 56＝26＋10d，故 d＝3。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-p14-2">
   <h2>例题 · 第 14 页 · 例2</h2>
   <div class="teacher-prompt question"><p>已知 a₉=25，d=3，求 a₁。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">a₁＝1</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>由 a₉＝a₁＋8d，得 25＝a₁＋8×3，故 a₁＝1。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q7">
   <h2>第 07 题</h2>
   <div class="teacher-prompt question">等差数列 a₁=−2，公差 d=5。求 a₄=___；若 a<sub>n</sub>=38，则 n=___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>13</li><li>9</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>aₙ＝−2＋5(n−1)＝5n−7，所以 a₄＝13。令 5n−7＝38，解得 n＝9。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q8">
   <h2>第 08 题</h2>
   <div class="teacher-prompt question">等差数列中，a₃＝−4，a₁₀＝24。<p>公差 d＝___，首项 a₁＝___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>4</li><li>−12</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₁₀−a₃＝7d＝24−(−4)＝28，故 d＝4。a₁＝a₃−2d＝−12。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q9">
   <h2>第 09 题</h2>
@@ -196,21 +192,18 @@
   <div class="teacher-prompt question">在等差数列中，a₄＝−3，a₅＝1。<p>首项 a₁＝___，第一个正项是第 ___ 项。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>−15</li><li>5</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>d＝1−(−3)＝4，a₁＝−3−3×4＝−15。通项为 4n−19，令其大于 0 得 n＞19/4，最小正整数是 5。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q11">
   <h2>第 11 题</h2>
   <div class="teacher-prompt question">等差数列中，a₄=19，a₁₀=1。<p>d=___，a₇=___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>−3</li><li>10</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>6d＝a₁₀−a₄＝1−19＝−18，故 d＝−3。a₇＝19＋3×(−3)＝10。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q12">
   <h2>第 12 题</h2>
   <div class="teacher-prompt question">等差数列中，a₇=13，d=−3。<p>若 a<sub>n</sub>=25，则 n=___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">3</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>aₙ＝13−3(n−7)。令其等于 25，得 n−7＝−4，所以 n＝3。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q13">
   <h2>第 13 题</h2>
@@ -245,98 +238,84 @@
   <div class="teacher-prompt question">等差数列 a₁=3，d=4。<p>写出并化简通项公式 a<sub>n</sub>=___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">4n−1</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>aₙ=3+4(n−1)=4n−1。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q18">
   <h2>第 18 题</h2>
   <div class="teacher-prompt question">等差数列 a₈=10，d=−2。<p>写出并化简通项公式 a<sub>n</sub>=___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">26−2n</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>aₙ=10−2(n−8)=−2n+26。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q19">
   <h2>第 19 题</h2>
   <div class="teacher-prompt question">已知 a<sub>n</sub>=7n+2。<p>公差 d=___</p><p>首项 a₁=___</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>7</li><li>9</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>通项 7n＋2 的相邻项差为 7，代入 n＝1 得首项 9。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q20">
   <h2>第 20 题</h2>
   <div class="teacher-prompt question">已知等差数列的通项公式 a<sub>n</sub>=(3n+1)/2。<p>公差 d=___</p><p>首项 a₁=___</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>3/2</li><li>2</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>将通项写成 (3/2)n＋1/2，可见 d＝3/2，a₁＝3/2＋1/2＝2。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q21">
   <h2>第 21 题</h2>
   <div class="teacher-prompt question">已知 a<sub>n</sub>=5(n−2)−2(n+1)。<p>公差 d=___，首项 a₁=___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>3</li><li>−9</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>展开得 aₙ＝3n−12，故公差为 3，首项为 −9。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q22">
   <h2>第 22 题</h2>
   <div class="teacher-prompt question">已知 a<sub>n</sub>=2(n+3)−2n。<p>a₁=___，a₂₀=___，公差 d=___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>6</li><li>6</li><li>0</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>化简得 aₙ＝6，每项都等于 6，因此 a₁＝a₂₀＝6，公差为 0。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q23">
   <h2>第 23 题</h2>
   <div class="teacher-prompt question">已知 a<sub>n</sub>=n²+1。<p>a₂−a₁=___，a₃−a₂=___。</p><p>这个数列是等差数列吗？___</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>3</li><li>5</li><li>不是</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>相邻的两次差分别为 3 和 5，公差不固定。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-p36">
   <h2>思考题 · 第 36 页 · 从 1 加到 100</h2>
   <div class="teacher-prompt question"><p>怎样快速计算 1＋2＋3＋…＋99＋100？</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">5050。</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>把 1 和 100、2 和 99 配对，每对的和都是 101。</p><p>共有 50 对，所以总和为 50×101＝5050。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-p37">
   <h2>思考题 · 第 37 页 · 从 1 加到 n</h2>
   <div class="teacher-prompt question"><p>怎样计算 1＋2＋3＋…＋n（n 为正整数）？</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">n(n＋1)/2。</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>将这个和正着写一遍、倒着写一遍。</p><p>上下相加得到 n 个 n＋1，再除以 2。</p><p>1＋2＋…＋n＝n(n＋1)/2。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q24">
   <h2>第 24 题</h2>
   <div class="teacher-prompt question">计算 3+7+11+15+19+23+27+31+35+39=___。</div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">210</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>这是首项 3、末项 39、公差 4 的等差数列，共 (39−3)/4＋1＝10 项。和为 10(3＋39)/2＝210。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-p39">
   <h2>思考题 · 第 39 页 · 等差数列的求和公式</h2>
   <div class="teacher-prompt question"><p>已知首项 a₁、末项 a<sub>n</sub> 和项数 n，怎样计算 S<sub>n</sub>？</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">Sₙ = n(a₁+aₙ)/2</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><div class="pair"><p>S<sub>n</sub>=a₁+a₂+…+a<sub>n</sub></p><p>S<sub>n</sub>=a<sub>n</sub>+a<sub>n−1</sub>+…+a₁</p></div><p>上下对应的两项和都是 a₁+a<sub>n</sub>。</p><p>2S<sub>n</sub>=n(a₁+a<sub>n</sub>)</p><p>S<sub>n</sub>=n(a₁+a<sub>n</sub>)/2</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-p40">
   <h2>思考题 · 第 40 页 · 已知首项和公差求和</h2>
   <div class="teacher-prompt question"><p>已知等差数列的首项 a₁、公差 d 和项数 n，怎样计算 S<sub>n</sub>？</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">Sₙ = na₁+n(n−1)d/2</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><div class="two-cols derivation-boxes"><div class="pair"><p>3=3+0×2</p><p>5=3+1×2</p><p>7=3+2×2</p><p>9=3+3×2</p><p>11=3+4×2</p><p class="sum-start">3+5+7+9+11</p><p>=5×3+(0+1+2+3+4)×2</p><p>=5×3+<span class="fraction"><span>5×4</span><span>2</span></span>×2</p></div><div class="pair"><p>S<sub>n</sub>=a₁+(a₁+d)+(a₁+2d)+…+[a₁+(n−1)d]</p><p>=na₁+[0+1+2+…+(n−1)]d</p><p>=na₁+<span class="fraction"><span>n(n−1)</span><span>2</span></span>d</p><p>=na₁+<span class="fraction"><span>n(n−1)d</span><span>2</span></span></p></div></div></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q25">
   <h2>第 25 题</h2>
   <div class="teacher-prompt question">等差数列 a₁=3，a₁₀=21。<p>S₁₀=___</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">120</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>使用首末项求和公式，S₁₀＝10(3＋21)/2＝120。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q26">
   <h2>第 26 题</h2>
   <div class="teacher-prompt question">等差数列 a₁=4，d=3。<p>S₈=___</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">116</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>S₈＝8×4＋8×7×3/2＝116。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q27">
   <h2>第 27 题</h2>
@@ -350,7 +329,6 @@
   <div class="teacher-prompt question">等差数列 a₁=−3，S₆=27。<p>a₆=___</p><p>d=___</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>12</li><li>3</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>27＝6(−3＋a₆)/2，故 a₆＝12。再由 a₆−a₁＝5d＝15 得 d＝3。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q29">
   <h2>第 29 题</h2>
@@ -371,7 +349,6 @@
   <div class="teacher-prompt question">一个等差数列只有 9 项，首项为 −12，末项为 12。<p>第 5 项是 ___，这 9 项的和是 ___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>0</li><li>0</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>第 5 项是首末项的等差中项，a₅＝(−12＋12)/2＝0。九项和为 9a₅＝0。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q32">
   <h2>第 32 题</h2>
@@ -392,49 +369,42 @@
   <div class="teacher-prompt question">已知 S<sub>n</sub>=2n²+3n。<p>a<sub>n</sub>=___</p><p>d=___</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>4n+1</li><li>4</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>Sₙ−Sₙ₋₁=4n+1，所以公差为4。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q35">
   <h2>第 35 题</h2>
   <div class="teacher-prompt question">已知 S<sub>n</sub>=6n。<p>a<sub>n</sub>=___</p><p>d=___</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>6</li><li>0</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a₁＝S₁＝6，n≥2 时 aₙ＝Sₙ−Sₙ₋₁＝6，故通项为 6，公差为 0。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q36">
   <h2>第 36 题</h2>
   <div class="teacher-prompt question">已知 S<sub>n</sub>=n²+4（n≥1）。<p>a₁=___，a₂=___，a₃=___。</p><p>这个数列是等差数列吗？___</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys"><ol><li>5</li><li>3</li><li>5</li><li>不是</li></ol></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>从第 1 项到第 2 项减少了 2，从第 2 项到第 3 项增加了 2，变化量不同。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q37">
   <h2>第 37 题</h2>
   <div class="teacher-prompt question">等差数列 a₁=2，d=4。<p>写出并化简 S<sub>n</sub>=___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">2n<sup>2</sup></div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>Sₙ=2n+2n(n−1)=2n²。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q38">
   <h2>第 38 题</h2>
   <div class="teacher-prompt question">等差数列 a₁=5，d=−2。<p>写出并化简 S<sub>n</sub>=___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">−n<sup>2</sup>+6n</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>Sₙ=5n−n(n−1)=−n²+6n。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-p60">
   <h2>思考题 · 第 60 页 · 由前 n 项和判断等差数列</h2>
   <div class="teacher-prompt question"><p>如果一个数列的 S<sub>n</sub>=An²+Bn（A、B 为常数），可以判定是等差数列吗？</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">是，公差为 2A。</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>a<sub>n</sub>=S<sub>n</sub>−S<sub>n−1</sub></p><p>=An²+Bn−[A(n−1)²+B(n−1)]</p><p>=2An+B−A</p><p>这是等差数列的通项形式。</p><p>所以这个数列是等差数列。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q39">
   <h2>第 39 题</h2>
   <div class="teacher-prompt question">等差数列中，S₄=28，S₈=88。<p>求 S<sub>n</sub>=___。</p></div>
   <div class="teacher-solution"><h3>答案</h3><div class="teacher-keys">n<sup>2</sup>+3n</div></div>
   <div class="teacher-solution"><h3>解析</h3><div class="teacher-reason"><p>设 Sₙ=An²+Bn。由16A+4B=28、64A+8B=88，得到 A=1、B=3，所以 Sₙ=n²+3n。</p></div></div>
-
 </article>
 <article class="teacher-card" id="02-arithmetic-progressions-q40">
   <h2>第 40 题</h2>
