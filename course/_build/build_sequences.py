@@ -87,30 +87,78 @@ EXERCISE_CSS = '''
 }
 '''
 
-GEOMETRIC_CSS = '''
-.gp-align{display:grid;grid-template-columns:repeat(5,max-content);gap:.2em .3em;align-items:baseline}
-.gp-align>span:nth-child(5n+1){text-align:right}
-.gp-common{color:#b12424}
-.gp-case{white-space:nowrap}
-.page .gp-answer[open]{margin-top:.55em;padding-top:.3em}
-.page .gp-answer[open] p,.page .gp-proof p{margin:.35em 0}
-.page .gp-answer .callout,.page .gp-proof~.callout{margin:.5em 0;padding-block:.4em}
-@media(min-width:701px) and (max-height:950px){
- .page:has(.gp-answer[open]){font-size:clamp(19px,3vh,26px)}
- .page:has(.gp-answer[open]) h1{font-size:1.45em;margin-bottom:.3em}
- .page .gp-answer[open] p{margin:.25em 0}
- .page .gp-answer .callout:last-child{margin-bottom:0}
- .page .gp-answer[open]{margin-top:.3em;padding-top:.15em}
+PROGRESSION_CSS = '''
+.seq-diagram{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));max-width:30em;
+             text-align:center;font-size:clamp(16px,5vw,1.15em);margin:.3em 0}
+.seq-diagram>span{grid-column:span 2;white-space:nowrap}
+.seq-term{position:relative}
+.seq-step{position:absolute;left:100%;top:54%;transform:translate(-50%,-100%);
+          width:60%;padding-bottom:.25em;border-bottom:2px solid currentColor;
+          color:var(--accent);font-size:.7em;line-height:1}
+.seq-step::after{content:"";position:absolute;right:-1px;bottom:-1px;transform:translateY(50%);
+                 border-left:.43em solid currentColor;border-block:.24em solid transparent}
+.seq-term:has(sub) .seq-step{width:43%}
+.seq-intro{margin:.8em 0 .45em}
+@media(max-width:700px){
+ .page:has(.seq-intro){font-size:clamp(16px,4.6vw,20px)}
+ .page:has(.seq-intro) h1{font-size:clamp(23px,6.6vw,30px)}
+ .page:has(.seq-intro) p{margin:.48em 0}
+ .seq-diagram{font-size:clamp(15px,4.6vw,23px)}
+ .seq-step{font-size:.79em;width:50%}
+ .ap-pairs:has(sub){padding-bottom:1.15em}
+ .ap-pairs:has(sub) .seq-step{top:90%;transform:translateX(-50%);width:68%}
 }
+'''
+
+GEOMETRIC_CSS = '''
+.gp-term-range{max-width:35em;margin:1em 0}
+.gp-term-range .seq-intro{margin-bottom:.25em}
+.gp-term-range .seq-term:is(:first-child,:last-child) {color:var(--accent);font-weight:bold}
+.gp-term-range .seq-step{font-weight:normal}
+.gp-distance{font-size:.85em;color:var(--accent);text-align:center}
+@media(max-width:700px){
+ .gp-term-range .seq-diagram{grid-template-columns:repeat(10,minmax(0,1fr))}
+ .gp-term-range .seq-term:is(:nth-child(3),:nth-child(5)),
+ .gp-term-range .seq-term:nth-child(2) .seq-step{display:none}
+}
+.gp-products{font-size:1.13em}
+.gp-products:has(+details[open]){display:none}
+.gp-products+.explore-answer[open]{margin-top:0;padding-top:.2em}
+.gp-products+.explore-answer .callout{background:none;padding:0;border:0;margin:.35em 0 0}
+.gp-work>p{font-size:.9em}
+.gp-product{display:grid;grid-template-columns:43% 41% 16%;max-width:34em;align-items:center;
+            padding:.4em 0;line-height:1.45;white-space:nowrap}
+.gp-product+.gp-product{border-top:1px solid var(--line)}
+.gp-expand{display:grid;grid-template-columns:repeat(4,max-content);column-gap:.27em;align-items:baseline}
+.gp-expand>span:first-child{grid-row:1/3;align-self:center}
+.gp-product>span:last-child{color:var(--accent)}
+@media(min-width:701px){
+ .page .gp-work{font-size:clamp(18px,min(2.3vw,3.25vh),28px)}
+ .page:has(.gp-products+details[open]) h1{margin-bottom:.25em}
+}
+@media(max-width:700px){
+ .page:has(.gp-products) h1{font-size:clamp(21px,6vw,28px)}
+ .page .gp-products{font-size:clamp(16px,4.8vw,23px)}
+ .gp-work{font-size:clamp(15px,4.3vw,20px)}
+ .gp-product{grid-template-columns:1fr auto;row-gap:.12em}
+ .gp-product>span:first-child{grid-column:1/-1}
+}
+.gp-common{color:#b12424}
+.gp-answer>.formula{margin:.6em 0}
+.page .gp-proof p{margin:.35em 0}
+.page .gp-answer .callout,.page .gp-proof~.callout{margin:.5em 0;padding-block:.4em}
 @media(max-width:700px){
  .page:has(.gp-answer) h1{font-size:clamp(21px,6vw,30px)}
  .page:has(.gp-answer),.page:has(.gp-proof){font-size:clamp(16px,4.5vw,21px)}
- .gp-align{gap:.2em}
- .gp-answer .gp-case{display:block}
 }
 '''
 
 ARITHMETIC_CSS = '''
+@media(max-width:700px){
+ .question .ap-minimum{font-size:clamp(17px,4.7vw,21px)}
+ .question .ap-minimum .entry input{width:3.4em}
+ .question .ap-minimum p{margin:.5em 0}
+}
 .teacher-keys:has(>sup){display:block}
 .ap-question .formula{font-size:1.18em}
 .ap-block{display:inline-grid;place-items:center;vertical-align:middle;width:2.1em;height:1.55em;
@@ -147,25 +195,17 @@ ARITHMETIC_CSS = '''
  .ap-counts>div.formula{font-size:1em}
  .page .ap-result{font-size:1.12em;margin-top:.65em}
 }
-.ap-pairs{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));grid-template-rows:2.1em auto;
-          max-width:27em;text-align:center;font-size:clamp(16px,5vw,1.15em);margin:.3em 0}
-.ap-pairs>span{grid-column:span 2;white-space:nowrap}
+.ap-pairs{grid-template-rows:2.1em auto}
 .ap-pairs .ap-link{grid-area:1/2/2/14;align-self:end;height:100%;border:2px solid var(--accent);
                    border-bottom:0;border-radius:.4em .4em 0 0}
 .ap-pairs .ap-link:nth-child(2){grid-column:4/12;height:66%}
 .ap-pairs .ap-link:nth-child(3){grid-column:6/10;height:32%}
-.ap-term{position:relative}
-.ap-step{position:absolute;left:100%;top:54%;transform:translate(-50%,-100%);
-         width:41%;padding-bottom:.1em;border-bottom:2px solid currentColor;
-         color:var(--accent);font-size:.68em;font-style:italic;line-height:1}
 .ap-identities{font-size:1.15em;line-height:1.75;margin:.65em 0}
 .ap-formal .formula>span,.ap-formal p .formula{white-space:nowrap}
 .ap-formal .callout{line-height:1.9}
 .ap-formal .callout>.formula{padding-left:2.5em}
 .page .ap-formal .callout{font-size:1.1em;margin:1em 0}
 @media(max-width:700px){
- .ap-pairs{padding-bottom:1em}
- .ap-step{top:95%;transform:translateX(-50%);width:65%;border-width:1px}
  .ap-identities{font-size:clamp(16px,5.1vw,23px)}
  .page .ap-formal .callout,.ap-formal .callout{font-size:clamp(15px,4.6vw,21px);padding-inline:.35em}
  .ap-formal .callout>.formula{padding-left:.5em}
@@ -437,9 +477,9 @@ if(new URLSearchParams(location.search).get('answers')==='1'){
     script = ALGEBRA + '\nconst DATA=' + encoded + ';\n' + answer_view + deck_script(book) + '\n}'
     extra_css = EXERCISE_CSS + ANSWER_CSS
     if slug == '02-arithmetic-progressions':
-        extra_css += ARITHMETIC_CSS
+        extra_css += PROGRESSION_CSS + ARITHMETIC_CSS
     if slug == '03-geometric-progressions':
-        extra_css += GEOMETRIC_CSS
+        extra_css += PROGRESSION_CSS + GEOMETRIC_CSS
     if any('teacher_kind' in p for p in pages):
         script = script.replace("p.kind==='例题'", "p.kind==='例题'||p.teacher_kind")
     if any('class="answer-group"' in p['text'] for p in exercises):
@@ -676,7 +716,7 @@ def catalog_and_sources():
             f'<li><a href="{handouts}第1讲　数列的概念及简单表示法.pdf">数列讲义 1</a>'
             '第 2 至 6 页的定义、通项、递推与前 n 项和。</li>'
             f'<li><a href="{handouts}第2讲　等差数列及其前n项和.pdf#page=2">数列讲义 2</a>'
-            '第 2 至 4、8 至 10 页的等差数列与求和练习。</li>'
+            '第 2 至 4、8 至 10、13 页的等差数列与求和练习。</li>'
             f'<li><a href="{handouts}第3讲　等比数列及其前n项和.pdf#page=2">数列讲义 3</a>'
             '第 2、3、9、10、12 页的概念辨析、插项、求公比与有限求和。</li>'
             f'<li><a href="{handouts}第5讲　数列的综合应用.pdf#page=3">数列讲义 5</a>'

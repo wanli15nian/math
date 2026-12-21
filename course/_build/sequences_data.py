@@ -1,8 +1,8 @@
 """The sequence lessons, following the A1 textbook and exam syllabus."""
 
 
-def D(title, definition, example):
-    return dict(kind='定义', title=title, body=f'<div class="callout">{definition}</div>{example}')
+def D(title, definition, example, *, intro=''):
+    return dict(kind='定义', title=title, body=f'{intro}<div class="callout">{definition}</div>{example}')
 
 
 def P(title, statement, explanation, kind='定理'):
@@ -52,32 +52,59 @@ def expanded_pair(first, last, change):
             f'<span class="cancel">− {change}</span> = {first} + {last}')
 
 
-def pair_diagram(terms, description):
+def progression_diagram(terms, *, geometric=False, pairing=''):
+    operation, action = ('×q', '乘以公比 q') if geometric else ('+d', '加上公差 d')
     labels = []
     for i, term in enumerate(terms):
         adjacent = i + 1 < len(terms) and '…' not in (term, terms[i + 1])
-        step = '<span class="ap-step">d</span>' if adjacent else ''
-        labels.append(f'<span class="ap-term">{term}{step}</span>')
-    return (f'<div class="ap-pairs formula" role="img" aria-label="{description}从左到右，前一项加上公差 d 就得到后一项。">'
-            + '<span class="ap-link"></span>' * 3
-            + ''.join(labels) + '</div>')
+        step = f'<span class="seq-step">{operation}</span>' if adjacent else ''
+        labels.append(f'<span class="seq-term">{term}{step}</span>')
+    kind = 'ap-pairs' if pairing else 'seq-intro'
+    links = '<span class="ap-link"></span>' * 3 if pairing else ''
+    return (f'<div class="seq-diagram {kind} formula" role="img" '
+            f'aria-label="{pairing}从左到右，前一项{action}就得到后一项。">'
+            + links + ''.join(labels) + '</div>')
 
 
+FIRST_SEVEN = ['a₁', 'a₂', 'a₃', 'a₄', 'a₅', 'a₆', 'a₇']
+GP_TERM_DIAGRAM = (
+    '<div class="gp-term-range">' + progression_diagram(
+        ['a<sub>m</sub>', 'a<sub>m+1</sub>', 'a<sub>m+2</sub>', '…',
+         'a<sub>n−2</sub>', 'a<sub>n−1</sub>', 'a<sub>n</sub>'], geometric=True)
+    + '<div class="gp-distance">从第 m 项到第 n 项，乘 n − m 次 q（n &gt; m）</div></div>')
+
+
+def geometric_products():
+    questions, expansions = [], []
+    for terms, last in [
+        (['q'], 'q²'),
+        (['q', 'q²'], 'q³'),
+        (['q', 'q²', 'q³'], 'q⁴'),
+        (['q', 'q²', '⋯', 'q<sup>n−1</sup>'], 'q<sup>n</sup>'),
+    ]:
+        product = '(1 + ' + ' + '.join(terms) + ')(1 − q)'
+        questions.append(f'<p>{product} = ？</p>')
+        positive = ' + '.join(terms)
+        negative = ' − '.join(terms)
+        expansions.append(
+            f'<div class="gp-product"><span>{product}</span>'
+            '<div class="gp-expand"><span>=</span>'
+            f'<span>1</span><span class="gp-common">+ {positive}</span><span></span>'
+            f'<span></span><span class="gp-common">− {negative}</span><span>− {last}</span></div>'
+            f'<span>= 1 − {last}</span></div>')
+    return ('<div class="gp-products formula">' + ''.join(questions) + '</div>',
+            '<div class="gp-work"><p>第一行乘 1，第二行乘 −q。上下相加，红色的项正好抵消。</p>'
+            '<div class="formula">' + ''.join(expansions) + '</div></div>')
+
+
+GP_PRODUCTS, GP_EXPANSIONS = geometric_products()
 GP_SUM_TITLE = 'S = 1＋q＋⋯＋qⁿ⁻¹＝？'
 GP_SUM_QUESTION = '怎样把中间这一长串项消掉？'
-GP_COMMON = '<span class="gp-common">q + q² + ⋯ + q<sup>n−1</sup></span>'
-GP_SHIFT = (
-    '<div class="gp-shift"><p>把 S 乘以 q，构造一个与 S 相似的式子。</p>'
-    '<div class="gp-align formula">'
-    f'<span>S</span><span>=</span><span>1 +</span>{GP_COMMON}<span></span>'
-    f'<span>qS</span><span>=</span><span></span>{GP_COMMON}<span>+ q<sup>n</sup></span></div>'
-    '<p>两式相减，相同的项就抵消了。</p>'
-    '<div class="formula">S − qS = 1 − q<sup>n</sup><br>(1 − q)S = 1 − q<sup>n</sup></div></div>')
+GP_PRODUCT_RULE = '<div class="formula">S(1 − q) = 1 − q<sup>n</sup></div>'
 GP_POWER_RESULTS = (
     '<div class="callout formula">S = <span class="fraction"><span>1 − q<sup>n</sup></span>'
     '<span>1 − q</span></span>　（q ≠ 1 时）</div>'
-    '<div class="callout formula">S = 1 + 1 + 1² + 1³ + ⋯ + 1<sup>n−1</sup> = n'
-    ' <span class="gp-case">（q = 1 时）</span></div>')
+    '<div class="callout formula">S = 1 + 1 + ⋯ + 1 = n　（q = 1 时）</div>')
 GP_SUM_PROOF = (
     '<div class="gp-proof"><div class="formula">'
     'S<sub>n</sub> = a₁ + a₁q + a₁q² + ⋯ + a₁q<sup>n−1</sup>'
@@ -94,9 +121,9 @@ GP_SUM_RESULTS = (
 
 AP_LAST = 'a<sub>n</sub>'
 AP_MEAN = '<span class="fraction"><span>a₁ + a<sub>n</sub></span><span>2</span></span>'
-AP_PAIRS = pair_diagram(
+AP_PAIRS = progression_diagram(
     ['a₁', 'a₂', 'a₃', '…', 'a<sub>n−2</sub>', 'a<sub>n−1</sub>', AP_LAST],
-    '首尾配对：第一项和末项，第二项和倒数第二项，第三项和倒数第三项。')
+    pairing='首尾配对：第一项和末项，第二项和倒数第二项，第三项和倒数第三项。')
 AP_PROOF = AP_PAIRS + sum_rows(
     ('a₁ + a<sub>n</sub>', '= a₁ + a<sub>n</sub>'),
     ('a₂ + a<sub>n−1</sub>', expanded_pair('a₁', AP_LAST, 'd')),
@@ -108,9 +135,8 @@ AP_SUM = 'S<sub>n</sub> = n × ' + AP_MEAN
 
 PAIR_RULE = '等差数列中，如果下标和相同，两项的和就相同。'
 MIDDLE_RULE = '如果两项之间正好有一项居中，两项的平均数就是中间那一项。'
-PAIR_EXAMPLE = pair_diagram(
-    ['a₁', 'a₂', 'a₃', 'a₄', 'a₅', 'a₆', 'a₇'],
-    '第一项和第七项、第二项和第六项、第三项和第五项配对，中间剩下第四项。'
+PAIR_EXAMPLE = progression_diagram(
+    FIRST_SEVEN, pairing='第一项和第七项、第二项和第六项、第三项和第五项配对，中间剩下第四项。'
 ) + ('<div class="ap-identities formula">'
      '<div>1 + 7 = 2 + 6 = 3 + 5 = 4 + 4</div>'
      '<div>a₁ + a₇ = a₂ + a₆ = a₃ + a₅ = 2a₄</div></div>')
@@ -125,7 +151,7 @@ PAIR_FORMULAS = (
     '<span>2</span></span>。</span></div></div>')
 
 AP_FIRST_BLOCK = '<span class="ap-block formula">a₁</span>'
-AP_DIFF_BLOCK = '<span class="ap-block ap-diff formula">d</span>'
+AP_DIFF_BLOCK = '<span class="ap-block ap-diff formula">+d</span>'
 AP_SUM_QUESTION = (
     '<div class="ap-question"><div class="formula">S<sub>n</sub> = a₁ + a₂ + a₃ + ⋯ + a<sub>n</sub></div>'
     '怎样用首项 a₁、公差 d 和项数 n 计算 S<sub>n</sub>？</div>')
@@ -243,15 +269,40 @@ L('02-arithmetic-progressions', '等差数列', '通项公式与前 n 项和', '
   [], [
     O('观察数列的规律', '<p>1，2，3，4，5，6，…</p><p>3，7，11，15，…</p><p>5，2，−1，−4，…</p><p>4，4，4，4，…</p><p>这四个数列有什么共同规律？</p>', '<p>第一列每次增加1。</p><p>第二列每次增加4。</p><p>第三列每次减少3。</p><p>第四列每项都相同。</p><p>每个数列中，相邻两项的差都是一个固定的数。</p>', '观察并发现固定的相邻项差',
       short_answer='相邻两项的差固定，分别为 1、4、−3、0。'),
-    D('等差数列 (Arithmetic progression, AP)', '<p>如果一个数列中，后一项减去前一项，总是得到同一个数，这个数列就叫等差数列。</p><p>这个数叫公差 (common difference)，记作 d。</p>', '<p>1，2，3，4，5，6，… 的公差是1。</p><p>3，7，11，15，… 的公差是4。</p><p>5，2，−1，−4，… 的公差是−3。</p><p>4，4，4，… 的公差是0。</p>'),
+    D('等差数列 (Arithmetic progression, AP)',
+      '<p>如果一个数列中，后一项减去前一项，总是得到同一个数，这个数列就叫等差数列。</p>'
+      '<p>这个数叫公差 (common difference)，记作 d。</p>',
+      '<p>1，2，3，4，5，6，… 的公差是1。</p><p>3，7，11，15，… 的公差是4。</p>'
+      '<p>5，2，−1，−4，… 的公差是−3。</p><p>4，4，4，… 的公差是0。</p>',
+      intro=progression_diagram(FIRST_SEVEN)),
     F('等差数列 2，8，14，20，… 的公差 d=___，下一项是 ___。', [6, 26], '从相邻项求公差并补出下一项', reason='公差 d＝8−2＝6，下一项为 20＋6＝26。'),
     F('等差数列 11，7，3，−1，… 的公差 d=___，下一项是 ___。', [-4, -5], '按后一项减前一项求负公差', reason='公差 d＝7−11＝−4，下一项为 −1−4＝−5。'),
+    F('已知数列 {aₙ} 中，a₁＝1，<p>aₙ＝a<sub>n−1</sub>＋<span class="fraction"><span>1</span><span>2</span></span>（n≥2）。</p>'
+      '<p>前 9 项的和 S₉＝___。</p>', [27], '由递推关系逐项写出前九项并求和',
+      '数列讲义 2 第 2 页 易错纠偏第 1 题',
+      reason='从 1 开始，每次加 0.5。加 8 次就到第 9 项，a₉＝1＋8×0.5＝5。<br>'
+             'S₉＝1＋1.5＋2＋2.5＋3＋3.5＋4＋4.5＋5＝27。'),
     Q('简单题','<p>等差数列 a₁=−2，公差 d=5，求 <span class="answer-group">a₄=___。</span></p><p>若 a<sub>n</sub>=38，则 <span class="answer-group">n=___。</span></p>',[13,9],'aₙ＝−2＋5(n−1)＝5n−7，所以 a₄＝13。令 5n−7＝38，解得 n＝9。','从首项到第4项走几步？','令通项等于38并解 n。','n−1 是相邻项之间的步数。',purpose='应用通项与求下标'),
     F('等差数列中，a₃＝−4，a₁₀＝24。<p>公差 d＝___，<span class="answer-group">首项 a₁＝___。</span></p>', [4,-12], '由两个已知项确定公差和首项', reason='a₁₀−a₃＝7d＝24−(−4)＝28，故 d＝4。a₁＝a₃−2d＝−12。'),
     F('等差数列中，a₄=19，a₁₀=1。<p>d=___，a₇=___。</p>', [-3, 10], '由两个已知项反求负公差和中间项', reason='6d＝a₁₀−a₄＝1−19＝−18，故 d＝−3。a₇＝19＋3×(−3)＝10。'),
     F('等差数列中，a₇=13，d=−3。<p>若 a<sub>n</sub>=25，则 n=___。</p>', [3], '由中间项向前寻找项号', reason='aₙ＝13−3(n−7)。令其等于 25，得 n−7＝−4，所以 n＝3。'),
     F('已知等差数列 −8，−3，2，7，… 。<p>求第 100 项 a₁₀₀=___。</p>', [487], '由前几项求公差并计算远项', '数列讲义 2 第 2 页 教材衍化第 1 题（原题）', reason='首项为 −8，公差为 5。因此 a₁₀₀＝−8＋99×5＝487。'),
     F('在等差数列中，a₄＝−3，a₅＝1。<p>首项 a₁＝___，<br>第一个正项是第 ___ 项。</p>', [-15,5], '由相邻项反推起点和符号变化', reason='d＝1−(−3)＝4，a₁＝−3−3×4＝−15。通项为 4n−19，令其大于 0 得 n＞19/4，最小正整数是 5。'),
+    F('<div class="ap-minimum">已知数列 {aₙ} 中，a₃＝−13，<br>aₙ＝a<sub>n−1</sub>＋4（n＞1）。'
+      '<p>（1）<span class="answer-group">a₁＝___，</span><span class="answer-group">a₂＝___，</span>'
+      '<br>　　 aₙ＝___。</p>'
+      '<p>（2）记前 n 项和为 Sₙ。<br>　　 当 n＝___ 时，Sₙ 最小。</p></div>',
+      [-21, -17, '4n-25', 6], '由第三项反推首项，观察项的正负怎样影响前 n 项和',
+      '数列讲义 2 第 13 页 综合题组练第 5 题',
+      reason='（1）每往前走一步就减 4，得 a₂＝−17，a₁＝−21。<br>'
+             '从第 1 项到第 n 项共加了 n−1 次 4，所以 aₙ＝−21＋4(n−1)＝4n−25。<br>'
+             '（2）a₆＝−1，a₇＝3。前 6 项都是负数，越加和越小。从第 7 项起都是正数，越加和越大。所以 S₆ 最小。'),
+    F('等差数列 {aₙ} 的前 n 项和为 Sₙ。<p>已知 a₂＋a₃＝10，S₆＝54。</p><p>公差 d＝___。</p>',
+      [4], '比较相邻两项的和，由前六项和反推公差',
+      '数列讲义 2 第 9 页 基础题组练第 1 题（单选转填空）', '难题',
+      reason='把 a₂ 和 a₃ 同时往前移一项，两项各减 d。往后移一项，两项各加 d。<br>'
+             'a₁＋a₂＝10−2d，<br>a₃＋a₄＝10＋2d，<br>a₅＋a₆＝10＋6d。<br>'
+             '把这三行相加，S₆＝30＋6d＝54，所以 d＝4。'),
     F('设数列 {aₙ} 和 {bₙ} 都是等差数列，且 a₁＝25，b₁＝75，a₂＋b₂＝100。<p>则 a₃₇＋b₃₇＝___。</p>', [100], '发现两个数列对应项相加时公差恰好抵消', BOOK+' 第6讲 第54页 例题1(3)（单选转填空）', '难题', reason='令 cₙ＝aₙ＋bₙ，则 {cₙ} 为等差数列，首项为 100，第二项也为 100，故公差为 0，每项均为 100。'),
     Q('简单题','等差数列 a₁₀₀=100，d=2。<p>a₁₀=___</p><p>a₂₀=___</p><p>a₂₀₀=___</p><p>a₃₀₀=___</p>',[-80,-60,300,500],'由 aₙ＝a₁₀₀＋(n−100)d＝100＋2(n−100)，分别代入 10、20、200、300 得 −80、−60、300、500。','从第100项向前、向后分别怎样计算？','确定两个下标相差几步。','向前求项时要减去相应数量的公差。',purpose='从任意一项计算具体项'),
     dict(kind='定理', title='等差数列的通项公式', body=(
@@ -377,7 +428,8 @@ L('03-geometric-progressions', '等比数列', '公比、通项公式与前 n �
       '<p>从第二项起，每一项除以前一项，商都是同一个非零常数，这样的数列叫等比数列。</p>'
       '<p>这个常数叫公比（common ratio），记作 q。</p>',
       '<p>例如，从 3 开始，每次乘 4。</p><p>3，12，48，192，768，3072，…</p>'
-      '<p>12÷3＝48÷12＝192÷48＝⋯＝4</p><p>这个数列的公比是 4。</p>'),
+      '<p>12÷3＝48÷12＝192÷48＝⋯＝4</p><p>这个数列的公比是 4。</p>',
+      intro=progression_diagram(FIRST_SEVEN, geometric=True)),
     F('等比数列 4，12，36，108，324，972，… 的公比 q＝___。', [3], '求相邻两项的商', reason='相邻两项的商为 12/4＝3，即公比为 3。'),
     F('等比数列 −5，−5，−5，−5，−5，−5，… 的公比 q＝___。', [1], '非零常数列的公比', reason='相邻两项的商为 (−5)/(−5)＝1，即公比为 1。'),
     F('等比数列 48，24，12，6，3，3/2，… 的公比 q＝___。', ['1/2'], '求分数公比', reason='相邻两项的商为 24/48＝1/2，即公比为 1/2。'),
@@ -404,13 +456,14 @@ L('03-geometric-progressions', '等比数列', '公比、通项公式与前 n �
     blank_page(),
     F('等比数列中，a₅＝96，q＝2。'
       '<p>a₄＝___</p><p>a₆＝___</p><p>a₂＝___</p><p>a₈＝___</p>',
-      [48,192,12,768], '从第五项向前和向后求项', '自编基础练习（按要求仿照第 02 课第 10 题）',
+      [48,192,12,768], '从第五项向前和向后求项', '自编基础练习（按要求仿照第 02 课第 13 题）',
       reason='从 a₅＝96 出发，向前一步除以 2，向后一步乘 2。'
       '<br>a₄＝96÷2＝48'
       '<br>a₆＝96×2＝192'
       '<br>a₂＝96÷2³＝12'
       '<br>a₈＝96×2³＝768'),
     dict(kind='定理', title='等比数列的通项公式', body=(
+        GP_TERM_DIAGRAM +
         '<div class="callout formula"><p>a<sub>n</sub>=a<sub>m</sub>q<sup>n−m</sup></p></div>'
         '<div class="callout"><p class="formula">a<sub>n</sub>=a₁q<sup>n−1</sup></p><p>这是 m=1 时的特例。</p></div>'),
       teacher_kind='例题', teacher=[
@@ -427,11 +480,13 @@ L('03-geometric-progressions', '等比数列', '公比、通项公式与前 n �
     F('等比数列 a₁＝2，q＝−2。若 aₙ＝−64，则 n＝___。', [6], '由项值与符号检查项号', reason='由 2(−2)^(n−1)＝−64 得 (−2)^(n−1)＝−32＝(−2)⁵，因此 n＝6。'),
     F('等比数列满足 a₃＝−12，a₄＝6。<p>q＝___，a₁＝___，aₙ＝___。</p>', ['-1/2',-48,'-48*(-1/2)^(n-1)'], '从相邻项恢复通项', reason='q＝a₄÷a₃＝6÷(−12)＝−1/2。<br>a₁＝a₃÷q²＝−12÷(1/4)＝−48。<br>所以 aₙ＝−48×(−1/2)<sup>n−1</sup>。'),
     blank_page(),
+    O('乘以 (1 − q)，有什么规律？', GP_PRODUCTS, GP_EXPANSIONS,
+      '从平方差出发，观察展开后哪些项会抵消', short_answer='依次为 1 − q²、1 − q³、1 − q⁴、1 − qⁿ。'),
     dict(kind='数学技巧', title=GP_SUM_TITLE,
          body=(f'<p>{GP_SUM_QUESTION}</p><details class="explore-answer gp-answer">'
-               f'<summary>查看答案</summary>{GP_SHIFT}{GP_POWER_RESULTS}</details>'),
-         teacher_kind='数学技巧', teacher=[('错位相减', f'{GP_SUM_TITLE}<br>{GP_SUM_QUESTION}',
-             GP_POWER_RESULTS, GP_SHIFT + '<p>q ≠ 1 时，两边同除以 1 − q。q = 1 时，指数从 0 到 n−1，共有 n 个 1。</p>')]),
+               f'<summary>查看答案</summary>{GP_PRODUCT_RULE}{GP_POWER_RESULTS}</details>'),
+         teacher_kind='数学技巧', teacher=[('乘以 (1 − q)', f'{GP_SUM_TITLE}<br>{GP_SUM_QUESTION}',
+             GP_POWER_RESULTS, GP_PRODUCT_RULE + '<p>q ≠ 1 时，两边同除以 1 − q。q = 1 时，指数从 0 到 n−1，共有 n 个 1。</p>')]),
     dict(kind='定理', title='等比数列的前 n 项和', body=GP_SUM_PROOF + GP_SUM_RESULTS,
          teacher_kind='推导', teacher=[('等比数列的前 n 项和', '已知首项 a₁ 和公比 q，怎样计算前 n 项和？',
              GP_SUM_RESULTS, GP_SUM_PROOF)]),
