@@ -133,13 +133,17 @@ AP_PROOF = AP_PAIRS + sum_rows(
      '。如果中间还剩一项，它也等于这个平均数。</div>')
 AP_SUM = 'S<sub>n</sub> = n × ' + AP_MEAN
 
-PAIR_RULE = '等差数列中，如果下标和相同，两项的和就相同。'
+PAIR_TITLE = '下标和相等，两项的和就相等'
+PAIR_RULE = f'等差数列中，如果{PAIR_TITLE}。'
+PAIR_MEAN = '<div class="formula pair-mean">a₄ = <span class="fraction"><span>a₁ + a₇</span><span>2</span></span></div>'
 MIDDLE_RULE = '如果两项之间正好有一项居中，两项的平均数就是中间那一项。'
 PAIR_EXAMPLE = progression_diagram(
     FIRST_SEVEN, pairing='第一项和第七项、第二项和第六项、第三项和第五项配对，中间剩下第四项。'
 ) + ('<div class="ap-identities formula">'
      '<div>1 + 7 = 2 + 6 = 3 + 5 = 4 + 4</div>'
      '<div>a₁ + a₇ = a₂ + a₆ = a₃ + a₅ = 2a₄</div></div>')
+PAIR_BODY = (PAIR_EXAMPLE + f'<div class="callout">{PAIR_RULE}</div>'
+             + PAIR_MEAN + f'<div class="callout">{MIDDLE_RULE}</div>')
 PAIR_ASSUMPTIONS = '设 <span class="formula">{a<sub>n</sub>}</span> 为等差数列。'
 PAIR_FORMULAS = (
     '<div class="callout">（1）m、n、p、q 都是非零自然数。'
@@ -358,13 +362,11 @@ L('02-arithmetic-progressions', '等差数列', '通项公式与前 n 项和', '
     Q('简单题','等差数列 a₁=−3，S₆=27。<p>a₆=___</p><p>d=___</p>',[12,3],'27＝6×(−3＋a₆)/2，故 a₆＝12。再由 a₆−a₁＝5d＝15 得 d＝3。','用首项和末项表示 S₆。','先求第6项，再求公差。','求和公式也可以反过来用。',purpose='由前项和反求末项和公差'),
     F('记 Sₙ 为等差数列 {aₙ} 的前 n 项和。<p>若 a₃＝5，a₇＝13，</p><p>则 S₁₀＝___。</p>', ['100'],
       '由两项求首项和第十项，再求和', '配2:2:基础 6', reason='d＝(13−5)/4＝2。首项 a₁＝5−2×2＝1，末项 a₁₀＝13＋3×2＝19，所以 S₁₀＝10×(1＋19)/2＝100。'),
-    dict(kind='性质', title='下标和相同，两项的和就相同',
-         body=(PAIR_EXAMPLE + '<div class="callout">' + PAIR_RULE + '</div>'
-               '<div class="callout">' + MIDDLE_RULE + '</div>'),
-         teacher_kind='推导', teacher=[('下标和相同，两项的和就相同',
-             PAIR_EXAMPLE, '<div>' + PAIR_RULE + '<br>' + MIDDLE_RULE + '</div>',
+    dict(kind='性质', title=PAIR_TITLE, body=PAIR_BODY,
+         teacher_kind='推导', teacher=[(PAIR_TITLE,
+             PAIR_EXAMPLE, '<div>' + PAIR_RULE + PAIR_MEAN + MIDDLE_RULE + '</div>',
              '从两端往里移一步，一项加 d，另一项减 d，和不变。三对的下标和都是 8，'
-             '所以每一对的和都等于 a₄＋a₄＝2a₄，平均数都是 a₄。')]),
+             '所以每一对的和都等于 a₄＋a₄＝2a₄。把 a₁＋a₇＝2a₄ 的两边同时除以 2，就得到 a₄＝(a₁＋a₇)/2。')]),
     dict(kind='性质', title='严格的数学语言表达：',
          body='<div class="ap-formal"><p>' + PAIR_ASSUMPTIONS + '</p>' + PAIR_FORMULAS + '</div>',
          teacher_kind='推导', teacher=[('下标和与中间项的数学表达',

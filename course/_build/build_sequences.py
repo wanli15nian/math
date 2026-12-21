@@ -153,6 +153,24 @@ GEOMETRIC_CSS = '''
 }
 '''
 
+PAIR_CSS = '''.ap-pairs{grid-template-rows:2.1em auto}
+.ap-pairs .ap-link{grid-area:1/2/2/14;align-self:end;height:100%;border:2px solid var(--accent);
+                   border-bottom:0;border-radius:.4em .4em 0 0}
+.ap-pairs .ap-link:nth-child(2){grid-column:4/12;height:66%}
+.ap-pairs .ap-link:nth-child(3){grid-column:6/10;height:32%}
+.ap-identities{font-size:1.15em;line-height:1.75;margin:.65em 0}
+.ap-formal .formula>span,.ap-formal p .formula{white-space:nowrap}
+.ap-formal .callout{line-height:1.9}
+.ap-formal .callout>.formula{padding-left:2.5em}
+.page .ap-formal .callout{font-size:1.1em;margin:1em 0}
+@media(max-width:700px){
+ .ap-identities{font-size:clamp(16px,5.1vw,23px)}
+ .page .ap-formal .callout,.ap-formal .callout{font-size:clamp(15px,4.6vw,21px);padding-inline:.35em}
+ .ap-formal .callout>.formula{padding-left:.5em}
+ .ap-formal .callout>.formula>span{display:block}
+}
+'''
+
 ARITHMETIC_CSS = '''
 @media(max-width:700px){
  .question .ap-minimum{font-size:clamp(17px,4.7vw,21px)}
@@ -195,25 +213,14 @@ ARITHMETIC_CSS = '''
  .ap-counts>div.formula{font-size:1em}
  .page .ap-result{font-size:1.12em;margin-top:.65em}
 }
-.ap-pairs{grid-template-rows:2.1em auto}
-.ap-pairs .ap-link{grid-area:1/2/2/14;align-self:end;height:100%;border:2px solid var(--accent);
-                   border-bottom:0;border-radius:.4em .4em 0 0}
-.ap-pairs .ap-link:nth-child(2){grid-column:4/12;height:66%}
-.ap-pairs .ap-link:nth-child(3){grid-column:6/10;height:32%}
-.ap-identities{font-size:1.15em;line-height:1.75;margin:.65em 0}
-.ap-formal .formula>span,.ap-formal p .formula{white-space:nowrap}
-.ap-formal .callout{line-height:1.9}
-.ap-formal .callout>.formula{padding-left:2.5em}
-.page .ap-formal .callout{font-size:1.1em;margin:1em 0}
-@media(max-width:700px){
- .ap-identities{font-size:clamp(16px,5.1vw,23px)}
- .page .ap-formal .callout,.ap-formal .callout{font-size:clamp(15px,4.6vw,21px);padding-inline:.35em}
- .ap-formal .callout>.formula{padding-left:.5em}
- .ap-formal .callout>.formula>span{display:block}
-}
-.deck main:has(.ap-pairs){padding-block:14px}
+''' + PAIR_CSS + '''.deck main:has(.ap-pairs){padding-block:14px}
 .page:has(.ap-pairs) #content>p:last-child{margin-bottom:0}
 .page:has(.ap-pairs) .callout{margin:.3em 0;padding-block:.35em}
+.pair-mean{margin:.5em 0;font-size:1.15em}
+@media(max-width:420px){
+ .page:has(.pair-mean){font-size:clamp(16px,4.8vw,20px)}
+ .page:has(.pair-mean) h1{font-size:6vw;margin-bottom:.4em}
+}
 @media(min-width:701px) and (max-height:780px){
  .page .ap-pairs{grid-template-rows:1.65em auto;line-height:1.25;margin:.2em 0}
  .page:has(.ap-pairs) .callout:last-child{margin-bottom:0}
@@ -426,7 +433,7 @@ def make_deck(lesson):
     title, slug = lesson['title'], lesson['slug']
     if slug == arithmetic_properties.LESSON['slug']:
         write(OUT / (slug + '.html'), '第4章 · ' + title, arithmetic_properties.render(lesson),
-              arithmetic_properties.SCRIPT, deck=True, extra_css=arithmetic_properties.CSS)
+              arithmetic_properties.SCRIPT, deck=True, extra_css=PROGRESSION_CSS + PAIR_CSS + arithmetic_properties.CSS)
         return lesson
     book = slug == textbook3_lesson6.LESSON['slug']
     interactive = slug in ('02-arithmetic-progressions', '03-geometric-progressions')

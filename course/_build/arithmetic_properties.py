@@ -1,7 +1,7 @@
 """Formal statements for A1 textbook 3, lesson 6, pp. 53–54."""
 import re
 
-from sequences_data import L
+from sequences_data import L, PAIR_ASSUMPTIONS, PAIR_BODY, PAIR_FORMULAS, PAIR_TITLE
 
 
 def math(expr):
@@ -32,15 +32,9 @@ both = f'{ap}，公差为 {math("d")}，前 {math("n")} 项和为 {math("S_[n]")
 LESSON = L('04-arithmetic-properties', '等差数列及前 n 项和的性质',
            '数学语言表达 · 等差数列的七条性质与前 n 项和的最值', '4.2',
            '等差数列的通项与前 n 项和', '', [
-    statement('下标和与项和',
-              f'{ap}，{math("m, n, p, q")} 均为正整数。',
-              f'若 {math("m + n = p + q")}，则'
-              + formula(math('a_[m] + a_[n] = a_[p] + a_[q]'))),
-    statement('等差中项',
-              f'设 {math("a, A, b")} 依次成等差数列。',
-              f'称 {math("A")} 为 {math("a")} 与 {math("b")} 的<strong>等差中项</strong>'
-              '<span lang="en">（arithmetic mean）</span>，且'
-              + formula(math('a + b = 2A'), '，即　', math('A = '), frac('a + b', '2')), '定义'),
+    dict(kind='性质', label='下标和与项和', title=PAIR_TITLE, body=PAIR_BODY),
+    dict(kind='性质', label='下标和与中间项的数学表达', title='严格的数学语言表达：',
+         body=f'<div class="ap-formal"><p>{PAIR_ASSUMPTIONS}</p>{PAIR_FORMULAS}</div>'),
     statement('等间隔取项',
               with_d + f'<p>设 {math("k, m")} 均为正整数。</p>',
               f'从第 {math("k")} 项起，下标每次增加 {math("m")} 所得的数列'
@@ -109,6 +103,21 @@ CSS = """
  .deck footer{justify-content:center}
  .deck .controls{justify-content:center}
  .deck select{max-width:70vw}
+}
+.deck main:has(.page:not([hidden]) :is(.ap-pairs,.ap-formal)){padding-block:clamp(16px,3vh,36px)}
+.page:has(.ap-pairs,.ap-formal) h1{margin:.22em 0 .45em}
+.page:has(.ap-pairs) .callout{padding:.35em .8em;margin-top:.3em;line-height:1.6}
+.page .pair-mean{margin:.5em 0;font-size:1.15em}
+.page .ap-formal .callout{padding-block:.35em;margin:.8em 0}
+@media(min-width:701px) and (max-height:850px){
+ .page:has(.ap-pairs,.ap-formal){font-size:clamp(20px,2vw,24px)}
+ .page:has(.ap-pairs,.ap-formal) h1{font-size:34px}
+ .page .ap-pairs{grid-template-rows:1.65em auto;line-height:1.25;margin:.2em 0}
+}
+@media(max-width:700px){
+ .page:has(.ap-pairs,.ap-formal) h1{font-size:clamp(21px,6vw,30px)}
+ .page .ap-identities{font-size:clamp(15px,5vw,23px)}
+ .page .ap-formal .callout{padding-inline:.4em}
 }
 @media(max-height:600px){.deck main{padding-block:12px}.page h1{margin-bottom:.4em}}
 @media print{
