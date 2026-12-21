@@ -482,11 +482,10 @@ L('03-geometric-progressions', '等比数列', '公比、通项公式与前 n �
     blank_page(),
     O('乘以 (1 − q)，有什么规律？', GP_PRODUCTS, GP_EXPANSIONS,
       '从平方差出发，观察展开后哪些项会抵消', short_answer='依次为 1 − q²、1 − q³、1 − q⁴、1 − qⁿ。'),
-    dict(kind='数学技巧', title=GP_SUM_TITLE,
-         body=(f'<p>{GP_SUM_QUESTION}</p><details class="explore-answer gp-answer">'
-               f'<summary>查看答案</summary>{GP_PRODUCT_RULE}{GP_POWER_RESULTS}</details>'),
-         teacher_kind='数学技巧', teacher=[('乘以 (1 − q)', f'{GP_SUM_TITLE}<br>{GP_SUM_QUESTION}',
-             GP_POWER_RESULTS, GP_PRODUCT_RULE + '<p>q ≠ 1 时，两边同除以 1 − q。q = 1 时，指数从 0 到 n−1，共有 n 个 1。</p>')]),
+    O(GP_SUM_TITLE, f'<p>{GP_SUM_QUESTION}</p>', GP_PRODUCT_RULE + GP_POWER_RESULTS +
+      '<p>q ≠ 1 时，两边同除以 1 − q。q = 1 时，指数从 0 到 n−1，共有 n 个 1。</p>',
+      '利用乘以 (1 − q) 的规律推导求和公式',
+      short_answer='q ≠ 1 时，S = (1 − qⁿ)/(1 − q)；q = 1 时，S = n。', source=None),
     dict(kind='定理', title='等比数列的前 n 项和', body=GP_SUM_PROOF + GP_SUM_RESULTS,
          teacher_kind='推导', teacher=[('等比数列的前 n 项和', '已知首项 a₁ 和公比 q，怎样计算前 n 项和？',
              GP_SUM_RESULTS, GP_SUM_PROOF)]),

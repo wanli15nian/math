@@ -313,7 +313,12 @@ EXERCISE_JS = r"""
 """
 
 
-def deck_script(book=False):
+def deck_script(book=False, interactive=False):
+    if interactive:
+        return (JS.replace("key.type==='interval'||key.type==='expression'", "key.type==='interval'||key.type==='expression'||key.type==='text'")
+                .replace('<details class="format-help"><summary>输入格式</summary><p>分数写 1/2，根式写 sqrt(2)，幂写 x^2，π 写 pi；自然对数写 ln(3)，其他底数可写 log_2(3)。区间示例：[0,1)；并集用 ∪ 或 U；无穷大用 inf，负无穷用 -inf。文字按题干要求填写。</p></details>',
+                         '<div class="format-help"><p>输入格式：分数写 1/2，乘法写 *，幂写 ^，<br>例如 3*n+2、n^2、2*(1/3)^(n-1)。负数或分数作底数、多个项作指数时加括号；只填等号右边。文字按题意填写。</p></div>')
+                .replace('return same(value,key.value??key)?', 'return [key.value??key,...(key.alternatives??[])].some(answer=>same(value,answer))?'))
     exercise = EXERCISE_JS
     if book:
         exercise = exercise.replace('if(p.keys.some(key=>key.reveal))', 'if(p.reason)')
@@ -352,6 +357,24 @@ def student_key(key):
     if is_numeric_blank(key):
         return key
     return {'type': 'expression', 'value': key, 'reveal': answer_text(key)}
+
+
+def interactive_key(key):
+    if is_numeric_blank(key):
+        return key
+    text_answers = {
+        '等差数列': ['等差数列', '等差', 'AP', 'ap', 'Arithmetic progression', 'arithmetic progression'],
+        '等比数列': ['等比数列', '等比', 'GP', 'gp', 'Geometric progression', 'geometric progression'],
+        '不是': ['不是', '否', '不', 'No', 'no'],
+        '正确': ['正确', '对', '是', 'True', 'true'],
+    }
+    if key in text_answers:
+        return dict(type='text', accept=text_answers[key])
+    alternatives = {
+        '-48*(-1/2)^(n-1)': ['96*(-1/2)^n', '-48/(-2)^(n-1)', '96*(-1)^n/2^n'],
+        '(4^n-1)/3': ['(2^(2*n)-1)/3'],
+    }
+    return dict(type='expression', value=key, alternatives=alternatives.get(key, []))
 
 
 def answer_text(key):
@@ -406,6 +429,7 @@ def make_deck(lesson):
               arithmetic_properties.SCRIPT, deck=True, extra_css=arithmetic_properties.CSS)
         return lesson
     book = slug == textbook3_lesson6.LESSON['slug']
+    interactive = slug in ('02-arithmetic-progressions', '03-geometric-progressions')
     exercises = [p for p in lesson['pages'] if p['kind'] == '练习']
     thinking_count = sum(p['kind'] == '思考题' for p in lesson['pages'])
     exercise_summary = f'本课共 {len(exercises)} 道填空练习'
@@ -414,6 +438,8 @@ def make_deck(lesson):
     chapter = header = lesson.get('section', '基础过关')
     exercise_summary += '。'
     instructions = '请先在纸上作答。数值填入答题框，按回车或点击检查按钮核对。横线处点击“查看答案”自行核对。翻页时保留已填数值，可以修改后重新检查。'
+    if interactive:
+        instructions = '请将每道练习的最终答案填入答题框，按回车或点击检查按钮核对。分数写 1/2，乘法写 *，幂写 ^，例如 2*(1/3)^(n-1)。翻页时保留作答，可以修改后重新检查。思考题可以展开答案。'
     cover = dict(kind='课件', title=title, body=(
         f'<p class="subtitle">{lesson["sub"]}</p>'
         f'<p class="small">第4章 · {chapter} · 考纲 {lesson["ids"]}</p>'
@@ -438,11 +464,11 @@ def make_deck(lesson):
             source = original.get('source')
             if original['level'] == '难题' and (not source or source.startswith(('自编', '新增题')) or '改编' in source):
                 raise ValueError(f'{slug} 第 {qnum} 题须注明教材或题库原题出处')
-            page['keys'] = [student_key(k) for k in original['keys']]
+            page['keys'] = [interactive_key(k) if interactive else student_key(k) for k in original['keys']]
             if book:
                 page.update(title=original['level'], group=original['purpose'], book_page=original['book_page'],
                             keys=[textbook3_lesson6.fill_key(k) or student_key(k) for k in original['keys']])
-            if book or any(not is_numeric_blank(k) for k in original['keys']):
+            if book or (not interactive and any(not is_numeric_blank(k) for k in original['keys'])):
                 page['reason'] = original.get('reason') or original.get('solution')
                 assert page['reason'], (slug, qnum, '缺少答案分析')
             pages.append(page)
@@ -474,7 +500,7 @@ if(new URLSearchParams(location.search).get('answers')==='1'){
  if(target)target.scrollIntoView();
 }else{
 '''
-    script = ALGEBRA + '\nconst DATA=' + encoded + ';\n' + answer_view + deck_script(book) + '\n}'
+    script = ALGEBRA + '\nconst DATA=' + encoded + ';\n' + answer_view + deck_script(book, interactive) + '\n}'
     extra_css = EXERCISE_CSS + ANSWER_CSS
     if slug == '02-arithmetic-progressions':
         extra_css += PROGRESSION_CSS + ARITHMETIC_CSS
@@ -663,7 +689,7 @@ def catalog_and_sources():
                f'<nav class="grid" aria-label="综合题">{cards([REVIEW])}</nav>'
                '<h2 class="section-title">老师资料</h2>'
                '<div class="site-links"><a href="sources.html">考纲覆盖与教材来源</a></div><footer>每个课件均可独立离线打开。'
-               '用方向键或按钮翻页，数值填好后按回车检查，横线处的答案可点击题目下方的“查看答案”核对。</footer></main>')
+               '用方向键或按钮翻页，答题框填好后按回车检查。思考题和其他课件中的纸笔练习可按页面提示核对。</footer></main>')
     write(OUT / 'index.html', '第4章 · 数列', chapter, extra_css='''
     .card p{margin:0}
     .catalog header{margin-bottom:0}.catalog .lead{margin:0}.catalog h1{margin-bottom:0}
@@ -727,7 +753,7 @@ def catalog_and_sources():
             '练习由和还原项、分组求和与实际应用。</li></ul>'
             '<p>全章以 A1 教材为基础，三部分都先从这套教材选题。只有需要补充同类题或降低难度时，才从 reference/source 中的教材和习题选题。'
             '深国交真题和模考题留作测试。</p>'
-            '<p>数值判题使用 Nerdamer。</p></main>')
+            '<p>数值及表达式判题使用 Nerdamer。</p></main>')
     write(OUT / 'sources.html', '数列 · 课次规划与资料说明', body, '''
 function showSources(){
  const section=document.getElementById(location.hash.slice(1));
