@@ -84,8 +84,66 @@ EXERCISE_CSS = '''
 }
 '''
 
+GEOMETRIC_CSS = '''
+.gp-align{display:grid;grid-template-columns:repeat(5,max-content);gap:.2em .3em;align-items:baseline}
+.gp-align>span:nth-child(5n+1){text-align:right}
+.gp-common{color:#b12424}
+.gp-case{white-space:nowrap}
+.page .gp-answer[open]{margin-top:.55em;padding-top:.3em}
+.page .gp-answer[open] p,.page .gp-proof p{margin:.35em 0}
+.page .gp-answer .callout,.page .gp-proof~.callout{margin:.5em 0;padding-block:.4em}
+@media(min-width:701px) and (max-height:950px){
+ .page:has(.gp-answer[open]){font-size:clamp(19px,3vh,26px)}
+ .page:has(.gp-answer[open]) h1{font-size:1.45em;margin-bottom:.3em}
+ .page .gp-answer[open] p{margin:.25em 0}
+ .page .gp-answer .callout:last-child{margin-bottom:0}
+ .page .gp-answer[open]{margin-top:.3em;padding-top:.15em}
+}
+@media(max-width:700px){
+ .page:has(.gp-answer) h1{font-size:clamp(21px,6vw,30px)}
+ .page:has(.gp-answer),.page:has(.gp-proof){font-size:clamp(16px,4.5vw,21px)}
+ .gp-align{gap:.2em}
+ .gp-answer .gp-case{display:block}
+}
+'''
+
 ARITHMETIC_CSS = '''
 .teacher-keys:has(>sup){display:block}
+.ap-question .formula{font-size:1.18em}
+.ap-block{display:inline-grid;place-items:center;vertical-align:middle;width:2.1em;height:1.55em;
+          background:#d6ede4;color:#105848;border:1px solid #92c4b2;border-radius:.2em}
+.ap-diff{background:#fbe7cd;color:#874613;border-color:#dfb57f}
+.ap-stairs{display:grid;grid-template-columns:max-content max-content;gap:.25em 2.5em;
+           align-items:center;width:fit-content;margin:.75em auto 0;font-size:1.12em}
+.ap-stairs>div{display:flex;align-items:center;gap:.22em}
+.ap-stairs .ap-skip{justify-content:center;width:2.1em;line-height:1}
+.ap-stairs .ap-bracket{grid-column:2;margin-left:2.32em;justify-content:center;color:#874613;
+                       border-top:2px solid currentColor;position:relative}
+.ap-bracket::before,.ap-bracket::after{content:"";position:absolute;bottom:100%;height:.22em;border-left:2px solid}
+.ap-bracket::before{left:0}.ap-bracket::after{right:0}
+.ap-counts{display:grid;gap:.7em}
+.ap-counts>div.formula{font-size:1.1em}
+.ap-counts>div.formula>span,.ap-counts span.formula{white-space:nowrap}
+.ap-regroup{padding-left:1.16em}
+.page .ap-result{font-size:1.28em;margin:1em 0 0;text-align:center;border:2px solid #277966;border-left-width:5px}
+@media(min-width:701px){
+ .page .ap-stairs{font-size:min(1.12em,3.6vh)}
+ .page:has(.ap-stairs) h1{margin-bottom:.3em}
+}
+@media(max-height:670px){
+ .deck main:has(.ap-stairs,.ap-counts){padding-block:6px}
+ .page .ap-stairs{margin-top:.4em}
+ .page .ap-counts{gap:.4em}
+ .page .ap-result{margin-top:.55em}
+}
+@media(max-width:700px){
+ .ap-stairs{font-size:clamp(14px,4.4vw,23px);column-gap:.8em;row-gap:.5em}
+ .ap-stairs .ap-block,.ap-stairs .ap-skip{width:1.65em}
+ .ap-stairs .ap-bracket{margin-left:1.87em}
+ .ap-counts{font-size:clamp(16px,4.6vw,21px);gap:.55em}
+ .ap-counts>div.formula{font-size:1em}
+ .page .ap-result{font-size:1.12em;margin-top:.65em}
+}
 .ap-pairs{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));grid-template-rows:2.1em auto;
           max-width:27em;text-align:center;font-size:clamp(16px,5vw,1.15em);margin:.3em 0}
 .ap-pairs>span{grid-column:span 2;white-space:nowrap}
@@ -93,6 +151,23 @@ ARITHMETIC_CSS = '''
                    border-bottom:0;border-radius:.4em .4em 0 0}
 .ap-pairs .ap-link:nth-child(2){grid-column:4/12;height:66%}
 .ap-pairs .ap-link:nth-child(3){grid-column:6/10;height:32%}
+.ap-term{position:relative}
+.ap-step{position:absolute;left:100%;top:54%;transform:translate(-50%,-100%);
+         width:41%;padding-bottom:.1em;border-bottom:2px solid currentColor;
+         color:var(--accent);font-size:.68em;font-style:italic;line-height:1}
+.ap-identities{font-size:1.15em;line-height:1.75;margin:.65em 0}
+.ap-formal .formula>span,.ap-formal p .formula{white-space:nowrap}
+.ap-formal .callout{line-height:1.9}
+.ap-formal .callout>.formula{padding-left:2.5em}
+.page .ap-formal .callout{font-size:1.1em;margin:1em 0}
+@media(max-width:700px){
+ .ap-pairs{padding-bottom:1em}
+ .ap-step{top:95%;transform:translateX(-50%);width:65%;border-width:1px}
+ .ap-identities{font-size:clamp(16px,5.1vw,23px)}
+ .page .ap-formal .callout,.ap-formal .callout{font-size:clamp(15px,4.6vw,21px);padding-inline:.35em}
+ .ap-formal .callout>.formula{padding-left:.5em}
+ .ap-formal .callout>.formula>span{display:block}
+}
 .deck main:has(.ap-pairs){padding-block:14px}
 .page:has(.ap-pairs) #content>p:last-child{margin-bottom:0}
 .page:has(.ap-pairs) .callout{margin:.3em 0;padding-block:.35em}
@@ -155,7 +230,8 @@ EXERCISE_JS = r"""
     const value=key.reveal ?? esc(String(key.value ?? key).replace(/-/g,'−'));
     return `<p>${prefix}<span class="key">${value}</span></p>`;
    }).join('');
-   const reason=p.reason?`<p class="reason">${esc(p.reason)}</p>`:'';
+   const explanation=esc(p.reason || '').replace(/&lt;(br|\/?sup|\/?sub)&gt;/g,'<$1>');
+   const reason=explanation?`<p class="reason">${explanation}</p>`:'';
    content.insertAdjacentHTML('beforeend',`<details class="explore-answer"><summary>查看答案</summary><div class="callout"><div class="answer-list">${answers}</div>${reason}</div></details>`);
   }
   const inputs=[...content.querySelectorAll('input')];
@@ -343,6 +419,8 @@ if(new URLSearchParams(location.search).get('answers')==='1'){
     extra_css = EXERCISE_CSS + ANSWER_CSS
     if slug == '02-arithmetic-progressions':
         extra_css += ARITHMETIC_CSS
+    if slug == '03-geometric-progressions':
+        extra_css += GEOMETRIC_CSS
     if any('teacher_kind' in p for p in pages):
         script = script.replace("p.kind==='例题'", "p.kind==='例题'||p.teacher_kind")
     if any('class="answer-group"' in p['text'] for p in exercises):
@@ -574,6 +652,8 @@ def catalog_and_sources():
             '第 2 至 4、8 至 10 页的等差数列与求和练习。</li>'
             f'<li><a href="{handouts}第3讲　等比数列及其前n项和.pdf#page=2">数列讲义 3</a>'
             '第 2、3、9、10、12 页的概念辨析、插项、求公比与有限求和。</li>'
+            f'<li><a href="{handouts}第5讲　数列的综合应用.pdf#page=3">数列讲义 5</a>'
+            '第 3 页的等差数列求和与分桃问题。</li>'
             f'<li>配套练习 <a href="{handouts}第1讲　高效演练分层突破.pdf">第 1 讲</a>、'
             f'<a href="{handouts}第4讲　高效演练分层突破.pdf#page=4">第 4 讲</a>、'
             f'<a href="{handouts}第5讲　高效演练分层突破.pdf#page=2">第 5 讲</a>，'

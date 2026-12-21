@@ -53,9 +53,43 @@ def expanded_pair(first, last, change):
 
 
 def pair_diagram(terms, description):
-    return (f'<div class="ap-pairs formula" role="img" aria-label="{description}">'
+    labels = []
+    for i, term in enumerate(terms):
+        adjacent = i + 1 < len(terms) and '…' not in (term, terms[i + 1])
+        step = '<span class="ap-step">d</span>' if adjacent else ''
+        labels.append(f'<span class="ap-term">{term}{step}</span>')
+    return (f'<div class="ap-pairs formula" role="img" aria-label="{description}从左到右，前一项加上公差 d 就得到后一项。">'
             + '<span class="ap-link"></span>' * 3
-            + ''.join(f'<span>{term}</span>' for term in terms) + '</div>')
+            + ''.join(labels) + '</div>')
+
+
+GP_SUM_TITLE = 'S = 1＋q＋⋯＋qⁿ⁻¹＝？'
+GP_SUM_QUESTION = '怎样把中间这一长串项消掉？'
+GP_COMMON = '<span class="gp-common">q + q² + ⋯ + q<sup>n−1</sup></span>'
+GP_SHIFT = (
+    '<div class="gp-shift"><p>把 S 乘以 q，构造一个与 S 相似的式子。</p>'
+    '<div class="gp-align formula">'
+    f'<span>S</span><span>=</span><span>1 +</span>{GP_COMMON}<span></span>'
+    f'<span>qS</span><span>=</span><span></span>{GP_COMMON}<span>+ q<sup>n</sup></span></div>'
+    '<p>两式相减，相同的项就抵消了。</p>'
+    '<div class="formula">S − qS = 1 − q<sup>n</sup><br>(1 − q)S = 1 − q<sup>n</sup></div></div>')
+GP_POWER_RESULTS = (
+    '<div class="callout formula">S = <span class="fraction"><span>1 − q<sup>n</sup></span>'
+    '<span>1 − q</span></span>　（q ≠ 1 时）</div>'
+    '<div class="callout formula">S = 1 + 1 + 1² + 1³ + ⋯ + 1<sup>n−1</sup> = n'
+    ' <span class="gp-case">（q = 1 时）</span></div>')
+GP_SUM_PROOF = (
+    '<div class="gp-proof"><div class="formula">'
+    'S<sub>n</sub> = a₁ + a₁q + a₁q² + ⋯ + a₁q<sup>n−1</sup>'
+    '<br>　 = a₁(1 + q + q² + ⋯ + q<sup>n−1</sup>)</div>'
+    '<p>括号里正是上一页的 S，所以 S<sub>n</sub> = a₁S。</p>'
+    '<div class="formula">q ≠ 1 时，1 + q + q² + ⋯ + q<sup>n−1</sup> = '
+    '<span class="fraction"><span>1 − q<sup>n</sup></span><span>1 − q</span></span></div>'
+    '<p>q = 1 时，括号里有 n 个 1，和为 n。</p></div>')
+GP_SUM_RESULTS = (
+    '<div class="callout formula">S<sub>n</sub> = <span class="fraction">'
+    '<span>a₁(1 − q<sup>n</sup>)</span><span>1 − q</span></span>　（q ≠ 1 时）</div>'
+    '<div class="callout formula">S<sub>n</sub> = na₁　（q = 1 时）</div>')
 
 
 AP_LAST = 'a<sub>n</sub>'
@@ -70,21 +104,50 @@ AP_PROOF = AP_PAIRS + sum_rows(
     ('⋮', ''),
 ) + ('<div class="sum-mean">每一对的平均数都是 ' + AP_MEAN +
      '。如果中间还剩一项，它也等于这个平均数。</div>')
-AP_SUM = ('S<sub>n</sub> = n × ' + AP_MEAN +
-          ' = <span class="fraction"><span>n(a₁ + a<sub>n</sub>)</span><span>2</span></span>')
+AP_SUM = 'S<sub>n</sub> = n × ' + AP_MEAN
 
-PAIR_RULE = ('若 m + n = p + q，<span style="white-space:nowrap">则 '
-             'a<sub>m</sub> + a<sub>n</sub> = a<sub>p</sub> + a<sub>q</sub>。</span>')
-MIDDLE_RULE = '等差数列的项数为奇数时，均值就是中间那一项。'
+PAIR_RULE = '等差数列中，如果下标和相同，两项的和就相同。'
+MIDDLE_RULE = '如果两项之间正好有一项居中，两项的平均数就是中间那一项。'
 PAIR_EXAMPLE = pair_diagram(
     ['a₁', 'a₂', 'a₃', 'a₄', 'a₅', 'a₆', 'a₇'],
     '第一项和第七项、第二项和第六项、第三项和第五项配对，中间剩下第四项。'
-) + sum_rows(
-    ('a₁ + a₇', '= a₁ + a₇'),
-    ('a₂ + a₆', expanded_pair('a₁', 'a₇', 'd')),
-    ('a₃ + a₅', expanded_pair('a₁', 'a₇', '2d')),
-    ('a₄ + a₄', expanded_pair('a₁', 'a₇', '3d')),
-)
+) + ('<div class="ap-identities formula">'
+     '<div>1 + 7 = 2 + 6 = 3 + 5 = 4 + 4</div>'
+     '<div>a₁ + a₇ = a₂ + a₆ = a₃ + a₅ = 2a₄</div></div>')
+PAIR_ASSUMPTIONS = '设 <span class="formula">{a<sub>n</sub>}</span> 为等差数列。'
+PAIR_FORMULAS = (
+    '<div class="callout">（1）m、n、p、q 都是非零自然数。'
+    '<div class="formula">若 m + n = p + q，'
+    '<span>则 a<sub>m</sub> + a<sub>n</sub> = a<sub>p</sub> + a<sub>q</sub>。</span></div></div>'
+    '<div class="callout">（2）m、n、k 都是非零自然数。'
+    '<div class="formula">若 m + n = 2k，'
+    '<span>则 a<sub>k</sub> = <span class="fraction"><span>a<sub>m</sub> + a<sub>n</sub></span>'
+    '<span>2</span></span>。</span></div></div>')
+
+AP_FIRST_BLOCK = '<span class="ap-block formula">a₁</span>'
+AP_DIFF_BLOCK = '<span class="ap-block ap-diff formula">d</span>'
+AP_SUM_QUESTION = (
+    '<div class="ap-question"><div class="formula">S<sub>n</sub> = a₁ + a₂ + a₃ + ⋯ + a<sub>n</sub></div>'
+    '怎样用首项 a₁、公差 d 和项数 n 计算 S<sub>n</sub>？</div>')
+AP_STAIRCASE = (
+    '<div class="ap-stairs formula">'
+    + ''.join(f'<span>{term}</span><div>{AP_FIRST_BLOCK}{AP_DIFF_BLOCK * i}</div>'
+              for i, term in enumerate(('a₁', 'a₂ = a₁ + d', 'a₃ = a₁ + 2d', 'a₄ = a₁ + 3d')))
+    + '<span>⋮</span><div class="ap-skip">⋮</div>'
+    '<span>a<sub>n</sub> = a₁ + (n − 1)d</span>'
+    f'<div>{AP_FIRST_BLOCK}{AP_DIFF_BLOCK * 3}<span>⋯</span>{AP_DIFF_BLOCK}</div>'
+    '<div class="ap-bracket">n − 1 个 d</div></div>')
+AP_DIFF_COUNT = '<span class="fraction"><span>n(n − 1)</span><span>2</span></span>'
+AP_SUM_STEPS = (
+    '<div class="ap-counts">'
+    '<div class="formula">S<sub>n</sub> = a₁ + (a₁ + d) + (a₁ + 2d) <span>+ ⋯ + [a₁ + (n − 1)d]</span>'
+    '<div class="ap-regroup">= na₁ + [0 + 1 + 2 + ⋯ + (n − 1)]d</div></div>'
+    f'<div>{AP_FIRST_BLOCK} 每行 1 个，合起来是 <span class="formula">na₁</span>。</div>'
+    f'<div>{AP_DIFF_BLOCK} 各行有 <span class="formula">0，1，2，…，n − 1</span> 个。</div>'
+    '<div class="formula">0 + 1 + 2 + ⋯ + (n − 1) <span>= n × '
+    '<span class="fraction"><span>0 + (n − 1)</span><span>2</span></span>'
+    f' = {AP_DIFF_COUNT}</span></div></div>')
+AP_SUM_BY_DIFF = f'<span class="formula">S<sub>n</sub> = na₁ + {AP_DIFF_COUNT}d</span>'
 
 LESSONS = [
 L('01-sequences-and-terms', '数列的基本概念', '用项、通项、递推和前 n 项和描述数列', '4.1',
@@ -238,44 +301,47 @@ L('02-arithmetic-progressions', '等差数列', '通项公式与前 n 项和', '
          body=AP_PROOF + '<div class="callout formula">' + AP_SUM + '</div>',
          teacher_kind='推导', teacher=[('等差数列的求和公式', '怎样用首尾配对推导等差数列的前 n 项和？',
                                        '<span class="formula">' + AP_SUM + '</span>', AP_PROOF)]),
+    F('在等差数列 {aₙ} 中，<p>a₁＝4，a₅＝2。</p><p>S₅＝___。</p>',
+      [15], '已知首项和第五项，直接求前五项和', '讲5:3:考点二考法全练第 1 题（用数列符号表述，单选转填空）',
+      reason='前 5 项的首项是 4，末项是 2。由首尾配对求和公式，S₅＝5×(4＋2)÷2＝5×3＝15。'),
     Q('简单题','等差数列 a₁=−3，S₆=27。<p>a₆=___</p><p>d=___</p>',[12,3],'27＝6×(−3＋a₆)/2，故 a₆＝12。再由 a₆−a₁＝5d＝15 得 d＝3。','用首项和末项表示 S₆。','先求第6项，再求公差。','求和公式也可以反过来用。',purpose='由前项和反求末项和公差'),
-    Q('简单题','等差数列中，a₅=10，a₁₂=31。<p>S₂₀=___</p>',[530],'d＝(31−10)/7＝3。首项 a₁＝10−4×3＝−2，末项 a₂₀＝31＋8×3＝55。因此 S₂₀＝20×(−2＋55)/2＝530。','先由两项求公差。','确定首项和末项。','求前20项和，需要20项。',BOOK+' 第6讲 第54页 例题1(1)（原题）','求出首末两项再求和'),
     F('记 Sₙ 为等差数列 {aₙ} 的前 n 项和。<p>若 a₃＝5，a₇＝13，</p><p>则 S₁₀＝___。</p>', ['100'],
       '由两项求首项和第十项，再求和', '配2:2:基础 6', reason='d＝(13−5)/4＝2。首项 a₁＝5−2×2＝1，末项 a₁₀＝13＋3×2＝19，所以 S₁₀＝10×(1＋19)/2＝100。'),
     dict(kind='性质', title='下标和相同，两项的和就相同',
-         body=('<p class="formula">1 + 7 = 2 + 6 = 3 + 5 = 4 + 4</p>' + PAIR_EXAMPLE +
-               '<p class="formula">S₇ = 3 × 2a₄ + a₄ = 7a₄</p>'
-               '<div class="callout">在等差数列中，<span class="formula">' + PAIR_RULE + '</span></div>'
+         body=(PAIR_EXAMPLE + '<div class="callout">' + PAIR_RULE + '</div>'
                '<div class="callout">' + MIDDLE_RULE + '</div>'),
          teacher_kind='推导', teacher=[('下标和相同，两项的和就相同',
-             '等差数列中，若正整数 m、n、p、q 满足 m＋n＝p＋q，两项的和有什么关系？',
-             '<div><span class="formula">' + PAIR_RULE + '</span><br>' + MIDDLE_RULE + '</div>',
-             '<div>' + PAIR_EXAMPLE + '<p>前七项配成三对，每对的和都是 2a₄，中间还剩一个 a₄，所以 S₇＝7a₄。</p>'
-             '<p>一般地，aₘ＋aₙ＝2a₁＋(m＋n−2)d。下标和相同，右边就相同。</p></div>')]),
-    F('已知等差数列 {aₙ}，<p>且 a₂＋a₆＋a₁₀＋a₁₄＝56，</p><p>则 a₈＝___。</p>', [14],
-      '用相同的下标和把两对数都写成 2a₈', '主3:55:第 6 讲例题 2（3）',
-      reason='2＋14＝6＋10＝8＋8，所以 a₂＋a₁₄＝a₆＋a₁₀＝2a₈。两对相加得 4a₈＝56，故 a₈＝14。'),
+             PAIR_EXAMPLE, '<div>' + PAIR_RULE + '<br>' + MIDDLE_RULE + '</div>',
+             '从两端往里移一步，一项加 d，另一项减 d，和不变。三对的下标和都是 8，'
+             '所以每一对的和都等于 a₄＋a₄＝2a₄，平均数都是 a₄。')]),
+    dict(kind='性质', title='严格的数学语言表达：',
+         body='<div class="ap-formal"><p>' + PAIR_ASSUMPTIONS + '</p>' + PAIR_FORMULAS + '</div>',
+         teacher_kind='推导', teacher=[('下标和与中间项的数学表达',
+             PAIR_ASSUMPTIONS + '分别写出 m＋n＝p＋q 和 m＋n＝2k 时各项之间的关系。',
+             '<div class="ap-formal">' + PAIR_FORMULAS + '</div>',
+             '<div><p>（1）aₘ＋aₙ＝2a₁＋(m＋n−2)d，aₚ＋a<sub>q</sub>＝2a₁＋(p＋q−2)d。'
+             '当 m＋n＝p＋q 时，两式相等。</p>'
+             '<p>（2）取 p＝q＝k，就有 aₘ＋aₙ＝aₖ＋aₖ＝2aₖ。两边除以 2 即得。'
+             '若 m＋n 是奇数，两个下标的平均数不是整数，就没有正好居中的一项。</p></div>')]),
+    F('已知等差数列 {aₙ} 中，<p>a₇＋a₉＝16，a₄＝1，</p><p>则 a₁₂＝___。</p>', [15],
+      '由下标和相同直接换一对项', '主3:55:第 6 讲例题 2（1）',
+      reason='因为 4＋12＝7＋9，所以 a₄＋a₁₂＝a₇＋a₉＝16。已知 a₄＝1，故 a₁₂＝16−1＝15。'),
     F('等差数列 {aₙ} 中，<p>a₃＋a₄＋a₅＋a₆＋a₇＝450。</p><p>求前 9 项和 S₉＝___。</p>', ['810'],
       '两段的中间项相同', '主3:55:第 6 讲例题 2（2）', reason='a₃＋a₇＝a₄＋a₆＝2a₅，所以 5a₅＝450，a₅＝90。前九项的中间项也是 a₅，故 S₉＝9a₅＝810。'),
+    F('已知等差数列 {aₙ}，<p>a₂＋a₆＋a₁₀＋a₁₄＝56，</p><p>则 a₈＝___。</p>', [14],
+      '把四项配成两对，求共同的中间项', '主3:55:第 6 讲例题 2（3）',
+      reason='因为 2＋14＝6＋10＝8＋8，<br>所以 a₂＋a₁₄＝a₆＋a₁₀＝2a₈。<br>两对相加，4a₈＝56，故 a₈＝14。'),
     F('等差数列 {aₙ} 的前 n 项和为 Sₙ。<p>已知 a₂＋a₃＋a₄＝15。</p><p>求 S₅＝___。</p>', ['25'],
       '由三项的和求前五项和', '讲2:4:考点一跟踪第 1 题（删去多余条件）', reason='这三项的均值为 a₃＝15÷3＝5。前五项的中间项也是 a₃，故 S₅＝5a₃＝25。'),
     blank_page(),
-    dict(kind='定理', title='Sₙ 的通项公式', body=(
-      '<div class="callout formula"><p>S<sub>n</sub>=na₁+<span class="fraction"><span>n(n−1)</span><span>2</span></span>d</p></div>'
-      '<p>推导：把每一项拆成首项和若干个公差。</p>'
-      '<div class="two-cols derivation-boxes"><div class="pair">'
-      '<p>3+5+7+9+11</p>'
-      '<p>=3+(3+2)+(3+2×2)+(3+3×2)+(3+4×2)</p>'
-      '<p>=5×3+(0+1+2+3+4)×2</p>'
-      '<p>=5×3+<span class="fraction"><span>5×4</span><span>2</span></span>×2</p>'
-      '</div><div class="pair">'
-      '<p>S<sub>n</sub>=a₁+(a₁+d)+(a₁+2d)+…+[a₁+(n−1)d]</p>'
-      '<p>=na₁+[0+1+2+…+(n−1)]d</p>'
-      '<p>=na₁+<span class="fraction"><span>n(n−1)</span><span>2</span></span>d</p>'
-      '</div></div>'),
-      teacher_kind='推导', teacher=[
-        ('Sₙ 的通项公式', '怎样用首项 a₁、公差 d 和项数 n 表示前 n 项和？', 'Sₙ＝na₁＋n(n−1)d/2',
-         '以 3＋5＋7＋9＋11 为例，拆开得 5×3＋(0＋1＋2＋3＋4)×2＝35。一般地，前 n 项中有 n 个首项 a₁，公差 d 共出现 0＋1＋…＋(n−1)＝n(n−1)/2 次。')]),
+    dict(kind='推导', title='Sₙ 的通项公式', body=AP_SUM_QUESTION + AP_STAIRCASE,
+         teacher_kind='推导', teacher=[('把每一项拆开', AP_SUM_QUESTION + AP_STAIRCASE, AP_SUM_BY_DIFF,
+             '每行都有一个 a₁。从第一行开始，每往下一行就多一个 d。第 n 行有 n−1 个 d，'
+             '所以前 n 行共有 n 个 a₁ 和 0＋1＋…＋(n−1)＝n(n−1)/2 个 d。')]),
+    dict(kind='定理', title='Sₙ 的通项公式',
+         body=AP_SUM_STEPS + f'<div class="callout ap-result">{AP_SUM_BY_DIFF}</div>',
+         teacher_kind='推导', teacher=[('Sₙ 的通项公式', '把图中的各行相加，a₁ 和 d 分别出现了多少次？',
+                                      AP_SUM_BY_DIFF, AP_SUM_STEPS)]),
     Q('简单题','等差数列 a₁=4，d=3。<p>S₈=___</p>',[116],'S₈＝8×4＋8×7×3/2＝116。','已知首项、公差和项数。','直接代入求和公式。','公差项需要除以2。',purpose='已知首项和公差求和'),
     F('等差数列中，a₂=4，S₄=22，a<sub>n</sub>=28。<p>n=___。</p>', [10], '把前四项和写成含第二项与公差的式子', '数列讲义 2 第 4 页 考点一跟踪第 2 题（单选转填空）', '难题', reason='由 a₂＝4 得 a₁＝4−d。代入 S₄＝4a₁＋6d，得 4(4−d)＋6d＝22，解得 d＝3。再令 aₙ＝4＋3(n−2)＝28，得 n＝10。'),
     dict(kind='定理', title='等差数列前 n 项和的一般形式', body=(
@@ -292,8 +358,6 @@ L('02-arithmetic-progressions', '等差数列', '通项公式与前 n 项和', '
       '<p>证明：</p>'
       '<p class="formula">a<sub>n</sub>=S<sub>n</sub>−S<sub>n−1</sub><br>=An²+Bn−[A(n−1)²+B(n−1)]<br>=2An+B−A</p>'
       '<p>即通项具有等差数列的一般形式，公差为 2A。</p>'),
-    Q('简单题','已知 S<sub>n</sub>=6n。<p>a<sub>n</sub>=___</p><p>d=___</p>',[6,0],'a₁＝S₁＝6，n≥2 时 aₙ＝Sₙ−Sₙ₋₁＝6，故通项为 6，公差为 0。','计算相邻前项和的差。','每次多出的数都是多少？','常数数列的公差是0。',purpose='熟悉前项和的一次形式'),
-    Q('简单题','已知 S<sub>n</sub>=2n²+3n。<p>a<sub>n</sub>=___</p><p>d=___</p>',['4*n+1',4],'由 Sₙ＝An²＋Bn 得 A＝2，B＝3。故 aₙ＝2An＋B−A＝4n＋1，公差 d＝2A＝4。','先由前项和求通项。','通项中 n 的系数就是公差。','核对 n=1 的值。',purpose='判断等差数列并求公差'),
     Q('简单题','等差数列中，S₄=28，S₈=88。<p>求 S<sub>n</sub>=___。</p>',['n^2+3*n'],'设 Sₙ=An²+Bn。由16A+4B=28、64A+8B=88，得到 A=1、B=3，所以 Sₙ=n²+3n。','先写出前项和的一般形式。','把两个已知前项和代入，解方程组。','前项和的一般形式中没有独立常数项。',purpose='从两个前项和确定一般形式'),
   ]),
 
@@ -315,9 +379,9 @@ L('03-geometric-progressions', '等比数列', '公比、通项公式与前 n �
       '<p>例如，从 3 开始，每次乘 4。</p><p>3，12，48，192，768，3072，…</p>'
       '<p>12÷3＝48÷12＝192÷48＝⋯＝4</p><p>这个数列的公比是 4。</p>'),
     F('等比数列 4，12，36，108，324，972，… 的公比 q＝___。', [3], '求相邻两项的商', reason='相邻两项的商为 12/4＝3，即公比为 3。'),
+    F('等比数列 −5，−5，−5，−5，−5，−5，… 的公比 q＝___。', [1], '非零常数列的公比', reason='相邻两项的商为 (−5)/(−5)＝1，即公比为 1。'),
     F('等比数列 48，24，12，6，3，3/2，… 的公比 q＝___。', ['1/2'], '求分数公比', reason='相邻两项的商为 24/48＝1/2，即公比为 1/2。'),
     F('等比数列 3，−6，12，−24，48，−96，… 的公比 q＝___。', [-2], '辨认负公比', reason='相邻两项的商为 −6/3＝−2，即公比为 −2。'),
-    F('等比数列 −5，−5，−5，−5，−5，−5，… 的公比 q＝___。', [1], '非零常数列的公比', reason='相邻两项的商为 (−5)/(−5)＝1，即公比为 1。'),
     F('观察下面两个无穷数列。'
       '<p>甲　3，6，9，12，15，18，…</p><p>乙　3，6，12，24，48，96，…</p>'
       '<p>甲、乙各是什么数列？</p><p>甲是 ___，乙是 ___。</p>', ['等差数列','等比数列'], '比较相同开头的两种变化规律',
@@ -329,73 +393,71 @@ L('03-geometric-progressions', '等比数列', '公比、通项公式与前 n �
     F('一个数列的首项是 5，从第二项起每一项都等于 0。'
       '<p>5，0，0，0，0，0，…</p><p>这是等比数列吗？___</p>', ['不是'], '检查相邻比是否有意义',
       reason='第 2 项除以第 1 项得 0，公比不能为 0。再往后，0÷0 也没有意义。'),
-    F('等比数列 {aₙ} 的首项 a₁＝2，前 n 项和为 Sₙ。<p>若数列 {aₙ＋1} 也是等比数列，则 Sₙ＝___。</p>',
-      ['2*n'], '比较每项加 1 后的前两个商，发现原数列只能是常数列',
-      '教材3 第7讲 第64页 变式3（1）（单选转填空）', '难题', reason='原公比为 q。新数列前三项 3、2q＋1、2q²＋1 的相邻商相等，得 (q−1)²＝0。故 q＝1，每项均为 2。'),
+    F('判断正误。<p>等比数列中不存在数值为 0 的项。___</p>', ['正确'],
+      '判断等比数列能否含有零项', '讲3:2:思考辨析（5）',
+      reason='首项不能是 0，否则第二项除以首项没有意义。从第二项起，每一项都是前一项乘以非零的公比，所以也不会是 0。'),
+    F('在 9 与 243 中间插入两个数，使这四个数成等比数列。'
+      '<p>9，___，___，243。</p>', [27,81],
+      '由三个相同的倍数关系补出中间两项', '讲3:2:教材衍化第 3 题',
+      reason='从 9 到 243 连续乘了 3 次公比。<br>243÷9＝27＝3×3×3，所以公比是 3。'
+      '<br>第二项是 9×3＝27，第三项是 27×3＝81。'),
     blank_page(),
-    O('从首项出发', '<p>已知等比数列的首项 a₁ 和公比 q。</p><p>从 a₁ 到 aₙ 要乘几次 q？怎样写出 aₙ？</p>',
-      '<p>a₂＝a₁q</p><p>a₃＝a₁q²</p><p>a₄＝a₁q³</p><p>从第 1 项到第 n 项走了 n−1 步。</p>'
-      '<p>aₙ＝a₁q<sup>n−1</sup></p>', '用步数解释指数', short_answer='乘 n−1 次，aₙ = a₁qⁿ⁻¹。'),
-    F('等比数列 a₁＝2，q＝4。<p>从首项到第 3 项要乘 ___ 次 4，a₃＝___。</p>'
-      '<p>从首项到第 4 项要乘 ___ 次 4，a₄＝___。</p>', [2,32,3,128], '观察项号与乘法次数的关系',
-      reason='从第 1 项到第 3 项乘 2 次 4，a₃＝2×4²＝32。从第 1 项到第 4 项乘 3 次 4，a₄＝2×4³＝128。'),
-    O('从第 m 项出发', '<p>已知等比数列的第 m 项 aₘ 和公比 q。</p><p>aₙ＝？</p>',
-      '<p>向后走一步乘 q，向前走一步除以 q。</p><p>例如 a₇＝a₄q³，a₂＝a₄÷q²＝a₄q<sup>−2</sup>。</p>'
-      '<p>从第 m 项到第 n 项，指数为 n−m。</p><p>aₙ＝aₘq<sup>n−m</sup></p>',
-      '联系倒推和负指数', short_answer='aₙ = aₘqⁿ⁻ᵐ'),
-    F('等比数列 a₄＝12，q＝2。<p>a₂＝___，a₅＝___，a₇＝___。</p>', [3,24,96], '从中间项向前和向后计算',
-      reason='从第 4 项向前两步，a₂＝12÷2²＝3。向后一步，a₅＝12×2＝24。向后三步，a₇＝12×2³＝96。'),
-    P('等比数列的通项公式', '<p>aₙ＝a₁q<sup>n−1</sup></p><p>aₙ＝aₘq<sup>n−m</sup></p>',
-      '<p>第一个公式是第二个公式在 m＝1 时的特例。</p>'
-      '<p>例如，a₆＝12，q＝−2。</p><p>a₈＝12×(−2)²＝48</p><p>a₃＝12÷(−2)³＝−3/2</p>'),
-    F('已知 aₙ＝−2<sup>n</sup>。求首项 a₁＝___，公比 q＝___。', [-2,2], '负号在幂外', reason='首项为 −2¹＝−2，相邻两项的商为 (−2^(n+1))/(−2^n)＝2。'),
-    F('已知 aₙ＝(−2)<sup>n</sup>。求首项 a₁＝___，公比 q＝___。', [-2,-2], '负号在幂内', reason='首项为 (−2)¹＝−2，相邻两项的商为 (−2)^(n+1)/(−2)^n＝−2。'),
-    F('等比数列 a₆＝−4，q＝−1/2。<p>a₄＝___，a₉＝___。</p>', [-16,'1/2'], '从任意一项向两个方向计算', reason='a₄＝(−4)/(−1/2)²＝−16，a₉＝(−4)×(−1/2)³＝1/2。'),
-    F('等比数列 a₅＝7，q＝1/3。用第 5 项写出通项公式 aₙ＝___。', ['7*(1/3)^(n-5)'], '用给定项作起点', reason='从第 5 项出发，指数是目标项号与 5 的差 n−5。'),
+    F('等比数列中，a₅＝96，q＝2。'
+      '<p>a₄＝___</p><p>a₆＝___</p><p>a₂＝___</p><p>a₈＝___</p>',
+      [48,192,12,768], '从第五项向前和向后求项', '自编基础练习（按要求仿照第 02 课第 10 题）',
+      reason='从 a₅＝96 出发，向前一步除以 2，向后一步乘 2。'
+      '<br>a₄＝96÷2＝48'
+      '<br>a₆＝96×2＝192'
+      '<br>a₂＝96÷2³＝12'
+      '<br>a₈＝96×2³＝768'),
+    dict(kind='定理', title='等比数列的通项公式', body=(
+        '<div class="callout formula"><p>a<sub>n</sub>=a<sub>m</sub>q<sup>n−m</sup></p></div>'
+        '<div class="callout"><p class="formula">a<sub>n</sub>=a₁q<sup>n−1</sup></p><p>这是 m=1 时的特例。</p></div>'),
+      teacher_kind='例题', teacher=[
+        ('例 1　从首项出发', '等比数列 a₁＝2，q＝4。从首项到第 3 项、第 4 项分别乘几次 4？求 a₃ 和 a₄。',
+         '分别乘 2 次和 3 次。a₃＝32，a₄＝128。', '从第 1 项到第 n 项要乘 n−1 次公比。<br>a₃＝2×4²＝32。<br>a₄＝2×4³＝128。'),
+        ('例 2　从第 m 项出发', '等比数列 a₄＝12，q＝2。求 a₂、a₅ 和 a₇。', 'a₂＝3，a₅＝24，a₇＝96。',
+         '从第 m 项到第 n 项，公比的指数是 n−m。<br>向前两步，a₂＝12×2<sup>−2</sup>＝12÷2²＝3。<br>向后一步，a₅＝12×2＝24。<br>向后三步，a₇＝12×2³＝96。'),
+        ('例 3　公比为负数', '等比数列 a₆＝12，q＝−2。求 a₈ 和 a₃。', 'a₈＝48，a₃＝−3/2。',
+         '向后两步，a₈＝12×(−2)²＝48。向前三步，a₃＝12÷(−2)³＝−3/2。')]),
+    F('等比数列 a₅＝7，q＝1/3。用第 5 项写出通项公式 aₙ＝___。', ['7*(1/3)^(n-5)'], '用给定项作起点', reason='从第 5 项到第 n 项，公比的指数为 n−5。代入 aₙ＝a₅q<sup>n−5</sup>，得 aₙ＝7×(1/3)<sup>n−5</sup>。'),
+    F('已知 aₙ＝−2<sup>n</sup>。求首项 a₁＝___，公比 q＝___。', [-2,2], '负号在幂外', reason='负号在幂外。把 −2<sup>n</sup> 写成 (−2)×2<sup>n−1</sup>，与 a₁q<sup>n−1</sup> 对照，得到 a₁＝−2，q＝2。'),
+    F('已知 aₙ＝(−2)<sup>n</sup>。求首项 a₁＝___，公比 q＝___。', [-2,-2], '负号在幂内', reason='负号在括号内。把 (−2)<sup>n</sup> 写成 (−2)×(−2)<sup>n−1</sup>，得到 a₁＝−2，q＝−2。'),
+    F('等比数列 a₆＝−4，q＝−1/2。<p>a₄＝___，a₉＝___。</p>', [-16,'1/2'], '从任意一项向两个方向计算', reason='从第 6 项出发，向前两步除以公比的平方，向后三步乘以公比的立方。<br>a₄＝(−4)÷(−1/2)²＝−16。<br>a₉＝(−4)×(−1/2)³＝1/2。'),
     F('等比数列 a₁＝2，q＝−2。若 aₙ＝−64，则 n＝___。', [6], '由项值与符号检查项号', reason='由 2(−2)^(n−1)＝−64 得 (−2)^(n−1)＝−32＝(−2)⁵，因此 n＝6。'),
-    F('等比数列满足 a₃＝−12，a₄＝6。<p>q＝___，a₁＝___，aₙ＝___。</p>', ['-1/2',-48,'-48*(-1/2)^(n-1)'], '从相邻项恢复通项', reason='q＝a₄/a₃＝−1/2。由 a₃＝a₁q² 得 a₁＝−48，再代入通项公式。'),
+    F('等比数列满足 a₃＝−12，a₄＝6。<p>q＝___，a₁＝___，aₙ＝___。</p>', ['-1/2',-48,'-48*(-1/2)^(n-1)'], '从相邻项恢复通项', reason='q＝a₄÷a₃＝6÷(−12)＝−1/2。<br>a₁＝a₃÷q²＝−12÷(1/4)＝−48。<br>所以 aₙ＝−48×(−1/2)<sup>n−1</sup>。'),
     blank_page(),
-    M('1＋q＋⋯＋qⁿ＝？',
-      '<p class="formula">设 S＝1＋q＋q²＋⋯＋q<sup>n</sup>。</p>'
-      '<p>两边乘 q，得到</p>'
-      '<p class="formula">qS＝q＋q²＋⋯＋q<sup>n</sup>＋q<sup>n+1</sup></p>'
-      '<p>两式相减，得到</p>'
-      '<p class="formula">S−qS＝1−q<sup>n+1</sup></p>'
-      '<p class="formula">(1−q)S＝1−q<sup>n+1</sup></p>'
-      '<div class="callout formula"><p>q≠1 时，S＝<span class="fraction"><span>1−q<sup>n+1</sup></span><span>1−q</span></span>。</p></div>'),
-    P('等比数列的前 n 项和（q≠1）',
-      '<p>Sₙ＝<span class="fraction"><span>a₁(1−q<sup>n</sup>)</span><span>1−q</span></span></p>',
-      '<p class="formula">Sₙ＝a₁＋a₁q＋⋯＋a₁q<sup>n−1</sup></p>'
-      '<p class="formula">　＝a₁(1＋q＋⋯＋q<sup>n−1</sup>)</p>'
-      '<p class="formula">　＝<span class="fraction"><span>a₁(1−q<sup>n</sup>)</span><span>1−q</span></span></p>'),
-    P('等比数列的前 n 项和（q＝1）',
-      '<p>Sₙ＝na₁</p>',
-      '<p>当 q＝1 时，每一项都等于 a₁。</p>'
-      '<p class="formula">Sₙ＝a₁＋a₁＋⋯＋a₁＝na₁</p>'
-      '<p>一共有 n 项。</p>'),
+    dict(kind='数学技巧', title=GP_SUM_TITLE,
+         body=(f'<p>{GP_SUM_QUESTION}</p><details class="explore-answer gp-answer">'
+               f'<summary>查看答案</summary>{GP_SHIFT}{GP_POWER_RESULTS}</details>'),
+         teacher_kind='数学技巧', teacher=[('错位相减', f'{GP_SUM_TITLE}<br>{GP_SUM_QUESTION}',
+             GP_POWER_RESULTS, GP_SHIFT + '<p>q ≠ 1 时，两边同除以 1 − q。q = 1 时，指数从 0 到 n−1，共有 n 个 1。</p>')]),
+    dict(kind='定理', title='等比数列的前 n 项和', body=GP_SUM_PROOF + GP_SUM_RESULTS,
+         teacher_kind='推导', teacher=[('等比数列的前 n 项和', '已知首项 a₁ 和公比 q，怎样计算前 n 项和？',
+             GP_SUM_RESULTS, GP_SUM_PROOF)]),
     F('等比数列 a₁＝6，q＝1。求 S₈＝___。', [48], '所有项相等时求和', reason='q＝1 时每项都为 6，所以 S₈＝8×6＝48。'),
     F('等比数列 a₁＝2，q＝3。求 S₄＝___。', [80], '代入有限和公式', reason='S₄＝2(1−3⁴)/(1−3)＝80。'),
+    F('等比数列 a₁＝7，q＝−1。<p>S₆＝___，S₇＝___。</p>', [0,7], '比较抵消后有无剩余项', reason='公比为 −1，前两项是 7 和 −7。每两项相加为 0，所以 S₆＝0，S₇＝S₆＋7＝7。'),
     F('等比数列 a₁＝64，q＝1/2。求 S₆＝___。', [126], '公比在 0 与 1 之间', reason='S₆＝64[1−(1/2)⁶]/(1−1/2)＝126。'),
     F('等比数列 a₁＝2，q＝−2。求 S₅＝___。', [22], '负公比的奇数项和', reason='S₅＝2[1−(−2)⁵]/[1−(−2)]＝22。'),
-    F('等比数列 a₁＝7，q＝−1。<p>S₆＝___，S₇＝___。</p>', [0,7], '比较抵消后有无剩余项', reason='每两项 7、−7 的和为 0。前六项共三对，S₆＝0，S₇＝S₆＋7＝7。'),
-    F('等比数列 a₁＝8，q＝1/2。<p>写出 aₙ＝___，Sₙ＝___。</p>', ['8*(1/2)^(n-1)','16*(1-(1/2)^n)'], '比较通项和前 n 项和的指数', reason='分别把 a₁＝8、q＝1/2 代入通项和有限和公式。注意指数一个是 n−1，一个是 n。'),
+    F('等比数列 a₁＝8，q＝1/2。<p>写出 aₙ＝___，Sₙ＝___。</p>', ['8*(1/2)^(n-1)','16*(1-(1/2)^n)'], '比较通项和前 n 项和的指数', reason='第 n 项从首项起乘了 n−1 次公比，所以 aₙ＝8×(1/2)<sup>n−1</sup>。<br>求和公式中的指数是 n，故 Sₙ＝8[1−(1/2)<sup>n</sup>]÷(1−1/2)＝16[1−(1/2)<sup>n</sup>]。'),
     F('等比数列 q＝2，S₅＝93。求 a₁＝___。', [3], '由有限和反求首项', reason='S₅＝a₁(2⁵−1)/(2−1)＝31a₁＝93，故 a₁＝3。'),
     F('等比数列 a₁＝2，q＝2，Sₙ＝62。求 n＝___。', [5], '由有限和反求项数', reason='62＝2(2ⁿ−1)，故 2ⁿ＝32，解得 n＝5。'),
-    F('等比数列的前 n 项和为 Sₙ。<p>若 a₁＝1/3，a₄²＝a₆，则 S₅＝___。</p>',
-      ['121/3'], '将第四项和第六项用公比表示，约去非零的公比幂',
-      '数列讲义 3 第 10 页，基础题组练第 6 题', '难题', reason='a₄²＝a₁²q⁶，a₆＝a₁q⁵，因 a₁、q 非零，得 a₁q＝1，即 q＝3。故 S₅＝(1/3)(1−3⁵)/(1−3)＝121/3。'),
     F('等比数列的前 n 项和为 Sₙ。<p>若 a₁＝1，S₃＝3/4，则 S₄＝___。</p>',
       ['5/8'], '从三项的和确定负公比，再补上第四项',
-      '数列讲义 3 第 3 页，考点一例 1（1）', '难题', reason='由 1＋q＋q²＝3/4 得 (q＋1/2)²＝0，所以 q＝−1/2。S₄＝3/4＋(−1/2)³＝5/8。'),
+      '数列讲义 3 第 3 页，考点一例 1（1）', '难题', reason='S₃＝1＋q＋q²＝3/4，整理得 (q＋1/2)²＝0，所以 q＝−1/2。<br>第四项是 (−1/2)³＝−1/8，故 S₄＝3/4−1/8＝5/8。'),
     F('等比数列中，a₃＝7，前三项的和 S₃＝21。<p>写出公比 q 的所有可能值，从小到大填入 ___，___。</p>',
       ['-1/2', 1], '由第三项倒推前两项，检验常数列和符号交替的两种情形',
-      '数列讲义 3 第 2 页，易错纠偏第 1 题（单选转填空）', '难题', reason='前两项为 7/q²、7/q，故 7/q²＋7/q＋7＝21。乘以 q²/7 得 2q²−q−1＝0，解得 q＝−1/2 或 1。'),
-    F('已知等比数列的前 n 项和 Sₙ＝t×2<sup>n−1</sup>＋1。<p>求实数 t＝___。</p>',
-      [-2], '比较相邻的和得到后续各项，再检查首项能否沿用同一公比',
-      '教材3 第7讲 第64页 例题3（2）', '难题', reason='a₁＝t＋1，n≥2 时 aₙ＝t×2^(n−2)。非零项从第二项起公比为 2，故 a₂＝2a₁，即 t＝2(t＋1)，解得 t＝−2。'),
+      '数列讲义 3 第 2 页，易错纠偏第 1 题（单选转填空）', '难题', reason='从第三项往前推，a₂＝7/q，a₁＝7/q²。由 S₃＝21 得 7/q²＋7/q＋7＝21。<br>两边乘以 q²/7，整理得 (2q＋1)(q−1)＝0。<br>q＝−1/2 时前三项为 28、−14、7，q＝1 时前三项都是 7，两种情况的和都是 21。'),
+    F('等比数列的前 n 项和为 Sₙ。<p>若 a₁＝1/3，a₄²＝a₆，则 S₅＝___。</p>',
+      ['121/3'], '将第四项和第六项用公比表示，约去非零的公比幂',
+      '数列讲义 3 第 10 页，基础题组练第 6 题', '难题', reason='由 a₄²＝a₆ 得 (a₁q³)²＝a₁q⁵。因 a₁ 和 q 均非零，两边同除以 a₁q⁵，得 a₁q＝1，所以 q＝3。<br>S₅＝(1/3)×(1−3⁵)÷(1−3)＝121/3。'),
     F('等比数列中，对任意自然数 n，都有 a₁＋a₂＋⋯＋aₙ＝2<sup>n</sup>−1。'
       '<p>求 a₁²＋a₂²＋⋯＋aₙ²＝___。</p>',
-      ['(4^n-1)/3'], '由相邻的和恢复通项，发现各项平方后公比变成 4',
-      '教材3 第7讲 第63页 例题3（1）（单选转填空）', '难题', reason='相邻前项和相减得 aₙ＝2ⁿ⁻¹，首项也符合。平方后的数列首项为 1、公比为 4，代入求和公式。'),
+      ['(4^n-1)/3'], '由前两项确定公比，再对平方后的等比数列求和',
+      '教材3 第7讲 第63页 例题3（1）（单选转填空）', '难题', reason='a₁＝S₁＝1，a₂＝S₂−S₁＝3−1＝2，所以公比为 2。<br>各项平方后仍成等比数列，首项为 1，公比为 2²＝4。<br>故 a₁²＋a₂²＋⋯＋aₙ²＝(1−4<sup>n</sup>)÷(1−4)＝(4<sup>n</sup>−1)/3。'),
+    F('已知等比数列的前 n 项和 Sₙ＝t×2<sup>n−1</sup>＋1。<p>求实数 t＝___。</p>',
+      [-2], '由相邻前项和确定公比，再用求和公式反求参数',
+      '教材3 第7讲 第64页 例题3（2）', '难题', reason='a₁＝S₁＝t＋1，a₂＝S₂−S₁＝t，a₃＝S₃−S₂＝2t。<br>等比数列的项非零，所以 t≠0，q＝a₃÷a₂＝2。<br>由求和公式，S₂＝(t＋1)(1−2²)÷(1−2)＝3(t＋1)。又 S₂＝2t＋1，解得 t＝−2。<br>检验时取 a₁＝−1，q＝2，得 Sₙ＝1−2<sup>n</sup>，与题设相符。'),
   ]),
 ]
