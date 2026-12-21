@@ -359,7 +359,7 @@ def write(path, title, body, script='', deck=False, extra_css=''):
 
 def math_text(text):
     """Keep the math and layout markup used by lesson authors."""
-    return re.sub(r'<(?!/?(?:p|span|b|strong|em|sub|sup|div|br|table|tr|th|td|svg|circle|g|text)\b)', '&lt;', text)
+    return re.sub(r'<(?!/?(?:p|span|b|i|strong|em|sub|sup|div|br|table|tr|th|td|svg|circle|g|text)\b)', '&lt;', text)
 
 
 def is_numeric_blank(key):
@@ -756,7 +756,12 @@ def catalog_and_sources():
             f'另有 {total["思考题"]} 道思考题，不计入难题比例。</p>'
             '<p>基础过关覆盖 4.1 至 4.3。第 13 课 C07 涉及 4.4，第 12 课练习 4.5 中的周期问题。</p>'
             '<p id="sources-04">04 数学语言表达依据 <a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=46">'
-            'A1 教材第三册第 6 讲第 53–54 页</a>，共 10 页。<a href="04-arithmetic-properties.html#page=3">第 3 页</a>观察等间隔取项，<a href="04-arithmetic-properties.html#page=5">第 5 页</a>比较等长分段的和。</p>'
+            'A1 教材第三册第 6 讲第 53–54 页</a>，共 7 节，20 页。<a href="04-arithmetic-properties.html#page=4">第 4 页</a>观察等间隔取项，'
+            '<a href="04-arithmetic-properties.html#page=7">第 7 页</a>比较等长分段的和，'
+            '<a href="04-arithmetic-properties.html#page=10">第 10 页</a>从中间项求前 2n−1 项的和，'
+            '<a href="04-arithmetic-properties.html#page=13">第 13 页</a>由奇数项求和公式推导项比与和比的关系，'
+            '<a href="04-arithmetic-properties.html#page=16">第 16 页</a>由求和公式推导前 n 项平均数的通项公式，'
+            '<a href="04-arithmetic-properties.html#page=19">第 19 页</a>用阶梯图说明前 n 项和的最大值。</p>'
             '<h2>分类题型与综合题</h2>'
             f'<p>分类训练 {practice_count} 题，综合题 {count(REVIEW)} 题。点击题号进入课件，点击出处查看原题。'
             '查阅 PDF 需要保留仓库中的 reference 目录。</p>'
