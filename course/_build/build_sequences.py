@@ -5,11 +5,12 @@ from pathlib import Path
 import json
 import re
 
+import textbook3_lesson6
 from sequences_data import LESSONS
 from sequence_training import citation, make_review, make_training
 
 
-PRACTICE = make_training()
+PRACTICE = [textbook3_lesson6.LESSON, *make_training()]
 REVIEW = make_review()
 ALL_LESSONS = [*LESSONS, *PRACTICE, REVIEW]
 
@@ -270,8 +271,13 @@ EXERCISE_JS = r"""
 """
 
 
-def deck_script():
-    return JS[:start] + EXERCISE_JS + JS[end:]
+def deck_script(book=False):
+    exercise = EXERCISE_JS
+    if book:
+        exercise = exercise.replace('if(p.keys.some(key=>key.reveal))', 'if(p.reason)')
+        exercise = exercise.replace('检查数值', '检查填空').replace('数值填写正确', '答题框填写正确')
+        exercise += textbook3_lesson6.BOOK_JS
+    return JS[:start] + exercise + JS[end:]
 
 
 LICENSE = (ENGINE / 'THIRD-PARTY-LICENSE.txt').read_text(encoding='utf-8').strip()
@@ -353,6 +359,7 @@ def group_links(lesson):
 
 def make_deck(lesson):
     title, slug = lesson['title'], lesson['slug']
+    book = slug == textbook3_lesson6.LESSON['slug']
     exercises = [p for p in lesson['pages'] if p['kind'] == '练习']
     thinking_count = sum(p['kind'] == '思考题' for p in lesson['pages'])
     exercise_summary = f'本课共 {len(exercises)} 道填空练习'
@@ -366,14 +373,17 @@ def make_deck(lesson):
         f'<p class="small">第4章 · {chapter} · 考纲 {lesson["ids"]}</p>'
         f'<p>{exercise_summary}</p><p class="small">{instructions}</p>'
         '<p class="small">左右方向键、下方按钮与页面目录均可用来翻页。</p>'))
-    if 'section' in lesson:
+    if book:
+        cover.update(kind='A1 教材第三册 · 设计稿', body=lesson['cover'])
+    elif 'section' in lesson:
         cover['body'] += group_links(lesson)
     pages, qnum = [cover], 0
     for original in lesson['pages']:
         if original['kind'] == '练习':
             qnum += 1
             original['qnum'] = qnum
-            assert original['text'].count('___') == len(original['keys']), (slug, qnum)
+            blanks = original['text'].count('___')
+            assert blanks == len(original['keys']), (slug, qnum)
             page = dict(kind='练习', title=f'第 {qnum:02d} 题', qnum=qnum, text=math_text(original['text']))
             if 'section' in lesson:
                 stage = original['level'] if original['level'] != '综合题' else original['purpose']
@@ -383,7 +393,10 @@ def make_deck(lesson):
             if original['level'] == '难题' and (not source or source.startswith(('自编', '新增题')) or '改编' in source):
                 raise ValueError(f'{slug} 第 {qnum} 题须注明教材或题库原题出处')
             page['keys'] = [student_key(k) for k in original['keys']]
-            if any(not is_numeric_blank(k) for k in original['keys']):
+            if book:
+                page.update(title=original['level'], group=original['purpose'], book_page=original['book_page'],
+                            keys=[textbook3_lesson6.fill_key(k) or student_key(k) for k in original['keys']])
+            if book or any(not is_numeric_blank(k) for k in original['keys']):
                 page['reason'] = original.get('reason') or original.get('solution')
                 assert page['reason'], (slug, qnum, '缺少答案分析')
             pages.append(page)
@@ -415,7 +428,7 @@ if(new URLSearchParams(location.search).get('answers')==='1'){
  if(target)target.scrollIntoView();
 }else{
 '''
-    script = ALGEBRA + '\nconst DATA=' + encoded + ';\n' + answer_view + deck_script() + '\n}'
+    script = ALGEBRA + '\nconst DATA=' + encoded + ';\n' + answer_view + deck_script(book) + '\n}'
     extra_css = EXERCISE_CSS + ANSWER_CSS
     if slug == '02-arithmetic-progressions':
         extra_css += ARITHMETIC_CSS
@@ -436,6 +449,8 @@ document.getElementById('page')?.addEventListener('click', event => {
  select.dispatchEvent(new Event('change'));
 });
 '''
+    if book:
+        extra_css += textbook3_lesson6.CSS
     write(OUT / (slug + '.html'), '第4章 · ' + title, body, script, deck=True,
           extra_css=extra_css)
     return data
