@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数学语言练习 · 集合与简易逻辑</title><style>:root{color-scheme:light;--paper:#faf9f4;--ink:#193e39;--muted:#566d65;--accent:#166f61;--line:#d9e3d9;--wash:#eef4eb;--white:#fffefb}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.7}a{color:var(--accent);text-underline-offset:4px}button,select,input{font:inherit;color:inherit}button,select{border:1px solid #a7beb2;background:var(--white);border-radius:8px;padding:8px 13px}button,summary,select{cursor:pointer}button:hover:not(:disabled){background:var(--wash)}button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid #bc783c;outline-offset:3px}.deck{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}.deck header,.deck footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 3vw;border-bottom:1px solid var(--line);flex-wrap:wrap}.deck footer{border-top:1px solid var(--line);border-bottom:0;background:var(--paper)}.deck nav,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.deck header{font-size:14px}.deck header a{text-decoration:none}.deck main{overflow-y:auto;min-height:0;scrollbar-gutter:stable;padding:clamp(18px,4vh,40px) max(5vw,calc((100vw - 1080px)/2));overscroll-behavior:contain}.page{margin:auto;max-width:1000px;font-size:clamp(21px,2.2vw,29px)}h1,h2,h3{line-height:1.35;margin:0 0 .65em;font-weight:600}.page h1{font-size:clamp(30px,3.8vw,48px)}.page p{margin:.65em 0}.tag{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:.08em;margin-bottom:10px}.tag[data-kind="定理"],.tag[data-kind="命题"]{color:#884c27}.tag[data-kind="方法"]{color:#69518d}.subtitle{color:var(--muted);font-size:clamp(20px,2.4vw,28px)}.small,.note{font-size:15px;color:var(--muted)}.callout{background:var(--wash);border-left:4px solid var(--accent);padding:14px 20px;margin:20px 0}.entry{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin:.15em .12em;max-width:100%}.entry input{background:white;border:1px solid #9ab2a7;border-bottom:2px solid var(--accent);border-radius:6px;padding:4px 8px;text-align:center;width:5.1em;max-width:70vw;min-width:0;font-size:.9em;line-height:1.4}.entry input.wide{width:13em}.entry b{font-size:15px;white-space:nowrap}.entry[data-mark="right"] input{background:#edf8ee;border-color:#258156}.entry[data-mark="wrong"] input{background:#fff0e9;border-color:#b15432}.entry[data-mark="format"] input{border-color:#ad813a}.marking{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:22px;font-size:17px}.marking button{background:var(--accent);color:white}.work-note{padding-top:20px;color:var(--muted);font-size:15px}.format-help{font-size:15px;margin-top:15px;color:var(--muted)}.format-help summary{font-weight:400}figure{margin:16px auto;max-width:650px}svg{display:block;width:100%;height:auto;max-height:310px;fill:var(--ink)}figcaption{font-size:14px;line-height:1.5;text-align:center}select{max-width:min(390px,50vw);font-size:14px}#count{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}.catalog{max-width:1120px;margin:30px auto;padding:0 24px 40px}.catalog h1{font-size:clamp(30px,4vw,48px);margin-top:14px}.catalog header{margin-bottom:28px}.catalog .lead{font-size:18px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px;text-decoration:none;display:block;color:var(--ink)}a.card:hover{border-color:var(--accent);background:var(--wash)}.card h2{font-size:23px;margin:6px 0}.card p{margin:8px 0;color:var(--muted)}.card small{color:var(--accent)}.section-title{font-size:25px;margin:30px 0 14px}.practice{grid-template-columns:repeat(4,minmax(0,1fr))}.practice .card{padding:16px}.practice h2{font-size:20px}.back{display:inline-block;margin:0 0 14px}.guide{font-size:17px}.guide h2{font-size:28px;margin-top:35px}.guide h3{font-size:21px;margin-top:24px}.guide .q{padding:24px;background:var(--white);border:1px solid var(--line);border-radius:10px;margin:18px 0;scroll-margin-top:20px}.guide details{border-top:1px solid var(--line);padding:10px 0}.guide summary{font-weight:600}.guide .answer{color:#1d5d43}.guide .prompt{font-size:20px}.guide .q .small{overflow-wrap:anywhere}.teacher-nav{display:flex;flex-wrap:wrap;gap:8px 16px}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;border-bottom:1px solid var(--line);vertical-align:top;padding:12px 10px}th{background:var(--wash)}.catalog footer{margin-top:30px;color:var(--muted);font-size:14px}.search{width:100%;background:white;border:1px solid #a7beb2;border-radius:10px;padding:12px 16px;margin:15px 0;font-size:17px}.chapter-card{scroll-margin-top:20px}.chapter-card ul{padding-left:20px}.chapter-card li{margin:7px 0}.chapter-card .topic-list{font-size:15px}.status{background:#e9f2e6;border-radius:20px;padding:3px 10px;display:inline-block;font-size:13px}.status.pending{background:#f2eadb;color:#775a2d}.hidden,[hidden]{display:none!important}.empty{padding:30px;background:var(--wash)}.site-links{display:flex;gap:16px;flex-wrap:wrap}.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.formula{font-family:Cambria,Georgia,"Microsoft YaHei",serif;overflow-wrap:anywhere}.cover-links{margin-top:30px;font-size:17px}sup,sub{font-size:.7em;line-height:0}.guide .blank-print{display:inline-block;border-bottom:1px solid;min-width:50px}noscript{display:block;background:#fff0e9;padding:20px}
+@media(max-width:700px){.grid,.two-cols{grid-template-columns:1fr}.practice{grid-template-columns:1fr 1fr}.catalog{padding:0 16px 30px;margin:20px auto}.card{padding:17px}.deck header,.deck footer{padding:8px 12px}.deck header strong{max-width:100%;overflow-wrap:anywhere}.deck main{padding:22px 18px}.page{font-size:21px}.page h1{font-size:30px}.entry input{width:4.3em}.entry input.wide{width:11em}.deck nav{gap:8px}.deck footer{gap:8px}select{max-width:58vw}.controls{flex:1;justify-content:flex-end}.deck footer button{font-size:14px;padding:8px}.guide .q{padding:17px}.guide .prompt{font-size:18px}.deck header nav{font-size:13px}.deck .work-note{padding-top:12px}svg{max-height:260px}}
+@media print{body{background:white}.catalog{max-width:none;margin:0;padding:0}.back,.search,.teacher-nav,.site-links{display:none}.guide details{display:block}.guide .q{break-inside:avoid}.deck{display:block;height:auto}.deck header,.deck footer{display:none}.deck main{overflow:visible}.card{break-inside:avoid}}
+
+@media(min-width:800px) and (max-height:820px){.deck main{padding-top:20px;padding-bottom:20px}.page{font-size:25px}.page h1{font-size:38px}.page p{margin:.5em 0}figure{margin:12px auto}svg{max-height:245px}.tag{margin-bottom:7px}.callout{margin:16px 0}.marking{margin-top:18px}}
+
+.deck main{padding-block:clamp(16px,3.7vh,40px)}
+.page{font-size:clamp(21px,2vw,28px);line-height:1.58;overflow-wrap:anywhere}
+.page h1{font-size:clamp(30px,3.25vw,44px);margin-bottom:.55em}
+.page .callout p:first-child,.q p:first-child{margin-top:0}
+.page .callout p:last-child,.q p:last-child{margin-bottom:0}
+.page .callout{border-color:#77b696;padding:13px 20px}
+.page .tag{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+[lang=en]{font-weight:400;color:var(--muted);letter-spacing:0}
+.page table{background:var(--white);font-size:.77em}
+.page td,.page th{padding:.42em .6em}
+.page figure,.q figure{max-width:490px;margin:12px auto}
+.cover{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.cover [lang=en]{font-size:22px;line-height:1.45;margin-bottom:18px}
+.cover h1{margin:4px 0;font-size:clamp(36px,4.4vw,60px)}
+.cover .tabs{margin:18px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button,.tabs a{padding:7px 16px;font-size:17px;border-radius:7px}
+.tabs a{background:var(--wash);text-decoration:none}
+.tabs button[aria-pressed=true],.marking button{color:white;background:var(--accent)}
+.switch{margin:20px 0}.switch .tabs{justify-content:center}
+.view{margin-top:12px;text-align:center}.view th,.view td{text-align:center}
+.view p{margin:.25em 0;font-size:.95em}
+.line{display:inline-block;width:3.35em;border-bottom:1.5px solid currentColor}
+details.reveal{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+details.reveal summary{color:var(--accent);font-size:18px;font-weight:600}
+details.reveal .solution{font-size:.87em}
+.solution{background:var(--wash);border-radius:8px;padding:12px 18px;margin:12px 0}
+.solution p{margin:.25em 0}
+.guide .q{overflow-wrap:anywhere}.guide .q h3{margin-top:0}
+.guide .q .body{font-size:19px}.guide .q .body p{margin:.45em 0}
+.guide .q .callout{margin:10px 0}.guide .view[hidden]{display:block!important}
+.guide .tabs{display:none}.guide .view{padding:8px 0;border-bottom:1px solid var(--line)}
+.guide .view figure{max-width:345px}.guide .solution{background:none;padding:0}
+.guide .solution strong{color:var(--accent)}.guide h2{scroll-margin:18px}
+.guide .method{border-left:4px solid #85b996}
+.cup{min-height:100%;display:grid;place-items:center}.cup svg{width:124px}
+.headerlinks{font-size:15px}.deck header nav{flex:1;justify-content:flex-end}
+.deck header strong{white-space:nowrap}
+.catalog .card small{font-variant-numeric:tabular-nums}
+.catalog .card h2{font-size:24px}.catalog .card p{margin-bottom:0}
+.catalog .chapter{border-bottom:1px solid var(--line);padding-bottom:20px}
+.catalog .chapter h1{margin-bottom:5px}.source td{min-width:90px}.source td:nth-child(3){min-width:220px}
+@media(min-width:701px) and (max-height:820px){
+ .deck main{padding-block:17px}.page{font-size:clamp(21px,1.85vw,25px)}
+ .page h1{font-size:36px}.page p{margin:.44em 0}.page .callout,.switch{margin:13px 0}
+ .page figure{max-width:420px;margin-block:8px}
+}
+@media(max-width:700px){
+ .page{font-size:20px}.page h1{font-size:28px}.page .tag{gap:6px;font-size:14px}
+ .deck header strong{white-space:normal}.deck header nav{flex:auto;font-size:13px}
+ .page table{font-size:16px}.page td,.page th{padding:6px}.page .callout{padding:10px 14px}
+ .tabs button,.tabs a{font-size:15px;padding:7px 10px}.deck footer{gap:6px}
+ .deck footer select{max-width:50vw;flex:1;min-width:40px}.controls{flex:0 0 auto;gap:7px}
+ .deck footer button{padding:8px 10px}.cover [lang=en]{font-size:19px}
+}
+</style></head><body><div class="deck" id="slides"><header><strong>01　/　06　数学语言练习</strong>
+    <nav><a href="index.html">本章目录</a><button type="button" id="cover">封面</button>
+    <a target="_blank" rel="noopener" id="teacher-link" href="?teacher=1">老师入口 ↗</a></nav></header>
+    <main id="page"><section class="page cover"><div class="tag">第 1 章　/　分类题型　06</div>
+    <h1>数学语言练习</h1><div lang="en">Reading and writing mathematics</div><p>把一句话读成条件，再把判断依据写成一句完整的话。</p><div class="tabs"><a href="#page=2">读出集合中的对象</a><a href="#page=6">把运算结果读成一句话</a><a href="#page=10">检验两个推理方向</a></div></section><section class="page" hidden><div class="tag">练习</div><h1>第 1 题</h1><form><p>定义 A − B = {x ∣ x ∈ A 且 x ∉ B}。</p><p>若 M = {1, 2, 3, 4, 5}，N = {x ∣ x = 2k − 1, k ∈ ℤ}，则 M − N 的子集有 <label class="entry"><input type="text" inputmode="numeric" data-key="4" aria-label="第 1 题第 1 空" autocomplete="off" maxlength="12"><b></b></label> 个。</p><div class="marking"><button>检查本题</button><span role="status"></span></div></form><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>4 个。</p><strong>解析</strong><p>N 是所有奇数组成的集合。M − N = {2, 4}，子集为 ∅、{2}、{4}、{2, 4}。</p></div></details></section><section class="page" hidden><div class="tag">练习</div><h1>第 2 题</h1><p>已知 A = {x ∣ (x − 1)(x − 3) &lt; 0}，B = {x ∣ 2 &lt; x &lt; 4}。</p><p>A ∩ B = <span class="line"></span>，A ∪ B = <span class="line"></span>，</p><p>(∁<sub>ℝ</sub>A) ∪ B = <span class="line"></span>。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>(2, 3)，(1, 4)，(−∞, 1] ∪ (2, +∞)。</p><strong>解析</strong><p>乘积为负时两因子异号，故 A = (1, 3)。与 B 重叠在 (2, 3)，合起来覆盖 (1, 4)。A 在实数集中的补集为 (−∞, 1] ∪ [3, +∞)，再并入 (2, 4)，右边成为 (2, +∞)。</p></div></details></section><section class="page" hidden><div class="tag">练习</div><h1>第 3 题</h1><p>已知全集 U = {不大于 30 的质数}，M, N 是 U 的两个子集，且</p><p>M ∩ (∁<sub>U</sub>N) = {3, 5}，N ∩ (∁<sub>U</sub>M) = {7, 19}，</p><p>∁<sub>U</sub>(M ∪ N) = {2, 17}。</p><p>M = <span class="line"></span>，N = <span class="line"></span>。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>M = {3, 5, 11, 13, 23, 29}，</p><p>N = {7, 11, 13, 19, 23, 29}。</p><strong>解析</strong><p>U = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29}。已知三块依次为仅 M、仅 N、两者都不属于。余下的 11、13、23、29 同时属于两者。分别加上各自独有的两个质数。</p></div></details></section><section class="cup" aria-label="休息"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+<path d="M15 46H91V72Q91 94 69 94H37Q15 94 15 72Z M91 54H99C118 54 115 81 91 81 M8 102H104
+M42 36C33 27 49 21 42 12 M62 36C53 26 69 18 62 7" fill="none" stroke="#789487" stroke-width="2.5" stroke-linecap="round"/></svg></section><section class="page" hidden><div class="tag">练习</div><h1>第 4 题</h1><p>已知 A = {x ∣ x − a ≤ 0}，B = {1, 2, 3}。</p><p>若 A ∩ B ≠ ∅，求 a 的取值范围。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>a ≥ 1。</p><strong>解析</strong><p>A 收下所有不大于 a 的实数。只要 a ≥ 1，1 就在两个集合中。若 a &lt; 1，三个数都不在 A 中。</p></div></details></section><section class="page" hidden><div class="tag">练习</div><h1>第 5 题</h1><p>设 A = {x ∣ 1 &lt; x &lt; 2}，B = {x ∣ x &lt; a}。</p><p>若 A ∩ B = A，求 a 的取值范围。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>a ≥ 2。</p><strong>解析</strong><p>交集保留全部 A，故 A ⊆ B。a = 2 时 A 中每个数都小于 a，增大 a 也成立。若 a ≤ 1，则 A 整段都在 B 外。若 1 &lt; a &lt; 2，取 x = a 就能找到 A 中不属于 B 的数。</p></div></details></section><section class="page" hidden><div class="tag">练习</div><h1>第 6 题</h1><p>已知 A = {x ∣ x² ≥ 4}，B = {m}。</p><p>若 A ∪ B = A，求 m 的取值范围。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>m ≤ −2 或 m ≥ 2。</p><strong>解析</strong><p>并入 {m} 后没有增加新元素，说明 m 已经属于 A。于是 m² ≥ 4，即 ∣m∣ ≥ 2。</p></div></details></section><section class="cup" aria-label="休息"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+<path d="M15 46H91V72Q91 94 69 94H37Q15 94 15 72Z M91 54H99C118 54 115 81 91 81 M8 102H104
+M42 36C33 27 49 21 42 12 M62 36C53 26 69 18 62 7" fill="none" stroke="#789487" stroke-width="2.5" stroke-linecap="round"/></svg></section><section class="page" hidden><div class="tag">练习</div><h1>第 7 题</h1><p>“x &lt; −1”是“x² − 1 &gt; 0”的 <span class="line"></span> 条件。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>充分不必要。</p><strong>解析</strong><p>x &lt; −1 时 ∣x∣ &gt; 1，所以平方大于 1。反过来，x = 2 也使平方大于 1，却不满足 x &lt; −1。</p></div></details></section><section class="page" hidden><div class="tag">练习</div><h1>第 8 题</h1><p>设 x ∈ ℝ，则“2 − x ≥ 0”是“(x − 1)² ≤ 1”的 <span class="line"></span> 条件。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>必要不充分。</p><strong>解析</strong><p>前者为 x ≤ 2，后者为 −1 ≤ x − 1 ≤ 1，即 0 ≤ x ≤ 2。后者能推出前者，反向取 x = −1 不成立。</p></div></details></section><section class="page" hidden><div class="tag">练习</div><h1>第 9 题</h1><p>设 x ∈ ℝ，则“x² − 5x &lt; 0”是“∣x − 1∣ &lt; 1”的 <span class="line"></span> 条件。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>必要不充分。</p><strong>解析</strong><p>x(x − 5) &lt; 0 给出 0 &lt; x &lt; 5。∣x − 1∣ &lt; 1 给出 0 &lt; x &lt; 2。后者能推出前者，而 x = 3 说明反向不成立。</p></div></details></section><section class="page" hidden><div class="tag">练习</div><h1>第 10 题</h1><p>（1）“∣x∣ &lt; 2”是“x² − x − 6 &lt; 0”的 <span class="line"></span> 条件。</p><p>（2）条件 p 为 x &gt; 1，y &gt; 1。条件 q 为 x + y &gt; 2，xy &gt; 1。则 p 是 q 的 <span class="line"></span> 条件。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>（1）充分不必要。</p><p>（2）充分不必要。</p><strong>解析</strong><p>（1）前者等价于 −2 &lt; x &lt; 2。后者由 (x + 2)(x − 3) &lt; 0 得 −2 &lt; x &lt; 3。前者能推出后者，取 x = 2 推翻反向。</p><p>（2）两数都大于 1，和必大于 2，积必大于 1。反过来取 x = 1，y = 2，和为 3、积为 2，但 x 没有大于 1。</p></div></details></section></main>
+    <footer><select id="jump" aria-label="跳转到指定页"><option>1 · 封面</option><option>2 · 练习 · 第 1 题</option><option>3 · 练习 · 第 2 题</option><option>4 · 练习 · 第 3 题</option><option>5 · 休息</option><option>6 · 练习 · 第 4 题</option><option>7 · 练习 · 第 5 题</option><option>8 · 练习 · 第 6 题</option><option>9 · 休息</option><option>10 · 练习 · 第 7 题</option><option>11 · 练习 · 第 8 题</option><option>12 · 练习 · 第 9 题</option><option>13 · 练习 · 第 10 题</option></select>
+    <div class="controls"><button id="prev">上一页</button><span id="count" aria-live="polite"></span>
+    <button id="next">下一页</button></div></footer></div><main hidden class="catalog guide" id="answers"><a class="back" href="06-language-practice.html">← 学生课件</a><h1>数学语言练习 · 参考答案</h1><nav class="teacher-nav"><a href="#g1">读出集合中的对象</a><a href="#g2">把运算结果读成一句话</a><a href="#g3">检验两个推理方向</a></nav><h2 id="g1">1　读出集合中的对象</h2><article class="q method"><h3>先看收集什么，再看保留什么</h3><strong>适用条件与原理</strong><p>遇到定义、括号或分区时，先确定元素类型和全集。运算决定哪些对象留下。每个对象的去留只由它是否满足条件决定。</p><strong>例子</strong><p>第 1 题中，M − N 留下属于 M、又不属于 N 的数。去掉奇数后只有 2 和 4，再数它们的子集。</p><strong>逐题用法</strong><p>第 1 题按定义筛选，第 2 题按区间端点筛选，第 3 题把全集分成四块，从已知三块补出剩余部分。</p><strong>易错处</strong><p>集合的元素个数与子集个数不同。写补集时先看全集，分区时不要把公共部分遗漏。</p></article><article class="q" id="p2"><h3>第 2 页　·　练习　第 1 题</h3><div class="body"><p>定义 A − B = {x ∣ x ∈ A 且 x ∉ B}。</p><p>若 M = {1, 2, 3, 4, 5}，N = {x ∣ x = 2k − 1, k ∈ ℤ}，则 M − N 的子集有 <span class="line"></span> 个。</p></div><div class="solution"><strong>答案</strong><p>4 个。</p><strong>解析</strong><p>N 是所有奇数组成的集合。M − N = {2, 4}，子集为 ∅、{2}、{4}、{2, 4}。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=8" target="_blank" rel="noopener">textbook1.pdf · 第1讲 · 第7页 · 例题 6 第 2 题</a></div></article><article class="q" id="p3"><h3>第 3 页　·　练习　第 2 题</h3><div class="body"><p>已知 A = {x ∣ (x − 1)(x − 3) &lt; 0}，B = {x ∣ 2 &lt; x &lt; 4}。</p><p>A ∩ B = <span class="line"></span>，A ∪ B = <span class="line"></span>，</p><p>(∁<sub>ℝ</sub>A) ∪ B = <span class="line"></span>。</p></div><div class="solution"><strong>答案</strong><p>(2, 3)，(1, 4)，(−∞, 1] ∪ (2, +∞)。</p><strong>解析</strong><p>乘积为负时两因子异号，故 A = (1, 3)。与 B 重叠在 (2, 3)，合起来覆盖 (1, 4)。A 在实数集中的补集为 (−∞, 1] ∪ [3, +∞)，再并入 (2, 4)，右边成为 (2, +∞)。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf#page=2" target="_blank" rel="noopener">第1讲　集合的概念与运算.pdf · 第1讲 · 第2-3页 · 易错纠偏 2</a></div></article><article class="q" id="p4"><h3>第 4 页　·　练习　第 3 题</h3><div class="body"><p>已知全集 U = {不大于 30 的质数}，M, N 是 U 的两个子集，且</p><p>M ∩ (∁<sub>U</sub>N) = {3, 5}，N ∩ (∁<sub>U</sub>M) = {7, 19}，</p><p>∁<sub>U</sub>(M ∪ N) = {2, 17}。</p><p>M = <span class="line"></span>，N = <span class="line"></span>。</p></div><div class="solution"><strong>答案</strong><p>M = {3, 5, 11, 13, 23, 29}，</p><p>N = {7, 11, 13, 19, 23, 29}。</p><strong>解析</strong><p>U = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29}。已知三块依次为仅 M、仅 N、两者都不属于。余下的 11、13、23、29 同时属于两者。分别加上各自独有的两个质数。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=6" target="_blank" rel="noopener">textbook1.pdf · 第1讲 · 第5页 · 变式 4 第 2 题</a></div></article><h2 id="g2">2　把运算结果读成一句话</h2><article class="q method"><h3>先把等式翻译成成员条件</h3><strong>适用条件与原理</strong><p>交集非空意味着能找到一个共同元素。A ∩ B = A 或 A ∪ B = B 都等价于 A ⊆ B，因为取交时 A 中一个也没丢，取并时 B 外一个也没添。</p><strong>例子</strong><p>第 4 题问能否碰到 1、2、3 中至少一个。先看最小的 1，若连 1 都达不到，更大的两个也不可能达到。</p><strong>逐题用法</strong><p>第 4 题找一个共同元素，第 5 题要求每个元素都在另一集合内，第 6 题检查单元素集合是否带来新元素。</p><strong>易错处</strong><p>“有一个”和“每一个”要求不同。遇到严格不等号时，把临界值代回原条件。</p></article><article class="q" id="p6"><h3>第 6 页　·　练习　第 4 题</h3><div class="body"><p>已知 A = {x ∣ x − a ≤ 0}，B = {1, 2, 3}。</p><p>若 A ∩ B ≠ ∅，求 a 的取值范围。</p></div><div class="solution"><strong>答案</strong><p>a ≥ 1。</p><strong>解析</strong><p>A 收下所有不大于 a 的实数。只要 a ≥ 1，1 就在两个集合中。若 a &lt; 1，三个数都不在 A 中。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　高效演练分层突破.pdf#page=3" target="_blank" rel="noopener">第1讲　高效演练分层突破.pdf · 第1讲 · 第3页 · 基础题组练 12</a></div></article><article class="q" id="p7"><h3>第 7 页　·　练习　第 5 题</h3><div class="body"><p>设 A = {x ∣ 1 &lt; x &lt; 2}，B = {x ∣ x &lt; a}。</p><p>若 A ∩ B = A，求 a 的取值范围。</p></div><div class="solution"><strong>答案</strong><p>a ≥ 2。</p><strong>解析</strong><p>交集保留全部 A，故 A ⊆ B。a = 2 时 A 中每个数都小于 a，增大 a 也成立。若 a ≤ 1，则 A 整段都在 B 外。若 1 &lt; a &lt; 2，取 x = a 就能找到 A 中不属于 B 的数。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf#page=5" target="_blank" rel="noopener">第1讲　集合的概念与运算.pdf · 第1讲 · 第5页 · 考点二 考法全练 3</a></div></article><article class="q" id="p8"><h3>第 8 页　·　练习　第 6 题</h3><div class="body"><p>已知 A = {x ∣ x² ≥ 4}，B = {m}。</p><p>若 A ∪ B = A，求 m 的取值范围。</p></div><div class="solution"><strong>答案</strong><p>m ≤ −2 或 m ≥ 2。</p><strong>解析</strong><p>并入 {m} 后没有增加新元素，说明 m 已经属于 A。于是 m² ≥ 4，即 ∣m∣ ≥ 2。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf#page=7" target="_blank" rel="noopener">第1讲　集合的概念与运算.pdf · 第1讲 · 第7页 · 考点三 考法全练 3</a></div></article><h2 id="g3">3　检验两个推理方向</h2><article class="q method"><h3>分别问“够不够”和“少了行不行”</h3><strong>适用条件与原理</strong><p>在同一范围内，p 充分要求每个满足 p 的对象也满足 q，p 必要要求每个满足 q 的对象也满足 p。推翻一个方向只需一个反例。</p><strong>例子</strong><p>第 7 题先取 x &lt; −1，平方必大于 1。再取 x = 2，它满足平方条件却不小于 −1，反向不成立。</p><strong>逐题用法</strong><p>第 7 题用一个数推翻反向，第 8 题比较半直线和闭区间，第 9 题比较两个开区间，第 10 题用一对数验证反例。</p><strong>易错处</strong><p>每次都确认题目问的是谁对谁。反例必须满足出发条件，同时违反目标条件。</p></article><article class="q" id="p10"><h3>第 10 页　·　练习　第 7 题</h3><div class="body"><p>“x &lt; −1”是“x² − 1 &gt; 0”的 <span class="line"></span> 条件。</p></div><div class="solution"><strong>答案</strong><p>充分不必要。</p><strong>解析</strong><p>x &lt; −1 时 ∣x∣ &gt; 1，所以平方大于 1。反过来，x = 2 也使平方大于 1，却不满足 x &lt; −1。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=17" target="_blank" rel="noopener">textbook1.pdf · 第2讲 · 第17页 · 课后巩固 5</a></div></article><article class="q" id="p11"><h3>第 11 页　·　练习　第 8 题</h3><div class="body"><p>设 x ∈ ℝ，则“2 − x ≥ 0”是“(x − 1)² ≤ 1”的 <span class="line"></span> 条件。</p></div><div class="solution"><strong>答案</strong><p>必要不充分。</p><strong>解析</strong><p>前者为 x ≤ 2，后者为 −1 ≤ x − 1 ≤ 1，即 0 ≤ x ≤ 2。后者能推出前者，反向取 x = −1 不成立。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第2讲　充分条件与必要条件、全称量词与存在量词.pdf#page=2" target="_blank" rel="noopener">第2讲　充分条件与必要条件、全称量词与存在量词.pdf · 第2讲 · 第2页 · 易错纠偏 2</a></div></article><article class="q" id="p12"><h3>第 12 页　·　练习　第 9 题</h3><div class="body"><p>设 x ∈ ℝ，则“x² − 5x &lt; 0”是“∣x − 1∣ &lt; 1”的 <span class="line"></span> 条件。</p></div><div class="solution"><strong>答案</strong><p>必要不充分。</p><strong>解析</strong><p>x(x − 5) &lt; 0 给出 0 &lt; x &lt; 5。∣x − 1∣ &lt; 1 给出 0 &lt; x &lt; 2。后者能推出前者，而 x = 3 说明反向不成立。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第2讲　充分条件与必要条件、全称量词与存在量词.pdf#page=4" target="_blank" rel="noopener">第2讲　充分条件与必要条件、全称量词与存在量词.pdf · 第2讲 · 第4页 · 考点二 考法全练 1</a></div></article><article class="q" id="p13"><h3>第 13 页　·　练习　第 10 题</h3><div class="body"><p>（1）“∣x∣ &lt; 2”是“x² − x − 6 &lt; 0”的 <span class="line"></span> 条件。</p><p>（2）条件 p 为 x &gt; 1，y &gt; 1。条件 q 为 x + y &gt; 2，xy &gt; 1。则 p 是 q 的 <span class="line"></span> 条件。</p></div><div class="solution"><strong>答案</strong><p>（1）充分不必要。</p><p>（2）充分不必要。</p><strong>解析</strong><p>（1）前者等价于 −2 &lt; x &lt; 2。后者由 (x + 2)(x − 3) &lt; 0 得 −2 &lt; x &lt; 3。前者能推出后者，取 x = 2 推翻反向。</p><p>（2）两数都大于 1，和必大于 2，积必大于 1。反过来取 x = 1，y = 2，和为 3、积为 2，但 x 没有大于 1。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=16" target="_blank" rel="noopener">textbook1.pdf · 第2讲 · 第16页 · 变式 4-1</a></div></article></main><script>
+const $=s=>document.querySelector(s);
+const answers=new URLSearchParams(location.search).has('teacher');
+if(answers){
+ document.title+=' · 参考答案';
+ $('#slides').remove();
+ $('#answers').hidden=false;
+ const scroll=()=>document.getElementById(location.hash.slice(1))?.scrollIntoView();
+ requestAnimationFrame(scroll);
+}else{
+ $('#answers').remove();
+ const pages=[...document.querySelectorAll('#page>section')], jump=$('#jump');
+ function show(n){
+  const i=Math.min(pages.length-1,Math.max(0,n));
+  pages.forEach((p,j)=>p.hidden=i!==j);
+  jump.selectedIndex=i;
+  $('#count').textContent=(i+1)+' / '+pages.length;
+  $('#prev').disabled=i===0;
+  $('#next').disabled=i===pages.length-1;
+  $('#teacher-link').href='?teacher=1#'+(pages[i].classList.contains('page')&&i?'p'+(i+1):'answers');
+  $('#page').scrollTop=0;
+  try{history.replaceState(null,'','#page='+(i+1))}catch{}
+ }
+ function openPage(){show(Number(location.hash.match(/^#page=(\d+)$/)?.[1]||1)-1)}
+ window.addEventListener('hashchange',openPage);
+ jump.onchange=()=>{show(jump.selectedIndex);jump.blur()};
+ $('#prev').onclick=()=>show(jump.selectedIndex-1);
+ $('#next').onclick=()=>show(jump.selectedIndex+1);
+ $('#cover').onclick=()=>show(0);
+ document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,select,textarea'))return;
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault();show(jump.selectedIndex+(e.key==='ArrowRight'?1:-1));
+  }
+ });
+ document.querySelectorAll('.switch').forEach(box=>{
+  const buttons=[...box.querySelectorAll('button')];
+  buttons.forEach((b,i)=>b.onclick=()=>{
+   buttons.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+   box.querySelectorAll('.view').forEach((v,j)=>v.hidden=i!==j);
+  });
+ });
+ document.querySelectorAll('form').forEach(form=>{
+  const inputs=[...form.querySelectorAll('input')], status=form.querySelector('[role=status]');
+  form.onsubmit=e=>{
+   e.preventDefault();
+   let correct=0;
+   inputs.forEach(el=>{
+    const value=el.value.normalize('NFKC').trim();
+    const ok=/^[+]?\d+(?:\.0+)?$/.test(value)&&Number(value)===Number(el.dataset.key);
+    const mark=!value?'pending':ok?'right':'wrong';
+    el.parentNode.dataset.mark=mark;
+    el.setAttribute('aria-invalid',String(mark==='wrong'));
+    el.nextElementSibling.textContent={right:'✓',wrong:'×',pending:'未填'}[mark];
+    if(ok)correct++;
+   });
+   status.textContent=correct===inputs.length?'回答正确':'请再检查一下。';
+  };
+  inputs.forEach(el=>el.oninput=()=>{
+   el.parentNode.dataset.mark='';el.nextElementSibling.textContent='';
+   el.removeAttribute('aria-invalid');status.textContent='';
+  });
+ });
+ openPage();
+}
+</script></body></html>

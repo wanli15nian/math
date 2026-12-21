@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 1 章 · 集合与简易逻辑</title><style>:root{color-scheme:light;--paper:#faf9f4;--ink:#193e39;--muted:#566d65;--accent:#166f61;--line:#d9e3d9;--wash:#eef4eb;--white:#fffefb}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.7}a{color:var(--accent);text-underline-offset:4px}button,select,input{font:inherit;color:inherit}button,select{border:1px solid #a7beb2;background:var(--white);border-radius:8px;padding:8px 13px}button,summary,select{cursor:pointer}button:hover:not(:disabled){background:var(--wash)}button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid #bc783c;outline-offset:3px}.deck{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}.deck header,.deck footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 3vw;border-bottom:1px solid var(--line);flex-wrap:wrap}.deck footer{border-top:1px solid var(--line);border-bottom:0;background:var(--paper)}.deck nav,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.deck header{font-size:14px}.deck header a{text-decoration:none}.deck main{overflow-y:auto;min-height:0;scrollbar-gutter:stable;padding:clamp(18px,4vh,40px) max(5vw,calc((100vw - 1080px)/2));overscroll-behavior:contain}.page{margin:auto;max-width:1000px;font-size:clamp(21px,2.2vw,29px)}h1,h2,h3{line-height:1.35;margin:0 0 .65em;font-weight:600}.page h1{font-size:clamp(30px,3.8vw,48px)}.page p{margin:.65em 0}.tag{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:.08em;margin-bottom:10px}.tag[data-kind="定理"],.tag[data-kind="命题"]{color:#884c27}.tag[data-kind="方法"]{color:#69518d}.subtitle{color:var(--muted);font-size:clamp(20px,2.4vw,28px)}.small,.note{font-size:15px;color:var(--muted)}.callout{background:var(--wash);border-left:4px solid var(--accent);padding:14px 20px;margin:20px 0}.entry{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin:.15em .12em;max-width:100%}.entry input{background:white;border:1px solid #9ab2a7;border-bottom:2px solid var(--accent);border-radius:6px;padding:4px 8px;text-align:center;width:5.1em;max-width:70vw;min-width:0;font-size:.9em;line-height:1.4}.entry input.wide{width:13em}.entry b{font-size:15px;white-space:nowrap}.entry[data-mark="right"] input{background:#edf8ee;border-color:#258156}.entry[data-mark="wrong"] input{background:#fff0e9;border-color:#b15432}.entry[data-mark="format"] input{border-color:#ad813a}.marking{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:22px;font-size:17px}.marking button{background:var(--accent);color:white}.work-note{padding-top:20px;color:var(--muted);font-size:15px}.format-help{font-size:15px;margin-top:15px;color:var(--muted)}.format-help summary{font-weight:400}figure{margin:16px auto;max-width:650px}svg{display:block;width:100%;height:auto;max-height:310px;fill:var(--ink)}figcaption{font-size:14px;line-height:1.5;text-align:center}select{max-width:min(390px,50vw);font-size:14px}#count{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}.catalog{max-width:1120px;margin:30px auto;padding:0 24px 40px}.catalog h1{font-size:clamp(30px,4vw,48px);margin-top:14px}.catalog header{margin-bottom:28px}.catalog .lead{font-size:18px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px;text-decoration:none;display:block;color:var(--ink)}a.card:hover{border-color:var(--accent);background:var(--wash)}.card h2{font-size:23px;margin:6px 0}.card p{margin:8px 0;color:var(--muted)}.card small{color:var(--accent)}.section-title{font-size:25px;margin:30px 0 14px}.practice{grid-template-columns:repeat(4,minmax(0,1fr))}.practice .card{padding:16px}.practice h2{font-size:20px}.back{display:inline-block;margin:0 0 14px}.guide{font-size:17px}.guide h2{font-size:28px;margin-top:35px}.guide h3{font-size:21px;margin-top:24px}.guide .q{padding:24px;background:var(--white);border:1px solid var(--line);border-radius:10px;margin:18px 0;scroll-margin-top:20px}.guide details{border-top:1px solid var(--line);padding:10px 0}.guide summary{font-weight:600}.guide .answer{color:#1d5d43}.guide .prompt{font-size:20px}.guide .q .small{overflow-wrap:anywhere}.teacher-nav{display:flex;flex-wrap:wrap;gap:8px 16px}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;border-bottom:1px solid var(--line);vertical-align:top;padding:12px 10px}th{background:var(--wash)}.catalog footer{margin-top:30px;color:var(--muted);font-size:14px}.search{width:100%;background:white;border:1px solid #a7beb2;border-radius:10px;padding:12px 16px;margin:15px 0;font-size:17px}.chapter-card{scroll-margin-top:20px}.chapter-card ul{padding-left:20px}.chapter-card li{margin:7px 0}.chapter-card .topic-list{font-size:15px}.status{background:#e9f2e6;border-radius:20px;padding:3px 10px;display:inline-block;font-size:13px}.status.pending{background:#f2eadb;color:#775a2d}.hidden,[hidden]{display:none!important}.empty{padding:30px;background:var(--wash)}.site-links{display:flex;gap:16px;flex-wrap:wrap}.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.formula{font-family:Cambria,Georgia,"Microsoft YaHei",serif;overflow-wrap:anywhere}.cover-links{margin-top:30px;font-size:17px}sup,sub{font-size:.7em;line-height:0}.guide .blank-print{display:inline-block;border-bottom:1px solid;min-width:50px}noscript{display:block;background:#fff0e9;padding:20px}
+@media(max-width:700px){.grid,.two-cols{grid-template-columns:1fr}.practice{grid-template-columns:1fr 1fr}.catalog{padding:0 16px 30px;margin:20px auto}.card{padding:17px}.deck header,.deck footer{padding:8px 12px}.deck header strong{max-width:100%;overflow-wrap:anywhere}.deck main{padding:22px 18px}.page{font-size:21px}.page h1{font-size:30px}.entry input{width:4.3em}.entry input.wide{width:11em}.deck nav{gap:8px}.deck footer{gap:8px}select{max-width:58vw}.controls{flex:1;justify-content:flex-end}.deck footer button{font-size:14px;padding:8px}.guide .q{padding:17px}.guide .prompt{font-size:18px}.deck header nav{font-size:13px}.deck .work-note{padding-top:12px}svg{max-height:260px}}
+@media print{body{background:white}.catalog{max-width:none;margin:0;padding:0}.back,.search,.teacher-nav,.site-links{display:none}.guide details{display:block}.guide .q{break-inside:avoid}.deck{display:block;height:auto}.deck header,.deck footer{display:none}.deck main{overflow:visible}.card{break-inside:avoid}}
+
+@media(min-width:800px) and (max-height:820px){.deck main{padding-top:20px;padding-bottom:20px}.page{font-size:25px}.page h1{font-size:38px}.page p{margin:.5em 0}figure{margin:12px auto}svg{max-height:245px}.tag{margin-bottom:7px}.callout{margin:16px 0}.marking{margin-top:18px}}
+
+.deck main{padding-block:clamp(16px,3.7vh,40px)}
+.page{font-size:clamp(21px,2vw,28px);line-height:1.58;overflow-wrap:anywhere}
+.page h1{font-size:clamp(30px,3.25vw,44px);margin-bottom:.55em}
+.page .callout p:first-child,.q p:first-child{margin-top:0}
+.page .callout p:last-child,.q p:last-child{margin-bottom:0}
+.page .callout{border-color:#77b696;padding:13px 20px}
+.page .tag{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+[lang=en]{font-weight:400;color:var(--muted);letter-spacing:0}
+.page table{background:var(--white);font-size:.77em}
+.page td,.page th{padding:.42em .6em}
+.page figure,.q figure{max-width:490px;margin:12px auto}
+.cover{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.cover [lang=en]{font-size:22px;line-height:1.45;margin-bottom:18px}
+.cover h1{margin:4px 0;font-size:clamp(36px,4.4vw,60px)}
+.cover .tabs{margin:18px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button,.tabs a{padding:7px 16px;font-size:17px;border-radius:7px}
+.tabs a{background:var(--wash);text-decoration:none}
+.tabs button[aria-pressed=true],.marking button{color:white;background:var(--accent)}
+.switch{margin:20px 0}.switch .tabs{justify-content:center}
+.view{margin-top:12px;text-align:center}.view th,.view td{text-align:center}
+.view p{margin:.25em 0;font-size:.95em}
+.line{display:inline-block;width:3.35em;border-bottom:1.5px solid currentColor}
+details.reveal{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+details.reveal summary{color:var(--accent);font-size:18px;font-weight:600}
+details.reveal .solution{font-size:.87em}
+.solution{background:var(--wash);border-radius:8px;padding:12px 18px;margin:12px 0}
+.solution p{margin:.25em 0}
+.guide .q{overflow-wrap:anywhere}.guide .q h3{margin-top:0}
+.guide .q .body{font-size:19px}.guide .q .body p{margin:.45em 0}
+.guide .q .callout{margin:10px 0}.guide .view[hidden]{display:block!important}
+.guide .tabs{display:none}.guide .view{padding:8px 0;border-bottom:1px solid var(--line)}
+.guide .view figure{max-width:345px}.guide .solution{background:none;padding:0}
+.guide .solution strong{color:var(--accent)}.guide h2{scroll-margin:18px}
+.guide .method{border-left:4px solid #85b996}
+.cup{min-height:100%;display:grid;place-items:center}.cup svg{width:124px}
+.headerlinks{font-size:15px}.deck header nav{flex:1;justify-content:flex-end}
+.deck header strong{white-space:nowrap}
+.catalog .card small{font-variant-numeric:tabular-nums}
+.catalog .card h2{font-size:24px}.catalog .card p{margin-bottom:0}
+.catalog .chapter{border-bottom:1px solid var(--line);padding-bottom:20px}
+.catalog .chapter h1{margin-bottom:5px}.source td{min-width:90px}.source td:nth-child(3){min-width:220px}
+@media(min-width:701px) and (max-height:820px){
+ .deck main{padding-block:17px}.page{font-size:clamp(21px,1.85vw,25px)}
+ .page h1{font-size:36px}.page p{margin:.44em 0}.page .callout,.switch{margin:13px 0}
+ .page figure{max-width:420px;margin-block:8px}
+}
+@media(max-width:700px){
+ .page{font-size:20px}.page h1{font-size:28px}.page .tag{gap:6px;font-size:14px}
+ .deck header strong{white-space:normal}.deck header nav{flex:auto;font-size:13px}
+ .page table{font-size:16px}.page td,.page th{padding:6px}.page .callout{padding:10px 14px}
+ .tabs button,.tabs a{font-size:15px;padding:7px 10px}.deck footer{gap:6px}
+ .deck footer select{max-width:50vw;flex:1;min-width:40px}.controls{flex:0 0 auto;gap:7px}
+ .deck footer button{padding:8px 10px}.cover [lang=en]{font-size:19px}
+}
+</style></head><body><main class="catalog"><a class="back" href="../index.html">← 课程目录</a>
+    <header class="chapter"><small>第 1 章　/　Sets and simple logic</small>
+    <h1>集合与简易逻辑</h1><p class="lead">读出符号的意思，也把自己的想法准确地写出来。</p>
+    <div class="small">6 份课件　·　52 道练习　·　12 个思考问题</div></header>
+    <h2 class="section-title">基础过关</h2><nav class="grid"><a class="card" href="01-sets-and-elements.html"><small>01　·　6 题　·　19 页</small><h2>集合与元素</h2><p>同一组对象，怎样用一句话、一个式子或一张清单写清楚？</p></a><a class="card" href="02-subsets.html"><small>02　·　8 题　·　18 页</small><h2>集合之间的关系</h2><p>一个数在集合里，和一组数都在集合里，写法有什么不同？</p></a><a class="card" href="03-set-operations.html"><small>03　·　10 题　·　20 页</small><h2>韦恩图与集合运算</h2><p>怎样把“都参加”“至少参加一个”“没参加”准确地画出来？</p></a><a class="card" href="04-logical-connectives.html"><small>04　·　9 题　·　24 页</small><h2>命题、联结词与量词</h2><p>“不都参加”和“都不参加”差在哪里？怎样写出一句话的否定？</p></a><a class="card" href="05-implication.html"><small>05　·　9 题　·　24 页</small><h2>充分条件与必要条件</h2><p>知道一个条件，能保证什么？要得到一个结论，哪些条件少不了？</p></a></nav>
+    <h2 class="section-title">分类题型</h2><nav class="grid"><a class="card" href="06-language-practice.html"><small>06　·　10 题　·　13 页</small><h2>数学语言练习</h2><p>把一句话读成条件，再把判断依据写成一句完整的话。</p></a></nav>
+    <h2 class="section-title">老师资料</h2><nav class="site-links"><a href="课件规划.md">课件规划</a>
+    <a href="sources.html">题源索引</a></nav><footer>用左右方向键翻页，或从页码菜单跳转。每课的老师入口可打开当前页的讲解与答案。</footer></main></body></html>
