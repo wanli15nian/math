@@ -436,11 +436,25 @@ def group_links(lesson):
     return '<div class="sets">' + ''.join(buttons) + '</div>'
 
 
+ANSWER_VIEW = '''
+if(new URLSearchParams(location.search).get('answers')==='1'){
+ document.title=DATA.title+' · 参考答案';
+ document.body.classList.remove('deck');
+ const answers=document.getElementById('teacher-answers').content.cloneNode(true);
+ document.body.replaceChildren(answers);
+ const target=document.getElementById(location.hash.slice(1));
+ if(target)target.scrollIntoView();
+}else{
+'''
+
+
 def make_deck(lesson):
     title, slug = lesson['title'], lesson['slug']
     if slug == arithmetic_properties.LESSON['slug']:
-        write(OUT / (slug + '.html'), '第4章 · ' + title, arithmetic_properties.render(lesson),
-              arithmetic_properties.SCRIPT, deck=True, extra_css=PROGRESSION_CSS + PAIR_CSS + arithmetic_properties.CSS)
+        body = arithmetic_properties.render(lesson) + f'<template id="teacher-answers">{teacher_answers(lesson)}</template>'
+        script = 'const DATA=' + json.dumps({'title': title}, ensure_ascii=False) + ';' + ANSWER_VIEW + arithmetic_properties.SCRIPT + '}'
+        write(OUT / (slug + '.html'), '第4章 · ' + title, body, script, deck=True,
+              extra_css=PROGRESSION_CSS + PAIR_CSS + ANSWER_CSS + arithmetic_properties.CSS)
         return lesson
     book = slug == textbook3_lesson6.LESSON['slug']
     interactive = slug in ('01-sequences-and-terms', '02-arithmetic-progressions', '03-geometric-progressions')
@@ -507,17 +521,7 @@ def make_deck(lesson):
             '<div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer>'
             '<noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript>'
             f'<template id="teacher-answers">{teacher_answers(lesson)}</template>')
-    answer_view = '''
-if(new URLSearchParams(location.search).get('answers')==='1'){
- document.title=DATA.title+' · 参考答案';
- document.body.classList.remove('deck');
- const answers=document.getElementById('teacher-answers').content.cloneNode(true);
- document.body.replaceChildren(answers);
- const target=document.getElementById(location.hash.slice(1));
- if(target)target.scrollIntoView();
-}else{
-'''
-    script = ALGEBRA + '\nconst DATA=' + encoded + ';\n' + answer_view + deck_script(book, interactive) + '\n}'
+    script = ALGEBRA + '\nconst DATA=' + encoded + ';\n' + ANSWER_VIEW + deck_script(book, interactive) + '\n}'
     extra_css = EXERCISE_CSS + ANSWER_CSS
     if slug == '02-arithmetic-progressions':
         extra_css += PROGRESSION_CSS + ARITHMETIC_CSS
@@ -637,7 +641,7 @@ def teacher_answers(lesson):
     lines = ['', '<main class="catalog answers" id="top">',
              f'<a class="back" href="{slug}.html">← 返回课件</a>',
              f'<h1>{escape(lesson["title"])} · 参考答案</h1>', *([nav] if nav else []), f'<section id="{slug}">']
-    for page, q in enumerate(lesson['pages'], 2):
+    for page, q in enumerate(lesson['pages'], lesson.get('first_page', 2)):
         if q['kind'] == '练习':
             if q['purpose'] in sections:
                 lines.append(sections.pop(q['purpose']))
@@ -663,6 +667,8 @@ def count(lesson):
 
 def cards(lessons):
     def size(l):
+        if l.get('first_page') == 1:
+            return f'{len(l["pages"])} 页 · {count(l)} 道思考题'
         return f'{count(l)} 题' if count(l) else f'{len(l["pages"])} 页'
     return ''.join(f'<a class="card" href="{l["slug"]}.html"><small>{l["slug"][:2]} · 考纲 {l["ids"]} · {size(l)}</small>'
                    f'<h2>{l["title"]}</h2><p>{l["sub"]}</p></a>' for l in lessons)
@@ -729,6 +735,8 @@ def catalog_and_sources():
     def breakdown(c):
         if not c:
             return '<td>仅列性质</td><td>—</td>'
+        if not (c["简单题"] + c["难题"]):
+            return f'<td>0 / 0 / {c["思考题"]}</td><td>—</td>'
         ratio = c["难题"] / (c["简单题"] + c["难题"])
         return f'<td>{c["简单题"]} / {c["难题"]} / {c["思考题"]}</td><td>{ratio:.0%}</td>'
 
@@ -748,7 +756,7 @@ def catalog_and_sources():
             f'另有 {total["思考题"]} 道思考题，不计入难题比例。</p>'
             '<p>基础过关覆盖 4.1 至 4.3。第 13 课 C07 涉及 4.4，第 12 课练习 4.5 中的周期问题。</p>'
             '<p id="sources-04">04 数学语言表达依据 <a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=46">'
-            'A1 教材第三册第 6 讲第 53–54 页</a>，共 8 页。</p>'
+            'A1 教材第三册第 6 讲第 53–54 页</a>，共 10 页。<a href="04-arithmetic-properties.html#page=3">第 3 页</a>观察等间隔取项，<a href="04-arithmetic-properties.html#page=5">第 5 页</a>比较等长分段的和。</p>'
             '<h2>分类题型与综合题</h2>'
             f'<p>分类训练 {practice_count} 题，综合题 {count(REVIEW)} 题。点击题号进入课件，点击出处查看原题。'
             '查阅 PDF 需要保留仓库中的 reference 目录。</p>'

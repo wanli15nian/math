@@ -1,7 +1,9 @@
 """Formal statements for A1 textbook 3, lesson 6, pp. 53–54."""
 import re
 
-from sequences_data import L, PAIR_ASSUMPTIONS, PAIR_BODY, PAIR_FORMULAS, PAIR_TITLE
+from sequences_data import L, O, PAIR_ASSUMPTIONS, PAIR_BODY, PAIR_FORMULAS, PAIR_TITLE
+
+FORMAL_TITLE = '严谨的数学语言表达'
 
 
 def math(expr):
@@ -17,11 +19,59 @@ def frac(a, b):
 
 def statement(label, premise, conclusion, kind='性质'):
     body = f'<div class="premise">{premise}</div><div class="callout">{conclusion}</div>'
-    return dict(kind=kind, label=label, title='数学语言表达', body=body)
+    return dict(kind=kind, label=label, title=FORMAL_TITLE, body=body)
 
 
 def formula(*terms):
     return '<div class="identity">' + ''.join(terms) + '</div>'
+
+
+def sampling_diagram(extracted=False):
+    step = 3 if extracted else 1
+    indices = range(step, 13, step)
+    delta = '+3d' if extracted else '+d'
+    label = ('第 3、6、9、12 项，相邻两项相差 3d。' if extracted else
+             '从第一项到第十二项，每一步加 d。标出第 3、6、9、12 项。')
+    cells = []
+    for i in indices:
+        selected = ' class="selected"' if i % 3 == 0 else ''
+        cells.append(f'<span{selected}>a<sub>{i}</sub></span>')
+        if i < 12:
+            cells.append(f'<span class="step">{delta}</span>')
+    kind = 'extracted' if extracted else 'original'
+    return f'<div class="sampling {kind} formula" role="img" aria-label="{label}">' + ''.join(cells) + '</div>'
+
+
+def sampling_question():
+    prompt = (sampling_diagram()
+              + '<p>每 3 项抽取 1 项，抽出的项还成等差数列吗？</p>')
+    solution = (sampling_diagram(extracted=True)
+                + '<p>从 a₃ 到 a₆，连续加了 3 次 d。往后每次也都加 3d。</p>'
+                  '<p>所以抽出的项仍成等差数列，公差为 <strong>3d</strong>。</p>')
+    return O('每 3 项抽取 1 项', prompt, solution, '等间隔取项',
+             short_answer='仍成等差数列，公差为 3d。')
+
+
+def segment_question():
+    def term(i):
+        return f'<span class="place-{(i-1) % 3}">a<sub>{i}</sub></span>'
+
+    groups = []
+    for j, total in enumerate(('S₃', 'S₆ − S₃', 'S₉ − S₆', 'S₁₂ − S₉')):
+        terms = ' + '.join(term(i) for i in range(3*j + 1, 3*j + 4))
+        groups.append(f'<div><span>第 {j+1} 段</span><div class="formula">{terms}</div>'
+                      f'<span class="formula">{total}</span></div>')
+    prompt = ('<p>原等差数列的公差为 d。</p>'
+              '<div class="segments">' + ''.join(groups) + '</div>'
+              '<p>各段的和成等差数列吗？公差是多少？</p>')
+    moves = ''.join(f'<div class="sampling formula">{term(i)}<span class="step">+3d</span>{term(i+3)}</div>'
+                    for i in range(1, 4))
+    solution = ('<p>从第一段到第二段，三项各加 3d。</p>'
+                f'<div class="segment-moves">{moves}</div>'
+                '<p>段和的变化量为 <strong>3d + 3d + 3d = 9d</strong>。</p>'
+                '<p>所以各段的和成等差数列，公差为 <strong>9d</strong>。</p>')
+    return O('每 3 项加在一起', prompt, solution, '等长分段的和',
+             short_answer='各段的和成等差数列，公差为 9d。')
 
 
 ap = f'设 {math("{a_[n]}")} 为等差数列'
@@ -30,16 +80,18 @@ with_sum = f'{ap}，前 {math("n")} 项和为 {math("S_[n]")}。'
 both = f'{ap}，公差为 {math("d")}，前 {math("n")} 项和为 {math("S_[n]")}。'
 
 LESSON = L('04-arithmetic-properties', '等差数列及前 n 项和的性质',
-           '数学语言表达 · 等差数列的七条性质与前 n 项和的最值', '4.2',
+           '先看图理解规律，再用数学语言表述等差数列的性质与前 n 项和的最值。', '4.2',
            '等差数列的通项与前 n 项和', '', [
-    dict(kind='性质', label='下标和与项和', title=PAIR_TITLE, body=PAIR_BODY),
-    dict(kind='性质', label='下标和与中间项的数学表达', title='严格的数学语言表达：',
+    dict(kind='讲解', label='下标和与项和', title=PAIR_TITLE, body=PAIR_BODY),
+    dict(kind='性质', label='下标和与中间项的数学表达', title=FORMAL_TITLE,
          body=f'<div class="ap-formal"><p>{PAIR_ASSUMPTIONS}</p>{PAIR_FORMULAS}</div>'),
+    sampling_question(),
     statement('等间隔取项',
               with_d + f'<p>设 {math("k, m")} 均为正整数。</p>',
               f'从第 {math("k")} 项起，下标每次增加 {math("m")} 所得的数列'
               + formula(math('a_[k],　a_[k+m],　a_[k+2m],　…'))
               + f'仍为等差数列，公差为 {math("md")}。'),
+    segment_question(),
     statement('等长分段的和',
               both + f'<p>设 {math("m")} 为正整数。</p>',
               f'从首项起，每 {math("m")} 项分为一段。各段的和'
@@ -64,6 +116,7 @@ LESSON = L('04-arithmetic-properties', '等差数列及前 n 项和的性质',
               f'<p>若 {math("a_[1] > 0")}，{math("d ＜ 0")}，则 {math("S_[n]")} 存在<strong>最大值</strong>。</p>'
               f'<p>若 {math("a_[1] ＜ 0")}，{math("d > 0")}，则 {math("S_[n]")} 存在<strong>最小值</strong>。</p>'),
 ])
+LESSON['first_page'] = 1
 
 
 CSS = """
@@ -108,6 +161,69 @@ CSS = """
 .page:has(.ap-pairs,.ap-formal) h1{margin:.22em 0 .45em}
 .page:has(.ap-pairs) .callout{padding:.35em .8em;margin-top:.3em;line-height:1.6}
 .page .pair-mean{margin:.5em 0;font-size:1.15em}
+.sampling{display:grid;align-items:center;gap:.28em;text-align:center;
+          font-size:clamp(18px,2vw,27px);margin:1.3em 0 1em}
+.sampling.original{grid-template-columns:repeat(11,auto 1fr) auto}
+.sampling.extracted{grid-template-columns:repeat(3,auto 1fr) auto;max-width:26em;
+                    margin:.65em 0;font-size:1.1em}
+.sampling>span{white-space:nowrap}
+.sampling .selected{background:#fbe7cd;color:#914318;font-weight:600;
+                    padding:0 .15em;border-radius:.18em}
+.sampling .step{position:relative;bottom:.52em;color:var(--accent);font-size:.77em;
+                padding-bottom:.23em;line-height:1;border-bottom:2px solid currentColor}
+.sampling .step::after{content:"";position:absolute;right:-1px;bottom:-1px;transform:translateY(50%);
+                       border-left:.43em solid currentColor;border-block:.24em solid transparent}
+.deck main:has(.sampling-page:not([hidden])){padding-block:clamp(14px,4vh,42px)}
+.sampling-page h1{margin-bottom:.25em}
+.sampling-page .explore-answer{margin-top:.8em;padding-top:.45em}
+.sampling-page .callout{margin-top:.6em;padding:.25em .85em .4em;line-height:1.6}
+.sampling-page .callout p{font-size:.92em}
+.segments{display:grid;grid-template-columns:repeat(4,1fr);margin:.65em 0;text-align:center}
+.segments>div+div{border-left:1px solid #c3d4cc}
+.segments>div>span:first-child{color:var(--muted);font-size:.74em}
+.segments>div>.formula{white-space:nowrap}
+.segments>div>div{margin:.12em 0}
+.segments>div>span.formula{font-size:.9em;color:var(--accent)}
+.place-0,.place-1,.place-2{display:inline-block;line-height:1.5;padding:0 .18em;border-radius:.16em}
+.place-0{color:#21598c;background:#e2eef9}
+.place-1{color:#6c4283;background:#f0e6f6}
+.place-2{color:#914318;background:#fbe7cd}
+.segment-moves{display:flex;justify-content:space-between;gap:1.2em;margin:.65em 0}
+.segment-moves .sampling{grid-template-columns:auto 1fr auto;margin:0;width:8em;font-size:1.05em}
+.page:has(.segments){font-size:clamp(19px,min(2vw,3.3vh),31px)}
+.page:has(.segments) .callout strong{white-space:nowrap}
+.page:has(.segments) .explore-answer{margin-top:.4em;padding-top:.22em}
+.page:has(.segments) .callout{margin-top:.28em}
+.page:has(.segments) p{margin:.18em 0;line-height:1.48}
+.page:has(.segments) .segments{margin:.38em 0;line-height:1.55}
+@media(max-height:760px){
+ .page:has(.segments) .segment-moves{margin:.4em 0}
+ .page:has(.segments) .callout p{text-wrap:pretty}
+}
+.deck main:has(.page:not([hidden]) .segments){padding-block:clamp(12px,2.5vh,28px)}
+@media(max-width:800px){
+ .page:has(.segments){font-size:clamp(16px,4.55vw,21px)}
+ .segments{gap:.32em;grid-template-columns:1fr}
+ .segments>div{display:grid;grid-template-columns:20% 48% 32%;align-items:center}
+ .segments>div+div{border-left:0}
+ .segments>div>div{margin:0}
+ .segment-moves{gap:.65em;font-size:clamp(13px,3.6vw,19px)}
+ .segment-moves .sampling{gap:.18em}
+}
+@media(max-width:380px){
+ .segment-moves{gap:.42em;font-size:12px}
+ .segment-moves .sampling{gap:.1em}
+}
+.teacher-card .sampling.original{font-size:clamp(16px,1.6vw,21px)}
+@media(max-width:800px){
+ .sampling.original{grid-template-columns:repeat(6,auto 1fr);row-gap:1em;font-size:clamp(15px,4.4vw,22px)}
+ .sampling.extracted{font-size:clamp(15px,4.4vw,22px)}
+ .sampling-page .callout{padding-inline:.5em}
+}
+@media(max-width:380px){
+ .sampling{column-gap:.15em}
+ .teacher-card .sampling.original{font-size:14px}
+}
 .page .ap-formal .callout{padding-block:.35em;margin:.8em 0}
 @media(min-width:701px) and (max-height:850px){
  .page:has(.ap-pairs,.ap-formal){font-size:clamp(20px,2vw,24px)}
@@ -137,6 +253,8 @@ let index;
 function show(i) {
   index = Math.max(0, Math.min(pages.length - 1, Math.trunc(i)));
   pages.forEach((page, j) => page.hidden = j !== index);
+  const teacher = document.getElementById('teacher-link');
+  teacher.hash = teacher.dataset.slug + (pages[index].querySelector('details') ? '-p' + (index + 1) : '');
   jump.selectedIndex = index;
   prev.disabled = index === 0;
   next.disabled = index === pages.length - 1;
@@ -163,15 +281,25 @@ fromHash();
 def render(lesson):
     sections, options = [], []
     for i, page in enumerate(lesson['pages'], 1):
-        label = f'{i:02d} · {page["label"]}'
+        if page['kind'] == '思考题':
+            label = page['title']
+            tag = f'思考题 · {page["purpose"]}'
+            body = (page['text'] + '<details class="explore-answer"><summary>查看答案</summary>'
+                    f'<div class="callout">{page["solution"]}</div></details>')
+            extra = ' sampling-page'
+        else:
+            label = page['label']
+            tag = label
+            body, extra = page['body'], ''
         hidden = ' hidden' if i > 1 else ''
-        sections.append(f'<section class="page"{hidden}><div class="tag">{page["kind"]} {label}</div>'
-                        f'<h1>{page["title"]}</h1>{page["body"]}</section>')
-        options.append(f'<option value="{i-1}">{label}</option>')
+        sections.append(f'<section class="page{extra}"{hidden}><div class="tag">{tag}</div>'
+                        f'<h1>{page["title"]}</h1>{body}</section>')
+        options.append(f'<option value="{i-1}">{i:02d} · {label}</option>')
     return (f'<header><strong>基础过关 · {lesson["title"]}</strong>'
-            '<a href="index.html">本章目录</a></header>'
+            '<nav><a href="index.html">本章目录</a>'
+            f'<a id="teacher-link" data-slug="{lesson["slug"]}" href="?answers=1" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>'
             f'<main id="page" aria-live="polite">{"".join(sections)}</main>'
             '<footer><nav aria-label="翻页"><button id="prev">← 上一页</button>'
             '<button id="next">下一页 →</button></nav><div class="controls">'
-            f'<select id="jump" aria-label="选择性质">{"".join(options)}</select>'
+            f'<select id="jump" aria-label="选择页面">{"".join(options)}</select>'
             '<span id="count"></span></div></footer>')
