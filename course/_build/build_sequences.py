@@ -325,7 +325,13 @@ def deck_script(book=False, interactive=False):
         return (JS.replace("key.type==='interval'||key.type==='expression'", "key.type==='interval'||key.type==='expression'||key.type==='text'")
                 .replace('<details class="format-help"><summary>输入格式</summary><p>分数写 1/2，根式写 sqrt(2)，幂写 x^2，π 写 pi；自然对数写 ln(3)，其他底数可写 log_2(3)。区间示例：[0,1)；并集用 ∪ 或 U；无穷大用 inf，负无穷用 -inf。文字按题干要求填写。</p></details>',
                          '<div class="format-help"><p>输入格式：分数写 1/2，乘法写 *，幂写 ^，<br>例如 3*n+2、n^2、2*(1/3)^(n-1)。负数或分数作底数、多个项作指数时加括号；只填等号右边。文字按题意填写。</p></div>')
-                .replace('return same(value,key.value??key)?', 'return [key.value??key,...(key.alternatives??[])].some(answer=>same(value,answer))?'))
+                .replace('[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+', '[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]+')
+                .replace('return same(value,key.value??key)?', '''if(key.prefix){
+   const candidate=nerdamer(expr(value));
+   if(candidate.variables().some(v=>v!=='n'))return 'format';
+   return key.prefix.every((term,i)=>same(candidate.sub('n',String(i+1)).text(),String(term)))?'right':'wrong';
+  }
+  return [key.value??key,...(key.alternatives??[])].some(answer=>same(value,answer))?'''))
     exercise = EXERCISE_JS
     if book:
         exercise = exercise.replace('if(p.keys.some(key=>key.reveal))', 'if(p.reason)')
@@ -378,6 +384,7 @@ def interactive_key(key):
     if key in text_answers:
         return dict(type='text', accept=text_answers[key])
     alternatives = {
+        '(-1)^n': ['-(-1)^(n-1)', '(-1)^(n+2)', '(-1)^(n-2)', '-(-1)^(n+1)', '(-1)^(3*n)'],
         '-48*(-1/2)^(n-1)': ['96*(-1/2)^n', '-48/(-2)^(n-1)', '96*(-1)^n/2^n'],
         '(4^n-1)/3': ['(2^(2*n)-1)/3'],
     }
@@ -436,7 +443,7 @@ def make_deck(lesson):
               arithmetic_properties.SCRIPT, deck=True, extra_css=PROGRESSION_CSS + PAIR_CSS + arithmetic_properties.CSS)
         return lesson
     book = slug == textbook3_lesson6.LESSON['slug']
-    interactive = slug in ('02-arithmetic-progressions', '03-geometric-progressions')
+    interactive = slug in ('01-sequences-and-terms', '02-arithmetic-progressions', '03-geometric-progressions')
     exercises = [p for p in lesson['pages'] if p['kind'] == '练习']
     thinking_count = sum(p['kind'] == '思考题' for p in lesson['pages'])
     exercise_summary = f'本课共 {len(exercises)} 道填空练习'
@@ -472,6 +479,9 @@ def make_deck(lesson):
             if original['level'] == '难题' and (not source or source.startswith(('自编', '新增题')) or '改编' in source):
                 raise ValueError(f'{slug} 第 {qnum} 题须注明教材或题库原题出处')
             page['keys'] = [interactive_key(k) if interactive else student_key(k) for k in original['keys']]
+            if interactive and 'prefix' in original:
+                assert blanks == 1, (slug, qnum)
+                page['keys'][0]['prefix'] = original['prefix']
             if book:
                 page.update(title=original['level'], group=original['purpose'], book_page=original['book_page'],
                             keys=[textbook3_lesson6.fill_key(k) or student_key(k) for k in original['keys']])
