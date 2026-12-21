@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>06 等差数列中的配对、分段与最值｜可删题目复查</title>
+<style>
+body{font-family:"Microsoft YaHei",system-ui,sans-serif;max-width:1000px;margin:32px auto;padding:0 20px;line-height:1.7;color:#222}
+h1{font-size:22px}h2{font-size:18px;margin-top:32px;border-bottom:1px solid #ddd;padding-bottom:4px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+th,td{border:1px solid #ccc;padding:6px 8px;vertical-align:top;text-align:left}
+th{background:#f4f4f4}
+.del{background:#fdecea}.maybe{background:#fff7e0}.keep{background:#eef8ee}
+.box{border-left:4px solid #4caf50;background:#f3faf3;padding:8px 14px;margin:12px 0}
+code{background:#f2f2f2;padding:1px 4px;border-radius:3px}
+.small{color:#666;font-size:13px}
+</style>
+</head>
+<body>
+<h1>06 等差数列中的配对、分段与最值｜可删题目复查</h1>
+<p class="small">审核对象：<code>C:\_code\math\course\04-sequences\06-arithmetic-sums.html</code>，源数据 <code>C:\_code\math\course\_build\training_06.py</code>，两者一致，共 43 题。<br>
+判断标准取自 <code>C:\_code\math\course-prompts\math-course-planning-prompt.md</code> 第 3、4 节：「同一种用法可以配两道题巩固」「同类题通过不同条件、问法或表达方式加深理解，精简重复练习」。所以只有两道同类题、但条件或问法不同的，不算重复。</p>
+
+<div class="box">
+<b>复查结论</b>：上一轮列的 8 题中，确实可删的是第 <b>2、26、38</b> 题。第 <b>35、40</b> 题也可删，同一问法已出现 3 次以上，删不删看课时。<br>
+第 <b>15、21、22</b> 题撤回，不删。上一轮说第 15 题「输入框无法判对」，这一点说错了：课件里它本来就是纸上作答，再展开「查看答案」。
+</div>
+
+<h2>一、确定可删（3 题）</h2>
+<table>
+<tr><th>题号</th><th>题目</th><th>为什么没有独立价值</th><th>删后谁来覆盖</th></tr>
+<tr class="del"><td>2</td><td>a₃＋a₄＋a₅＋a₆＋a₇＝450，求 a₂＋a₈</td><td>条件与第 1 题一字不差。学生做第 1 题时已求出 a₅＝90，这题只再乘 2</td><td>「下标和相同则项和相同」的直接运用：第 5 题（a₁＋a₁₅＝2a₈）、第 7 题（a₃＋a₉）。带配对的问法：第 13 题</td></tr>
+<tr class="del"><td>26</td><td>前 5 项和 25，后 5 项和 135，总和 256，求项数</td><td>与第 25 题（前 3 项和 34，后 3 项和 146，总和 390，求项数）条件结构、问法、解法完全相同，只换了数字。第 26 题的平均数 16 碰巧等于项数 16，还容易让学生混淆</td><td>第 25 题</td></tr>
+<tr class="del"><td>38</td><td>a₃＝−13，aₙ＝aₙ₋₁＋4，求 a₁、a₂、aₙ 及最小的 Sₙ</td><td>放在第二轮，第二轮要练的是「由部分和的大小、相等或异号反推新增项」，这题不涉及。它的两步都已有题练过：从递推读出公差同第 31 题，求和的最小值同第 32 题。难度低于第一轮</td><td>第 31、32、33 题</td></tr>
+</table>
+
+<h2>二、可删，看课时（2 题）</h2>
+<table>
+<tr><th>题号</th><th>题目</th><th>同一做法已出现在</th><th>删了会少什么</th></tr>
+<tr class="maybe"><td>35</td><td>d＜0，S₆＝5a₁＋10d，求 Sₙ 最大时的 n</td><td>「推出某项为 0，两个和并列最值」已出现在第 31、32、36、43 题，加上这题共 5 次。最接近的是第 36 题（S₅＝S₁₂）</td><td>少练一次认出 5a₁＋10d 就是 S₅</td></tr>
+<tr class="maybe"><td>40</td><td>a₁＜0，a₂₀₁₅＋a₂₀₁₆＞0，a₂₀₁₅a₂₀₁₆＜0，求 Sₙ＜0 的最大 n</td><td>「求部分和保持某种符号的最大 n」已出现在第 39（2）、41 题，加上这题共 3 次。第 40 题与第 39（2）题条件对称，一个公差为负，一个公差为正</td><td>少练一次由 a₁＜0 推出 d＞0，再定两项中谁为负</td></tr>
+</table>
+
+<h2>三、撤回，不删（3 题）</h2>
+<table>
+<tr><th>题号</th><th>上一轮的理由</th><th>复查后为什么保留</th></tr>
+<tr class="keep"><td>15</td><td>原题未写 d≠0，答案框无法判对；第 7 题已练反推下标</td><td>说错了：这题在课件中是纸上作答，答案由「查看答案」展开。它不重复：第 7 题题干直接给出 d≠0，第 15 题不给，学生要自己想到常数列这个反例。提示词要求保留「辨别条件或找到反例」的难题，<code>C:\_code\math\course\04-sequences\课件规划.md:120</code> 的收尾也写明练「判断能否唯一确定」，第 272 行记录了有意保留常数列情形</td></tr>
+<tr class="keep"><td>21</td><td>与第 20 题同法，只多按比例分配</td><td>第 20 题直接给出奇、偶项两组的和。第 21 题给的是总和与两组和之比，条件表达方式不同，属于提示词允许的「不同条件」巩固。同法只有这两题</td></tr>
+<tr class="keep"><td>22</td><td>第 23 题已含同一步</td><td>同法只有第 22、23 两题，问法不同：第 22 题求公差，第 23 题已知首项求远处的和。符合「同一用法配两道」</td></tr>
+</table>
+
+<h2>四、删完后的题量</h2>
+<table>
+<tr><th>方案</th><th>T03</th><th>T04</th><th>T05</th><th>合计</th></tr>
+<tr><td>现在</td><td>16</td><td>13</td><td>14</td><td>43</td></tr>
+<tr><td>只删第一档（2、26、38）</td><td>15</td><td>12</td><td>13</td><td>40</td></tr>
+<tr><td>两档都删（再删 35、40）</td><td>15</td><td>12</td><td>11</td><td>38</td></tr>
+</table>
+
+<h2>五、顺带发现（不影响删题）</h2>
+<ul>
+<li>第 9 题问「a₄/5」，已查原件 <code>C:\_code\math\reference\pdf\07-数列\第2讲　等差数列及其前n项和.pdf</code> 第 6 页：原题为单选题，问 ⅕a₄，题干无误。源标签未注明「单选转填空」，可补上。</li>
+</ul>
+</body>
+</html>
