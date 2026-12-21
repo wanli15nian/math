@@ -5,11 +5,13 @@ from pathlib import Path
 import json
 import re
 
+import arithmetic_properties
 import textbook3_lesson6
-from sequences_data import LESSONS
+from sequences_data import LESSONS as INTRO_LESSONS
 from sequence_training import citation, make_review, make_training
 
 
+LESSONS = [*INTRO_LESSONS, arithmetic_properties.LESSON]
 PRACTICE = [textbook3_lesson6.LESSON, *make_training()]
 REVIEW = make_review()
 ALL_LESSONS = [*LESSONS, *PRACTICE, REVIEW]
@@ -359,6 +361,10 @@ def group_links(lesson):
 
 def make_deck(lesson):
     title, slug = lesson['title'], lesson['slug']
+    if slug == arithmetic_properties.LESSON['slug']:
+        write(OUT / (slug + '.html'), '第4章 · ' + title, arithmetic_properties.render(lesson),
+              arithmetic_properties.SCRIPT, deck=True, extra_css=arithmetic_properties.CSS)
+        return lesson
     book = slug == textbook3_lesson6.LESSON['slug']
     exercises = [p for p in lesson['pages'] if p['kind'] == '练习']
     thinking_count = sum(p['kind'] == '思考题' for p in lesson['pages'])
@@ -573,7 +579,9 @@ def count(lesson):
 
 
 def cards(lessons):
-    return ''.join(f'<a class="card" href="{l["slug"]}.html"><small>{l["slug"][:2]} · 考纲 {l["ids"]} · {count(l)} 题</small>'
+    def size(l):
+        return f'{count(l)} 题' if count(l) else f'{len(l["pages"])} 页'
+    return ''.join(f'<a class="card" href="{l["slug"]}.html"><small>{l["slug"][:2]} · 考纲 {l["ids"]} · {size(l)}</small>'
                    f'<h2>{l["title"]}</h2><p>{l["sub"]}</p></a>' for l in lessons)
 
 
@@ -636,6 +644,8 @@ def catalog_and_sources():
               f'<nav class="grid">{card}</nav></main>')
 
     def breakdown(c):
+        if not c:
+            return '<td>仅列性质</td><td>—</td>'
         ratio = c["难题"] / (c["简单题"] + c["难题"])
         return f'<td>{c["简单题"]} / {c["难题"]} / {c["思考题"]}</td><td>{ratio:.0%}</td>'
 
@@ -654,6 +664,8 @@ def catalog_and_sources():
             f'<p>编号练习共 {total["简单题"] + total["难题"]} 道，其中难题 {total["难题"]} 道。'
             f'另有 {total["思考题"]} 道思考题，不计入难题比例。</p>'
             '<p>基础过关覆盖 4.1 至 4.3。第 13 课 C07 涉及 4.4，第 12 课练习 4.5 中的周期问题。</p>'
+            '<p id="sources-04">04 数学语言表达依据 <a href="../../reference/深国交A1入学数学/A1教材/textbook3.pdf#page=46">'
+            'A1 教材第三册第 6 讲第 53–54 页</a>，共 8 页。</p>'
             '<h2>分类题型与综合题</h2>'
             f'<p>分类训练 {practice_count} 题，综合题 {count(REVIEW)} 题。点击题号进入课件，点击出处查看原题。'
             '查阅 PDF 需要保留仓库中的 reference 目录。</p>'
