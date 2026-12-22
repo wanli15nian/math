@@ -74,7 +74,7 @@ def q(src, prompt, answer, why, art='', use='', hard=False, *, paper=False):
     keys = [long or short for long, short in blank.findall(prompt)]
     assert prompt.count('@') == len(keys), src
     page('练习', f'第 {n} 题', lines(blank.sub('@', prompt))+art,
-         answer=answer, why=why, src=src, keys=keys, n=n, use=use, hard=hard)
+         answer=answer, why=why, src=src, keys=keys, n=n, use=use, hard=hard, paper=paper)
 
 
 def table(rows):
@@ -878,79 +878,159 @@ q('D3 考点一 第 4 题', '已知命题 p 为假。|p：∃t ∈ ℝ，t² −
   '|当 a = −1 时，左边为 (t − 1)²，最小值为 0，符合条件。', hard=True, use='由存在命题为假得到恒成立条件，检查参数范围的端点')
 
 lesson('05-implication', '充分条件与必要条件', 'Sufficient and Necessary Conditions',
-       '从推出的方向判断充分与必要，用解集和反例检验推理。', '会否定命题，能读集合包含关系，知道奇偶性和因式分解。', show_answers=False)
+       '从同一个推出关系读出充分条件和必要条件。', '会否定命题，知道奇偶性和因式分解。', show_answers=False)
 lessons[-1]['css'] = """
 .paired{grid-template-columns:6em minmax(0,1fr)}
 .guide .q .callout{border-color:#77b696}
 .guide .q table{line-height:1.5}
 .page form p:has(.condition){text-wrap:pretty}
 .page p.paired+ p:not(.paired){margin-top:.6em}
-.page form.dense p.implication+ p:not(.implication){margin-top:.6em}
-@media(min-width:951px) and (max-height:780px){
- .page:has(form.dense) h1{margin-bottom:.25em}
- form.dense .palette,form.dense .marking{margin-block:7px}
- .page form.dense p{margin:.15em 0}
-}
+.page:has(.reveal) form p:nth-of-type(3){margin-top:1em}
+.page .reveal .paired>span:first-child{color:var(--accent);font-weight:600}
+.page details.reveal{margin-top:12px;padding-top:8px}
+.page details.reveal .solution{margin-block:6px 0;font-size:max(16px,.8em)}
+.page:has(.reveal) .work-note{padding-top:8px}
 @media(max-width:700px){
  .page form .entry input.condition{width:9.5em;max-width:54vw}
  .page p:has(input[data-key="或"]){font-size:min(1em,4.8vw)}
 }
-.page form p.implication{display:grid;grid-template-columns:5em max-content max-content;align-items:center}
-.page form p.implication span{white-space:nowrap}
-@media(max-width:950px){
- .page form p.implication{grid-template-columns:5em 1fr}
- .page form p.implication span{grid-column:2}
-}
 @media(max-width:540px){
- .page form p.implication{display:block}
- .page form.dense p.implication{margin-block:.3em}
- .page form p.implication span{display:block}
+ .page:has(.reveal){font-size:18px}
+ .page .reveal .paired{display:block}
+ .page .reveal .paired>span{display:block}
  .guide .q td,.guide .q th,.page td,.page th{padding:5px;font-size:15px}
  td:first-child{white-space:nowrap}
  .paired{grid-template-columns:5.5em minmax(0,1fr)}
  .guide .q .callout{padding:10px}
 }
 """
-group('推出与条件', '用 x = 2 与 x² = 4 说明推出，用 x = −2 推翻反向推理。对照“只要……就……”和“只有……才……”，从同一个箭头读出充分条件与必要条件。')
-teach('推出与反例',
-      '设 x 是实数。|当 x = 2 时，x² 一定等于 4。|x = 2 ⇒ x² = 4'
-      '|反过来，x = −2 时，[[x² = 4]] 成立，[[x = 2]] 却不成立。|x² = 4 ⇏ x = 2',
-      'p ⇒ q~读作“p 推出 q”。|　~只要 p 成立，q 就一定成立。|p ⇏ q~读作“p 不能推出 q”。|　~存在使 p 成立、q 不成立的反例。',
-      'Implication · Counterexample')
+group('推出与条件', '用 4、8、12 都是 2 的倍数说明推出，再用同一个例子对照充分条件和必要条件。随后对照“若……则……”“如果……那么……”“只要……就……”“只有……才……”的读法。沿用第四课两人到校的例子，说明 ⇒ 和 ∧、∨ 一样能把两个命题连成一个复合命题。')
+teach('推出', '设 x 是 1 到 12 的整数。|p~x 是 4 的倍数。|q~x 是 2 的倍数。'
+      '|满足 p 的数有 4、8、12，它们都满足 q。|x 是 4 的倍数 ⇒ x 是 2 的倍数',
+      '在给定范围内，每一个满足 p 的 x 都满足 q，就说 p 推出 q。|p ⇒ q　读作“p 推出 q”。', 'Implication')
 page('定义', '充分条件与必要条件',
-     lines('x = 2 ⇒ x² = 4')
-     + definition('充分条件', 'Sufficient condition',
-                  '只要 x = 2，就有 x² = 4。|“x = 2”是“x² = 4”的充分条件。',
-                  'p ⇒ q 时，p 是 q 的充分条件。')
-     + definition('必要条件', 'Necessary condition',
-                  '只有 x² = 4，x 才可能等于 2。|“x² = 4”是“x = 2”的必要条件。',
-                  'p ⇒ q 时，q 是 p 的必要条件。'))
+     '<div class="condition-meaning">'
+     + lines('x 是 4 的倍数 ⇒ x 是 2 的倍数'
+             '|充分条件~只要 x 是 4 的倍数，[[x 就是 2 的倍数。]]'
+             '|必要条件~如果 x 不是 2 的倍数，[[x 就不可能是 4 的倍数。]]')
+     + '</div><div class="callout">'
+     + lines('若 p ⇒ q，则|p 是 q 的充分条件，[[即 p 成立就能保证 q 成立。]]'
+             '|q 是 p 的必要条件，[[即 q 不成立时，p 也不成立。]]')
+     + '</div>', en='Sufficient condition · Necessary condition', css="""
+.condition-meaning .paired>span:first-child{font-weight:600;color:var(--accent)}
+@media(max-width:380px){
+ .condition-meaning .paired{display:block}
+ .condition-meaning .paired>span{display:block}
+ :is(.page,.body):has(.condition-meaning) .callout{font-size:17px}
+}
+""")
+page('读法', 'p ⇒ q 的几种读法',
+     '<div class="logic-rows">' + lines('p~x 是 4 的倍数。|q~x 是 2 的倍数。')
+     + '</div><div class="logic-rows readings">'
+     + lines('若 p，则 q~[[若 x 是 4 的倍数，]][[则 x 是 2 的倍数。]]'
+             '|如果 p，那么 q~[[如果 x 是 4 的倍数，]][[那么 x 是 2 的倍数。]]'
+             '|只要 p，就 q~[[只要 x 是 4 的倍数，]][[x 就是 2 的倍数。]]'
+             '|只有 q，才 p~[[只有 x 是 2 的倍数，]][[x 才可能是 4 的倍数。]]')
+     + '</div>', en='If · Only if',
+     teacher_note='“只要”后面跟充分条件 p，“只有”后面跟必要条件 q。'
+                  '|If p, then q、q if p 和 p only if q 的推理方向都是 p ⇒ q。',
+     css=connective_css+"""
+.page .logic-rows.readings .paired,.guide .logic-rows.readings .paired{grid-template-columns:8em minmax(0,1fr)}
+@media(max-width:760px){
+ .page .logic-rows.readings .paired,.guide .logic-rows.readings .paired{display:block;margin-block:.55em}
+ .readings .paired>span{display:block}
+}
+""")
+page('定义', '用 ⇒ 组成新命题',
+     '<div class="logic-rows">' + lines(arrival_statements)
+     + '</div><div class="logic-rows">' + lines(arrival_combinations)
+     + '</div><div class="callout">'
+     + lines('和 ∧、∨ 一样，[[⇒ 能把两个命题]][[组合成一个新命题。]]'
+             '|[[p ⇒ q：“如果小明到了，]][[那么小红也到了。”]]'
+             '|这句话也可以判定真假，[[是个命题。]]'
+             '|比如，小明到了，[[小红却没到，]][[这个命题就是]][[不成立的（假的）。]]')
+     + '</div>', en='Conditional statement',
+     teacher_note='“如果”后面的“小明到了”是条件，“那么”后面的“小红也到了”是结论。'
+                  '|当且仅当 p 为真、q 为假时，复合命题 p ⇒ q 为假。')
 q('D2 思考辨析（1）', '判断正误。当 q 是 p 的必要条件时，p 是 q 的充分条件。', '对。',
-  'q 是 p 的必要条件，说明只有 q 成立，p 才能成立。|p ⇒ q|因此只要 p 成立，q 就成立，p 是 q 的充分条件。', use='补充同一推理的两种说法')
-q('D2 思考辨析（2）', '判断正误。q 不是 p 的必要条件时，p ⇏ q 成立。', '对。',
-  'q 不是 p 的必要条件，说明 q 不成立时，p 仍有可能成立。|这就给出了 p 成立而 q 不成立的反例，所以 [[p ⇏ q]]。', use='补充不能推出的读法')
+  'q 是 p 的必要条件，说明只有 q 成立，p 才能成立。|p ⇒ q|因此只要 p 成立，q 就成立，p 是 q 的充分条件。', use='由 q 对 p 的必要性判断 p 对 q 的充分性')
+q('D2 思考辨析（2）', '判断正误。q 不是 p 的必要条件时，p 不能推出 q。', '对。',
+  '如果 p 能推出 q，q 就是 p 的必要条件。|题中说 q 不是 p 的必要条件，所以 p 不能推出 q。', use='用文字表述原题的“p ⇏ q”，练习必要条件的含义')
 
-group('充要条件与集合', '用偶数与整除说明充要条件，改变 x 的取值范围，观察反例是否还存在。对照两个方向的判断结果，再用解集的包含或相等解释四种关系。')
-teach('充要条件',
-      '整数 n 是偶数，就能被 2 整除。|反过来，整数 n 能被 2 整除，就是偶数。',
-      '若 p ⇒ q 且 q ⇒ p，则 p 与 q 互为充要条件。|p ⇔ q　读作“p 当且仅当 q”。',
-      'Necessary and sufficient condition',
-      '把 x 的范围限制为非负实数，x = −2 就不再是反例。|此时 x² = 4 只有一个解 x = 2。|在 x ≥ 0 的范围内，x = 2 ⇔ x² = 4。')
-teach('四种条件关系',
-      '2 是偶数，却不是 3 的倍数。|3 是 3 的倍数，却不是偶数。|所以“是偶数”和“是 3 的倍数”互相都不能推出。',
-      '判断 p 是 q 的什么条件，要分别检验两个方向。',
-      'Sufficiency and necessity',
-      art=table('p ⇒ q/q ⇒ p/p 是 q 的什么条件'
-                '|成立/成立/充要条件|成立/不成立/充分不必要条件|不成立/成立/必要不充分条件|不成立/不成立/既不充分也不必要条件'), kind='结论')
-teach('条件与集合',
-      '设 x 是实数。|p　x = 2~解集 P = {2}|q　x² = 4~解集 Q = {−2, 2}'
-      '|P 中的数都在 Q 中，所以 [[p ⇒ q]]。|−2 只在 Q 中，所以 [[q ⇏ p]]。'
-      '|P ⊊ Q，p 是 q 的充分不必要条件。',
-      '在同一范围内，设 p、q 的解集分别为 P、Q。|p ⇒ q~等价于 P ⊆ Q。|p ⇔ q~等价于 P = Q。',
-      'Implication and inclusion', kind='命题')
+group('充要条件', '三个例子都先检验两个推理方向，再用例子中的话说明条件关系，最后用符号归纳。用 2、3 和 6 的倍数说明充要条件与等价。用下雨和地面湿说明单向成立，区分充分不必要与必要不充分。用手机连上 Wi-Fi 和能上网说明既不充分也不必要。')
+
+
+def condition_example(title, english, setting, statements, directions, meaning, rule, **info):
+    page('例子', title,
+         '<div class="condition-example">' + lines(setting) + lines(statements)
+         + '<div class="condition-directions">' + lines(directions) + '</div>'
+         + '<div class="condition-reading">' + lines(meaning) + '</div>'
+         + '<div class="callout">' + lines(rule) + '</div></div>', en=english, **info)
+
+
+lessons[-1]['css'] += """
+.condition-example .paired{grid-template-columns:4.5em minmax(0,1fr)}
+.condition-example p,.page:has(.condition-example) h1{text-wrap:pretty}
+.condition-directions{margin-block:.85em}
+.condition-directions .paired>span:first-child{font-weight:600;color:var(--accent)}
+.condition-directions .paired+.paired{margin-top:.5em}
+.condition-reading{margin-block:.85em}
+@media(min-width:701px) and (max-height:960px){
+ .page .condition-example{font-size:clamp(19px,2.88vh,25px)}
+ .page .condition-example p{margin-block:.2em}
+ .page .condition-example .callout{margin:0;padding-block:.45em}
+ .page .condition-directions,.page .condition-reading{margin-block:.65em}
+}
+@media(max-width:650px){
+ .page:has(.condition-example) h1{text-wrap:balance;font-size:clamp(24px,6.6vw,28px)}
+ .page:has(.condition-example) .tag span{text-wrap:balance}
+ .page .condition-example,.guide .q .condition-example{font-size:18px}
+ .page .condition-example p{margin-block:.2em}
+ .page .condition-directions,.page .condition-reading{margin-block:.6em}
+ .page .condition-example .callout{margin:0}
+ .condition-example .paired{grid-template-columns:1.6em minmax(0,1fr)}
+ .condition-directions .paired{display:block}
+ .condition-directions .paired>span{display:block}
+}
+"""
+condition_example(
+    '充要条件', 'Necessary and sufficient',
+    '设 n 是自然数。',
+    'p~n 既是 2 的倍数，又是 3 的倍数。|q~n 是 6 的倍数。',
+    'p ⇒ q~2 和 3 的最小公倍数是 6，所以它们的公倍数都是 6 的倍数。'
+    '|q ⇒ p~6 = 2 × 3，所以 6 的倍数既是 2 的倍数，又是 3 的倍数。',
+    '“n 是 2 和 3 的公倍数”和“n 是 6 的倍数”互为充要条件。',
+    '当 [[p ⇒ q]] 且 [[q ⇒ p]] 时：|p 与 q 互为充要条件，记作 [[p ⇔ q。]]'
+    '|这时也说命题 p 与命题 q 等价（equivalent）。'
+    '|[[p ⇔ q]] 读作“当且仅当 p 成立时，q 成立”。',
+    teacher_note='n 是偶数 ⇔ n 可以被 2 整除'
+                 '|若整数 n 是偶数，则 n 能被 2 整除。'
+                 '|反之，若整数 n 能被 2 整除，则 n 是偶数。'
+                 '|两个命题可以互相推出，互为充要条件。')
+condition_example(
+    '单向成立', 'One-way implication',
+    '“地面湿了，说明刚才下雨了。”',
+    'p~刚才这里下雨了。|q~地面湿了。',
+    'p ⇒ q~雨水直接落在地上，还没来得及干，地面一定是湿的。'
+    '|q ⇏ p~地面湿了，不能断定刚才下过雨，也可能是洒水车刚洒过水。',
+    '下雨是地面湿了的充分但不必要条件。|地面湿了是下雨的必要但不充分条件。',
+    '当 [[p ⇒ q]] 且 [[q ⇏ p]] 时：|p 是 q 的充分不必要条件。|q 是 p 的必要不充分条件。')
+condition_example(
+    '既不充分也不必要条件', 'Neither sufficient nor necessary',
+    '“手机连上 Wi-Fi 就能上网。”',
+    'p~手机连上了 Wi-Fi。|q~手机能上网。',
+    'p ⇏ q~关掉移动数据后，如果家里宽带断了，连上 Wi-Fi 也上不了网。'
+    '|q ⇏ p~没连 Wi-Fi，用移动数据也能上网。',
+    '连上 Wi-Fi 不能保证手机能上网，所以它不是充分条件。'
+    '|不连 Wi-Fi 也能上网，所以连上 Wi-Fi 也不是必要条件。',
+    '当 [[p ⇏ q]] 且 [[q ⇏ p]] 时：|p 既不是 q 的充分条件，也不是 q 的必要条件。')
+
+
 q('D2 教材衍化 1', '“(x − 1)(x + 2) = 0”是“x = 1”的 [[@【必要不充分】 条件]]。',
-  '必要不充分。', '乘积为零时，至少有一个因数为零。|前者的解集为 {−2, 1}。|后者的解集为 {1}。'
-  '|x = 1 能推出乘积为零。|取 x = −2，乘积也为零，反向推理不成立。', use='补充离散解集的比较')
+  '必要不充分。', '看充分性~取 x = −2，第二个因数为 0，乘积为 0，但 x ≠ 1。'
+  '|　~所以乘积为 0 不能推出 x = 1。'
+  '|看必要性~若 x = 1，则第一个因数为 0，乘积一定为 0。'
+  '|　~所以 x = 1 能推出乘积为 0。', use='补充用零乘积检验两个推理方向的练习')
 q('A16 例题 4', '（1）已知 p 为 a > 2，q 为 a > 3。|p 是 q 的 [[@【必要不充分】 条件]]。'
   '|（2）设 m、n 是整数。|“m、n 均为偶数”是“m + n 是偶数”的 [[@【充分不必要】 条件]]。',
   '（1）必要不充分。|（2）充分不必要。',
@@ -964,32 +1044,160 @@ q('D4 考点二 例 1（2）', '已知 p 为 x = 2，|q 为 x − 2 = √(2 − 
   '充要。', 'p ⇒ q~代入 x = 2，等式两边都等于 0。'
   '|q ⇒ p~由 2 − x ≥ 0 得 x ≤ 2。|　~等式右边非负，所以 [[x − 2 ≥ 0]]。|　~因此 [[x ≥ 2]]。|　~所以 x = 2。', use='补充两个方向都成立的情形')
 
-group('逆命题、否命题与逆否命题', '对照同一命题的四种形式，用反例说明哪两种形式同真同假。区分否命题与对整个命题的否定。')
-teach('命题的四种形式', '设 x 是实数，原命题为“若 x = 2，则 x² = 4”。',
-      '逆命题~交换条件与结论。|否命题~分别否定条件和结论。|逆否命题~交换条件与结论，再分别否定。', 'Converse · Inverse · Contrapositive',
-      art=table('名称/形式/例子|原命题/若 p，则 q/若 x = 2，则 x² = 4|逆命题/若 q，则 p/若 x² = 4，则 x = 2'
-                '|否命题/若 ¬p，则 ¬q/若 x ≠ 2，则 x² ≠ 4|逆否命题/若 ¬q，则 ¬p/若 x² ≠ 4，则 x ≠ 2'))
-teach('原命题与逆否命题',
-      '原命题~若 p，则 q。|逆否命题~若 ¬q，则 ¬p。'
-      '|原命题的反例满足 p 成立、q 不成立。|逆否命题的反例满足 ¬q 成立、¬p 不成立。|两种说法都要求 p 为真、q 为假。',
-      '原命题与逆否命题同真同假。|逆命题与否命题互为逆否命题，也同真同假。', 'Contraposition',
-      '以“若 [[x = 2]]，则 [[x² = 4]]”为例。|否命题~若 x ≠ 2，则 x² ≠ 4。|命题的否定~存在实数 x，使 x = 2 且 x² ≠ 4。', kind='结论')
+group('逆否命题', '用倍数和星期的例子说明逆命题的真假要单独判断。交换条件与结论，再分别否定，得到逆否命题。用韦恩图、演出名单和两科成绩说明原命题与逆否命题等价。最后通过证明逆否命题，说明两个自然数的积是奇数时，两个因数都是奇数。')
+
+
+def converse_example(label, condition, conclusion, reason):
+    return (f'<div class="converse"><strong>{label}</strong>'
+            + lines(f'原命题~[[若{condition}，]][[则{conclusion}。]]'
+                    f'|逆命题~[[若{conclusion}，]][[则{condition}。]]')
+            + f'<p class="reason">{fmt(reason)}</p></div>')
+
+
+page('定义', '逆命题',
+     '<div class="callout">交换原命题的<strong>条件</strong>和<strong>结论</strong>，<span>就得到它的逆命题。</span></div>'
+     + converse_example('例 1', ' x 是 4 的倍数', ' x 是偶数', '逆命题为假，6 是偶数，却不是 4 的倍数。')
+     + converse_example('例 2', '今天是星期一', '明天是星期二', '逆命题为真，[[星期二的前一天是星期一。]]'),
+     en='Converse', css="""
+.converse{margin-top:.8em}
+.converse strong{color:var(--accent)}
+.page .converse p,.guide .q .converse p{margin:.14em 0}
+.converse .paired{grid-template-columns:4.5em 1fr}
+.converse .reason{font-size:.86em;color:var(--muted)}
+.statement-pair .paired>span:first-child{font-weight:600;color:var(--accent)}
+.statement-pair{margin-block:.65em}
+@media(max-width:760px){
+ .converse .paired{grid-template-columns:4em 1fr}
+ .converse .reason{padding-top:.1em}
+ .guide .q:has(.converse,.statement-pair) h3{font-size:18px}
+ :is(.page,.q):has(.converse,.statement-pair) .callout :is(strong > span, strong + span){display:inline-block}
+ .statement-pair .paired{grid-template-columns:4.8em 1fr}
+ .statement-pair .paired>span:last-child{display:grid}
+}
+@media(max-width:360px){
+ .statement-pair .paired{display:block}
+ .statement-pair .paired>span:first-child{display:block}
+}
+""")
+page('定义', '逆否命题',
+     '<div class="callout">'
+     + lines('[[把条件和结论交换，]][[再分别否定，]][[就得到逆否命题。]]')
+     + '<p><strong>原命题与逆否命题等价。</strong></p>'
+     + '<p class="contrapositive"><span>“若 p，则 q”</span> ⇔ <span>“若 ¬q，则 ¬p”</span></p>'
+     + '</div><div class="statement-pair"><strong>例　整数的奇偶性</strong>'
+     + lines('原命题~[[若 x 是 4 的倍数，]][[则 x 是偶数。]]'
+             '|逆否命题~[[若 x 是奇数，]][[则 x 不是 4 的倍数。]]')
+     + '</div>' + lines('两句话说的是同一件事，[[4 的倍数中没有奇数。]]'),
+     en='Contrapositive', css="""
+.callout .contrapositive{font-weight:600;color:var(--accent);white-space:nowrap}
+@media(max-width:500px){
+ .callout .contrapositive{font-size:min(1em,4.3vw)}
+}
+""",
+     teacher_note='原命题排除了“p 成立而 q 不成立”的情况。|逆否命题也排除了这一种情况，所以两者等价。')
+
+
+def inclusion_diagram():
+    description = '全集为 1 到 12 的整数。小圆 A 中是 4、8、12，大圆 B 中还有 2、6、10，奇数都在 B 外。'
+    points = [(4,108,132),(8,154,132),(12,131,166),(2,219,88),(6,238,132),(10,213,179),
+              (1,34,77),(3,34,130),(5,34,183),(7,326,77),(9,326,130),(11,326,183)]
+    marks = ''.join(f'<text x="{x}" y="{y}">{value}</text>' for value,x,y in points)
+    return f"""<svg viewBox="0 0 372 242" role="img" aria-label="{description}">
+    <rect x="2" y="2" width="368" height="238" rx="9" fill="#fffefb" stroke="#9eb6ae" stroke-width="2"/>
+    <circle cx="172" cy="121" r="109" fill="#e3e9f4" stroke="#47598a" stroke-width="2.5"/>
+    <circle cx="131" cy="126" r="59" fill="#c1e5d5" stroke="#126b60" stroke-width="2.5"/>
+    <g text-anchor="middle" font-size="22">
+      <g font-weight="600"><text x="26" y="32">U</text>
+      <text x="131" y="99" fill="#126b60">A</text><text x="183" y="47" fill="#47598a">B</text></g>
+      {marks}
+    </g></svg>"""
+
+
+def contrapositive_example(title, setup, visual, original, contrapositive, *, en=""):
+    page('例子', title,
+         '<div class="logic-example">' + lines(setup) + visual
+         + '<div class="statement-pair">' + lines(f'原命题~{original}|逆否命题~{contrapositive}')
+         + '</div><div class="callout"><strong>原命题与逆否命题等价。</strong></div></div>', en=en)
+
+
+lessons[-1]['css'] += """
+.inclusion{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:5%;margin:.5em 0}
+.logic-example .inclusion .paired{grid-template-columns:2em 1fr}
+.inclusion .paired>span:first-child{font-weight:600;color:var(--accent)}
+@media(min-width:761px) and (max-height:780px){
+ .inclusion svg{max-height:29vh}
+ .page:has(.inclusion) p{margin-block:.2em}
+}
+@media(max-width:760px){
+ .inclusion{display:block}
+ .inclusion svg{max-width:265px;margin:0 auto .55em}
+ .page:has(.inclusion) p{margin-block:.18em}
+ .page:has(.inclusion) .callout{margin-block:10px 0}
+}
+.logic-example table{max-width:32em;margin-block:.7em;font-size:.88em}
+.logic-example .paired{grid-template-columns:5.2em 1fr}
+@media(max-width:760px){
+ .page .logic-example,.guide .q .logic-example{font-size:18px}
+ .logic-example .paired{grid-template-columns:4.6em 1fr}
+ .logic-example .paired>span:last-child{display:block;text-wrap:balance}
+ .logic-example>p{text-wrap:balance}
+ .logic-example table{font-size:16px}
+}
+"""
+contrapositive_example(
+    '韦恩图中的逆否命题', '全集 U 是 1 到 12 的整数。',
+    '<div class="inclusion">' + inclusion_diagram() + '<div>'
+    + lines('A~4 的倍数组成的集合。|B~偶数组成的集合。') + '</div></div>',
+    '[[若 x 在 A 内，]][[则 x 在 B 内。]]',
+    '[[若 x 在 B 外，]][[则 x 在 A 外。]]', en='Venn diagram')
+contrapositive_example(
+    '报名与登台演出', '班级晚会结束后，老师整理了两份名单。',
+    table('名单/同学|报名/小安、小林、小雨、小文|登台/小安、小雨'),
+    '[[若一名同学登台了，]][[他就报过名。]]', '[[若一名同学没报名，]][[他就没登台。]]')
+contrapositive_example(
+    '两科都及格', '每科满分 100 分，60 分及格。',
+    table('同学/数学/英语/总分|小安/60/60/120|小林/62/55/117|小雨/90/50/140'),
+    '若两科都及格，[[则总分至少是 120 分。]]',
+    '若总分低于 120 分，[[则至少有一科不及格。]]')
+
+page('证明', '用逆否命题证明',
+     '<div class="product-example"><div class="callout"><strong>如果原命题难证，<span>可以改证它的逆否命题。</span>'
+     '<br>证明了逆否命题，<span>也就证明了原命题。</span></strong></div>'
+     + '<strong class="example-label">例题：</strong>'
+     + lines('如果 a、b 都是自然数，证明：[[若 a × b 是奇数，]][[则 a 和 b 都是奇数。]]')
+     + '<div class="statement-pair">'
+     + lines('逆否命题~[[若 a 或 b 是偶数，]][[则 a × b 是偶数。]]')
+     + '</div><div class="product-proof"><strong>证明：</strong>'
+     + lines('假设 a 是偶数，[[则有一个自然数 n，]][[使得 a = 2n。]]'
+             '|a × b = 2 × n × b = 2 × (n × b)'
+             '|[[因为 n × b 是自然数，]][[所以 a × b 能被 2 整除，是偶数。]]'
+             '|若 b 是偶数，交换 a 和 b 的位置，同理可证。'
+             '|逆否命题成立，因此原命题也成立。')
+     + '</div></div>', tag='技巧：换逆否命题证明', en='Proof by contraposition', css="""
+.product-example{font-size:max(16px,.8em)}
+.product-example .example-label,.product-proof strong,.product-proof p:nth-of-type(2){font-weight:600;color:var(--accent)}
+.page .product-proof p,.guide .q .product-proof p{margin:.18em 0;line-height:1.45}
+@media(max-height:780px), (max-width:760px){
+ .page:has(.product-proof) .statement-pair{margin-block:.4em}
+ .page:has(.product-proof) .callout{margin-block:12px}
+}
+""")
 q('A17 课后巩固 1', '写出命题“若 [[x² < 1]]，则 [[−1 < x < 1]]”的逆否命题。|若 [[x @【≤】 −1]] @【或】 [[x @【≥】 1，]]|则 [[x² @【≥】 1]]。',
   '若 x ≤ −1 或 x ≥ 1，则 x² ≥ 1。', '原结论要求 x > −1 且 x < 1。|否定后，只要有一边不满足即可，两个端点也要包括在内。'
   '|x ≤ −1 或 x ≥ 1|原条件 x² < 1 的否定是 x² ≥ 1。|把原结论的否定写在“若”后，原条件的否定写在“则”后。')
-q('A15 变式 3-1', '已知原命题“若 ab = 0，则 a、b 中至少有一个为零”。|写出它的逆命题、否命题、逆否命题。'
-  '|逆命题　　若 @【式:a=0或b=0】，则 @【式:ab=0】。|否命题　　若 @【式:ab≠0】，则 @【式:a≠0且b≠0】。|逆否命题　若 @【式:a≠0且b≠0】，则 @【式:ab≠0】。',
-  '逆命题~若 a = 0 或 b = 0，则 ab = 0。|否命题~若 ab ≠ 0，则 a ≠ 0 且 b ≠ 0。|逆否命题~若 a ≠ 0 且 b ≠ 0，则 ab ≠ 0。',
-  '“至少有一个为零”写成 a = 0 或 b = 0。|否定时要同时排除两种可能，得到 a ≠ 0 且 b ≠ 0。'
-  '|原条件 ab = 0 的否定是 ab ≠ 0。|只交换两端得到逆命题，只否定两端得到否命题。|再交换否命题的两端，就得到逆否命题。')
-q('A15 例题 3', '（1）已知原命题“若 [[a + b + c = 3]]，则 [[a² + b² + c² ≥ 3]]”。|写出它的逆命题、否命题、逆否命题。'
-  '|逆命题　　若 @【式:a²+b²+c²≥3】，则 @【式:a+b+c=3】。|否命题　　若 @【式:a+b+c≠3】，则 @【式:a²+b²+c²<3】。|逆否命题　若 @【式:a²+b²+c²<3】，则 @【式:a+b+c≠3】。'
-  '|（2）已知原命题“若 a + b ≥ 2，则 a、b 中至少有一个不小于 1”。|判断原命题和逆命题的真假。|原命题　@【真】|逆命题　@【假】',
-  '（1）|逆命题~若 a² + b² + c² ≥ 3，则 a + b + c = 3。|否命题~若 a + b + c ≠ 3，则 a² + b² + c² < 3。|逆否命题~若 a² + b² + c² < 3，则 a + b + c ≠ 3。'
+q('A15 变式 3-1', '已知原命题“若 ab = 0，则 a、b 中至少有一个为零”。|写出它的逆命题和逆否命题。',
+  '逆命题~若 a、b 中至少有一个为零，[[则 ab = 0。]]|逆否命题~若 a、b 都不为零，[[则 ab ≠ 0。]]',
+  '写逆命题时，只交换条件和结论。|写逆否命题时，交换后还要分别否定。'
+  '|“至少有一个为零”的否定是“两个都不为零”。',
+  use='选取逆命题和逆否命题两问，在纸上改写“至少有一个”', paper=True)
+q('A15 例题 3', '（1）[[若 a + b + c = 3，]][[则 a² + b² + c² ≥ 3。]]|在纸上写出[[逆命题和逆否命题。]]'
+  '|（2）[[若 a + b ≥ 2，]][[则 a、b 中至少有一个不小于 1。]]|判断原命题和逆命题的真假。|原命题　@【真】|逆命题　@【假】',
+  '（1）|逆命题~[[若 a² + b² + c² ≥ 3，]][[则 a + b + c = 3。]]|逆否命题~[[若 a² + b² + c² < 3，]][[则 a + b + c ≠ 3。]]'
   '|（2）|原命题~真。|逆命题~假。',
-  '（1）交换条件和结论得到逆命题。|将“=”改为“≠”，将“≥”改为“<”，得到否命题。|交换否命题的两端得到逆否命题。'
+  '（1）交换条件和结论得到逆命题。|再把“≥”改为“<”，把“=”改为“≠”，就得到原命题的逆否命题。'
   '|（2）“至少有一个不小于 1”的否定是“两数都小于 1”。|若 a < 1 且 b < 1，则 a + b < 2。|逆否命题为真，所以原命题为真。'
-  '|逆命题是“若 a、b 中至少有一个不小于 1，则 a + b ≥ 2”。|取 a = 1，b = 0，满足 a ≥ 1，但 a + b = 1 < 2。|所以逆命题为假。')
+  '|逆命题是“若 a、b 中至少有一个不小于 1，则 a + b ≥ 2”。|取 a = 1，b = 0，满足 a ≥ 1，但 a + b = 1 < 2。|所以逆命题为假。',
+  use='第（1）问在纸上写逆命题和逆否命题，第（2）问在线判断原命题和逆命题的真假', paper=True)
 
 lesson('06-language-practice', '练习', 'Practice',
        '集合运算、包含关系和充分必要条件。', '前五课，简单因式分解和绝对值。')

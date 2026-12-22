@@ -302,8 +302,9 @@ def question(p):
         buttons=''.join(f'<button type="button" data-insert="{escape(sym)}">{escape(sym)}</button>'
                         for sym in dict.fromkeys(tools))
         palette=f'<div class="palette" role="group" aria-label="插入符号">{buttons}</div>'
+    check_label = '检查填空' if p.get('paper') else '检查本题'
     return (f'<form class="{layout}">{body}{hint}{palette}<div class="marking">'
-            '<button type="submit">检查本题</button><span role="status"></span></div></form>')
+            f'<button type="submit">{check_label}</button><span role="status"></span></div></form>')
 
 
 def make_deck(d):
@@ -334,11 +335,11 @@ def make_deck(d):
                 name,*parts = g['method']
                 guide.append(f'<article class="q method"><h3>{name}</h3>'+''.join(
                     f'<strong>{h}</strong>{lines(t)}' for h,t in zip(['适用条件与原理','例子','逐题用法','易错处'],parts))+'</article>')
-        tag = kind+(f'　·　{g["title"]}' if not training else '')
+        tag = p.get('tag', kind+(f'　·　{g["title"]}' if not training else ''))
         if p.get('en'):
             tag += f'<span lang="en">{p["en"]}</span>'
         extra = ''
-        if 'answer' in p and kind != '思考' and d['show_answers']:
+        if 'answer' in p and kind != '思考' and (d['show_answers'] or p.get('paper')):
             if kind=='练习' and not p['keys']:
                 extra = '<div class="work-note">请在纸上作答，再展开核对。</div>'
             extra += '<details class="reveal"><summary>查看答案</summary>'+solution(p)+'</details>'
@@ -411,7 +412,7 @@ def planning(total):
     for d in lessons:
         plan.append(f'|[{d["slug"][:2]} {d["title"]}]({d["slug"]}.html)|{d["goal"]}|{count(d)}|{count(d,"思考")}|')
     plan.append(f"""
-全部 {total} 道练习共 {sum(len(p.get("keys", [])) for d in lessons for p in d["pages"])} 个在线填空，支持逐空判分、修改重试和翻页保留作答。第三课三节各 6 题，另有 2 道思考题。第一课分为集合（第 1—6 题）、常见数集（第 7—12 题）、区间（第 13—18 题）三节，每节 6 道填空题。第四课共 20 题，分为命题与逻辑联结词（第 1—6 题）、全称量词与存在量词（第 7—14 题）、含量词的否定（第 15—20 题）。第五课三节分别练习推出与条件（第 1—2 题）、充要条件与集合（第 3—6 题）、命题的四种形式（第 7—9 题）。第一、三、四、五课的学生页只显示判分结果，完整答案和解析保留在老师入口。\n\n先分清对象和集合，才好比较两个集合。先用名单理解同时满足、至少满足一项和取反，再把它们移到命题上。最后用集合包含解释能否推出，回到自然语言。
+全部 {total} 道练习共 {sum(len(p.get("keys", [])) for d in lessons for p in d["pages"])} 个在线填空，支持逐空判分、修改重试和翻页保留作答。第三课三节各 6 题，另有 2 道思考题。第一课分为集合（第 1—6 题）、常见数集（第 7—12 题）、区间（第 13—18 题）三节，每节 6 道填空题。第四课共 20 题，分为命题与逻辑联结词（第 1—6 题）、全称量词与存在量词（第 7—14 题）、含量词的否定（第 15—20 题）。第五课三节分别练习推出与条件（第 1—2 题）、充要条件（第 3—6 题）、{lessons[4]["groups"][2]["title"]}（第 7—9 题）。第一、三、四课和第五课第 1—7 题的学生页只显示判分结果。第五课第 8 题和第 9 题第（1）问在纸上改写命题，可展开答案核对。第 9 题第（2）问在线判断真假。老师入口保留完整答案和解析。\n\n先分清对象和集合，才好比较两个集合。先用名单理解同时满足、至少满足一项和取反，再把它们移到命题上。最后分别检验两个推理方向，判断充分性和必要性。
 
 ## 2. 考纲与真题
 
