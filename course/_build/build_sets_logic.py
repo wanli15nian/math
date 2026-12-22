@@ -399,20 +399,32 @@ def catalogs(total):
 
 def planning(total):
     basic = total-count(lessons[-1])
+    thoughts = sum(count(d, "思考") for d in lessons)
+    blanks = sum(len(p.get("keys", [])) for d in lessons for p in d["pages"])
     plan = [f"""# 第 1 章　集合与简易逻辑
 
 ## 1. 全章安排
 
-已确认以 [原五课](../../courseware/01-sets-and-logic/index.html) 的教学内容为基础，使用教材和配套讲义原题。01—05 讲解与练习穿插，06《练习》按解法分组。六课均已制作，供教学审核。
+全章按已确认的[原五课](../../courseware/01-sets-and-logic/index.html)内容安排，6 课均已制作。基础过关 5 课 {basic} 题，分类题型 1 课 {total-basic} 题，本章不设跨章综合题。实际共 **{total} 道练习**，另有 **{thoughts} 道思考题**。同一题干的多空或多问合计 1 题。
 
-本章按实际选题定稿，计划与交付一致。基础过关 5 课 {basic} 题，分类题型 1 课 {total-basic} 题，综合题 0 课 0 题。共 {total} 题。按独立题干计数，同一题的多空和连续设问合计一次。直接用例子和定义讲解，不设自编提问。未注明时，数值变量按实数讨论，ℕ 包含 0。
+第 01 课先认识元素，学习用不同方法表示集合。第 02 课比较两个集合，第 03 课用名单、韦恩图和数轴做集合运算。第 04 课把“同时满足”“至少满足一项”和否定写成逻辑表达式。第 05 课分别检验两个推理方向。第 06 课按解法分组，练习从不同问法中识别相同的数学关系。
 
-|编号与课名|教学内容|练习|思考|
-|---|---|---:|---:|"""]
+|编号与课名|各节内容与练习题号|页数|练习|思考|
+|---|---|---:|---:|---:|"""]
     for d in lessons:
-        plan.append(f'|[{d["slug"][:2]} {d["title"]}]({d["slug"]}.html)|{d["goal"]}|{count(d)}|{count(d,"思考")}|')
+        sections = []
+        for j, g in enumerate(d["groups"], 1):
+            group_pages = [(i, p) for i, p in enumerate(d["pages"], 2) if p["group"] == j]
+            nums = [p["n"] for _, p in group_pages if "src" in p]
+            span = f'{nums[0]}—{nums[-1]}' if len(nums) > 1 else str(nums[0])
+            sections.append(f'[{g["title"]}]({d["slug"]}.html#page={group_pages[0][0]})（{span}）')
+        plan.append(f'|[{d["slug"][:2]} {d["title"]}]({d["slug"]}.html)|{"<br>".join(sections)}|{len(d["pages"])+1}|{count(d)}|{count(d,"思考")}|')
     plan.append(f"""
-全部 {total} 道练习共 {sum(len(p.get("keys", [])) for d in lessons for p in d["pages"])} 个在线填空，支持逐空判分、修改重试和翻页保留作答。第三课三节各 6 题，另有 2 道思考题。第一课分为集合（第 1—6 题）、常见数集（第 7—12 题）、区间（第 13—18 题）三节，每节 6 道填空题。第二课共 18 题，每节 5 道基础题、1 道提高题。第四课共 20 题，分为命题与逻辑联结词（第 1—6 题）、全称量词与存在量词（第 7—14 题）、含量词的否定（第 15—20 题）。第五课三节分别练习推出与条件（第 1—2 题）、充要条件（第 3—6 题）、{lessons[4]["groups"][2]["title"]}（第 7—9 题）。第一、三、四课和第五课第 1—7 题的学生页只显示判分结果。第五课第 8 题和第 9 题第（1）问在纸上改写命题，可展开答案核对。第 9 题第（2）问在线判断真假。老师入口保留完整答案和解析。\n\n先分清对象和集合，才好比较两个集合。先用名单理解同时满足、至少满足一项和取反，再把它们移到命题上。最后分别检验两个推理方向，判断充分性和必要性。
+点击节名可打开该节首页。[题源索引](sources.html)可按题号查看练习与原题出处。第 03 课的 18 道练习已逐题复核所属小节、答案和解析。
+
+- 全章共 {blanks} 个在线填空，支持逐空判分、修改重试和翻页保留作答。第 02、06 课可逐题展开答案。第 01、03、04 课和第 05 课第 1—7 题只显示判分结果。
+- 第 05 课第 8 题和第 9 题第（1）问在纸上改写命题，可展开答案核对。第 9 题第（2）问在线判断真假。各课的老师入口均提供完整答案和解析。
+- 未注明时，数值变量按实数讨论，ℕ 包含 0。
 
 ## 2. 考纲与真题
 
@@ -434,11 +446,12 @@ def planning(total):
 """)
     for d in lessons[:-1]:
         plan += [f'### {d["slug"][:2]}　{d["title"]}', '', '先修要求　'+d['prior'], '',
-                 '|组别|引入和目标|简单题|难题|思考|','|---|---|---:|---:|---:|']
+                 '|组别|引入和目标|简单题|难题（题号）|思考|','|---|---|---:|---:|---:|']
         for j,g in enumerate(d['groups'],1):
             items = [p for p in d['pages'] if p['group']==j]
-            hard = sum(p.get('hard', False) for p in items)
-            plan.append(f'|{j} {g["title"]}|{g["intro"]}|{sum("src" in p for p in items)-hard}|{hard}|{sum(p["kind"]=="思考" for p in items)}|')
+            hard = [p["n"] for p in items if p.get("hard")]
+            hard_label = f'{len(hard)}（{"、".join(map(str, hard))}）' if hard else '0'
+            plan.append(f'|{j} {g["title"]}|{g["intro"]}|{sum("src" in p for p in items)-len(hard)}|{hard_label}|{sum(p["kind"]=="思考" for p in items)}|')
         plan.append('')
     plan.append('## 4. 分类题型\n')
     for j,g in enumerate(lessons[-1]['groups'],1):
@@ -473,7 +486,7 @@ def planning(total):
 - 04-09 取第 10 页的量词用语。04-10 对照子集与真子集，用量词补全条件，和 02-02 的包含符号填空不同。
 - 04-11 取变式 1-2 ①，省去含两个变量的②。04-12 保留教材的序号填空。04-13 把“能否确定归属”改写成存在命题和全称命题，按一道题计。04-14 将原题的“若 a ∈ S，必有”写成全称量词。
 - 04-15、04-16 去掉选项，分别从文字和符号写出否定。配套第 2 讲补充三种问法，04-18 识别换了变量名称的否定，04-19 从否定还原原命题，04-20 保留原题的参数范围设问，先填出为真的否定命题。
-- 有限集合并集计数、双向都不能推出等内容缺少合适的独立原题，用例子和图示讲解，不自编题目。
+- 直接用容斥原理求并集人数、判断两个方向都不能推出，暂缺合适的独立练习。前者用两组名单讲解，03-04 从并集的元素个数反推有无重叠。后者用手机连上 Wi-Fi 和能否上网的例子讲解。
 
 |课题号|教材、讲次、页码与原题|用途|
 |---|---|---|""")
@@ -489,7 +502,7 @@ def planning(total):
             assert (OUT/url.split('#')[0]).is_file()
             num = f'{d["slug"][:2]}-{p["n"]:02}'
             use = p['use'] or '主教材'
-            plan.append(f'|{num}|[{label}]({url})|{use}|')
+            plan.append(f'|[{num}]({d["slug"]}.html#page={i})|[{label}]({url})|{use}|')
             rows.append(f'<tr><td><a href="{d["slug"]}.html#page={i}">{num}</a></td>'
                         f'<td>{d["groups"][p["group"]-1]["title"]}</td><td>{cite(p)}</td><td>{use}</td></tr>')
     assert len(seen)==total
