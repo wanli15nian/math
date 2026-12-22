@@ -638,7 +638,6 @@ lessons[-1]['css'] = """
 .guide .callout{border-color:#77b696}
 .page table :is(th,td),.guide table :is(th,td){text-align:center}
 .page table,.guide table{margin-block:.8em}
-.page table tr:nth-child(3),.guide table tr:nth-child(3){background:#e2f1ec;font-weight:600}
 .page table :is(th,td){padding-block:.36em}
 .page .paired,.guide .paired{grid-template-columns:7.6em minmax(0,1fr);column-gap:.5em}
 .reading .paired{grid-template-columns:5.3em minmax(0,1fr)}
@@ -698,10 +697,11 @@ teach('或', '',
       'p ∨ q 读作“p 或 q”。|p 和 q 中至少一个为真，p ∨ q 就为真。', 'Disjunction',
       '例如：|'+arrival+'|p ∨ q 表示“两人中至少有一人到了”。'
       '|只有小明到了，p ∨ q 为真。|两人都到了，p ∨ q 也为真。')
-page('例子', '真值表',
-     lines(arrival+'|每一行表示一种到校情况。')
+page('定义', '真值表',
+     '<div class="callout">'+lines('真值表列出几个命题的所有真假组合。|每一行还写出这些命题用“且”“或”等联结词连接后的真假。')+'</div>'
+     + lines('例如：|'+arrival)
      + table('p/q/p ∧ q/p ∨ q|真/真/真/真|真/假/假/真|假/真/假/真|假/假/假/假')
-     + '<div class="callout">'+lines('看第二行，只有小明到了。|“两人都到了”为假。|“至少有一人到了”为真。')+'</div>',
+     + lines('第二行表示只有小明到了。|“两人都到了”为假。|“至少有一人到了”为真。'),
      en='Truth table',
      teacher_note='“且”“或”“非”都是逻辑联结词（logical connectives）。'
                   '|设 A、B 是全集 U 的子集，x ∈ U。|x ∈ A ∩ B~等价于 x ∈ A 且 x ∈ B。'
