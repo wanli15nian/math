@@ -666,6 +666,8 @@ dl.quantifier{display:grid;grid-template-columns:max-content 1fr;gap:.65em 1.3em
 .examples .paired{grid-template-columns:10em 1fr;margin-block:.6em}
 .negation+.negation{margin-top:1.2em}
 .negation p,.guide .q .negation p{margin:.15em 0}
+.callout:has(.negation-formula){container-type:inline-size}
+.negation-formula{display:block;margin-top:1.5em;font-weight:700;font-size:min(1em,6.5cqi);white-space:pre}
 .page .callout+.callout,.guide .callout+.callout{margin-top:1em}
 .awards p:has(input){display:flex;flex-wrap:wrap;align-items:center;gap:.3em}
 .awards .entry{margin-left:0}
@@ -763,12 +765,17 @@ q('A2 例题 1 第 2 题', 'A = {(x, y) ∣ x² + y² = 1}|B = {(x, y) ∣ y = x
   '2 个。', '同一个点要同时满足 x² + y² = 1 和 y = x。|代入 y = x，得 2x² = 1，所以 x = ±√2/2。'
   '|每个 x 只能配上与它相等的 y，因此只有 (√2/2, √2/2) 和 (−√2/2, −√2/2) 两个点。',
   use='读出集合的元素是有序数对，两个条件要由同一个点同时满足')
-teach('“且”的否定', '',
-      '否定“p 且 q”时，分别否定 p 和 q，再用“或”连接。|¬(p ∧ q) 等价于 ¬p ∨ ¬q。', 'Negating “and”',
-      '例如：|“小明和小红都到了”的否定是“小明没到或者小红没到”。', kind='结论')
-teach('“或”的否定', '',
-      '否定“p 或 q”时，分别否定 p 和 q，再用“且”连接。|¬(p ∨ q) 等价于 ¬p ∧ ¬q。', 'Negating “or”',
-      '例如：|“小明到了或者小红到了”的否定是“小明和小红都没到”。', kind='结论')
+def negation_page(title, rule, left, right, example, english):
+    page('结论', title,
+         '<div class="callout">'+lines(rule)
+         + f'<strong class="negation-formula">{left}   等价于   {right}。</strong></div>'
+         + lines('例如：|'+example), en=english)
+
+
+negation_page('“且”的否定', '否定“p 且 q”时，分别否定 p 和 q，再用“或”连接。',
+              '¬(p ∧ q)', '¬p ∨ ¬q', '“小明和小红都到了”的否定是“小明没到或者小红没到”。', 'Negating “and”')
+negation_page('“或”的否定', '否定“p 或 q”时，分别否定 p 和 q，再用“且”连接。',
+              '¬(p ∨ q)', '¬p ∧ ¬q', '“小明到了或者小红到了”的否定是“小明和小红都没到”。', 'Negating “or”')
 q('B2 常用结论（3）补集的性质', '全集为 U，A 和 B 都是 U 的子集。|填“且”或“或”。'
   '|(A ∩ B)ᶜ = [[{x ∈ U ∣ x ∉ A]] [[@【或】 x ∉ B}]]|(A ∪ B)ᶜ = [[{x ∈ U ∣ x ∉ A]] [[@【且】 x ∉ B}]]',
   '(A ∩ B)ᶜ = {x ∈ U ∣ x ∉ A 或 x ∉ B}|(A ∪ B)ᶜ = {x ∈ U ∣ x ∉ A 且 x ∉ B}',
