@@ -638,8 +638,6 @@ lessons[-1]['css'] = """
 .guide .callout{border-color:#77b696}
 .page table :is(th,td),.guide table :is(th,td){text-align:center}
 .page table,.guide table{margin-block:.8em}
-.truth-example{container-type:inline-size}
-.truth-example p{font-size:min(1em,5cqi)}
 .page table :is(th,td){padding-block:.36em}
 .page .paired,.guide .paired{grid-template-columns:7.6em minmax(0,1fr);column-gap:.5em}
 .quantifier{margin-block:1em 1.25em}
@@ -700,7 +698,7 @@ dl.quantifier{display:grid;grid-template-columns:max-content 1fr;gap:.65em 1.3em
  .page:has(.examples) .callout{font-size:16px}
 }
 """
-group('命题与逻辑联结词', '判断一句话能否确定真假。用下雨和分数说明否定，用两人到校的情况讲“且”“或”和它们的否定。第 1—2 题辨认命题、反推真假，第 3—5 题把集合运算写成条件，第 6 题区分“至少一人”和“恰好一人”。')
+group('命题与逻辑联结词', '用陈述句和问句辨认命题，用下雨和分数说明否定。用两人到校的例子引入“且”“或”和复合命题。真值表单独一页，对照四种情况下“且”和“或”的真假。第 1—2 题辨认命题、反推真假，第 3—4 题读写并集和交集的条件。讲完“且”“或”的否定后，第 5 题区分“不都”和“都不”，第 6 题区分“至少一人”和“恰好一人”。')
 page('定义', '命题',
      '<div class="callout">'+lines('能判断真假的陈述句叫作命题。')+'</div>'
      + '<div class="examples">'+lines('例如：|一星期有七天~可以判断为真，所以是命题。|一星期有八天~可以判断为假，所以是命题。'
@@ -724,9 +722,32 @@ teach('或', '',
       'p ∨ q 读作“p 或 q”。|p 和 q 中至少一个为真，p ∨ q 就为真。', 'Disjunction',
       '例如：|'+arrival+'|p ∨ q 表示“两人中至少有一人到了”。'
       '|只有小明到了，p ∨ q 为真。|两人都到了，p ∨ q 也为真。')
+
+arrival_statements = 'p~小明到了。|q~小红到了。'
+arrival_combinations = 'p ∧ q~小明和小红都到了。|p ∨ q~两人中至少有一人到了。'
+connective_css = """
+.page .logic-rows .paired,.guide .logic-rows .paired{display:grid;grid-template-columns:5em minmax(0,1fr);gap:.4em}
+.logic-rows .paired>span:first-child{font-weight:600;color:var(--accent)}
+.logic-rows .paired>span+span{padding-left:0}
+.logic-rows+.logic-rows{margin-top:.85em}
+@media(max-width:700px){
+ .page:has(.logic-rows),.guide .q:has(.logic-rows) .body{font-size:18px}
+ .guide .q:has(.logic-rows) h3{font-size:18px;text-wrap:balance}
+ :is(.page,.q):has(.logic-rows) .callout p{text-wrap:balance}
+ .page .logic-rows .paired,.guide .logic-rows .paired{grid-template-columns:3.9em minmax(0,1fr)}
+ .logic-rows .paired>span+span{text-wrap:balance}
+}
+"""
+page('定义', '用联结词组成新命题',
+     '<div class="logic-rows">' + lines(arrival_statements)
+     + '</div><div class="logic-rows">' + lines(arrival_combinations+'|¬p~小明没到。')
+     + '</div><div class="callout">'
+     + lines('“且”和“或”能连接两个命题。'
+             '|“非”能否定一个命题。')
+     + '<p>这样得到的新命题叫作<strong>复合命题</strong>。</p></div>',
+     en='Compound proposition', css=connective_css)
 page('例子', '真值表',
-     table('p/q/p ∧ q/p ∨ q|真/真/真/真|真/假/假/真|假/真/假/真|假/假/假/假')
-     + '<div class="truth-example">'+lines('例如：|'+arrival+'|只有小明到了，p ∧ q 为假，p ∨ q 为真。')+'</div>',
+     table('p/q/p ∧ q/p ∨ q|真/真/真/真|真/假/假/真|假/真/假/真|假/假/假/假'),
      en='Truth table',
      teacher_note='“且”“或”“非”都是逻辑联结词（logical connectives）。'
                   '|设 A、B 是全集 U 的子集，x ∈ U。|x ∈ A ∩ B~等价于 x ∈ A 且 x ∈ B。'
@@ -761,7 +782,7 @@ q('A13 例题 2（1）', '甲、乙参加一次竞赛。|设 p 表示“甲获�
   '|也可以写成 ¬(p ∨ q)。|③ “至少一人”包括两人都获奖的情况。|④ “恰有一人”只包括甲单独获奖、乙单独获奖两种情况。'
   '|把这两种情况用“或”连接，也可以写成 (p ∨ q) ∧ ¬(p ∧ q)。', use='用逻辑联结词区分两人都未获奖、至少一人获奖和恰有一人获奖')
 
-group('全称量词与存在量词', '用整数的平方分两页讲“每个”和“至少有一个”，把中文里的量词分别写成 ∀ 和 ∃。用 0 作反例推翻全称命题，再对照 4 和 2，说明为什么 4 不是质数不能推翻“存在偶质数”。讲解例子参考 [Book of Proof 第 151 页](https://math.colorado.edu/~stade/Discrete2024/BookOfProof.pdf#page=163)。第 7—8 题分别从集合中找反例、用整数对构造反例，第 9—10 题用量词表示日常用语和集合关系，第 11—14 题找反例、判断真假、区分有时成立和恒成立，并按全称条件选取集合元素。')
+group('全称量词与存在量词', '用整数的平方分别引入 ∀ 和 ∃，每页对照自然语言和数学语言。紧接着讲反例。0 能推翻“每个整数的平方都大于 0”，4 不是质数却推不翻“存在偶质数”，因为 2 是质数。第 7—8 题从集合中找反例、用整数对构造反例，第 9—10 题用量词表达日常用语和集合关系，第 11—13 题区分“有时成立”和“恒成立”。第 14 题要发现 1 与 5、2 与 4 必须成对选，3 可以单独选。例子参考 [Book of Proof 第 151 页](https://math.colorado.edu/~stade/Discrete2024/BookOfProof.pdf#page=163)。')
 
 
 def quantifier_page(title, english, words, sentence, symbol, formula, definition, note):
@@ -822,7 +843,7 @@ q('A4 变式 3 第 2 题', 'S 是 {1, 2, 3, 4, 5} 的非空子集。|∀a ∈ S�
   '|6 − 3 = 3，所以 3 可以单独选。|把 {1, 5}、{2, 4}、{3} 看成三组，每组都可以选或不选。'
   '|去掉一组都不选的情况，共有 2³ − 1 = 7 个非空子集。', hard=True, use='把全称条件用到每个元素上，发现配对关系和可以单独选的 3')
 
-group('含量词的否定', '沿用整数平方的两个例子，对照全称命题、存在命题和各自的否定。第 15—17 题分别否定不等式、含参数的方程有实根等命题，第 18 题从符号辨认互为否定的两个命题，第 19 题由否定还原原命题，第 20 题用否定求参数范围。')
+group('含量词的否定', '把两个整数平方命题和各自的否定放在一起对照。取值范围不变，量词互换，条件取反。第 15—17 题否定不等式和“方程有实根”，第 18 题辨认互为否定的命题，第 19 题由否定还原原命题。第 20 题要把“存在命题为假”转化为“不等式恒成立”，用最小值确定参数范围并检验端点。')
 page('结论', '含量词的否定',
      '<dl class="quantifier-pair">'
      '<dt>全称命题 p：</dt><dd><strong>∀</strong>x ∈ ℤ，x² <strong>≥</strong> 0</dd>'
