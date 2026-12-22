@@ -11,32 +11,39 @@
 .page .callout p:first-child,.q p:first-child{margin-top:0}
 .page .callout p:last-child,.q p:last-child{margin-bottom:0}
 .page .callout{border-color:#77b696;padding:13px 20px}
+.callout strong+[lang=en]{font-size:.77em;margin-left:.45em}
+.page p,.guide .q p{line-height:1.5;margin:.35em 0}
+.page .callout p+p,.guide .callout p+p{margin-top:.35em}
+.paired{display:grid;grid-template-columns:5.1em minmax(0,1fr);align-items:baseline}
+.paired span:first-child{white-space:nowrap}
+.page .callout:has(p:nth-of-type(5)) p{margin-block:.14em}
+.page:has(>p:nth-of-type(7))>p{margin:.22em 0;line-height:1.4}
+.page:has(>p:nth-of-type(9))>p{font-size:.9em}
 .page .tag{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 [lang=en]{font-weight:400;color:var(--muted);letter-spacing:0}
-.page table{background:var(--white);font-size:.77em}
-.page td,.page th{padding:.42em .6em}
+.page table{background:var(--white);font-size:.79em;line-height:1.38}
+.page td,.page th{padding:.26em .6em}
+.page:has(table) .callout p{margin-block:.16em}
 .page figure,.q figure{max-width:490px;margin:12px auto}
 .cover{min-height:100%;display:flex;flex-direction:column;justify-content:center}
 .cover [lang=en]{font-size:22px;line-height:1.45;margin-bottom:18px}
 .cover h1{margin:4px 0;font-size:clamp(36px,4.4vw,60px)}
 .cover .tabs{margin:18px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tabs button,.tabs a{padding:7px 16px;font-size:17px;border-radius:7px}
+.tabs a{padding:7px 16px;font-size:17px;border-radius:7px}
 .tabs a{background:var(--wash);text-decoration:none}
-.tabs button[aria-pressed=true],.marking button{color:white;background:var(--accent)}
-.switch{margin:20px 0}.switch .tabs{justify-content:center}
-.view{margin-top:12px;text-align:center}.view th,.view td{text-align:center}
-.view p{margin:.25em 0;font-size:.95em}
+.marking button{color:white;background:var(--accent)}
+.marking button:hover:not(:disabled){background:#10594e}
 .line{display:inline-block;width:3.35em;border-bottom:1.5px solid currentColor}
 details.reveal{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
 details.reveal summary{color:var(--accent);font-size:18px;font-weight:600}
 details.reveal .solution{font-size:.87em}
 .solution{background:var(--wash);border-radius:8px;padding:12px 18px;margin:12px 0}
-.solution p{margin:.25em 0}
+.solution p,.guide .q .solution p{margin:.22em 0}
+.solution p+strong,.method p+strong{display:block;margin-top:.8em}
 .guide .q{overflow-wrap:anywhere}.guide .q h3{margin-top:0}
 .guide .q .body{font-size:19px}.guide .q .body p{margin:.45em 0}
-.guide .q .callout{margin:10px 0}.guide .view[hidden]{display:block!important}
-.guide .tabs{display:none}.guide .view{padding:8px 0;border-bottom:1px solid var(--line)}
-.guide .view figure{max-width:345px}.guide .solution{background:none;padding:0}
+.guide .q .callout{margin:10px 0}
+.guide .solution{background:none;padding:0}
 .guide .solution strong{color:var(--accent)}.guide h2{scroll-margin:18px}
 .guide .method{border-left:4px solid #85b996}
 .cup{min-height:100%;display:grid;place-items:center}.cup svg{width:124px}
@@ -46,24 +53,78 @@ details.reveal .solution{font-size:.87em}
 .catalog .card h2{font-size:24px}.catalog .card p{margin-bottom:0}
 .catalog .chapter{border-bottom:1px solid var(--line);padding-bottom:20px}
 .catalog .chapter h1{margin-bottom:5px}.source td{min-width:90px}.source td:nth-child(3){min-width:220px}
-@media(min-width:701px) and (max-height:820px){
- .deck main{padding-block:17px}.page{font-size:clamp(21px,1.85vw,25px)}
- .page h1{font-size:36px}.page p{margin:.44em 0}.page .callout,.switch{margin:13px 0}
+@media(min-width:701px) and (max-height:880px){
+ .deck main{padding-block:14px}.page{font-size:clamp(21px,1.85vw,25px)}
+ .page h1{font-size:36px;margin-bottom:.4em}.page p{margin:.3em 0}.page .callout{margin:12px 0}
+ .page td,.page th{padding-block:.18em}
+ .page:has(>figure) p{margin-block:.22em}
+ .page:has(>p:nth-of-type(7)) .work-note{padding-top:6px}
+ .page:has(>p:nth-of-type(7)) details.reveal{margin-top:8px;padding-top:7px}
  .page figure{max-width:420px;margin-block:8px}
 }
 @media(max-width:700px){
+ .paired{grid-template-columns:4.5em minmax(0,1fr)}
  .page{font-size:20px}.page h1{font-size:28px}.page .tag{gap:6px;font-size:14px}
  .deck header strong{white-space:normal}.deck header nav{flex:auto;font-size:13px}
  .page table{font-size:16px}.page td,.page th{padding:6px}.page .callout{padding:10px 14px}
- .tabs button,.tabs a{font-size:15px;padding:7px 10px}.deck footer{gap:6px}
+ .tabs a{font-size:15px;padding:7px 10px}.deck footer{gap:6px}
  .deck footer select{max-width:50vw;flex:1;min-width:40px}.controls{flex:0 0 auto;gap:7px}
  .deck footer button{padding:8px 10px}.cover [lang=en]{font-size:19px}
+}
+
+.entry input.short{width:3.1em}
+.entry input.word{width:6.3em}
+.entry input.condition{width:10.5em}
+.entry input.medium{width:10em}
+.entry input.wide{width:14em}
+.page p:has(input[data-group]){display:flex;flex-wrap:wrap;gap:6px}
+.implication strong{display:inline-block;min-width:4em}
+.entry{position:relative;gap:0}
+.entry b{position:absolute;right:5px;pointer-events:none;font-size:14px}
+.entry[data-mark="pending"] b{inset-inline:0;text-align:center;color:var(--muted)}
+.entry:is([data-mark="right"],[data-mark="wrong"]) input{padding-right:20px}
+.entry[data-mark="wrong"] b{color:#9b351d}
+.entry[data-mark="right"] b{color:#166f61}
+form .note{margin:10px 0;line-height:1.5}
+.palette{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
+.palette button{font-size:18px;line-height:1.25;min-width:37px;padding:5px 9px}
+.palette button:hover{background:#e1efe7}
+form .marking{margin-top:14px}
+form.dense,form.extended{font-size:min(1em,max(18px,2.75vh))}
+.page form:is(.dense,.extended) p{margin:.24em 0;line-height:1.42}
+form:is(.dense,.extended) .entry{margin-block:.05em}
+form:is(.dense,.extended) input{padding-block:3px}
+.parts,.venn-inputs{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:start}
+.parts>div,.venn-inputs>div{min-width:0}
+.parts>div+div{border-left:1px solid var(--line);padding-left:1em}
+.parts .entry input.wide{width:11.5em}
+.extended .parts>div:first-child p:has(input){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+form.extended{font-size:clamp(17px,1.48vw,21px)}
+.page .venn-inputs figure{width:100%;margin:auto}
+.page:has(form.extended) details.reveal{margin-top:12px;padding-top:8px}
+@media(max-width:950px){.parts,.venn-inputs{display:block}
+ .parts>div+div{border:0;padding:0;margin-top:1em}
+ .page .venn-inputs figure{margin:10px auto}}
+@media(max-width:700px){
+ .deck{grid-template-columns:minmax(0,1fr)}
+ .deck footer select{width:0;min-width:0;max-width:none}
+ .deck footer button{padding:7px}
+ .deck .controls{gap:4px;font-size:14px}
+ .page form p.implication{margin:.6em 0}
+ .implication span{display:block}
+ .implication input.wide{max-width:calc(100vw - 135px)}
+ form .entry input{max-width:60vw}
+ .entry input.wide{width:12em}
+ .entry input.condition{width:9.5em}
+ .palette button{min-width:32px;padding-inline:6px;font-size:17px}
+ .palette{gap:4px}
+ .page form p{line-height:1.6}
 }
 </style></head><body><main class="catalog"><a class="back" href="../index.html">← 课程目录</a>
     <header class="chapter"><small>第 1 章　/　Sets and simple logic</small>
     <h1>集合与简易逻辑</h1><p class="lead">读出符号的意思，也把自己的想法准确地写出来。</p>
-    <div class="small">6 份课件　·　52 道练习　·　12 个思考问题</div></header>
-    <h2 class="section-title">基础过关</h2><nav class="grid"><a class="card" href="01-sets-and-elements.html"><small>01　·　6 题　·　19 页</small><h2>集合与元素</h2><p>同一组对象，怎样用一句话、一个式子或一张清单写清楚？</p></a><a class="card" href="02-subsets.html"><small>02　·　8 题　·　18 页</small><h2>集合之间的关系</h2><p>一个数在集合里，和一组数都在集合里，写法有什么不同？</p></a><a class="card" href="03-set-operations.html"><small>03　·　10 题　·　20 页</small><h2>韦恩图与集合运算</h2><p>怎样把“都参加”“至少参加一个”“没参加”准确地画出来？</p></a><a class="card" href="04-logical-connectives.html"><small>04　·　9 题　·　24 页</small><h2>命题、联结词与量词</h2><p>“不都参加”和“都不参加”差在哪里？怎样写出一句话的否定？</p></a><a class="card" href="05-implication.html"><small>05　·　9 题　·　24 页</small><h2>充分条件与必要条件</h2><p>知道一个条件，能保证什么？要得到一个结论，哪些条件少不了？</p></a></nav>
-    <h2 class="section-title">分类题型</h2><nav class="grid"><a class="card" href="06-language-practice.html"><small>06　·　10 题　·　13 页</small><h2>数学语言练习</h2><p>把一句话读成条件，再把判断依据写成一句完整的话。</p></a></nav>
+    <div class="small">6 份课件　·　83 道练习</div></header>
+    <h2 class="section-title">基础过关</h2><nav class="grid"><a class="card" href="01-sets-and-elements.html"><small>01　·　18 题　·　31 页</small><h2>集合与元素</h2><p>集合的含义、表示与特征，常见数集和区间。</p></a><a class="card" href="02-subsets.html"><small>02　·　18 题　·　28 页</small><h2>集合之间的关系</h2><p>子集、真子集与相等，全集与空集，子集的个数。</p></a><a class="card" href="03-set-operations.html"><small>03　·　18 题　·　29 页</small><h2>韦恩图与集合运算</h2><p>用韦恩图理解交集、并集、补集和差集，计算并集的元素个数，用数轴判断区间端点的取舍。</p></a><a class="card" href="04-logical-connectives.html"><small>04　·　10 题　·　24 页</small><h2>命题与逻辑联结词</h2><p>判断命题的真假，用“且、或、非”表达条件，写出含量词的命题及其否定。</p></a><a class="card" href="05-implication.html"><small>05　·　9 题　·　19 页</small><h2>充分条件与必要条件</h2><p>从推出的方向判断充分与必要，用解集和反例检验推理。</p></a></nav>
+    <h2 class="section-title">分类题型</h2><nav class="grid"><a class="card" href="06-language-practice.html"><small>06　·　10 题　·　13 页</small><h2>练习</h2><p>集合运算、包含关系和充分必要条件。</p></a></nav>
     <h2 class="section-title">老师资料</h2><nav class="site-links"><a href="课件规划.md">课件规划</a>
     <a href="sources.html">题源索引</a></nav><footer>用左右方向键翻页，或从页码菜单跳转。每课的老师入口可打开当前页的讲解与答案。</footer></main></body></html>

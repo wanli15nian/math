@@ -11,32 +11,39 @@
 .page .callout p:first-child,.q p:first-child{margin-top:0}
 .page .callout p:last-child,.q p:last-child{margin-bottom:0}
 .page .callout{border-color:#77b696;padding:13px 20px}
+.callout strong+[lang=en]{font-size:.77em;margin-left:.45em}
+.page p,.guide .q p{line-height:1.5;margin:.35em 0}
+.page .callout p+p,.guide .callout p+p{margin-top:.35em}
+.paired{display:grid;grid-template-columns:5.1em minmax(0,1fr);align-items:baseline}
+.paired span:first-child{white-space:nowrap}
+.page .callout:has(p:nth-of-type(5)) p{margin-block:.14em}
+.page:has(>p:nth-of-type(7))>p{margin:.22em 0;line-height:1.4}
+.page:has(>p:nth-of-type(9))>p{font-size:.9em}
 .page .tag{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 [lang=en]{font-weight:400;color:var(--muted);letter-spacing:0}
-.page table{background:var(--white);font-size:.77em}
-.page td,.page th{padding:.42em .6em}
+.page table{background:var(--white);font-size:.79em;line-height:1.38}
+.page td,.page th{padding:.26em .6em}
+.page:has(table) .callout p{margin-block:.16em}
 .page figure,.q figure{max-width:490px;margin:12px auto}
 .cover{min-height:100%;display:flex;flex-direction:column;justify-content:center}
 .cover [lang=en]{font-size:22px;line-height:1.45;margin-bottom:18px}
 .cover h1{margin:4px 0;font-size:clamp(36px,4.4vw,60px)}
 .cover .tabs{margin:18px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tabs button,.tabs a{padding:7px 16px;font-size:17px;border-radius:7px}
+.tabs a{padding:7px 16px;font-size:17px;border-radius:7px}
 .tabs a{background:var(--wash);text-decoration:none}
-.tabs button[aria-pressed=true],.marking button{color:white;background:var(--accent)}
-.switch{margin:20px 0}.switch .tabs{justify-content:center}
-.view{margin-top:12px;text-align:center}.view th,.view td{text-align:center}
-.view p{margin:.25em 0;font-size:.95em}
+.marking button{color:white;background:var(--accent)}
+.marking button:hover:not(:disabled){background:#10594e}
 .line{display:inline-block;width:3.35em;border-bottom:1.5px solid currentColor}
 details.reveal{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
 details.reveal summary{color:var(--accent);font-size:18px;font-weight:600}
 details.reveal .solution{font-size:.87em}
 .solution{background:var(--wash);border-radius:8px;padding:12px 18px;margin:12px 0}
-.solution p{margin:.25em 0}
+.solution p,.guide .q .solution p{margin:.22em 0}
+.solution p+strong,.method p+strong{display:block;margin-top:.8em}
 .guide .q{overflow-wrap:anywhere}.guide .q h3{margin-top:0}
 .guide .q .body{font-size:19px}.guide .q .body p{margin:.45em 0}
-.guide .q .callout{margin:10px 0}.guide .view[hidden]{display:block!important}
-.guide .tabs{display:none}.guide .view{padding:8px 0;border-bottom:1px solid var(--line)}
-.guide .view figure{max-width:345px}.guide .solution{background:none;padding:0}
+.guide .q .callout{margin:10px 0}
+.guide .solution{background:none;padding:0}
 .guide .solution strong{color:var(--accent)}.guide h2{scroll-margin:18px}
 .guide .method{border-left:4px solid #85b996}
 .cup{min-height:100%;display:grid;place-items:center}.cup svg{width:124px}
@@ -46,43 +53,116 @@ details.reveal .solution{font-size:.87em}
 .catalog .card h2{font-size:24px}.catalog .card p{margin-bottom:0}
 .catalog .chapter{border-bottom:1px solid var(--line);padding-bottom:20px}
 .catalog .chapter h1{margin-bottom:5px}.source td{min-width:90px}.source td:nth-child(3){min-width:220px}
-@media(min-width:701px) and (max-height:820px){
- .deck main{padding-block:17px}.page{font-size:clamp(21px,1.85vw,25px)}
- .page h1{font-size:36px}.page p{margin:.44em 0}.page .callout,.switch{margin:13px 0}
+@media(min-width:701px) and (max-height:880px){
+ .deck main{padding-block:14px}.page{font-size:clamp(21px,1.85vw,25px)}
+ .page h1{font-size:36px;margin-bottom:.4em}.page p{margin:.3em 0}.page .callout{margin:12px 0}
+ .page td,.page th{padding-block:.18em}
+ .page:has(>figure) p{margin-block:.22em}
+ .page:has(>p:nth-of-type(7)) .work-note{padding-top:6px}
+ .page:has(>p:nth-of-type(7)) details.reveal{margin-top:8px;padding-top:7px}
  .page figure{max-width:420px;margin-block:8px}
 }
 @media(max-width:700px){
+ .paired{grid-template-columns:4.5em minmax(0,1fr)}
  .page{font-size:20px}.page h1{font-size:28px}.page .tag{gap:6px;font-size:14px}
  .deck header strong{white-space:normal}.deck header nav{flex:auto;font-size:13px}
  .page table{font-size:16px}.page td,.page th{padding:6px}.page .callout{padding:10px 14px}
- .tabs button,.tabs a{font-size:15px;padding:7px 10px}.deck footer{gap:6px}
+ .tabs a{font-size:15px;padding:7px 10px}.deck footer{gap:6px}
  .deck footer select{max-width:50vw;flex:1;min-width:40px}.controls{flex:0 0 auto;gap:7px}
  .deck footer button{padding:8px 10px}.cover [lang=en]{font-size:19px}
+}
+
+.entry input.short{width:3.1em}
+.entry input.word{width:6.3em}
+.entry input.condition{width:10.5em}
+.entry input.medium{width:10em}
+.entry input.wide{width:14em}
+.page p:has(input[data-group]){display:flex;flex-wrap:wrap;gap:6px}
+.implication strong{display:inline-block;min-width:4em}
+.entry{position:relative;gap:0}
+.entry b{position:absolute;right:5px;pointer-events:none;font-size:14px}
+.entry[data-mark="pending"] b{inset-inline:0;text-align:center;color:var(--muted)}
+.entry:is([data-mark="right"],[data-mark="wrong"]) input{padding-right:20px}
+.entry[data-mark="wrong"] b{color:#9b351d}
+.entry[data-mark="right"] b{color:#166f61}
+form .note{margin:10px 0;line-height:1.5}
+.palette{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
+.palette button{font-size:18px;line-height:1.25;min-width:37px;padding:5px 9px}
+.palette button:hover{background:#e1efe7}
+form .marking{margin-top:14px}
+form.dense,form.extended{font-size:min(1em,max(18px,2.75vh))}
+.page form:is(.dense,.extended) p{margin:.24em 0;line-height:1.42}
+form:is(.dense,.extended) .entry{margin-block:.05em}
+form:is(.dense,.extended) input{padding-block:3px}
+.parts,.venn-inputs{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:start}
+.parts>div,.venn-inputs>div{min-width:0}
+.parts>div+div{border-left:1px solid var(--line);padding-left:1em}
+.parts .entry input.wide{width:11.5em}
+.extended .parts>div:first-child p:has(input){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+form.extended{font-size:clamp(17px,1.48vw,21px)}
+.page .venn-inputs figure{width:100%;margin:auto}
+.page:has(form.extended) details.reveal{margin-top:12px;padding-top:8px}
+@media(max-width:950px){.parts,.venn-inputs{display:block}
+ .parts>div+div{border:0;padding:0;margin-top:1em}
+ .page .venn-inputs figure{margin:10px auto}}
+@media(max-width:700px){
+ .deck{grid-template-columns:minmax(0,1fr)}
+ .deck footer select{width:0;min-width:0;max-width:none}
+ .deck footer button{padding:7px}
+ .deck .controls{gap:4px;font-size:14px}
+ .page form p.implication{margin:.6em 0}
+ .implication span{display:block}
+ .implication input.wide{max-width:calc(100vw - 135px)}
+ form .entry input{max-width:60vw}
+ .entry input.wide{width:12em}
+ .entry input.condition{width:9.5em}
+ .palette button{min-width:32px;padding-inline:6px;font-size:17px}
+ .palette{gap:4px}
+ .page form p{line-height:1.6}
+}
+
+.paired{grid-template-columns:6em minmax(0,1fr)}
+.guide .q .callout{border-color:#77b696}
+.guide .q table{line-height:1.5}
+.page form p:has(.condition){text-wrap:pretty}
+.page p.paired+ p:not(.paired){margin-top:.6em}
+.page form.dense p.implication+ p:not(.implication){margin-top:.6em}
+@media(min-width:951px) and (max-height:780px){
+ .page:has(form.dense) h1{margin-bottom:.25em}
+ form.dense .palette,form.dense .marking{margin-block:7px}
+ .page form.dense p{margin:.15em 0}
+}
+@media(max-width:700px){
+ .page form .entry input.condition{width:9.5em;max-width:54vw}
+ .page p:has(input[data-key="或"]){font-size:min(1em,4.8vw)}
+}
+.page form p.implication{display:grid;grid-template-columns:5em max-content max-content;align-items:center}
+.page form p.implication span{white-space:nowrap}
+@media(max-width:950px){
+ .page form p.implication{grid-template-columns:5em 1fr}
+ .page form p.implication span{grid-column:2}
+}
+@media(max-width:540px){
+ .page form p.implication{display:block}
+ .page form.dense p.implication{margin-block:.3em}
+ .page form p.implication span{display:block}
+ .guide .q td,.guide .q th,.page td,.page th{padding:5px;font-size:15px}
+ td:first-child{white-space:nowrap}
+ .paired{grid-template-columns:5.5em minmax(0,1fr)}
+ .guide .q .callout{padding:10px}
 }
 </style></head><body><div class="deck" id="slides"><header><strong>01　/　05　充分条件与必要条件</strong>
     <nav><a href="index.html">本章目录</a><button type="button" id="cover">封面</button>
     <a target="_blank" rel="noopener" id="teacher-link" href="?teacher=1">老师入口 ↗</a></nav></header>
     <main id="page"><section class="page cover"><div class="tag">第 1 章　/　基础过关　05</div>
-    <h1>充分条件与必要条件</h1><div lang="en">Sufficient and necessary conditions</div><p>知道一个条件，能保证什么？要得到一个结论，哪些条件少不了？</p><div class="tabs"><a href="#page=2">推出与逆命题</a><a href="#page=11">充分与必要</a><a href="#page=16">双向检验</a></div></section><section class="page" hidden><div class="tag">思考　·　推出与逆命题</div><h1>把这句话倒过来呢？</h1><p>一个整数是 4 的倍数，它一定是偶数吗？</p><p>一个整数是偶数，它一定是 4 的倍数吗？</p><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>第一句一定成立，第二句不一定。</p><strong>解析</strong><p>4k = 2 × (2k)，其中 k 是整数。反过来，6 是偶数，却不是 4 的倍数。</p></div></details></section><section class="page" hidden><div class="tag">定义　·　推出与逆命题<span lang="en">Implication</span></div><h1>“若 p，则 q”作了什么保证？</h1><p>p 表示“整数 n 是 4 的倍数”，q 表示“n 是偶数”。凡是符合 p 的整数，都符合 q。</p><div class="callout"><p>在约定的范围内，只要 p 成立，q 就一定成立，记作 p ⇒ q，读作“p 推出 q”。</p></div><p>要说明 p 不能推出 q，记作 p ⇏ q，只需举出一个 p 成立而 q 不成立的例子。</p></section><section class="page" hidden><div class="tag">定义　·　推出与逆命题<span lang="en">Converse</span></div><h1>交换条件和结论</h1><p>若一个整数是 4 的倍数，则它是偶数。</p><p>交换后得到“若一个整数是偶数，则它是 4 的倍数”。</p><div class="callout"><p>把“若 p，则 q”换成“若 q，则 p”，得到它的逆命题。原命题和逆命题要分别判断。</p></div><p>6 推翻了逆命题。它对原命题没有影响，因为它不满足原来的条件。</p></section><section class="page" hidden><div class="tag">推理　·　推出与逆命题<span lang="en">Contrapositive</span></div><h1>从结论不成立往回想</h1><p>如果一个整数连偶数都不是，就不可能是 4 的倍数。</p><div class="callout"><p>“若 p，则 q”的逆否命题是“若 ¬q，则 ¬p”。两者同真同假。</p></div><p>原命题的反例要满足 p 且 ¬q。逆否命题的反例要满足 ¬q 且 p。它们排除的恰好是同一种情况。</p></section><section class="page" hidden><div class="tag">定义　·　推出与逆命题<span lang="en">Inverse · Negation</span></div><h1>否定整句话，还是分别否定两端？</h1><p>原话是“对每个整数 n，若 n 是 4 的倍数，则 n 是偶数”。</p><div class="callout"><p>否命题是“若 ¬p，则 ¬q”，它和逆命题互为逆否命题。</p><p>原话的否定是“存在一个对象，使 p 成立且 q 不成立”。</p></div><p>否命题说“若 n 不是 4 的倍数，则 n 不是偶数”。</p><p>原话的否定说“存在一个 4 的倍数，它不是偶数”。</p></section><section class="page" hidden><div class="tag">练习　·　推出与逆命题</div><h1>第 1 题</h1><p>写出命题“若 ab = 0，则 a, b 中至少有一个为零”的逆命题、否命题、逆否命题。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>逆命题　若 a, b 中至少有一个为零，则 ab = 0。</p><p>否命题　若 ab ≠ 0，则 a ≠ 0 且 b ≠ 0。</p><p>逆否命题　若 a ≠ 0 且 b ≠ 0，则 ab ≠ 0。</p><strong>解析</strong><p>用 p 表示乘积为零，用 q 表示至少有一个为零。¬q 要排除每一个零。三句依次为交换两端、分别否定、交换后分别否定。</p></div></details></section><section class="page" hidden><div class="tag">练习　·　推出与逆命题</div><h1>第 2 题</h1><p>写出命题“若 x² &lt; 1，则 −1 &lt; x &lt; 1”的逆否命题。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>若 x ≤ −1 或 x ≥ 1，则 x² ≥ 1。</p><strong>解析</strong><p>先否定结论。“−1 &lt; x 且 x &lt; 1”的否定是“x ≤ −1 或 x ≥ 1”。再把原条件的否定写到“则”后。</p></div></details></section><section class="page" hidden><div class="tag">练习　·　推出与逆命题</div><h1>第 3 题</h1><p>（1）写出命题“若 a + b + c = 3，则 a² + b² + c² ≥ 3”的逆命题、否命题、逆否命题。</p><p>（2）设原命题为“若 a + b ≥ 2，则 a, b 中至少有一个不小于 1”。判断原命题和逆命题的真假。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>（1）逆命题　若 a² + b² + c² ≥ 3，则 a + b + c = 3。</p><p>否命题　若 a + b + c ≠ 3，则 a² + b² + c² &lt; 3。</p><p>逆否命题　若 a² + b² + c² &lt; 3，则 a + b + c ≠ 3。</p><p>（2）原命题真，逆命题假。</p><strong>解析</strong><p>（1）交换两端得到逆命题。分别把等号和“≥”否定成“≠”和“&lt;”，再按是否交换得到后两句。</p><p>（2）若两数都小于 1，则和小于 2，逆否命题成立。取 a = 1，b = 0，至少有一个数不小于 1，但和小于 2，推翻逆命题。</p></div></details></section><section class="cup" aria-label="休息"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <h1>充分条件与必要条件</h1><div lang="en">Sufficient and Necessary Conditions</div><p>从推出的方向判断充分与必要，用解集和反例检验推理。</p><div class="tabs"><a href="#page=2">推出与条件</a><a href="#page=7">充要条件与集合</a><a href="#page=15">逆命题、否命题与逆否命题</a></div></section><section class="page" hidden><div class="tag">定义　·　推出与条件<span lang="en">Implication · Counterexample</span></div><h1>推出与反例</h1><p>设 x 是实数。</p><p>当 x = 2 时，x² 一定等于 4。</p><p>x = 2 ⇒ x² = 4</p><p>反过来，x = −2 时，<span style="display:inline-block;white-space:nowrap">x² = 4</span> 成立，<span style="display:inline-block;white-space:nowrap">x = 2</span> 却不成立。</p><p>x² = 4 ⇏ x = 2</p><div class="callout"><p class="paired"><span>p ⇒ q</span> <span>读作“p 推出 q”。</span></p><p class="paired"><span></span> <span>只要 p 成立，q 就一定成立。</span></p><p class="paired"><span>p ⇏ q</span> <span>读作“p 不能推出 q”。</span></p><p class="paired"><span></span> <span>存在使 p 成立、q 不成立的反例。</span></p></div></section><section class="page" hidden><div class="tag">定义　·　推出与条件</div><h1>充分条件与必要条件</h1><p>x = 2 ⇒ x² = 4</p><div class="callout" style="font-size:min(1em, max(20px, 2.9vh));padding-block:9px"><div><strong>充分条件</strong> <span lang="en">Sufficient condition</span></div><div style="margin:.25em 0"><p>只要 x = 2，就有 x² = 4。</p><p>“x = 2”是“x² = 4”的充分条件。</p></div><div style="border-top:1px solid #bbd5c3;padding-top:.25em"><p>p ⇒ q 时，p 是 q 的充分条件。</p></div></div><div class="callout" style="font-size:min(1em, max(20px, 2.9vh));padding-block:9px"><div><strong>必要条件</strong> <span lang="en">Necessary condition</span></div><div style="margin:.25em 0"><p>只有 x² = 4，x 才可能等于 2。</p><p>“x² = 4”是“x = 2”的必要条件。</p></div><div style="border-top:1px solid #bbd5c3;padding-top:.25em"><p>p ⇒ q 时，q 是 p 的必要条件。</p></div></div></section><section class="page" hidden><div class="tag">练习　·　推出与条件</div><h1>第 1 题</h1><form class=""><p>判断正误。</p><p>当 q 是 p 的必要条件时，p 是 q 的充分条件。</p><p>判断结果　<label class="entry"><input class="short" type="text" inputmode="text" data-kind="文字" data-key="对" aria-label="第 1 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>（填“对”或“错”）</p><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="对">对</button><button type="button" data-insert="错">错</button></div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　推出与条件</div><h1>第 2 题</h1><form class=""><p>判断正误。</p><p>q 不是 p 的必要条件时，p ⇏ q 成立。</p><p>判断结果　<label class="entry"><input class="short" type="text" inputmode="text" data-kind="文字" data-key="对" aria-label="第 2 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>（填“对”或“错”）</p><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="对">对</button><button type="button" data-insert="错">错</button></div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="cup" aria-label="休息"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
 <path d="M15 46H91V72Q91 94 69 94H37Q15 94 15 72Z M91 54H99C118 54 115 81 91 81 M8 102H104
-M42 36C33 27 49 21 42 12 M62 36C53 26 69 18 62 7" fill="none" stroke="#789487" stroke-width="2.5" stroke-linecap="round"/></svg></section><section class="page" hidden><div class="tag">定义　·　充分与必要<span lang="en">Sufficient condition</span></div><h1>有这个条件就够了吗？</h1><p>想保证一个整数是偶数。如果已经知道它是 4 的倍数，信息就够了。</p><div class="callout"><p>p ⇒ q 时，称 p 是 q 的充分条件。</p><p>问“p 充分吗”，就检查从 p 能否推出 q。</p></div><p>“是 4 的倍数”足以保证“是偶数”。6 说明还有别的偶数。</p></section><section class="page" hidden><div class="tag">定义　·　充分与必要<span lang="en">Necessary condition</span></div><h1>少了这个条件行吗？</h1><p>想成为 4 的倍数，能不能连偶数都不是？不能。</p><p>“是偶数”是成为 4 的倍数少不了的条件。</p><div class="callout"><p>p ⇒ q 时，称 q 是 p 的必要条件。</p><p>问“p 是 q 的必要条件吗”，就检查 q 能否推出 p。</p></div><p>“只要 p，就 q”和“只有 q，才 p”表达同一个方向。</p></section><section class="page" hidden><div class="tag">练习　·　充分与必要</div><h1>第 4 题</h1><p>判断正误。当 q 是 p 的必要条件时，p 是 q 的充分条件。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>对。</p><strong>解析</strong><p>q 是 p 的必要条件，写作 p ⇒ q。从箭头的起点读，p 足以保证 q。</p></div></details></section><section class="page" hidden><div class="tag">练习　·　充分与必要</div><h1>第 5 题</h1><p>判断正误。q 不是 p 的必要条件时，p ⇏ q 成立。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>对。</p><strong>解析</strong><p>q 不是 p 必不可少的条件，说明有 p 成立而 q 不成立的情况。因此 p 不能保证 q。</p></div></details></section><section class="cup" aria-label="休息"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+M42 36C33 27 49 21 42 12 M62 36C53 26 69 18 62 7" fill="none" stroke="#789487" stroke-width="2.5" stroke-linecap="round"/></svg></section><section class="page" hidden><div class="tag">定义　·　充要条件与集合<span lang="en">Necessary and sufficient condition</span></div><h1>充要条件</h1><p>整数 n 是偶数，就能被 2 整除。</p><p>反过来，整数 n 能被 2 整除，就是偶数。</p><div class="callout"><p>若 p ⇒ q 且 q ⇒ p，则 p 与 q 互为充要条件。</p><p>p ⇔ q　读作“p 当且仅当 q”。</p></div><p>把 x 的范围限制为非负实数，x = −2 就不再是反例。</p><p>此时 x² = 4 只有一个解 x = 2。</p><p>在 x ≥ 0 的范围内，x = 2 ⇔ x² = 4。</p></section><section class="page" hidden><div class="tag">结论　·　充要条件与集合<span lang="en">Sufficiency and necessity</span></div><h1>四种条件关系</h1><p>2 是偶数，却不是 3 的倍数。</p><p>3 是 3 的倍数，却不是偶数。</p><p>所以“是偶数”和“是 3 的倍数”互相都不能推出。</p><table><tr><th>p ⇒ q</th><th>q ⇒ p</th><th>p 是 q 的什么条件</th></tr><tr><td>成立</td><td>成立</td><td>充要条件</td></tr><tr><td>成立</td><td>不成立</td><td>充分不必要条件</td></tr><tr><td>不成立</td><td>成立</td><td>必要不充分条件</td></tr><tr><td>不成立</td><td>不成立</td><td>既不充分也不必要条件</td></tr></table><div class="callout"><p>判断 p 是 q 的什么条件，要分别检验两个方向。</p></div></section><section class="page" hidden><div class="tag">命题　·　充要条件与集合<span lang="en">Implication and inclusion</span></div><h1>条件与集合</h1><p>设 x 是实数。</p><p class="paired"><span>p　x = 2</span> <span>解集 P = {2}</span></p><p class="paired"><span>q　x² = 4</span> <span>解集 Q = {−2, 2}</span></p><p>P 中的数都在 Q 中，所以 <span style="display:inline-block;white-space:nowrap">p ⇒ q</span>。</p><p>−2 只在 Q 中，所以 <span style="display:inline-block;white-space:nowrap">q ⇏ p</span>。</p><p>P ⊊ Q，p 是 q 的充分不必要条件。</p><div class="callout"><p>在同一范围内，设 p、q 的解集分别为 P、Q。</p><p class="paired"><span>p ⇒ q</span> <span>等价于 P ⊆ Q。</span></p><p class="paired"><span>p ⇔ q</span> <span>等价于 P = Q。</span></p></div></section><section class="page" hidden><div class="tag">练习　·　充要条件与集合</div><h1>第 3 题</h1><form class=""><p>“(x − 1)(x + 2) = 0”是“x = 1”的 <span style="display:inline-block;white-space:nowrap"><label class="entry"><input class="condition" type="text" inputmode="text" data-kind="文字" data-key="必要不充分" aria-label="第 3 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label> 条件</span>。</p><div class="note">填“充分不必要”“必要不充分”“充要”或“既不充分也不必要”。</div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　充要条件与集合</div><h1>第 4 题</h1><form class=""><p>（1）已知 p 为 a &gt; 2，q 为 a &gt; 3。</p><p>p 是 q 的 <span style="display:inline-block;white-space:nowrap"><label class="entry"><input class="condition" type="text" inputmode="text" data-kind="文字" data-key="必要不充分" aria-label="第 4 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label> 条件</span>。</p><p>（2）设 m、n 是整数。</p><p>“m、n 均为偶数”是“m + n 是偶数”的 <span style="display:inline-block;white-space:nowrap"><label class="entry"><input class="condition" type="text" inputmode="text" data-kind="文字" data-key="充分不必要" aria-label="第 4 题第 2 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label> 条件</span>。</p><div class="note">填“充分不必要”“必要不充分”“充要”或“既不充分也不必要”。</div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　充要条件与集合</div><h1>第 5 题</h1><form class=""><p>设 x, y ∈ ℝ。</p><p>“x ≥ 2 且 y ≥ 2”是“x² + y² ≥ 4”的 <span style="display:inline-block;white-space:nowrap"><label class="entry"><input class="condition" type="text" inputmode="text" data-kind="文字" data-key="充分不必要" aria-label="第 5 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label> 条件</span>。</p><div class="note">填“充分不必要”“必要不充分”“充要”或“既不充分也不必要”。</div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　充要条件与集合</div><h1>第 6 题</h1><form class=""><p>已知 p 为 x = 2，</p><p>q 为 x − 2 = √(2 − x)。</p><p>p 是 q 的 <span style="display:inline-block;white-space:nowrap"><label class="entry"><input class="condition" type="text" inputmode="text" data-kind="文字" data-key="充要" aria-label="第 6 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label> 条件</span>。</p><div class="note">填“充分不必要”“必要不充分”“充要”或“既不充分也不必要”。</div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="cup" aria-label="休息"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
 <path d="M15 46H91V72Q91 94 69 94H37Q15 94 15 72Z M91 54H99C118 54 115 81 91 81 M8 102H104
-M42 36C33 27 49 21 42 12 M62 36C53 26 69 18 62 7" fill="none" stroke="#789487" stroke-width="2.5" stroke-linecap="round"/></svg></section><section class="page" hidden><div class="tag">定义　·　双向检验<span lang="en">If and only if</span></div><h1>两个方向都要查</h1><p>问 p 是 q 的什么条件，先检查 p 能否保证 q，再检查 q 能否保证 p。</p><table><tr><th>p 能推出 q 吗</th><th>q 能推出 p 吗</th><th>p 是 q 的什么条件</th></tr><tr><td>能</td><td>能</td><td>充要</td></tr><tr><td>能</td><td>不能</td><td>充分不必要</td></tr><tr><td>不能</td><td>能</td><td>必要不充分</td></tr><tr><td>不能</td><td>不能</td><td>既不充分也不必要</td></tr></table><div class="callout"><p>两边都能推出，记作 p ⇔ q，读作“p 当且仅当 q”。这时 p 是 q 的充要条件。</p></div></section><section class="page" hidden><div class="tag">联系　·　双向检验<span lang="en">Equivalent statements</span></div><h1>交集不丢，并集不添</h1><p>设 P = {2, 4}，Q = {1, 2, 3, 4}。取交集时，P 的两个元素都保留。取并集时，Q 不会多出新元素。</p><div class="callout"><p>P ⊆ Q、P ∩ Q = P、P ∪ Q = Q 三种说法完全等价。</p></div><p>如果 P 中有一个元素在 Q 外，取交时就会丢掉它，取并时又会给 Q 添上它。</p></section><section class="page" hidden><div class="tag">联系　·　双向检验<span lang="en">Implication and inclusion</span></div><h1>用两个集合检查方向</h1><p>在同一全集中，用 P 收集满足 p 的对象，用 Q 收集满足 q 的对象。</p><div class="callout"><p>p ⇒ q 等价于 P ⊆ Q。</p><p>p ⇔ q 等价于 P = Q。</p></div><p>每个满足 p 的对象都满足 q，正好是说 P 的每个元素都在 Q 里。</p><p>例如对整数 n，“n 是偶数”和“n 能被 2 整除”选出同一批数。</p></section><section class="page" hidden><div class="tag">思考　·　双向检验</div><h1>两个方向都不成立，会怎样？</h1><p>对整数 n，p 表示“n 是偶数”，q 表示“n 是 3 的倍数”。</p><p>分别用 2、3 检查两个方向。6 同时满足两句话，能保证互相推出吗？</p><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>p 既不是 q 的充分条件，也不是 q 的必要条件。</p><strong>解析</strong><p>2 满足 p 却不满足 q，3 满足 q 却不满足 p。6 只说明两集合有公共元素，不能说明一个包含另一个。</p></div></details></section><section class="page" hidden><div class="tag">例子　·　双向检验<span lang="en">Sufficient but not necessary</span></div><h1>把两种条件放在同一条数轴上</h1><p>设 p 为 2 &lt; x &lt; 4，q 为 1 &lt; x &lt; 5。</p><div class="switch"><div class="tabs"><button type="button" aria-pressed="true">满足 p 的数</button><button type="button" aria-pressed="false">满足 q 的数</button></div><div class="view" ><figure><svg viewBox="0 0 500 72" role="img" aria-label="区间数轴">
-    <path d="M15 29H485l-10 -5m10 5l-10 5" stroke="#61796f" fill="none" stroke-width="2"/>
-    <g text-anchor="middle"><path d="M50.0 23v12" stroke="#61796f"/><text x="50.0" y="62" font-size="20">1</text><path d="M150.0 23v12" stroke="#61796f"/><text x="150.0" y="62" font-size="20">2</text><path d="M250.0 23v12" stroke="#61796f"/><text x="250.0" y="62" font-size="20">3</text><path d="M350.0 23v12" stroke="#61796f"/><text x="350.0" y="62" font-size="20">4</text><path d="M450.0 23v12" stroke="#61796f"/><text x="450.0" y="62" font-size="20">5</text></g>
-    <g stroke="#166f61" stroke-width="3"><path d="M150.0 29H350.0" stroke-width="6"/><circle cx="150.0" cy="29" r="7" fill="#fffefb"/><circle cx="350.0" cy="29" r="7" fill="#fffefb"/></g></svg></figure><p>小区间里的数一定也在大区间里。</p></div><div class="view" hidden><figure><svg viewBox="0 0 500 72" role="img" aria-label="区间数轴">
-    <path d="M15 29H485l-10 -5m10 5l-10 5" stroke="#61796f" fill="none" stroke-width="2"/>
-    <g text-anchor="middle"><path d="M50.0 23v12" stroke="#61796f"/><text x="50.0" y="62" font-size="20">1</text><path d="M150.0 23v12" stroke="#61796f"/><text x="150.0" y="62" font-size="20">2</text><path d="M250.0 23v12" stroke="#61796f"/><text x="250.0" y="62" font-size="20">3</text><path d="M350.0 23v12" stroke="#61796f"/><text x="350.0" y="62" font-size="20">4</text><path d="M450.0 23v12" stroke="#61796f"/><text x="450.0" y="62" font-size="20">5</text></g>
-    <g stroke="#166f61" stroke-width="3"><path d="M50.0 29H450.0" stroke-width="6"/><circle cx="50.0" cy="29" r="7" fill="#fffefb"/><circle cx="450.0" cy="29" r="7" fill="#fffefb"/></g></svg></figure><p>2 在大区间里，却不在小区间里。</p></div></div><div class="callout"><p>p 能推出 q，q 不能推出 p。所以 p 是 q 的充分不必要条件，q 是 p 的必要不充分条件。</p></div></section><section class="page" hidden><div class="tag">练习　·　双向检验</div><h1>第 6 题</h1><p>（1）已知 p 为 a &gt; 2，q 为 a &gt; 3，则 p 是 q 的 <span class="line"></span> 条件。</p><p>（2）设 m, n 是整数，则“m, n 均为偶数”是“m + n 是偶数”的 <span class="line"></span> 条件。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>（1）必要不充分。</p><p>（2）充分不必要。</p><strong>解析</strong><p>（1）a &gt; 3 一定有 a &gt; 2，反过来取 a = 3 就不成立。</p><p>（2）两偶数 2r、2s 的和是 2(r + s)，仍为偶数。取 m = 1，n = 3，和为偶数，但两数都是奇数。</p></div></details></section><section class="page" hidden><div class="tag">练习　·　双向检验</div><h1>第 7 题</h1><p>“(x − 1)(x + 2) = 0”是“x = 1”的 <span class="line"></span> 条件。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>必要不充分。</p><strong>解析</strong><p>前者的解集为 {−2, 1}，后者的解集为 {1}。x = 1 必然让乘积为零，但乘积为零还允许 x = −2。</p></div></details></section><section class="page" hidden><div class="tag">练习　·　双向检验</div><h1>第 8 题</h1><p>已知 p 为 x = 2，q 为 x − 2 = √(2 − x)。</p><p>p 是 q 的 <span class="line"></span> 条件。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>充要条件。</p><strong>解析</strong><p>x = 2 代入两边都是 0。反过来，根号内非负要求 x ≤ 2，等式右边非负又要求 x − 2 ≥ 0。两者合起来只有 x = 2。</p></div></details></section><section class="page" hidden><div class="tag">练习　·　双向检验</div><h1>第 9 题</h1><p>设 x, y ∈ ℝ，则“x ≥ 2 且 y ≥ 2”是“x² + y² ≥ 4”的 <span class="line"></span> 条件。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>充分不必要。</p><strong>解析</strong><p>若 x、y 都至少为 2，则 x² + y² ≥ 8，当然也至少为 4。反向取 x = 2，y = 0，平方和为 4，但 y &lt; 2。</p></div></details></section></main>
-    <footer><select id="jump" aria-label="跳转到指定页"><option>1 · 封面</option><option>2 · 思考 · 把这句话倒过来呢？</option><option>3 · 定义 · “若 p，则 q”作了什么保证？</option><option>4 · 定义 · 交换条件和结论</option><option>5 · 推理 · 从结论不成立往回想</option><option>6 · 定义 · 否定整句话，还是分别否定两端？</option><option>7 · 练习 · 第 1 题</option><option>8 · 练习 · 第 2 题</option><option>9 · 练习 · 第 3 题</option><option>10 · 休息</option><option>11 · 定义 · 有这个条件就够了吗？</option><option>12 · 定义 · 少了这个条件行吗？</option><option>13 · 练习 · 第 4 题</option><option>14 · 练习 · 第 5 题</option><option>15 · 休息</option><option>16 · 定义 · 两个方向都要查</option><option>17 · 联系 · 交集不丢，并集不添</option><option>18 · 联系 · 用两个集合检查方向</option><option>19 · 思考 · 两个方向都不成立，会怎样？</option><option>20 · 例子 · 把两种条件放在同一条数轴上</option><option>21 · 练习 · 第 6 题</option><option>22 · 练习 · 第 7 题</option><option>23 · 练习 · 第 8 题</option><option>24 · 练习 · 第 9 题</option></select>
+M42 36C33 27 49 21 42 12 M62 36C53 26 69 18 62 7" fill="none" stroke="#789487" stroke-width="2.5" stroke-linecap="round"/></svg></section><section class="page" hidden><div class="tag">定义　·　逆命题、否命题与逆否命题<span lang="en">Converse · Inverse · Contrapositive</span></div><h1>命题的四种形式</h1><p>设 x 是实数，原命题为“若 x = 2，则 x² = 4”。</p><table><tr><th>名称</th><th>形式</th><th>例子</th></tr><tr><td>原命题</td><td>若 p，则 q</td><td>若 x = 2，则 x² = 4</td></tr><tr><td>逆命题</td><td>若 q，则 p</td><td>若 x² = 4，则 x = 2</td></tr><tr><td>否命题</td><td>若 ¬p，则 ¬q</td><td>若 x ≠ 2，则 x² ≠ 4</td></tr><tr><td>逆否命题</td><td>若 ¬q，则 ¬p</td><td>若 x² ≠ 4，则 x ≠ 2</td></tr></table><div class="callout"><p class="paired"><span>逆命题</span> <span>交换条件与结论。</span></p><p class="paired"><span>否命题</span> <span>分别否定条件和结论。</span></p><p class="paired"><span>逆否命题</span> <span>交换条件与结论，再分别否定。</span></p></div></section><section class="page" hidden><div class="tag">结论　·　逆命题、否命题与逆否命题<span lang="en">Contraposition</span></div><h1>原命题与逆否命题</h1><p class="paired"><span>原命题</span> <span>若 p，则 q。</span></p><p class="paired"><span>逆否命题</span> <span>若 ¬q，则 ¬p。</span></p><p>原命题的反例满足 p 成立、q 不成立。</p><p>逆否命题的反例满足 ¬q 成立、¬p 不成立。</p><p>两种说法都要求 p 为真、q 为假。</p><div class="callout"><p>原命题与逆否命题同真同假。</p><p>逆命题与否命题互为逆否命题，也同真同假。</p></div><p>以“若 <span style="display:inline-block;white-space:nowrap">x = 2</span>，则 <span style="display:inline-block;white-space:nowrap">x² = 4</span>”为例。</p><p class="paired"><span>否命题</span> <span>若 x ≠ 2，则 x² ≠ 4。</span></p><p class="paired"><span>命题的否定</span> <span>存在实数 x，使 x = 2 且 x² ≠ 4。</span></p></section><section class="page" hidden><div class="tag">练习　·　逆命题、否命题与逆否命题</div><h1>第 7 题</h1><form class=""><p>写出命题“若 <span style="display:inline-block;white-space:nowrap">x² &lt; 1</span>，则 <span style="display:inline-block;white-space:nowrap">−1 &lt; x &lt; 1</span>”的逆否命题。</p><p>若 <span style="display:inline-block;white-space:nowrap">x <label class="entry"><input class="short" type="text" inputmode="text" data-kind="文字" data-key="≤" aria-label="第 7 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label> −1</span> <label class="entry"><input class="short" type="text" inputmode="text" data-kind="文字" data-key="或" aria-label="第 7 题第 2 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label> <span style="display:inline-block;white-space:nowrap">x <label class="entry"><input class="short" type="text" inputmode="text" data-kind="文字" data-key="≥" aria-label="第 7 题第 3 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label> 1，</span></p><p>则 <span style="display:inline-block;white-space:nowrap">x² <label class="entry"><input class="short" type="text" inputmode="text" data-kind="文字" data-key="≥" aria-label="第 7 题第 4 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label> 1</span>。</p><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="≤">≤</button><button type="button" data-insert="≥">≥</button><button type="button" data-insert="&lt;">&lt;</button><button type="button" data-insert="&gt;">&gt;</button><button type="button" data-insert="且">且</button><button type="button" data-insert="或">或</button></div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　逆命题、否命题与逆否命题</div><h1>第 8 题</h1><form class="dense"><p>已知原命题“若 ab = 0，则 a、b 中至少有一个为零”。</p><p>写出它的逆命题、否命题、逆否命题。</p><p class="implication"><strong>逆命题</strong><span>若 <label class="entry"><input class="wide" type="text" inputmode="text" data-kind="式" data-key="a=0或b=0" aria-label="第 8 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>，</span><span>则 <label class="entry"><input class="wide" type="text" inputmode="text" data-kind="式" data-key="ab=0" aria-label="第 8 题第 2 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>。</span></p><p class="implication"><strong>否命题</strong><span>若 <label class="entry"><input class="wide" type="text" inputmode="text" data-kind="式" data-key="ab≠0" aria-label="第 8 题第 3 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>，</span><span>则 <label class="entry"><input class="wide" type="text" inputmode="text" data-kind="式" data-key="a≠0且b≠0" aria-label="第 8 题第 4 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>。</span></p><p class="implication"><strong>逆否命题</strong><span>若 <label class="entry"><input class="wide" type="text" inputmode="text" data-kind="式" data-key="a≠0且b≠0" aria-label="第 8 题第 5 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>，</span><span>则 <label class="entry"><input class="wide" type="text" inputmode="text" data-kind="式" data-key="ab≠0" aria-label="第 8 题第 6 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>。</span></p><div class="note">用式子填空，连接词用“且”或“或”。</div><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="=">=</button><button type="button" data-insert="≠">≠</button><button type="button" data-insert="且">且</button><button type="button" data-insert="或">或</button></div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　逆命题、否命题与逆否命题</div><h1>第 9 题</h1><form class="dense"><p>（1）已知原命题“若 <span style="display:inline-block;white-space:nowrap">a + b + c = 3</span>，则 <span style="display:inline-block;white-space:nowrap">a² + b² + c² ≥ 3</span>”。</p><p>写出它的逆命题、否命题、逆否命题。</p><p class="implication"><strong>逆命题</strong><span>若 <label class="entry"><input class="wide" type="text" inputmode="text" data-kind="式" data-key="a²+b²+c²≥3" aria-label="第 9 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>，</span><span>则 <label class="entry"><input class="wide" type="text" inputmode="text" data-kind="式" data-key="a+b+c=3" aria-label="第 9 题第 2 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>。</span></p><p class="implication"><strong>否命题</strong><span>若 <label class="entry"><input class="wide" type="text" inputmode="text" data-kind="式" data-key="a+b+c≠3" aria-label="第 9 题第 3 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>，</span><span>则 <label class="entry"><input class="wide" type="text" inputmode="text" data-kind="式" data-key="a²+b²+c²&lt;3" aria-label="第 9 题第 4 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>。</span></p><p class="implication"><strong>逆否命题</strong><span>若 <label class="entry"><input class="wide" type="text" inputmode="text" data-kind="式" data-key="a²+b²+c²&lt;3" aria-label="第 9 题第 5 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>，</span><span>则 <label class="entry"><input class="wide" type="text" inputmode="text" data-kind="式" data-key="a+b+c≠3" aria-label="第 9 题第 6 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>。</span></p><p>（2）已知原命题“若 a + b ≥ 2，则 a、b 中至少有一个不小于 1”。</p><p>判断原命题和逆命题的真假。</p><p>原命题　<label class="entry"><input class="short" type="text" inputmode="text" data-kind="文字" data-key="真" aria-label="第 9 题第 7 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label></p><p>逆命题　<label class="entry"><input class="short" type="text" inputmode="text" data-kind="文字" data-key="假" aria-label="第 9 题第 8 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label></p><div class="note">用式子填空，平方可输入 ^2。</div><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="=">=</button><button type="button" data-insert="≠">≠</button><button type="button" data-insert="≥">≥</button><button type="button" data-insert="≤">≤</button><button type="button" data-insert="&lt;">&lt;</button><button type="button" data-insert="&gt;">&gt;</button><button type="button" data-insert="²">²</button><button type="button" data-insert="真">真</button><button type="button" data-insert="假">假</button></div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section></main>
+    <footer><select id="jump" aria-label="跳转到指定页"><option>1 · 封面</option><option>2 · 定义 · 推出与反例</option><option>3 · 定义 · 充分条件与必要条件</option><option>4 · 练习 · 第 1 题</option><option>5 · 练习 · 第 2 题</option><option>6 · 休息</option><option>7 · 定义 · 充要条件</option><option>8 · 结论 · 四种条件关系</option><option>9 · 命题 · 条件与集合</option><option>10 · 练习 · 第 3 题</option><option>11 · 练习 · 第 4 题</option><option>12 · 练习 · 第 5 题</option><option>13 · 练习 · 第 6 题</option><option>14 · 休息</option><option>15 · 定义 · 命题的四种形式</option><option>16 · 结论 · 原命题与逆否命题</option><option>17 · 练习 · 第 7 题</option><option>18 · 练习 · 第 8 题</option><option>19 · 练习 · 第 9 题</option></select>
     <div class="controls"><button id="prev">上一页</button><span id="count" aria-live="polite"></span>
-    <button id="next">下一页</button></div></footer></div><main hidden class="catalog guide" id="answers"><a class="back" href="05-implication.html">← 学生课件</a><h1>充分条件与必要条件 · 参考答案</h1><nav class="teacher-nav"><a href="#g1">推出与逆命题</a><a href="#g2">充分与必要</a><a href="#g3">双向检验</a></nav><h2 id="g1">1　推出与逆命题</h2><article class="q" id="p2"><h3>第 2 页　·　思考　把这句话倒过来呢？</h3><div class="body"><p>一个整数是 4 的倍数，它一定是偶数吗？</p><p>一个整数是偶数，它一定是 4 的倍数吗？</p></div><div class="solution"><strong>答案</strong><p>第一句一定成立，第二句不一定。</p><strong>解析</strong><p>4k = 2 × (2k)，其中 k 是整数。反过来，6 是偶数，却不是 4 的倍数。</p></div></article><article class="q" id="p3"><h3>第 3 页　·　定义　“若 p，则 q”作了什么保证？</h3><div class="body"><p>p 表示“整数 n 是 4 的倍数”，q 表示“n 是偶数”。凡是符合 p 的整数，都符合 q。</p><div class="callout"><p>在约定的范围内，只要 p 成立，q 就一定成立，记作 p ⇒ q，读作“p 推出 q”。</p></div><p>要说明 p 不能推出 q，记作 p ⇏ q，只需举出一个 p 成立而 q 不成立的例子。</p></div></article><article class="q" id="p4"><h3>第 4 页　·　定义　交换条件和结论</h3><div class="body"><p>若一个整数是 4 的倍数，则它是偶数。</p><p>交换后得到“若一个整数是偶数，则它是 4 的倍数”。</p><div class="callout"><p>把“若 p，则 q”换成“若 q，则 p”，得到它的逆命题。原命题和逆命题要分别判断。</p></div><p>6 推翻了逆命题。它对原命题没有影响，因为它不满足原来的条件。</p></div></article><article class="q" id="p5"><h3>第 5 页　·　推理　从结论不成立往回想</h3><div class="body"><p>如果一个整数连偶数都不是，就不可能是 4 的倍数。</p><div class="callout"><p>“若 p，则 q”的逆否命题是“若 ¬q，则 ¬p”。两者同真同假。</p></div><p>原命题的反例要满足 p 且 ¬q。逆否命题的反例要满足 ¬q 且 p。它们排除的恰好是同一种情况。</p></div></article><article class="q" id="p6"><h3>第 6 页　·　定义　否定整句话，还是分别否定两端？</h3><div class="body"><p>原话是“对每个整数 n，若 n 是 4 的倍数，则 n 是偶数”。</p><div class="callout"><p>否命题是“若 ¬p，则 ¬q”，它和逆命题互为逆否命题。</p><p>原话的否定是“存在一个对象，使 p 成立且 q 不成立”。</p></div><p>否命题说“若 n 不是 4 的倍数，则 n 不是偶数”。</p><p>原话的否定说“存在一个 4 的倍数，它不是偶数”。</p></div></article><article class="q" id="p7"><h3>第 7 页　·　练习　第 1 题</h3><div class="body"><p>写出命题“若 ab = 0，则 a, b 中至少有一个为零”的逆命题、否命题、逆否命题。</p></div><div class="solution"><strong>答案</strong><p>逆命题　若 a, b 中至少有一个为零，则 ab = 0。</p><p>否命题　若 ab ≠ 0，则 a ≠ 0 且 b ≠ 0。</p><p>逆否命题　若 a ≠ 0 且 b ≠ 0，则 ab ≠ 0。</p><strong>解析</strong><p>用 p 表示乘积为零，用 q 表示至少有一个为零。¬q 要排除每一个零。三句依次为交换两端、分别否定、交换后分别否定。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=15" target="_blank" rel="noopener">textbook1.pdf · 第2讲 · 第15页 · 变式 3-1</a></div></article><article class="q" id="p8"><h3>第 8 页　·　练习　第 2 题</h3><div class="body"><p>写出命题“若 x² &lt; 1，则 −1 &lt; x &lt; 1”的逆否命题。</p></div><div class="solution"><strong>答案</strong><p>若 x ≤ −1 或 x ≥ 1，则 x² ≥ 1。</p><strong>解析</strong><p>先否定结论。“−1 &lt; x 且 x &lt; 1”的否定是“x ≤ −1 或 x ≥ 1”。再把原条件的否定写到“则”后。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=17" target="_blank" rel="noopener">textbook1.pdf · 第2讲 · 第17页 · 课后巩固 1</a></div></article><article class="q" id="p9"><h3>第 9 页　·　练习　第 3 题</h3><div class="body"><p>（1）写出命题“若 a + b + c = 3，则 a² + b² + c² ≥ 3”的逆命题、否命题、逆否命题。</p><p>（2）设原命题为“若 a + b ≥ 2，则 a, b 中至少有一个不小于 1”。判断原命题和逆命题的真假。</p></div><div class="solution"><strong>答案</strong><p>（1）逆命题　若 a² + b² + c² ≥ 3，则 a + b + c = 3。</p><p>否命题　若 a + b + c ≠ 3，则 a² + b² + c² &lt; 3。</p><p>逆否命题　若 a² + b² + c² &lt; 3，则 a + b + c ≠ 3。</p><p>（2）原命题真，逆命题假。</p><strong>解析</strong><p>（1）交换两端得到逆命题。分别把等号和“≥”否定成“≠”和“&lt;”，再按是否交换得到后两句。</p><p>（2）若两数都小于 1，则和小于 2，逆否命题成立。取 a = 1，b = 0，至少有一个数不小于 1，但和小于 2，推翻逆命题。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=15" target="_blank" rel="noopener">textbook1.pdf · 第2讲 · 第15页 · 例题 3</a></div></article><h2 id="g2">2　充分与必要</h2><article class="q" id="p11"><h3>第 11 页　·　定义　有这个条件就够了吗？</h3><div class="body"><p>想保证一个整数是偶数。如果已经知道它是 4 的倍数，信息就够了。</p><div class="callout"><p>p ⇒ q 时，称 p 是 q 的充分条件。</p><p>问“p 充分吗”，就检查从 p 能否推出 q。</p></div><p>“是 4 的倍数”足以保证“是偶数”。6 说明还有别的偶数。</p></div></article><article class="q" id="p12"><h3>第 12 页　·　定义　少了这个条件行吗？</h3><div class="body"><p>想成为 4 的倍数，能不能连偶数都不是？不能。</p><p>“是偶数”是成为 4 的倍数少不了的条件。</p><div class="callout"><p>p ⇒ q 时，称 q 是 p 的必要条件。</p><p>问“p 是 q 的必要条件吗”，就检查 q 能否推出 p。</p></div><p>“只要 p，就 q”和“只有 q，才 p”表达同一个方向。</p></div></article><article class="q" id="p13"><h3>第 13 页　·　练习　第 4 题</h3><div class="body"><p>判断正误。当 q 是 p 的必要条件时，p 是 q 的充分条件。</p></div><div class="solution"><strong>答案</strong><p>对。</p><strong>解析</strong><p>q 是 p 的必要条件，写作 p ⇒ q。从箭头的起点读，p 足以保证 q。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第2讲　充分条件与必要条件、全称量词与存在量词.pdf#page=2" target="_blank" rel="noopener">第2讲　充分条件与必要条件、全称量词与存在量词.pdf · 第2讲 · 第2页 · 思考辨析（1）</a></div></article><article class="q" id="p14"><h3>第 14 页　·　练习　第 5 题</h3><div class="body"><p>判断正误。q 不是 p 的必要条件时，p ⇏ q 成立。</p></div><div class="solution"><strong>答案</strong><p>对。</p><strong>解析</strong><p>q 不是 p 必不可少的条件，说明有 p 成立而 q 不成立的情况。因此 p 不能保证 q。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第2讲　充分条件与必要条件、全称量词与存在量词.pdf#page=2" target="_blank" rel="noopener">第2讲　充分条件与必要条件、全称量词与存在量词.pdf · 第2讲 · 第2页 · 思考辨析（2）</a></div></article><h2 id="g3">3　双向检验</h2><article class="q" id="p16"><h3>第 16 页　·　定义　两个方向都要查</h3><div class="body"><p>问 p 是 q 的什么条件，先检查 p 能否保证 q，再检查 q 能否保证 p。</p><table><tr><th>p 能推出 q 吗</th><th>q 能推出 p 吗</th><th>p 是 q 的什么条件</th></tr><tr><td>能</td><td>能</td><td>充要</td></tr><tr><td>能</td><td>不能</td><td>充分不必要</td></tr><tr><td>不能</td><td>能</td><td>必要不充分</td></tr><tr><td>不能</td><td>不能</td><td>既不充分也不必要</td></tr></table><div class="callout"><p>两边都能推出，记作 p ⇔ q，读作“p 当且仅当 q”。这时 p 是 q 的充要条件。</p></div></div></article><article class="q" id="p17"><h3>第 17 页　·　联系　交集不丢，并集不添</h3><div class="body"><p>设 P = {2, 4}，Q = {1, 2, 3, 4}。取交集时，P 的两个元素都保留。取并集时，Q 不会多出新元素。</p><div class="callout"><p>P ⊆ Q、P ∩ Q = P、P ∪ Q = Q 三种说法完全等价。</p></div><p>如果 P 中有一个元素在 Q 外，取交时就会丢掉它，取并时又会给 Q 添上它。</p></div></article><article class="q" id="p18"><h3>第 18 页　·　联系　用两个集合检查方向</h3><div class="body"><p>在同一全集中，用 P 收集满足 p 的对象，用 Q 收集满足 q 的对象。</p><div class="callout"><p>p ⇒ q 等价于 P ⊆ Q。</p><p>p ⇔ q 等价于 P = Q。</p></div><p>每个满足 p 的对象都满足 q，正好是说 P 的每个元素都在 Q 里。</p><p>例如对整数 n，“n 是偶数”和“n 能被 2 整除”选出同一批数。</p></div></article><article class="q" id="p19"><h3>第 19 页　·　思考　两个方向都不成立，会怎样？</h3><div class="body"><p>对整数 n，p 表示“n 是偶数”，q 表示“n 是 3 的倍数”。</p><p>分别用 2、3 检查两个方向。6 同时满足两句话，能保证互相推出吗？</p></div><div class="solution"><strong>答案</strong><p>p 既不是 q 的充分条件，也不是 q 的必要条件。</p><strong>解析</strong><p>2 满足 p 却不满足 q，3 满足 q 却不满足 p。6 只说明两集合有公共元素，不能说明一个包含另一个。</p></div></article><article class="q" id="p20"><h3>第 20 页　·　例子　把两种条件放在同一条数轴上</h3><div class="body"><p>设 p 为 2 &lt; x &lt; 4，q 为 1 &lt; x &lt; 5。</p><div class="switch"><div class="tabs"><button type="button" aria-pressed="true">满足 p 的数</button><button type="button" aria-pressed="false">满足 q 的数</button></div><div class="view" ><figure><svg viewBox="0 0 500 72" role="img" aria-label="区间数轴">
-    <path d="M15 29H485l-10 -5m10 5l-10 5" stroke="#61796f" fill="none" stroke-width="2"/>
-    <g text-anchor="middle"><path d="M50.0 23v12" stroke="#61796f"/><text x="50.0" y="62" font-size="20">1</text><path d="M150.0 23v12" stroke="#61796f"/><text x="150.0" y="62" font-size="20">2</text><path d="M250.0 23v12" stroke="#61796f"/><text x="250.0" y="62" font-size="20">3</text><path d="M350.0 23v12" stroke="#61796f"/><text x="350.0" y="62" font-size="20">4</text><path d="M450.0 23v12" stroke="#61796f"/><text x="450.0" y="62" font-size="20">5</text></g>
-    <g stroke="#166f61" stroke-width="3"><path d="M150.0 29H350.0" stroke-width="6"/><circle cx="150.0" cy="29" r="7" fill="#fffefb"/><circle cx="350.0" cy="29" r="7" fill="#fffefb"/></g></svg></figure><p>小区间里的数一定也在大区间里。</p></div><div class="view" hidden><figure><svg viewBox="0 0 500 72" role="img" aria-label="区间数轴">
-    <path d="M15 29H485l-10 -5m10 5l-10 5" stroke="#61796f" fill="none" stroke-width="2"/>
-    <g text-anchor="middle"><path d="M50.0 23v12" stroke="#61796f"/><text x="50.0" y="62" font-size="20">1</text><path d="M150.0 23v12" stroke="#61796f"/><text x="150.0" y="62" font-size="20">2</text><path d="M250.0 23v12" stroke="#61796f"/><text x="250.0" y="62" font-size="20">3</text><path d="M350.0 23v12" stroke="#61796f"/><text x="350.0" y="62" font-size="20">4</text><path d="M450.0 23v12" stroke="#61796f"/><text x="450.0" y="62" font-size="20">5</text></g>
-    <g stroke="#166f61" stroke-width="3"><path d="M50.0 29H450.0" stroke-width="6"/><circle cx="50.0" cy="29" r="7" fill="#fffefb"/><circle cx="450.0" cy="29" r="7" fill="#fffefb"/></g></svg></figure><p>2 在大区间里，却不在小区间里。</p></div></div><div class="callout"><p>p 能推出 q，q 不能推出 p。所以 p 是 q 的充分不必要条件，q 是 p 的必要不充分条件。</p></div></div></article><article class="q" id="p21"><h3>第 21 页　·　练习　第 6 题</h3><div class="body"><p>（1）已知 p 为 a &gt; 2，q 为 a &gt; 3，则 p 是 q 的 <span class="line"></span> 条件。</p><p>（2）设 m, n 是整数，则“m, n 均为偶数”是“m + n 是偶数”的 <span class="line"></span> 条件。</p></div><div class="solution"><strong>答案</strong><p>（1）必要不充分。</p><p>（2）充分不必要。</p><strong>解析</strong><p>（1）a &gt; 3 一定有 a &gt; 2，反过来取 a = 3 就不成立。</p><p>（2）两偶数 2r、2s 的和是 2(r + s)，仍为偶数。取 m = 1，n = 3，和为偶数，但两数都是奇数。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=16" target="_blank" rel="noopener">textbook1.pdf · 第2讲 · 第16页 · 例题 4</a></div></article><article class="q" id="p22"><h3>第 22 页　·　练习　第 7 题</h3><div class="body"><p>“(x − 1)(x + 2) = 0”是“x = 1”的 <span class="line"></span> 条件。</p></div><div class="solution"><strong>答案</strong><p>必要不充分。</p><strong>解析</strong><p>前者的解集为 {−2, 1}，后者的解集为 {1}。x = 1 必然让乘积为零，但乘积为零还允许 x = −2。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第2讲　充分条件与必要条件、全称量词与存在量词.pdf#page=2" target="_blank" rel="noopener">第2讲　充分条件与必要条件、全称量词与存在量词.pdf · 第2讲 · 第2页 · 教材衍化 1</a></div></article><article class="q" id="p23"><h3>第 23 页　·　练习　第 8 题</h3><div class="body"><p>已知 p 为 x = 2，q 为 x − 2 = √(2 − x)。</p><p>p 是 q 的 <span class="line"></span> 条件。</p></div><div class="solution"><strong>答案</strong><p>充要条件。</p><strong>解析</strong><p>x = 2 代入两边都是 0。反过来，根号内非负要求 x ≤ 2，等式右边非负又要求 x − 2 ≥ 0。两者合起来只有 x = 2。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第2讲　充分条件与必要条件、全称量词与存在量词.pdf#page=4" target="_blank" rel="noopener">第2讲　充分条件与必要条件、全称量词与存在量词.pdf · 第2讲 · 第4页 · 考点二 例 1（2）</a></div></article><article class="q" id="p24"><h3>第 24 页　·　练习　第 9 题</h3><div class="body"><p>设 x, y ∈ ℝ，则“x ≥ 2 且 y ≥ 2”是“x² + y² ≥ 4”的 <span class="line"></span> 条件。</p></div><div class="solution"><strong>答案</strong><p>充分不必要。</p><strong>解析</strong><p>若 x、y 都至少为 2，则 x² + y² ≥ 8，当然也至少为 4。反向取 x = 2，y = 0，平方和为 4，但 y &lt; 2。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=17" target="_blank" rel="noopener">textbook1.pdf · 第2讲 · 第17页 · 课后巩固 6</a></div></article></main><script>
+    <button id="next">下一页</button></div></footer></div><main hidden class="catalog guide" id="answers"><a class="back" href="05-implication.html">← 学生课件</a><h1>充分条件与必要条件 · 参考答案</h1><nav class="teacher-nav"><a href="#g1">推出与条件</a><a href="#g2">充要条件与集合</a><a href="#g3">逆命题、否命题与逆否命题</a></nav><h2 id="g1">1　推出与条件</h2><article class="q" id="p2"><h3>第 2 页　·　定义　推出与反例</h3><div class="body"><p>设 x 是实数。</p><p>当 x = 2 时，x² 一定等于 4。</p><p>x = 2 ⇒ x² = 4</p><p>反过来，x = −2 时，<span style="display:inline-block;white-space:nowrap">x² = 4</span> 成立，<span style="display:inline-block;white-space:nowrap">x = 2</span> 却不成立。</p><p>x² = 4 ⇏ x = 2</p><div class="callout"><p class="paired"><span>p ⇒ q</span> <span>读作“p 推出 q”。</span></p><p class="paired"><span></span> <span>只要 p 成立，q 就一定成立。</span></p><p class="paired"><span>p ⇏ q</span> <span>读作“p 不能推出 q”。</span></p><p class="paired"><span></span> <span>存在使 p 成立、q 不成立的反例。</span></p></div></div></article><article class="q" id="p3"><h3>第 3 页　·　定义　充分条件与必要条件</h3><div class="body"><p>x = 2 ⇒ x² = 4</p><div class="callout" style="font-size:min(1em, max(20px, 2.9vh));padding-block:9px"><div><strong>充分条件</strong> <span lang="en">Sufficient condition</span></div><div style="margin:.25em 0"><p>只要 x = 2，就有 x² = 4。</p><p>“x = 2”是“x² = 4”的充分条件。</p></div><div style="border-top:1px solid #bbd5c3;padding-top:.25em"><p>p ⇒ q 时，p 是 q 的充分条件。</p></div></div><div class="callout" style="font-size:min(1em, max(20px, 2.9vh));padding-block:9px"><div><strong>必要条件</strong> <span lang="en">Necessary condition</span></div><div style="margin:.25em 0"><p>只有 x² = 4，x 才可能等于 2。</p><p>“x² = 4”是“x = 2”的必要条件。</p></div><div style="border-top:1px solid #bbd5c3;padding-top:.25em"><p>p ⇒ q 时，q 是 p 的必要条件。</p></div></div></div></article><article class="q" id="p4"><h3>第 4 页　·　练习　第 1 题</h3><div class="body"><p>判断正误。</p><p>当 q 是 p 的必要条件时，p 是 q 的充分条件。</p><p>判断结果　<span class="line"></span>（填“对”或“错”）</p></div><div class="solution"><strong>答案</strong><p>对。</p><strong>解析</strong><p>q 是 p 的必要条件，说明只有 q 成立，p 才能成立。</p><p>p ⇒ q</p><p>因此只要 p 成立，q 就成立，p 是 q 的充分条件。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第2讲　充分条件与必要条件、全称量词与存在量词.pdf#page=2" target="_blank" rel="noopener">第2讲　充分条件与必要条件、全称量词与存在量词.pdf · 第2讲 · 第2页 · 思考辨析（1）</a></div></article><article class="q" id="p5"><h3>第 5 页　·　练习　第 2 题</h3><div class="body"><p>判断正误。</p><p>q 不是 p 的必要条件时，p ⇏ q 成立。</p><p>判断结果　<span class="line"></span>（填“对”或“错”）</p></div><div class="solution"><strong>答案</strong><p>对。</p><strong>解析</strong><p>q 不是 p 的必要条件，说明 q 不成立时，p 仍有可能成立。</p><p>这就给出了 p 成立而 q 不成立的反例，所以 <span style="display:inline-block;white-space:nowrap">p ⇏ q</span>。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第2讲　充分条件与必要条件、全称量词与存在量词.pdf#page=2" target="_blank" rel="noopener">第2讲　充分条件与必要条件、全称量词与存在量词.pdf · 第2讲 · 第2页 · 思考辨析（2）</a></div></article><h2 id="g2">2　充要条件与集合</h2><article class="q" id="p7"><h3>第 7 页　·　定义　充要条件</h3><div class="body"><p>整数 n 是偶数，就能被 2 整除。</p><p>反过来，整数 n 能被 2 整除，就是偶数。</p><div class="callout"><p>若 p ⇒ q 且 q ⇒ p，则 p 与 q 互为充要条件。</p><p>p ⇔ q　读作“p 当且仅当 q”。</p></div><p>把 x 的范围限制为非负实数，x = −2 就不再是反例。</p><p>此时 x² = 4 只有一个解 x = 2。</p><p>在 x ≥ 0 的范围内，x = 2 ⇔ x² = 4。</p></div></article><article class="q" id="p8"><h3>第 8 页　·　结论　四种条件关系</h3><div class="body"><p>2 是偶数，却不是 3 的倍数。</p><p>3 是 3 的倍数，却不是偶数。</p><p>所以“是偶数”和“是 3 的倍数”互相都不能推出。</p><table><tr><th>p ⇒ q</th><th>q ⇒ p</th><th>p 是 q 的什么条件</th></tr><tr><td>成立</td><td>成立</td><td>充要条件</td></tr><tr><td>成立</td><td>不成立</td><td>充分不必要条件</td></tr><tr><td>不成立</td><td>成立</td><td>必要不充分条件</td></tr><tr><td>不成立</td><td>不成立</td><td>既不充分也不必要条件</td></tr></table><div class="callout"><p>判断 p 是 q 的什么条件，要分别检验两个方向。</p></div></div></article><article class="q" id="p9"><h3>第 9 页　·　命题　条件与集合</h3><div class="body"><p>设 x 是实数。</p><p class="paired"><span>p　x = 2</span> <span>解集 P = {2}</span></p><p class="paired"><span>q　x² = 4</span> <span>解集 Q = {−2, 2}</span></p><p>P 中的数都在 Q 中，所以 <span style="display:inline-block;white-space:nowrap">p ⇒ q</span>。</p><p>−2 只在 Q 中，所以 <span style="display:inline-block;white-space:nowrap">q ⇏ p</span>。</p><p>P ⊊ Q，p 是 q 的充分不必要条件。</p><div class="callout"><p>在同一范围内，设 p、q 的解集分别为 P、Q。</p><p class="paired"><span>p ⇒ q</span> <span>等价于 P ⊆ Q。</span></p><p class="paired"><span>p ⇔ q</span> <span>等价于 P = Q。</span></p></div></div></article><article class="q" id="p10"><h3>第 10 页　·　练习　第 3 题</h3><div class="body"><p>“(x − 1)(x + 2) = 0”是“x = 1”的 <span style="display:inline-block;white-space:nowrap"><span class="line"></span> 条件</span>。</p></div><div class="solution"><strong>答案</strong><p>必要不充分。</p><strong>解析</strong><p>乘积为零时，至少有一个因数为零。</p><p>前者的解集为 {−2, 1}。</p><p>后者的解集为 {1}。</p><p>x = 1 能推出乘积为零。</p><p>取 x = −2，乘积也为零，反向推理不成立。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第2讲　充分条件与必要条件、全称量词与存在量词.pdf#page=2" target="_blank" rel="noopener">第2讲　充分条件与必要条件、全称量词与存在量词.pdf · 第2讲 · 第2页 · 教材衍化 1</a></div></article><article class="q" id="p11"><h3>第 11 页　·　练习　第 4 题</h3><div class="body"><p>（1）已知 p 为 a &gt; 2，q 为 a &gt; 3。</p><p>p 是 q 的 <span style="display:inline-block;white-space:nowrap"><span class="line"></span> 条件</span>。</p><p>（2）设 m、n 是整数。</p><p>“m、n 均为偶数”是“m + n 是偶数”的 <span style="display:inline-block;white-space:nowrap"><span class="line"></span> 条件</span>。</p></div><div class="solution"><strong>答案</strong><p>（1）必要不充分。</p><p>（2）充分不必要。</p><strong>解析</strong><p>（1）若 a &gt; 3，则 a &gt; 2，所以 <span style="display:inline-block;white-space:nowrap">q ⇒ p</span>。</p><p>取 a = 3，p 成立而 q 不成立，所以 <span style="display:inline-block;white-space:nowrap">p ⇏ q</span>。</p><p>（2）若 m、n 均为偶数，可写成 m = 2r，n = 2s，其中 r、s 为整数。</p><p>m + n = 2(r + s)，所以和为偶数。</p><p>取 m = 1，n = 3，和为偶数，但两数都是奇数。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=16" target="_blank" rel="noopener">textbook1.pdf · 第2讲 · 第16页 · 例题 4</a></div></article><article class="q" id="p12"><h3>第 12 页　·　练习　第 5 题</h3><div class="body"><p>设 x, y ∈ ℝ。</p><p>“x ≥ 2 且 y ≥ 2”是“x² + y² ≥ 4”的 <span style="display:inline-block;white-space:nowrap"><span class="line"></span> 条件</span>。</p></div><div class="solution"><strong>答案</strong><p>充分不必要。</p><strong>解析</strong><p>若 x ≥ 2 且 y ≥ 2，则 x² ≥ 4 且 y² ≥ 4。</p><p>x² + y² ≥ 4 + 4 = 8 &gt; 4</p><p>反过来，取 x = 2，y = 0。</p><p>此时 x² + y² = 4，但 y &lt; 2。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=17" target="_blank" rel="noopener">textbook1.pdf · 第2讲 · 第17页 · 课后巩固 6</a></div></article><article class="q" id="p13"><h3>第 13 页　·　练习　第 6 题</h3><div class="body"><p>已知 p 为 x = 2，</p><p>q 为 x − 2 = √(2 − x)。</p><p>p 是 q 的 <span style="display:inline-block;white-space:nowrap"><span class="line"></span> 条件</span>。</p></div><div class="solution"><strong>答案</strong><p>充要。</p><strong>解析</strong><p class="paired"><span>p ⇒ q</span> <span>代入 x = 2，等式两边都等于 0。</span></p><p class="paired"><span>q ⇒ p</span> <span>由 2 − x ≥ 0 得 x ≤ 2。</span></p><p class="paired"><span></span> <span>等式右边非负，所以 <span style="display:inline-block;white-space:nowrap">x − 2 ≥ 0</span>。</span></p><p class="paired"><span></span> <span>因此 <span style="display:inline-block;white-space:nowrap">x ≥ 2</span>。</span></p><p class="paired"><span></span> <span>所以 x = 2。</span></p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第2讲　充分条件与必要条件、全称量词与存在量词.pdf#page=4" target="_blank" rel="noopener">第2讲　充分条件与必要条件、全称量词与存在量词.pdf · 第2讲 · 第4页 · 考点二 例 1（2）</a></div></article><h2 id="g3">3　逆命题、否命题与逆否命题</h2><article class="q" id="p15"><h3>第 15 页　·　定义　命题的四种形式</h3><div class="body"><p>设 x 是实数，原命题为“若 x = 2，则 x² = 4”。</p><table><tr><th>名称</th><th>形式</th><th>例子</th></tr><tr><td>原命题</td><td>若 p，则 q</td><td>若 x = 2，则 x² = 4</td></tr><tr><td>逆命题</td><td>若 q，则 p</td><td>若 x² = 4，则 x = 2</td></tr><tr><td>否命题</td><td>若 ¬p，则 ¬q</td><td>若 x ≠ 2，则 x² ≠ 4</td></tr><tr><td>逆否命题</td><td>若 ¬q，则 ¬p</td><td>若 x² ≠ 4，则 x ≠ 2</td></tr></table><div class="callout"><p class="paired"><span>逆命题</span> <span>交换条件与结论。</span></p><p class="paired"><span>否命题</span> <span>分别否定条件和结论。</span></p><p class="paired"><span>逆否命题</span> <span>交换条件与结论，再分别否定。</span></p></div></div></article><article class="q" id="p16"><h3>第 16 页　·　结论　原命题与逆否命题</h3><div class="body"><p class="paired"><span>原命题</span> <span>若 p，则 q。</span></p><p class="paired"><span>逆否命题</span> <span>若 ¬q，则 ¬p。</span></p><p>原命题的反例满足 p 成立、q 不成立。</p><p>逆否命题的反例满足 ¬q 成立、¬p 不成立。</p><p>两种说法都要求 p 为真、q 为假。</p><div class="callout"><p>原命题与逆否命题同真同假。</p><p>逆命题与否命题互为逆否命题，也同真同假。</p></div><p>以“若 <span style="display:inline-block;white-space:nowrap">x = 2</span>，则 <span style="display:inline-block;white-space:nowrap">x² = 4</span>”为例。</p><p class="paired"><span>否命题</span> <span>若 x ≠ 2，则 x² ≠ 4。</span></p><p class="paired"><span>命题的否定</span> <span>存在实数 x，使 x = 2 且 x² ≠ 4。</span></p></div></article><article class="q" id="p17"><h3>第 17 页　·　练习　第 7 题</h3><div class="body"><p>写出命题“若 <span style="display:inline-block;white-space:nowrap">x² &lt; 1</span>，则 <span style="display:inline-block;white-space:nowrap">−1 &lt; x &lt; 1</span>”的逆否命题。</p><p>若 <span style="display:inline-block;white-space:nowrap">x <span class="line"></span> −1</span> <span class="line"></span> <span style="display:inline-block;white-space:nowrap">x <span class="line"></span> 1，</span></p><p>则 <span style="display:inline-block;white-space:nowrap">x² <span class="line"></span> 1</span>。</p></div><div class="solution"><strong>答案</strong><p>若 x ≤ −1 或 x ≥ 1，则 x² ≥ 1。</p><strong>解析</strong><p>原结论要求 x &gt; −1 且 x &lt; 1。</p><p>否定后，只要有一边不满足即可，两个端点也要包括在内。</p><p>x ≤ −1 或 x ≥ 1</p><p>原条件 x² &lt; 1 的否定是 x² ≥ 1。</p><p>把原结论的否定写在“若”后，原条件的否定写在“则”后。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=17" target="_blank" rel="noopener">textbook1.pdf · 第2讲 · 第17页 · 课后巩固 1</a></div></article><article class="q" id="p18"><h3>第 18 页　·　练习　第 8 题</h3><div class="body"><p>已知原命题“若 ab = 0，则 a、b 中至少有一个为零”。</p><p>写出它的逆命题、否命题、逆否命题。</p><p>逆命题　　若 <span class="line"></span>，则 <span class="line"></span>。</p><p>否命题　　若 <span class="line"></span>，则 <span class="line"></span>。</p><p>逆否命题　若 <span class="line"></span>，则 <span class="line"></span>。</p></div><div class="solution"><strong>答案</strong><p class="paired"><span>逆命题</span> <span>若 a = 0 或 b = 0，则 ab = 0。</span></p><p class="paired"><span>否命题</span> <span>若 ab ≠ 0，则 a ≠ 0 且 b ≠ 0。</span></p><p class="paired"><span>逆否命题</span> <span>若 a ≠ 0 且 b ≠ 0，则 ab ≠ 0。</span></p><strong>解析</strong><p>“至少有一个为零”写成 a = 0 或 b = 0。</p><p>否定时要同时排除两种可能，得到 a ≠ 0 且 b ≠ 0。</p><p>原条件 ab = 0 的否定是 ab ≠ 0。</p><p>只交换两端得到逆命题，只否定两端得到否命题。</p><p>再交换否命题的两端，就得到逆否命题。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=15" target="_blank" rel="noopener">textbook1.pdf · 第2讲 · 第15页 · 变式 3-1</a></div></article><article class="q" id="p19"><h3>第 19 页　·　练习　第 9 题</h3><div class="body"><p>（1）已知原命题“若 <span style="display:inline-block;white-space:nowrap">a + b + c = 3</span>，则 <span style="display:inline-block;white-space:nowrap">a² + b² + c² ≥ 3</span>”。</p><p>写出它的逆命题、否命题、逆否命题。</p><p>逆命题　　若 <span class="line"></span>，则 <span class="line"></span>。</p><p>否命题　　若 <span class="line"></span>，则 <span class="line"></span>。</p><p>逆否命题　若 <span class="line"></span>，则 <span class="line"></span>。</p><p>（2）已知原命题“若 a + b ≥ 2，则 a、b 中至少有一个不小于 1”。</p><p>判断原命题和逆命题的真假。</p><p>原命题　<span class="line"></span></p><p>逆命题　<span class="line"></span></p></div><div class="solution"><strong>答案</strong><p>（1）</p><p class="paired"><span>逆命题</span> <span>若 a² + b² + c² ≥ 3，则 a + b + c = 3。</span></p><p class="paired"><span>否命题</span> <span>若 a + b + c ≠ 3，则 a² + b² + c² &lt; 3。</span></p><p class="paired"><span>逆否命题</span> <span>若 a² + b² + c² &lt; 3，则 a + b + c ≠ 3。</span></p><p>（2）</p><p class="paired"><span>原命题</span> <span>真。</span></p><p class="paired"><span>逆命题</span> <span>假。</span></p><strong>解析</strong><p>（1）交换条件和结论得到逆命题。</p><p>将“=”改为“≠”，将“≥”改为“&lt;”，得到否命题。</p><p>交换否命题的两端得到逆否命题。</p><p>（2）“至少有一个不小于 1”的否定是“两数都小于 1”。</p><p>若 a &lt; 1 且 b &lt; 1，则 a + b &lt; 2。</p><p>逆否命题为真，所以原命题为真。</p><p>逆命题是“若 a、b 中至少有一个不小于 1，则 a + b ≥ 2”。</p><p>取 a = 1，b = 0，满足 a ≥ 1，但 a + b = 1 &lt; 2。</p><p>所以逆命题为假。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=15" target="_blank" rel="noopener">textbook1.pdf · 第2讲 · 第15页 · 例题 3</a></div></article></main><script>
 const $=s=>document.querySelector(s);
 const answers=new URLSearchParams(location.search).has('teacher');
 if(answers){
@@ -117,34 +197,181 @@ if(answers){
    e.preventDefault();show(jump.selectedIndex+(e.key==='ArrowRight'?1:-1));
   }
  });
- document.querySelectorAll('.switch').forEach(box=>{
-  const buttons=[...box.querySelectorAll('button')];
-  buttons.forEach((b,i)=>b.onclick=()=>{
-   buttons.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
-   box.querySelectorAll('.view').forEach((v,j)=>v.hidden=i!==j);
-  });
- });
- document.querySelectorAll('form').forEach(form=>{
-  const inputs=[...form.querySelectorAll('input')], status=form.querySelector('[role=status]');
-  form.onsubmit=e=>{
-   e.preventDefault();
-   let correct=0;
-   inputs.forEach(el=>{
-    const value=el.value.normalize('NFKC').trim();
-    const ok=/^[+]?\d+(?:\.0+)?$/.test(value)&&Number(value)===Number(el.dataset.key);
-    const mark=!value?'pending':ok?'right':'wrong';
-    el.parentNode.dataset.mark=mark;
-    el.setAttribute('aria-invalid',String(mark==='wrong'));
-    el.nextElementSibling.textContent={right:'✓',wrong:'×',pending:'未填'}[mark];
-    if(ok)correct++;
-   });
-   status.textContent=correct===inputs.length?'回答正确':'请再检查一下。';
+// Every question is self-contained so answers survive navigation in this deck.
+const clean = text => text.replace(/ᶜ/g,"'").replace(/²/g,'^2').normalize('NFKC').trim()
+ .replace(/[−–﹣]/g,'-').replace(/、/g,',').replace(/\s+/g,'')
+ .replace(/<=/g,'≤').replace(/>=/g,'≥').replace(/!=|<>/g,'≠')
+ .replace(/∗/g,'*').replace(/\^([+*])$/,'$1');
+
+const synonyms = {
+ '对':['正确','真','真命题','√','✓','✔','T','t'],
+ '错':['错误','假','假命题','×','✗','✘','F','f'],
+ '∈':['属于','in'], '∉':['不属于','notin'],
+ '∀':['任意','任意的','所有','每个','对于任意','forall'], '∃':['存在','至少存在一个','exists'],
+ '存在':['有','存在着','至少有','至少存在'], '不相等':['不等','不同','不一样','并不相等','≠'],
+ '所有':['所有的','每个','每一个','任意','任意一个','一切','任何','全部','全部的'],
+ '不是':['并非','不是一个','不属于'], '没有':['无','不存在','不含','没有任何','不具有'],
+ '或':['∨','或者'], '且':['∧','并且'],
+ '充分不必要':['充分非必要','充分但不必要','充分而不必要','充分且不必要','充分但非必要','充分而非必要','充分且非必要'],
+ '必要不充分':['必要非充分','必要但不充分','必要而不充分','必要且不充分','必要但非充分','必要而非充分','必要且非充分'],
+ '充要':['充分必要','充分且必要','充分又必要','既充分又必要','必要且充分','充分和必要','充分与必要','充分并且必要','⇔'],
+ '图示法':['图示','图形法','图形表示法','韦恩图','韦恩图法','文氏图法','Venn图法','Venn图'],
+ '自然语言':['自然语言法','自然语言表示法','自然语言描述法','语言描述法','文字法','文字描述法','自然语言描述'],
+ '列举法':['列举','枚举法','列举表示法'], '描述法':['描述','特征性质描述法','特征描述法','性质描述法']
+};
+function matchesWord(value,key){
+ if(key==='真')key='对';
+ if(key==='假')key='错';
+ if(['充分不必要','必要不充分','充要'].includes(key))value=value.replace(/条件$/,'');
+ return value===key || (synonyms[key]||[]).includes(value);
+}
+
+// Four bits represent the four truth assignments or the four Venn regions.
+// Parse only the permitted symbols. No submitted text is executed.
+function regions(value,isSet){
+ let s=isSet ? value.replace(/∁_?U|C_?U(?=[(AB])|C(?=[(AB])/g,'∁')
+                    .replace(/[\\-]/g,'∖').replace(/补/g,'∁').replace(/交/g,'∩').replace(/并/g,'∪')
+             : value.replace(/并且|且|&&|&/g,'∧').replace(/或者|或|\|\|/g,'∨').replace(/非|!|~/g,'¬');
+ if(isSet ? /[^ABU∁∩∪∖'()]/.test(s) : /[^pq¬∧∨()]/.test(s))return null;
+ const names=isSet?{A:12,B:10,U:15}:{p:12,q:10};
+ const neg=isSet?'∁':'¬', meet=isSet?'∩':'∧',join=isSet?'∪':'∨';
+ let i=0;
+ function atom(){
+  if(s[i]===neg){i++;return 15^atom()}
+  let bits;
+  if(s[i]==='('){
+   i++;bits=union();
+   if(s[i++]!==')')throw Error();
+  }else{
+   bits=names[s[i++]];
+   if(bits===undefined)throw Error();
+  }
+  while(s[i]==="'"){bits^=15;i++}
+  return bits;
+ }
+ function intersection(){
+  let x=atom();
+  while(s[i]===meet||s[i]==='∖'){
+   const op=s[i++],y=atom();
+   x&=op===meet?y:15^y;
+  }
+  return x;
+ }
+ function union(){
+  let x=intersection();
+  while(s[i]===join){i++;x|=intersection()}
+  return x;
+ }
+ try{const bits=union();return i===s.length?bits:null}catch{return null}
+}
+function finiteSet(raw,key){
+ // Keep spaces between digits from silently joining two elements.
+ const parts=raw.normalize('NFKC').trim().replace(/^\{(.*)\}$/,'$1').split(/[,、]/)
+  .map(part=>part.trim().replace(/[−–]/g,'-'));
+ if(!parts.every(part=>/^[+-]?\d+$/.test(part)))return false;
+ const actual=parts.map(Number),expected=key.split(',').map(Number);
+ return actual.length===expected.length && expected.every(n=>actual.includes(n));
+}
+function interval(value){
+ // Normalize complete integer endpoints only. Keep extra signs and nonzero decimals.
+ return value.replace(/infinity|inf|oo|无穷大?/gi,'∞').replace(/,\+∞/g,',∞')
+  .replace(/([[(,])([+-]?\d+)(?:\.0+)?(?=[,\])])/g,(_,before,n)=>before+BigInt(n))
+  .split(/[∪U]/).sort().join('∪');
+}
+function range(value,key){
+ if(key==='m≤-2或m≥2'){
+  if(['|m|≥2','∣m∣≥2','2≤|m|','m^2≥4','4≤m^2'].includes(value))return true;
+  const sides=value.split(/[或∨]/).map(x=>x==='-2≥m'?'m≤-2':x==='2≤m'?'m≥2':x);
+  return sides.sort().join('或')===key.split('或').sort().join('或')||
+         interval(value.replace(/^m∈/,''))===interval('(-∞,-2]∪[2,+∞)');
+ }
+ const cut=key.slice(2);
+ return value===key||value===cut+'≤a'||interval(value.replace(/^a∈/,''))==='['+cut+',∞)';
+}
+function statement(value,key){
+ if(key==='a=0或b=0'||key==='a≠0且b≠0'){
+  const zero=key.startsWith('a=');
+  const words=value.replace(/^[ab][,和与][ab]中?/,'').replace(/零/g,'0');
+  if(/^(a[,和与]b|b[,和与]a)/.test(value)&&
+     (zero?/^至少有?一个(为|等于|是)0$/:/^(都|均)(不为|不是|不等于|非)0$/).test(words))return true;
+  const parts=value.replace(/且/g,'∧').replace(/或/g,'∨').split(zero?'∨':'∧');
+  return parts.map(x=>x.replace(/^0([=≠])([ab])$/,(_,op,v)=>v+op+'0')).sort().join(zero?'或':'且')===key;
+ }
+ const match=value.match(/^([^=≠<>≤≥]+)([=≠<>≤≥])([^=≠<>≤≥]+)$/);
+ if(!match)return false;
+ let [,left,op,right]=match;
+ if(left==='0'||left==='3'){
+  [right,left]=[left,right];
+  op=({'<':'>','>':'<','≥':'≤','≤':'≥'})[op]||op;
+ }
+ left=left.replace(/^(a|b)[*×·](a|b)$/,'$1$2').replace(/^ba$/,'ab');
+ return left.split('+').sort().join('+')+op+right===key;
+}
+function valid(el){
+ const {kind,key}=el.dataset,raw=el.value,value=clean(raw);
+ switch(kind){
+  case '数值':return /^\+?\d+(?:\.0+)?$/.test(raw.normalize('NFKC').trim())&&Number(value)===Number(key);
+  case '数集':return key.split(',').includes(value);
+  case '集合':return finiteSet(raw,key);
+  case '序号':return /^[1-4](,?[1-4])*$/.test(value)&&value.replace(/,/g,'').split('').sort().join('')===key;
+  case '区间':return interval(value)===interval(key);
+  case '范围':return range(value,key);
+  case '式':return statement(value,clean(key));
+  case '逻辑':case '区域':{
+   const set=kind==='区域',result=regions(value,set);
+   return result!==null&&result===regions(key,set);
+  }
+  default:return matchesWord(value,key);
+ }
+}
+document.querySelectorAll('form').forEach(form=>{
+ const inputs=[...form.querySelectorAll('input')],status=form.querySelector('[role=status]');
+ let active=inputs[0];
+ function clear(el){
+  el.parentNode.removeAttribute('data-mark');
+  el.nextElementSibling.textContent='';
+  el.removeAttribute('aria-invalid');
+ }
+ inputs.forEach(el=>{
+  el.onfocus=()=>{active=el};
+  el.oninput=()=>{
+   clear(el);
+   if(el.dataset.group)inputs.filter(other=>other.dataset.group===el.dataset.group).forEach(clear);
+   status.textContent='';
   };
-  inputs.forEach(el=>el.oninput=()=>{
-   el.parentNode.dataset.mark='';el.nextElementSibling.textContent='';
-   el.removeAttribute('aria-invalid');status.textContent='';
-  });
  });
+ form.querySelectorAll('[data-insert]').forEach(btn=>{
+  btn.onmousedown=e=>e.preventDefault();
+  btn.onclick=()=>{
+   const value=btn.dataset.insert;
+   active.focus();
+   if(active.classList.contains('short'))active.value=value;
+   else active.setRangeText(value,active.selectionStart,active.selectionEnd,'end');
+   active.dispatchEvent(new Event('input',{bubbles:true}));
+  };
+ });
+ form.onsubmit=e=>{
+  e.preventDefault();
+  let correct=0;
+  const used=new Set();
+  for(const el of inputs){
+   const {group}=el.dataset;
+   let ok=valid(el);
+   if(group){
+    const match=inputs.find(other=>other.dataset.group===group&&matchesWord(clean(el.value),other.dataset.key));
+    ok=!!match&&!used.has(match);
+    if(ok)used.add(match);
+   }
+   const mark=!el.value.trim()?'pending':ok?'right':'wrong';
+   el.parentNode.dataset.mark=mark;
+   el.setAttribute('aria-invalid',String(mark==='wrong'));
+   el.nextElementSibling.textContent={right:'✓',wrong:'×',pending:'未填'}[mark];
+   if(ok)correct++;
+  }
+  status.textContent=correct===inputs.length?'回答正确':inputs.length===1?'请再检查一下。':'答对 '+correct+' / '+inputs.length+' 空';
+ };
+});
+
  openPage();
 }
 </script></body></html>

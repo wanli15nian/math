@@ -11,32 +11,39 @@
 .page .callout p:first-child,.q p:first-child{margin-top:0}
 .page .callout p:last-child,.q p:last-child{margin-bottom:0}
 .page .callout{border-color:#77b696;padding:13px 20px}
+.callout strong+[lang=en]{font-size:.77em;margin-left:.45em}
+.page p,.guide .q p{line-height:1.5;margin:.35em 0}
+.page .callout p+p,.guide .callout p+p{margin-top:.35em}
+.paired{display:grid;grid-template-columns:5.1em minmax(0,1fr);align-items:baseline}
+.paired span:first-child{white-space:nowrap}
+.page .callout:has(p:nth-of-type(5)) p{margin-block:.14em}
+.page:has(>p:nth-of-type(7))>p{margin:.22em 0;line-height:1.4}
+.page:has(>p:nth-of-type(9))>p{font-size:.9em}
 .page .tag{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 [lang=en]{font-weight:400;color:var(--muted);letter-spacing:0}
-.page table{background:var(--white);font-size:.77em}
-.page td,.page th{padding:.42em .6em}
+.page table{background:var(--white);font-size:.79em;line-height:1.38}
+.page td,.page th{padding:.26em .6em}
+.page:has(table) .callout p{margin-block:.16em}
 .page figure,.q figure{max-width:490px;margin:12px auto}
 .cover{min-height:100%;display:flex;flex-direction:column;justify-content:center}
 .cover [lang=en]{font-size:22px;line-height:1.45;margin-bottom:18px}
 .cover h1{margin:4px 0;font-size:clamp(36px,4.4vw,60px)}
 .cover .tabs{margin:18px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tabs button,.tabs a{padding:7px 16px;font-size:17px;border-radius:7px}
+.tabs a{padding:7px 16px;font-size:17px;border-radius:7px}
 .tabs a{background:var(--wash);text-decoration:none}
-.tabs button[aria-pressed=true],.marking button{color:white;background:var(--accent)}
-.switch{margin:20px 0}.switch .tabs{justify-content:center}
-.view{margin-top:12px;text-align:center}.view th,.view td{text-align:center}
-.view p{margin:.25em 0;font-size:.95em}
+.marking button{color:white;background:var(--accent)}
+.marking button:hover:not(:disabled){background:#10594e}
 .line{display:inline-block;width:3.35em;border-bottom:1.5px solid currentColor}
 details.reveal{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
 details.reveal summary{color:var(--accent);font-size:18px;font-weight:600}
 details.reveal .solution{font-size:.87em}
 .solution{background:var(--wash);border-radius:8px;padding:12px 18px;margin:12px 0}
-.solution p{margin:.25em 0}
+.solution p,.guide .q .solution p{margin:.22em 0}
+.solution p+strong,.method p+strong{display:block;margin-top:.8em}
 .guide .q{overflow-wrap:anywhere}.guide .q h3{margin-top:0}
 .guide .q .body{font-size:19px}.guide .q .body p{margin:.45em 0}
-.guide .q .callout{margin:10px 0}.guide .view[hidden]{display:block!important}
-.guide .tabs{display:none}.guide .view{padding:8px 0;border-bottom:1px solid var(--line)}
-.guide .view figure{max-width:345px}.guide .solution{background:none;padding:0}
+.guide .q .callout{margin:10px 0}
+.guide .solution{background:none;padding:0}
 .guide .solution strong{color:var(--accent)}.guide h2{scroll-margin:18px}
 .guide .method{border-left:4px solid #85b996}
 .cup{min-height:100%;display:grid;place-items:center}.cup svg{width:124px}
@@ -46,139 +53,394 @@ details.reveal .solution{font-size:.87em}
 .catalog .card h2{font-size:24px}.catalog .card p{margin-bottom:0}
 .catalog .chapter{border-bottom:1px solid var(--line);padding-bottom:20px}
 .catalog .chapter h1{margin-bottom:5px}.source td{min-width:90px}.source td:nth-child(3){min-width:220px}
-@media(min-width:701px) and (max-height:820px){
- .deck main{padding-block:17px}.page{font-size:clamp(21px,1.85vw,25px)}
- .page h1{font-size:36px}.page p{margin:.44em 0}.page .callout,.switch{margin:13px 0}
+@media(min-width:701px) and (max-height:880px){
+ .deck main{padding-block:14px}.page{font-size:clamp(21px,1.85vw,25px)}
+ .page h1{font-size:36px;margin-bottom:.4em}.page p{margin:.3em 0}.page .callout{margin:12px 0}
+ .page td,.page th{padding-block:.18em}
+ .page:has(>figure) p{margin-block:.22em}
+ .page:has(>p:nth-of-type(7)) .work-note{padding-top:6px}
+ .page:has(>p:nth-of-type(7)) details.reveal{margin-top:8px;padding-top:7px}
  .page figure{max-width:420px;margin-block:8px}
 }
 @media(max-width:700px){
+ .paired{grid-template-columns:4.5em minmax(0,1fr)}
  .page{font-size:20px}.page h1{font-size:28px}.page .tag{gap:6px;font-size:14px}
  .deck header strong{white-space:normal}.deck header nav{flex:auto;font-size:13px}
  .page table{font-size:16px}.page td,.page th{padding:6px}.page .callout{padding:10px 14px}
- .tabs button,.tabs a{font-size:15px;padding:7px 10px}.deck footer{gap:6px}
+ .tabs a{font-size:15px;padding:7px 10px}.deck footer{gap:6px}
  .deck footer select{max-width:50vw;flex:1;min-width:40px}.controls{flex:0 0 auto;gap:7px}
  .deck footer button{padding:8px 10px}.cover [lang=en]{font-size:19px}
+}
+
+.entry input.short{width:3.1em}
+.entry input.word{width:6.3em}
+.entry input.condition{width:10.5em}
+.entry input.medium{width:10em}
+.entry input.wide{width:14em}
+.page p:has(input[data-group]){display:flex;flex-wrap:wrap;gap:6px}
+.implication strong{display:inline-block;min-width:4em}
+.entry{position:relative;gap:0}
+.entry b{position:absolute;right:5px;pointer-events:none;font-size:14px}
+.entry[data-mark="pending"] b{inset-inline:0;text-align:center;color:var(--muted)}
+.entry:is([data-mark="right"],[data-mark="wrong"]) input{padding-right:20px}
+.entry[data-mark="wrong"] b{color:#9b351d}
+.entry[data-mark="right"] b{color:#166f61}
+form .note{margin:10px 0;line-height:1.5}
+.palette{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
+.palette button{font-size:18px;line-height:1.25;min-width:37px;padding:5px 9px}
+.palette button:hover{background:#e1efe7}
+form .marking{margin-top:14px}
+form.dense,form.extended{font-size:min(1em,max(18px,2.75vh))}
+.page form:is(.dense,.extended) p{margin:.24em 0;line-height:1.42}
+form:is(.dense,.extended) .entry{margin-block:.05em}
+form:is(.dense,.extended) input{padding-block:3px}
+.parts,.venn-inputs{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:start}
+.parts>div,.venn-inputs>div{min-width:0}
+.parts>div+div{border-left:1px solid var(--line);padding-left:1em}
+.parts .entry input.wide{width:11.5em}
+.extended .parts>div:first-child p:has(input){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+form.extended{font-size:clamp(17px,1.48vw,21px)}
+.page .venn-inputs figure{width:100%;margin:auto}
+.page:has(form.extended) details.reveal{margin-top:12px;padding-top:8px}
+@media(max-width:950px){.parts,.venn-inputs{display:block}
+ .parts>div+div{border:0;padding:0;margin-top:1em}
+ .page .venn-inputs figure{margin:10px auto}}
+@media(max-width:700px){
+ .deck{grid-template-columns:minmax(0,1fr)}
+ .deck footer select{width:0;min-width:0;max-width:none}
+ .deck footer button{padding:7px}
+ .deck .controls{gap:4px;font-size:14px}
+ .page form p.implication{margin:.6em 0}
+ .implication span{display:block}
+ .implication input.wide{max-width:calc(100vw - 135px)}
+ form .entry input{max-width:60vw}
+ .entry input.wide{width:12em}
+ .entry input.condition{width:9.5em}
+ .palette button{min-width:32px;padding-inline:6px;font-size:17px}
+ .palette{gap:4px}
+ .page form p{line-height:1.6}
+}
+
+@media(max-width:520px){
+  .deck main{padding-block:14px}
+  .page:not(.cover)>.tag{display:block;line-height:1.4;min-height:2.8em}
+  .page:not(.cover)>.tag [lang=en]{display:block}
+  .venn-inputs~.palette:has(button:nth-child(9)){display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+  .venn-inputs~.palette button{min-width:0;padding-inline:0}
+}
+@media(max-width:360px) and (max-height:750px){
+  .page{font-size:18px}
+  .page form p{margin-block:.22em}
+  .page .callout{padding:8px 10px}
+  .page .callout p{line-height:1.4}
+  .page form .palette,.page form .marking{margin-block:8px}
+  .page form .note{margin-block:6px}
+}
+
+.venn-intro{
+  display:grid;grid-template-columns:44fr 51fr;align-items:center;gap:5%;
+  margin:clamp(16px,3vh,36px) 0 clamp(32px,6vh,68px)
+}
+.venn-intro dl{
+  display:grid;grid-template-columns:max-content 1fr;margin:0;
+  font-size:min(1em,2.42vw,26px);line-height:1.5
+}
+.venn-intro dt,.venn-intro dd{margin:0;padding-block:.65em}
+.venn-intro dt{display:flex;align-items:baseline;justify-content:space-between;gap:.65em}
+.venn-intro dd{padding-left:1em}
+.venn-intro dt~dt,.venn-intro dd~dd{border-top:1px solid var(--line)}
+.venn-intro strong{width:.8em;text-align:center}
+.venn-intro dt:nth-of-type(2) strong{color:#126b60}
+.venn-intro dt:nth-of-type(3) strong{color:#47598a}
+.venn-intro figure{width:100%;max-width:530px;margin:0 auto}
+.venn-intro+.callout{margin:0;padding:.7em 1em}
+.venn-intro+.callout span{display:inline-block}
+.guide .venn-intro{margin:1em 0 1.6em}
+@media(max-width:900px){
+  .venn-intro{grid-template-columns:1fr;gap:1.2em;margin:.35em auto 1.5em;width:min(100%,490px)}
+  .venn-intro dl{font-size:min(1em,5vw)}
+  .venn-intro+.callout{width:min(100%,490px);margin-inline:auto}
+  .venn-intro dt,.venn-intro dd{padding-block:.48em}
+  .guide .venn-intro{margin-inline:auto}
+  .guide .venn-intro dl{font-size:min(1em,4.4vw)}
+}
+@media(max-width:370px){
+  .venn-intro+.callout{font-size:5.35vw;padding:.65em .8em}
+  .page .venn-intro{gap:.8em;margin-block:0 1em}
+}
+
+.union-count dl{
+  display:grid;grid-template-columns:max-content 1fr;row-gap:.52em;
+  align-items:baseline;margin:1.2em .85em;line-height:1.45
+}
+.union-count dd{margin:0;padding-left:1.8em;white-space:nowrap}
+.union-count .callout{margin:0;padding:.6em .85em}
+.union-count .callout:last-child p:last-child{font-weight:600;color:var(--accent)}
+@media(max-width:700px){
+  .union-count{font-size:min(1em,4.9vw)}
+  .union-count dl{grid-template-columns:1fr;gap:.12em;margin:1.2em .65em}
+  .union-count dt{font-size:.9em;color:var(--muted)}
+  .union-count dt~dt{margin-top:.75em}
+  .union-count dd{padding-left:0}
+  .guide .union-count{font-size:min(1em,4.25vw)}
+}
+@media(max-width:360px){
+  .union-count .callout{padding:.55em .48em}
+  .union-count dl{margin-block:.7em}
+  .union-count dt~dt{margin-top:.45em}
+}
+
+.set-equivalence .callout{
+  display:flex;align-items:center;justify-content:center;gap:clamp(2em,9vw,5em);
+  padding:.75em;margin:0 0 1.1em
+}
+.set-equivalence svg{width:40%;max-width:13em}
+.set-equivalence .relations{display:grid;justify-items:center;line-height:1.35;white-space:nowrap;font-size:1.12em}
+.set-equivalence .relations span:nth-child(even){color:var(--accent);line-height:1.1;font-size:.8em}
+.set-equivalence strong{display:block;margin-bottom:.55em;color:var(--accent)}
+.set-equivalence p span{display:inline-block}
+@media(max-width:700px){
+  .set-equivalence .callout{gap:5%;padding:.75em .35em}
+  .set-equivalence svg{width:47%}
+  .set-equivalence .relations{font-size:min(1em,5vw)}
+  .set-equivalence p span{display:block}
+  .set-equivalence{font-size:min(1em,5.3vw)}
+  .page:has(>.set-equivalence) h1{font-size:min(28px,7.7vw)}
+}
+
+.interval-targets{display:flex;flex-wrap:wrap;gap:.45em 2em;margin:.8em 0 1.4em;font-weight:600}
+.interval-targets span{white-space:nowrap}
+.interval-row{display:grid;grid-template-columns:6.2em minmax(0,1fr);align-items:baseline;max-width:34em}
+.interval-row span{font-weight:600;padding-top:.5em}
+.interval-row svg{align-self:center}
+.interval-row{color:#126b60}
+.interval-row+.interval-row{margin-top:.7em;color:#47598a}
+@media(max-width:640px){
+  .interval-targets{gap:.45em 1em;font-size:min(1em,4.7vw)}
+  .interval-row{display:block}
+  .interval-row svg{margin-top:.3em}
+  .guide .interval-targets{font-size:min(1em,4.1vw)}
 }
 </style></head><body><div class="deck" id="slides"><header><strong>01　/　03　韦恩图与集合运算</strong>
     <nav><a href="index.html">本章目录</a><button type="button" id="cover">封面</button>
     <a target="_blank" rel="noopener" id="teacher-link" href="?teacher=1">老师入口 ↗</a></nav></header>
     <main id="page"><section class="page cover"><div class="tag">第 1 章　/　基础过关　03</div>
-    <h1>韦恩图与集合运算</h1><div lang="en">Venn diagrams and set operations</div><p>怎样把“都参加”“至少参加一个”“没参加”准确地画出来？</p><div class="tabs"><a href="#page=2">交集与并集</a><a href="#page=11">补集与分区</a><a href="#page=18">区间和端点</a></div></section><section class="page" hidden><div class="tag">思考　·　交集与并集</div><h1>两张名单里都出现了谁？</h1><p>四位同学中，甲、乙参加合唱，乙、丙参加跑步。</p><p>两项都参加的是谁？至少参加一项的有谁？丁应该放在哪里？</p><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>两项都参加的是乙。至少参加一项的是甲、乙、丙。丁在两圈外、方框内。</p><strong>解析</strong><p>把两份名单重合的名字只写一次，放在两圈重叠处。方框还要容纳两项都没参加的丁。</p></div></details></section><section class="page" hidden><div class="tag">定义　·　交集与并集<span lang="en">Universal set · Venn diagram</span></div><h1>用位置说明归属</h1><p>A 表示合唱名单，B 表示跑步名单。乙在两圈里面，丁在两圈外面。</p><figure><svg viewBox="0 0 510 202" role="img" aria-label="U 内的集合 A 和 B，无着色">
-    <g stroke="#35695e" stroke-width="2"><rect x="2" y="2" width="506" height="198" rx="7" fill="#fffefb"/>
-    <circle cx="202" cy="103" r="84" fill="#fffefb"/><circle cx="308" cy="103" r="84" fill="#fffefb"/>
-    <path d="M255 37.83 A84 84 0 0 1 255 168.17 A84 84 0 0 1 255 37.83Z" fill="#fffefb"/></g>
-    <g text-anchor="middle" font-size="19"><text x="26" y="32">U</text>
-    <text x="179" y="55">A</text><text x="331" y="55">B</text>
-    <text x="174" y="113" font-size="22">甲</text><text x="255" y="113" font-size="22">乙</text><text x="336" y="113" font-size="22">丙</text><text x="449" y="113" font-size="22">丁</text></g></svg></figure><div class="callout"><p>全集 U 包含当前讨论的全部对象。在韦恩图中，用方框表示全集，用圈内区域表示相应集合。</p></div></section><section class="page" hidden><div class="tag">定义　·　交集与并集<span lang="en">Intersection · Union</span></div><h1>“都参加”和“至少参加一项”</h1><p>点选下面的说法，看看乙在哪些名单中。</p><div class="switch"><div class="tabs"><button type="button" aria-pressed="true">都参加</button><button type="button" aria-pressed="false">至少一项</button></div><div class="view" ><figure><svg viewBox="0 0 510 202" role="img" aria-label="U 内的集合 A 和 B，重叠处着色">
-    <g stroke="#35695e" stroke-width="2"><rect x="2" y="2" width="506" height="198" rx="7" fill="#fffefb"/>
-    <circle cx="202" cy="103" r="84" fill="#fffefb"/><circle cx="308" cy="103" r="84" fill="#fffefb"/>
-    <path d="M255 37.83 A84 84 0 0 1 255 168.17 A84 84 0 0 1 255 37.83Z" fill="#adddc4"/></g>
-    <g text-anchor="middle" font-size="19"><text x="26" y="32">U</text>
-    <text x="179" y="55">A</text><text x="331" y="55">B</text>
-    <text x="174" y="113" font-size="22">甲</text><text x="255" y="113" font-size="22">乙</text><text x="336" y="113" font-size="22">丙</text><text x="449" y="113" font-size="22">丁</text></g></svg></figure><p>A ∩ B = {乙}</p></div><div class="view" hidden><figure><svg viewBox="0 0 510 202" role="img" aria-label="U 内的集合 A 和 B，两圆的并集着色">
-    <g stroke="#35695e" stroke-width="2"><rect x="2" y="2" width="506" height="198" rx="7" fill="#fffefb"/>
-    <circle cx="202" cy="103" r="84" fill="#adddc4"/><circle cx="308" cy="103" r="84" fill="#adddc4"/>
-    <path d="M255 37.83 A84 84 0 0 1 255 168.17 A84 84 0 0 1 255 37.83Z" fill="#adddc4"/></g>
-    <g text-anchor="middle" font-size="19"><text x="26" y="32">U</text>
-    <text x="179" y="55">A</text><text x="331" y="55">B</text>
-    <text x="174" y="113" font-size="22">甲</text><text x="255" y="113" font-size="22">乙</text><text x="336" y="113" font-size="22">丙</text><text x="449" y="113" font-size="22">丁</text></g></svg></figure><p>A ∪ B = {甲, 乙, 丙}</p></div></div><div class="callout"><p>交集 A ∩ B 由同时属于 A 和 B 的所有元素组成。</p><p>并集 A ∪ B 由至少属于其中一个集合的所有元素组成。</p></div></section><section class="page" hidden><div class="tag">记法　·　交集与并集<span lang="en">And · Or</span></div><h1>把“且”和“或”写进条件</h1><p>合唱和跑步各有 2 人。若直接相加，乙会被数两次。</p><div class="callout"><p>A ∩ B = {x ∣ x ∈ A 且 x ∈ B}。</p><p>A ∪ B = {x ∣ x ∈ A 或 x ∈ B}。</p></div><p>用 ∣A∣ 表示有限集合 A 的元素个数。</p><p>∣A ∪ B∣ = ∣A∣ + ∣B∣ − ∣A ∩ B∣，这里是 2 + 2 − 1 = 3。</p></section><section class="page" hidden><div class="tag">练习　·　交集与并集</div><h1>第 1 题</h1><form><p>设 A = {x ∣ −2 ≤ x ≤ 2}，ℤ 为整数集。</p><p>A ∩ ℤ 中有 <label class="entry"><input type="text" inputmode="numeric" data-key="5" aria-label="第 1 题第 1 空" autocomplete="off" maxlength="12"><b></b></label> 个元素。</p><div class="marking"><button>检查本题</button><span role="status"></span></div></form><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>5 个。</p><strong>解析</strong><p>“同时在两边”要求既在闭区间内又是整数。逐个列出 −2，−1，0，1，2，两个端点都计入。</p></div></details></section><section class="page" hidden><div class="tag">练习　·　交集与并集</div><h1>第 2 题</h1><p>设 A = {−1, 1, 2, 3, 5}，B = {2, 3, 4}，</p><p>C = {x ∈ ℝ ∣ 1 ≤ x &lt; 3}。</p><p>求 (A ∩ C) ∪ B。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>{1, 2, 3, 4}。</p><strong>解析</strong><p>先看括号，A 中只有 1 和 2 在 C 里。把 {1, 2} 和 B 合并，2 只写一次。</p></div></details></section><section class="page" hidden><div class="tag">练习　·　交集与并集</div><h1>第 3 题</h1><form><p>已知 A = {1, 2, 3, 4}，B = {y ∣ y = 2x − 3, x ∈ A}。</p><p>A ∩ B 的子集有 <label class="entry"><input type="text" inputmode="numeric" data-key="4" aria-label="第 3 题第 1 空" autocomplete="off" maxlength="12"><b></b></label> 个。</p><div class="marking"><button>检查本题</button><span role="status"></span></div></form><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>4 个。</p><strong>解析</strong><p>按顺序代入得到 B = {−1, 1, 3, 5}。共同元素为 1 和 3，所以交集有 2² = 4 个子集。</p></div></details></section><section class="page" hidden><div class="tag">练习　·　交集与并集</div><h1>第 4 题</h1><p>判断正误。若 A ∩ B = A ∩ C，则 B = C。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>错。</p><strong>解析</strong><p>例如 A = {1}，B = {1, 2}，C = {1, 3}。两次交集都是 {1}，但 2 只在 B 中。取交后看不到 A 外面的区别。</p></div></details></section><section class="cup" aria-label="休息"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <h1>韦恩图与集合运算</h1><div lang="en">Venn Diagrams and Set Operations</div><p>用韦恩图理解交集、并集、补集和差集，计算并集的元素个数，用数轴判断区间端点的取舍。</p><div class="tabs"><a href="#page=2">韦恩图、交集与并集</a><a href="#page=14">补集与差集</a><a href="#page=23">区间的运算</a></div></section><section class="page" hidden><div class="tag">定义　·　韦恩图、交集与并集<span lang="en">Venn diagram</span></div><h1>韦恩图</h1><div class="venn-intro"><dl><dt>全班<strong>U</strong></dt><dd>张三、李四、王五、赵六</dd><dt>画画组<strong>A</strong></dt><dd>张三、李四</dd><dt>合唱组<strong>B</strong></dt><dd>李四、王五</dd></dl><figure><svg role="img" aria-label="画画组 A 与合唱组 B" viewBox="0 -18 460 224">
+    <rect x="2" y="-16" width="456" height="220" rx="10" fill="#fffefb" stroke="#a6bbb1" stroke-width="2"/>
+    <circle cx="168" cy="94" r="82" fill="#fffefb"/><circle cx="278" cy="94" r="82" fill="#fffefb"/>
+    <path d="M223 33.18 A82 82 0 0 1 223 154.82 A82 82 0 0 1 223 33.18" fill="#fffefb"/>
+    <g fill="none" stroke-width="2.5"><circle cx="168" cy="94" r="82" stroke="#126b60"/>
+    <circle cx="278" cy="94" r="82" stroke="#47598a"/></g>
+    <g font-size="19" font-weight="600" text-anchor="middle" fill="#193c3b">
+    <text x="24" y="10">U</text><text x="149" y="47" fill="#126b60">A</text><text x="297" y="47" fill="#47598a">B</text>
+    <text x="147" y="102">张三</text><text x="223" y="102">李四</text><text x="300" y="102">王五</text>
+    <text x="407" y="102">赵六</text></g></svg></figure></div><div class="callout"><p>韦恩图用方框表示全集 U，<span>用圈表示集合。</span></p></div></section><section class="page" hidden><div class="tag">定义　·　韦恩图、交集与并集<span lang="en">Intersection</span></div><h1>交集</h1><p>只有李四同时参加了两个组。</p><figure><svg role="img" aria-label="画画组 A 与合唱组 B" viewBox="0 0 460 188">
+    <rect x="2" y="2" width="456" height="184" rx="10" fill="#fffefb" stroke="#a6bbb1" stroke-width="2"/>
+    <circle cx="168" cy="94" r="82" fill="#fffefb"/><circle cx="278" cy="94" r="82" fill="#fffefb"/>
+    <path d="M223 33.18 A82 82 0 0 1 223 154.82 A82 82 0 0 1 223 33.18" fill="#f7d691"/>
+    <g fill="none" stroke-width="2.5"><circle cx="168" cy="94" r="82" stroke="#126b60"/>
+    <circle cx="278" cy="94" r="82" stroke="#47598a"/></g>
+    <g font-size="19" font-weight="600" text-anchor="middle" fill="#193c3b">
+    <text x="24" y="28">U</text><text x="149" y="47" fill="#126b60">A</text><text x="297" y="47" fill="#47598a">B</text>
+    <text x="147" y="102">张三</text><text x="223" y="102">李四</text><text x="300" y="102">王五</text>
+    <text x="407" y="102">赵六</text></g></svg></figure><p>A ∩ B = {李四}</p><div class="callout"><p>同时属于 A 和 B 的所有元素组成 A 与 B 的交集。</p><p>A ∩ B = {x ∣ x ∈ A 且 x ∈ B}</p></div></section><section class="page" hidden><div class="tag">定义　·　韦恩图、交集与并集<span lang="en">Union</span></div><h1>并集</h1><p>张三、李四、王五都至少参加了一个组。</p><p>李四在两组名单中各出现一次，合并后只写一次。</p><figure><svg role="img" aria-label="画画组 A 与合唱组 B" viewBox="0 0 460 188">
+    <rect x="2" y="2" width="456" height="184" rx="10" fill="#fffefb" stroke="#a6bbb1" stroke-width="2"/>
+    <circle cx="168" cy="94" r="82" fill="#f7d691"/><circle cx="278" cy="94" r="82" fill="#f7d691"/>
+    <path d="M223 33.18 A82 82 0 0 1 223 154.82 A82 82 0 0 1 223 33.18" fill="#f7d691"/>
+    <g fill="none" stroke-width="2.5"><circle cx="168" cy="94" r="82" stroke="#126b60"/>
+    <circle cx="278" cy="94" r="82" stroke="#47598a"/></g>
+    <g font-size="19" font-weight="600" text-anchor="middle" fill="#193c3b">
+    <text x="24" y="28">U</text><text x="149" y="47" fill="#126b60">A</text><text x="297" y="47" fill="#47598a">B</text>
+    <text x="147" y="102">张三</text><text x="223" y="102">李四</text><text x="300" y="102">王五</text>
+    <text x="407" y="102">赵六</text></g></svg></figure><p>A ∪ B = {张三, 李四, 王五}</p><div class="callout"><p>属于 A 或属于 B 的所有元素组成 A 与 B 的并集。</p><p>A ∪ B = {x ∣ x ∈ A 或 x ∈ B}</p></div></section><section class="page" hidden><div class="tag">练习　·　韦恩图、交集与并集</div><h1>第 1 题</h1><form class=""><p>设 A = {x ∣ −2 ≤ x ≤ 2}，</p><p>ℤ 为整数集。</p><p>A ∩ ℤ 中有 <label class="entry"><input class="" type="text" inputmode="numeric" data-kind="数值" data-key="5" aria-label="第 1 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label> 个元素。</p><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　韦恩图、交集与并集</div><h1>第 2 题</h1><form class=""><p>已知 A = {1, 2, 3, 4}，</p><p>B = {y ∣ y = 2x − 3, x ∈ A}。</p><p>A ∩ B 的子集有 <label class="entry"><input class="" type="text" inputmode="numeric" data-kind="数值" data-key="4" aria-label="第 2 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label> 个。</p><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　韦恩图、交集与并集</div><h1>第 3 题</h1><form class=""><p>设 A = {−1, 1, 2, 3, 5}，</p><p>B = {2, 3, 4}，</p><p>C = {x ∈ ℝ ∣ 1 ≤ x &lt; 3}。</p><p>(A ∩ C) ∪ B = <span style="display:inline-block;white-space:nowrap">{<label class="entry"><input class="medium" type="text" inputmode="text" data-kind="集合" data-key="1,2,3,4" aria-label="第 3 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>}</span></p><div class="note">花括号内只填元素，多个元素用逗号隔开。</div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">结论　·　韦恩图、交集与并集<span lang="en">Inclusion–exclusion principle</span></div><h1>容斥原理</h1><div class="union-count"><div class="callout"><p>∣A∣ 表示有限集合 A 的元素个数。</p></div><dl><dt>参加画画组的人数</dt><dd>∣A∣ = 2</dd><dt>参加合唱组的人数</dt><dd>∣B∣ = 2</dd><dt>两个组都参加的人数</dt><dd>∣A ∩ B∣ = 1</dd><dt>至少参加一个组的人数</dt><dd>∣A ∪ B∣ = 2 + 2 − 1 = 3</dd></dl><div class="callout"><p>先相加，再减去重复计算的部分。</p><p>对任意两个有限集合 A 和 B，</p><p>∣A∪B∣ = ∣A∣ + ∣B∣ − ∣A∩B∣</p></div></div></section><section class="page" hidden><div class="tag">练习　·　韦恩图、交集与并集</div><h1>第 4 题</h1><form class=""><p>已知 A = {0, 2, a}，</p><p>B = {1, a²}。</p><p>若 A ∪ B = {0, 1, 2, 4, 16}，</p><p>则 a = <label class="entry"><input class="" type="text" inputmode="numeric" data-kind="数值" data-key="4" aria-label="第 4 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>。</p><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">思考　·　韦恩图、交集与并集<span lang="en">Equivalence</span></div><h1>包含关系的三种写法</h1>
+<div class="set-equivalence">
+  <div class="callout">
+    <svg viewBox="0 0 280 168" role="img" aria-label="集合 A 在集合 B 内，重叠部分是 A，合起来是 B">
+      <ellipse cx="140" cy="84" rx="134" ry="78" fill="#e3e9f4" stroke="#47598a" stroke-width="2.5"/>
+      <ellipse cx="105" cy="84" rx="73" ry="52" fill="#c1e5d5" stroke="#126b60" stroke-width="2.5"/>
+      <g text-anchor="middle" font-size="26" font-weight="600">
+        <text x="105" y="93" fill="#126b60">A</text>
+        <text x="224" y="93" fill="#47598a">B</text>
+      </g>
+    </svg>
+    <div class="relations">
+      <span>A ⊆ B</span><span aria-label="等价于">⇕</span>
+      <span>A ∩ B = A</span><span aria-label="等价于">⇕</span>
+      <span>A ∪ B = B</span>
+    </div>
+  </div>
+  <strong>想一想，为什么从任意一条都能推出另外两条？</strong>
+  <p>如果 A ⊆ B，<span>那么一定有 A ∩ B = A，</span><span>也一定有 A ∪ B = B。</span></p>
+  <p>如果 A ∩ B = A，那么……</p>
+  <p>如果 A ∪ B = B，那么……</p>
+</div></section><section class="page" hidden><div class="tag">练习　·　韦恩图、交集与并集</div><h1>第 5 题</h1><form class=""><p>判断正误。</p><p>若 A ∩ B = A ∩ C，则 B = C。</p><p>判断结果　<label class="entry"><input class="short" type="text" inputmode="text" data-kind="文字" data-key="错" aria-label="第 5 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>（填“对”或“错”）</p><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="对">对</button><button type="button" data-insert="错">错</button></div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　韦恩图、交集与并集</div><h1>第 6 题</h1><form class=""><p>已知 A = {x ∣ x² − 3x + 2 = 0}，</p><p>B = {x ∣ ax − 2 = 0}。</p><p>若 A ∩ B = B，</p><p>则所有可能的实数 a 组成的集合为 <span style="display:inline-block;white-space:nowrap">{<label class="entry"><input class="medium" type="text" inputmode="text" data-kind="集合" data-key="0,1,2" aria-label="第 6 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>}</span>。</p><div class="note">花括号内只填元素，多个元素用逗号隔开。</div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="cup" aria-label="休息"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
 <path d="M15 46H91V72Q91 94 69 94H37Q15 94 15 72Z M91 54H99C118 54 115 81 91 81 M8 102H104
-M42 36C33 27 49 21 42 12 M62 36C53 26 69 18 62 7" fill="none" stroke="#789487" stroke-width="2.5" stroke-linecap="round"/></svg></section><section class="page" hidden><div class="tag">定义　·　补集与分区<span lang="en">Complement</span></div><h1>没参加合唱的有哪些人？</h1><p>仍然只看这四位同学。把合唱名单 A 中的人划掉，就留下丙和丁。</p><figure><svg viewBox="0 0 510 202" role="img" aria-label="U 内的集合 A 和 B，A 外着色">
-    <g stroke="#35695e" stroke-width="2"><rect x="2" y="2" width="506" height="198" rx="7" fill="#adddc4"/>
-    <circle cx="202" cy="103" r="84" fill="#fffefb"/><circle cx="308" cy="103" r="84" fill="#adddc4"/>
-    <path d="M255 37.83 A84 84 0 0 1 255 168.17 A84 84 0 0 1 255 37.83Z" fill="#fffefb"/></g>
-    <g text-anchor="middle" font-size="19"><text x="26" y="32">U</text>
-    <text x="179" y="55">A</text><text x="331" y="55">B</text>
-    <text x="174" y="113" font-size="22">甲</text><text x="255" y="113" font-size="22">乙</text><text x="336" y="113" font-size="22">丙</text><text x="449" y="113" font-size="22">丁</text></g></svg></figure><div class="callout"><p>给定全集 U 和 A ⊆ U，A 的补集为 ∁<sub>U</sub>A = {x ∈ U ∣ x ∉ A}。</p></div><p>本例中 ∁<sub>U</sub>A = {丙, 丁}。换了全集，补集也可能改变。</p></section><section class="page" hidden><div class="tag">练习　·　补集与分区</div><h1>第 5 题</h1><p>已知全集 U = {1, 2, 3, 4, 5}，A = {1, 3, 4}，B = {3, 5}。</p><p>A ∩ B = <span class="line"></span>，∁<sub>U</sub>A = <span class="line"></span>。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>A ∩ B = {3}，∁<sub>U</sub>A = {2, 5}。</p><strong>解析</strong><p>两份清单都含有 3。再从 U 中去掉 1、3、4，剩下 2、5。</p></div></details></section><section class="page" hidden><div class="tag">练习　·　补集与分区</div><h1>第 6 题</h1><p>已知 U = {−1, 0, 1}，A = {x ∣ x = m², m ∈ U}。</p><p>∁<sub>U</sub>A = <span class="line"></span>。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>{−1}。</p><strong>解析</strong><p>三个平方依次是 1，0，1，所以 A = {0, 1}。从 U 中删去这两项，余下 −1。</p></div></details></section><section class="page" hidden><div class="tag">定义　·　补集与分区<span lang="en">Set difference</span></div><h1>只参加合唱，怎样写？</h1><p>“只参加合唱”包含两件事，参加合唱，且没参加跑步。</p><figure><svg viewBox="0 0 510 202" role="img" aria-label="U 内的集合 A 和 B，仅左侧着色">
-    <g stroke="#35695e" stroke-width="2"><rect x="2" y="2" width="506" height="198" rx="7" fill="#fffefb"/>
-    <circle cx="202" cy="103" r="84" fill="#adddc4"/><circle cx="308" cy="103" r="84" fill="#fffefb"/>
-    <path d="M255 37.83 A84 84 0 0 1 255 168.17 A84 84 0 0 1 255 37.83Z" fill="#fffefb"/></g>
-    <g text-anchor="middle" font-size="19"><text x="26" y="32">U</text>
-    <text x="179" y="55">A</text><text x="331" y="55">B</text>
-    <text x="174" y="113" font-size="22">甲</text><text x="255" y="113" font-size="22">乙</text><text x="336" y="113" font-size="22">丙</text><text x="449" y="113" font-size="22">丁</text></g></svg></figure><div class="callout"><p>属于 A 且不属于 B 的元素组成 A ∩ (∁<sub>U</sub>B)，也记作 A ∖ B，叫作差集。</p></div><p>两项都没参加，则在并集外，写作 ∁<sub>U</sub>(A ∪ B)。</p></section><section class="page" hidden><div class="tag">练习　·　补集与分区</div><h1>第 7 题</h1><p>用集合符号表示韦恩图中的区域。</p><p>① <span class="line"></span>　　 ② <span class="line"></span>　　 ③ <span class="line"></span></p><figure><svg viewBox="0 0 510 202" role="img" aria-label="U 内的集合 A 和 B，无着色">
+M42 36C33 27 49 21 42 12 M62 36C53 26 69 18 62 7" fill="none" stroke="#789487" stroke-width="2.5" stroke-linecap="round"/></svg></section><section class="page" hidden><div class="tag">定义　·　补集与差集<span lang="en">Complement</span></div><h1>补集</h1><p>全班同学组成全集 U。</p><p>画画组的同学组成集合 A。</p><figure><svg role="img" aria-label="画画组 A 与合唱组 B" viewBox="0 0 460 188">
+    <rect x="2" y="2" width="456" height="184" rx="10" fill="#f7d691" stroke="#a6bbb1" stroke-width="2"/>
+    <circle cx="168" cy="94" r="82" fill="#fffefb"/><circle cx="278" cy="94" r="82" fill="#f7d691"/>
+    <path d="M223 33.18 A82 82 0 0 1 223 154.82 A82 82 0 0 1 223 33.18" fill="#fffefb"/>
+    <g fill="none" stroke-width="2.5"><circle cx="168" cy="94" r="82" stroke="#126b60"/>
+    <circle cx="278" cy="94" r="82" stroke="#47598a"/></g>
+    <g font-size="19" font-weight="600" text-anchor="middle" fill="#193c3b">
+    <text x="24" y="28">U</text><text x="149" y="47" fill="#126b60">A</text><text x="297" y="47" fill="#47598a">B</text>
+    <text x="147" y="102">张三</text><text x="223" y="102">李四</text><text x="300" y="102">王五</text>
+    <text x="407" y="102">赵六</text></g></svg></figure><div class="callout"><p>没有参加画画组的同学，也就是不在 A 里的同学，组成 A 的补集。</p><p>Aᶜ = {王五, 赵六}</p></div></section><section class="page" hidden><div class="tag">练习　·　补集与差集</div><h1>第 7 题</h1><form class=""><p>已知全集 U，A ⊆ U。</p><p>填 ∈ 或 ∉，用描述法表示 A 的补集。</p><p>Aᶜ = {x ∣ <span style="display:inline-block;white-space:nowrap">x <label class="entry"><input class="short" type="text" inputmode="text" data-kind="文字" data-key="∈" aria-label="第 7 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label> U</span> 且 <span style="display:inline-block;white-space:nowrap">x <label class="entry"><input class="short" type="text" inputmode="text" data-kind="文字" data-key="∉" aria-label="第 7 题第 2 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label> A}</span></p><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="∈">∈</button><button type="button" data-insert="∉">∉</button></div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　补集与差集</div><h1>第 8 题</h1><form class=""><p>已知全集 U = {1, 2, 3, 4, 5}，</p><p>A = {1, 3, 4}，</p><p>B = {3, 5}。</p><p>A ∩ B = <span style="display:inline-block;white-space:nowrap">{<label class="entry"><input class="medium" type="text" inputmode="text" data-kind="集合" data-key="3" aria-label="第 8 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>}</span></p><p>Aᶜ = <span style="display:inline-block;white-space:nowrap">{<label class="entry"><input class="medium" type="text" inputmode="text" data-kind="集合" data-key="2,5" aria-label="第 8 题第 2 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>}</span></p><div class="note">花括号内只填元素，多个元素用逗号隔开。</div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　补集与差集</div><h1>第 9 题</h1><form class=""><p>已知全集 U = {−1, 0, 1}，</p><p>A = {x ∣ x = m², m ∈ U}。</p><p>Aᶜ = <span style="display:inline-block;white-space:nowrap">{<label class="entry"><input class="medium" type="text" inputmode="text" data-kind="集合" data-key="-1" aria-label="第 9 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>}</span></p><div class="note">花括号内只填元素，多个元素用逗号隔开。</div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">定义　·　补集与差集<span lang="en">Set difference</span></div><h1>差集</h1><p>张三参加了画画组，没参加合唱组。</p><figure><svg role="img" aria-label="画画组 A 与合唱组 B" viewBox="0 0 460 188">
+    <rect x="2" y="2" width="456" height="184" rx="10" fill="#fffefb" stroke="#a6bbb1" stroke-width="2"/>
+    <circle cx="168" cy="94" r="82" fill="#f7d691"/><circle cx="278" cy="94" r="82" fill="#fffefb"/>
+    <path d="M223 33.18 A82 82 0 0 1 223 154.82 A82 82 0 0 1 223 33.18" fill="#fffefb"/>
+    <g fill="none" stroke-width="2.5"><circle cx="168" cy="94" r="82" stroke="#126b60"/>
+    <circle cx="278" cy="94" r="82" stroke="#47598a"/></g>
+    <g font-size="19" font-weight="600" text-anchor="middle" fill="#193c3b">
+    <text x="24" y="28">U</text><text x="149" y="47" fill="#126b60">A</text><text x="297" y="47" fill="#47598a">B</text>
+    <text x="147" y="102">张三</text><text x="223" y="102">李四</text><text x="300" y="102">王五</text>
+    <text x="407" y="102">赵六</text></g></svg></figure><p>A ∖ B = {张三}</p><div class="callout"><p>属于 A 且不属于 B 的所有元素组成 A 与 B 的差集。</p><p>A ∖ B = {x ∈ A ∣ x ∉ B}</p><p>A ∖ B = A ∩ Bᶜ</p></div></section><section class="page" hidden><div class="tag">练习　·　补集与差集</div><h1>第 10 题</h1><form class=""><p>已知全集 U = {1, 2, 3, 4, 5, 6, 7}，</p><p>A = {2, 3, 4, 5}，</p><p>B = {2, 3, 6, 7}。</p><p>B ∩ Aᶜ = <span style="display:inline-block;white-space:nowrap">{<label class="entry"><input class="medium" type="text" inputmode="text" data-kind="集合" data-key="6,7" aria-label="第 10 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>}</span></p><div class="note">花括号内只填元素，多个元素用逗号隔开。</div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　补集与差集</div><h1>第 11 题</h1><form class=""><div class="venn-inputs"><div><p>用集合符号分别表示图中的区域①、②、③。</p><p>① <label class="entry"><input class="medium" type="text" inputmode="text" data-kind="区域" data-key="(A∪B)&#x27;" aria-label="第 11 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label></p><p>② <label class="entry"><input class="medium" type="text" inputmode="text" data-kind="区域" data-key="A∩B&#x27;" aria-label="第 11 题第 2 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label></p><p>③ <label class="entry"><input class="medium" type="text" inputmode="text" data-kind="区域" data-key="A∩B" aria-label="第 11 题第 3 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label></p></div><figure><svg viewBox="0 0 510 202" role="img" aria-label="U 内的集合 A 和 B，无着色">
     <g stroke="#35695e" stroke-width="2"><rect x="2" y="2" width="506" height="198" rx="7" fill="#fffefb"/>
     <circle cx="202" cy="103" r="84" fill="#fffefb"/><circle cx="308" cy="103" r="84" fill="#fffefb"/>
     <path d="M255 37.83 A84 84 0 0 1 255 168.17 A84 84 0 0 1 255 37.83Z" fill="#fffefb"/></g>
     <g text-anchor="middle" font-size="19"><text x="26" y="32">U</text>
     <text x="179" y="55">A</text><text x="331" y="55">B</text>
-    <text x="174" y="113" font-size="22">②</text><text x="255" y="113" font-size="22">③</text><text x="336" y="113" font-size="22">④</text><text x="61" y="113" font-size="22">①</text></g></svg></figure><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>① ∁<sub>U</sub>(A ∪ B)　② A ∩ (∁<sub>U</sub>B)　③ A ∩ B。</p><strong>解析</strong><p>① 在方框内、两圈外。② 在 A 内、B 外。③ 同时在两圈内。</p></div></details></section><section class="page" hidden><div class="tag">练习　·　补集与分区</div><h1>第 8 题</h1><p>已知 A = {−1, 0, 1, 2}，B = {x ∣ x² − 1 ≥ 0}。</p><p>写出图中阴影部分表示的集合。</p><figure><svg viewBox="0 0 510 202" role="img" aria-label="ℝ 内的集合 A 和 B，仅左侧着色">
+    <text x="174" y="113" font-size="22">②</text><text x="255" y="113" font-size="22">③</text><text x="336" y="113" font-size="22">④</text><text x="61" y="113" font-size="22">①</text></g></svg></figure></div><div class="note">全集为 U，补集用右上角的 ᶜ 表示。</div><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="A">A</button><button type="button" data-insert="B">B</button><button type="button" data-insert="U">U</button><button type="button" data-insert="∪">∪</button><button type="button" data-insert="∩">∩</button><button type="button" data-insert="∖">∖</button><button type="button" data-insert="ᶜ">ᶜ</button><button type="button" data-insert="(">(</button><button type="button" data-insert=")">)</button></div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　补集与差集</div><h1>第 12 题</h1><form class=""><p>已知 A = {−1, 0, 1, 2}，</p><p>B = {x ∣ x² − 1 ≥ 0}。</p><p>图中阴影部分表示的集合是 <span style="display:inline-block;white-space:nowrap">{<label class="entry"><input class="medium" type="text" inputmode="text" data-kind="集合" data-key="0" aria-label="第 12 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>}</span>。</p><figure><svg viewBox="0 0 510 202" role="img" aria-label="ℝ 内的集合 A 和 B，仅左侧着色">
     <g stroke="#35695e" stroke-width="2"><rect x="2" y="2" width="506" height="198" rx="7" fill="#fffefb"/>
     <circle cx="202" cy="103" r="84" fill="#adddc4"/><circle cx="308" cy="103" r="84" fill="#fffefb"/>
     <path d="M255 37.83 A84 84 0 0 1 255 168.17 A84 84 0 0 1 255 37.83Z" fill="#fffefb"/></g>
     <g text-anchor="middle" font-size="19"><text x="26" y="32">ℝ</text>
     <text x="179" y="55">A</text><text x="331" y="55">B</text>
-    <text x="174" y="113" font-size="22"></text><text x="255" y="113" font-size="22"></text><text x="336" y="113" font-size="22"></text><text x="449" y="113" font-size="22"></text></g></svg></figure><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>{0}。</p><strong>解析</strong><p>阴影在 A 中、B 外。逐个代入，−1、1、2 的平方都至少是 1，只有 0 不满足 B 的条件。</p></div></details></section><section class="cup" aria-label="休息"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <text x="174" y="113" font-size="22"></text><text x="255" y="113" font-size="22"></text><text x="336" y="113" font-size="22"></text><text x="449" y="113" font-size="22"></text></g></svg></figure><div class="note">花括号内只填元素，多个元素用逗号隔开。</div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="cup" aria-label="休息"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
 <path d="M15 46H91V72Q91 94 69 94H37Q15 94 15 72Z M91 54H99C118 54 115 81 91 81 M8 102H104
-M42 36C33 27 49 21 42 12 M62 36C53 26 69 18 62 7" fill="none" stroke="#789487" stroke-width="2.5" stroke-linecap="round"/></svg></section><section class="page" hidden><div class="tag">例子　·　区间和端点<span lang="en">Intervals</span></div><h1>数轴上的“且”和“或”</h1><p>设 A = [1, 4)，B = (2, 5]。先看 2 和 4 各落在哪一段。</p><div class="switch"><div class="tabs"><button type="button" aria-pressed="true">A</button><button type="button" aria-pressed="false">B</button><button type="button" aria-pressed="false">A ∩ B</button><button type="button" aria-pressed="false">A ∪ B</button></div><div class="view" ><figure><svg viewBox="0 0 500 72" role="img" aria-label="区间数轴">
-    <path d="M15 29H485l-10 -5m10 5l-10 5" stroke="#61796f" fill="none" stroke-width="2"/>
-    <g text-anchor="middle"><path d="M50.0 23v12" stroke="#61796f"/><text x="50.0" y="62" font-size="20">1</text><path d="M150.0 23v12" stroke="#61796f"/><text x="150.0" y="62" font-size="20">2</text><path d="M250.0 23v12" stroke="#61796f"/><text x="250.0" y="62" font-size="20">3</text><path d="M350.0 23v12" stroke="#61796f"/><text x="350.0" y="62" font-size="20">4</text><path d="M450.0 23v12" stroke="#61796f"/><text x="450.0" y="62" font-size="20">5</text></g>
-    <g stroke="#166f61" stroke-width="3"><path d="M50.0 29H350.0" stroke-width="6"/><circle cx="50.0" cy="29" r="7" fill="#166f61"/><circle cx="350.0" cy="29" r="7" fill="#fffefb"/></g></svg></figure><p>1 ≤ x &lt; 4</p></div><div class="view" hidden><figure><svg viewBox="0 0 500 72" role="img" aria-label="区间数轴">
-    <path d="M15 29H485l-10 -5m10 5l-10 5" stroke="#61796f" fill="none" stroke-width="2"/>
-    <g text-anchor="middle"><path d="M50.0 23v12" stroke="#61796f"/><text x="50.0" y="62" font-size="20">1</text><path d="M150.0 23v12" stroke="#61796f"/><text x="150.0" y="62" font-size="20">2</text><path d="M250.0 23v12" stroke="#61796f"/><text x="250.0" y="62" font-size="20">3</text><path d="M350.0 23v12" stroke="#61796f"/><text x="350.0" y="62" font-size="20">4</text><path d="M450.0 23v12" stroke="#61796f"/><text x="450.0" y="62" font-size="20">5</text></g>
-    <g stroke="#166f61" stroke-width="3"><path d="M150.0 29H450.0" stroke-width="6"/><circle cx="150.0" cy="29" r="7" fill="#fffefb"/><circle cx="450.0" cy="29" r="7" fill="#166f61"/></g></svg></figure><p>2 &lt; x ≤ 5</p></div><div class="view" hidden><figure><svg viewBox="0 0 500 72" role="img" aria-label="区间数轴">
-    <path d="M15 29H485l-10 -5m10 5l-10 5" stroke="#61796f" fill="none" stroke-width="2"/>
-    <g text-anchor="middle"><path d="M50.0 23v12" stroke="#61796f"/><text x="50.0" y="62" font-size="20">1</text><path d="M150.0 23v12" stroke="#61796f"/><text x="150.0" y="62" font-size="20">2</text><path d="M250.0 23v12" stroke="#61796f"/><text x="250.0" y="62" font-size="20">3</text><path d="M350.0 23v12" stroke="#61796f"/><text x="350.0" y="62" font-size="20">4</text><path d="M450.0 23v12" stroke="#61796f"/><text x="450.0" y="62" font-size="20">5</text></g>
-    <g stroke="#166f61" stroke-width="3"><path d="M150.0 29H350.0" stroke-width="6"/><circle cx="150.0" cy="29" r="7" fill="#fffefb"/><circle cx="350.0" cy="29" r="7" fill="#fffefb"/></g></svg></figure><p>2 &lt; x &lt; 4</p></div><div class="view" hidden><figure><svg viewBox="0 0 500 72" role="img" aria-label="区间数轴">
-    <path d="M15 29H485l-10 -5m10 5l-10 5" stroke="#61796f" fill="none" stroke-width="2"/>
-    <g text-anchor="middle"><path d="M50.0 23v12" stroke="#61796f"/><text x="50.0" y="62" font-size="20">1</text><path d="M150.0 23v12" stroke="#61796f"/><text x="150.0" y="62" font-size="20">2</text><path d="M250.0 23v12" stroke="#61796f"/><text x="250.0" y="62" font-size="20">3</text><path d="M350.0 23v12" stroke="#61796f"/><text x="350.0" y="62" font-size="20">4</text><path d="M450.0 23v12" stroke="#61796f"/><text x="450.0" y="62" font-size="20">5</text></g>
-    <g stroke="#166f61" stroke-width="3"><path d="M50.0 29H450.0" stroke-width="6"/><circle cx="50.0" cy="29" r="7" fill="#166f61"/><circle cx="450.0" cy="29" r="7" fill="#166f61"/></g></svg></figure><p>1 ≤ x ≤ 5</p></div></div><div class="callout"><p>求交集要两段都覆盖，求并集只需一段覆盖。端点也按同一条规则判断。</p></div></section><section class="page" hidden><div class="tag">练习　·　区间和端点</div><h1>第 9 题</h1><p>已知全集 U = ℝ，A = {x ∣ x ≤ 0}，B = {x ∣ x ≥ 1}。</p><p>求 ∁<sub>U</sub>(A ∪ B)。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>(0, 1)。</p><strong>解析</strong><p>并集覆盖了 0 及其左侧、1 及其右侧。只有同时满足 x &gt; 0 且 x &lt; 1 的数留在外面。</p></div></details></section><section class="page" hidden><div class="tag">练习　·　区间和端点</div><h1>第 10 题</h1><p>（1）已知 U = {1, 2, 3, 4, 5, 6, 7}，A = {2, 3, 4, 5}，B = {2, 3, 6, 7}。求 B ∩ (∁<sub>U</sub>A)。</p><p>（2）设 U = ℝ，A = {x ∣ −3 &lt; x &lt; 1}，B = {x ∣ x + 1 ≥ 0}。求 ∁<sub>U</sub>(A ∪ B)。</p><div class="work-note">请在纸上作答，再展开核对。</div><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>（1）{6, 7}。</p><p>（2）(−∞, −3]。</p><strong>解析</strong><p>（1）∁<sub>U</sub>A = {1, 6, 7}。只保留其中也在 B 中的 6 和 7。</p><p>（2）B 从 −1 开始向右延伸，和 A 有重叠，A ∪ B = (−3, +∞)。−3 不在并集中，取补集时要保留。</p></div></details></section></main>
-    <footer><select id="jump" aria-label="跳转到指定页"><option>1 · 封面</option><option>2 · 思考 · 两张名单里都出现了谁？</option><option>3 · 定义 · 用位置说明归属</option><option>4 · 定义 · “都参加”和“至少参加一项”</option><option>5 · 记法 · 把“且”和“或”写进条件</option><option>6 · 练习 · 第 1 题</option><option>7 · 练习 · 第 2 题</option><option>8 · 练习 · 第 3 题</option><option>9 · 练习 · 第 4 题</option><option>10 · 休息</option><option>11 · 定义 · 没参加合唱的有哪些人？</option><option>12 · 练习 · 第 5 题</option><option>13 · 练习 · 第 6 题</option><option>14 · 定义 · 只参加合唱，怎样写？</option><option>15 · 练习 · 第 7 题</option><option>16 · 练习 · 第 8 题</option><option>17 · 休息</option><option>18 · 例子 · 数轴上的“且”和“或”</option><option>19 · 练习 · 第 9 题</option><option>20 · 练习 · 第 10 题</option></select>
+M42 36C33 27 49 21 42 12 M62 36C53 26 69 18 62 7" fill="none" stroke="#789487" stroke-width="2.5" stroke-linecap="round"/></svg></section><section class="page" hidden><div class="tag">思考　·　区间的运算<span lang="en">Set operations on the number line</span></div><h1>数轴上的集合运算</h1><div class="interval-question"><p>已知全集 U = ℝ。</p><p>下面三个集合分别怎样用区间表示？</p><div class="interval-targets"><span>① A ∩ B</span><span>② A ∪ B</span><span>③ (A ∪ B)ᶜ</span></div><div class="interval-row">
+    <span>A = [1, 4)</span>
+    <svg viewBox="0 0 368 48" aria-hidden="true">
+      <path d="M4 15H364l-8 -4m8 4l-8 4" fill="none" stroke="#859b92" stroke-width="1.5"/>
+      <g stroke="currentColor" stroke-width="2.5">
+        <path d="M72 15H240" fill="none" stroke-width="4.5"/>
+        <circle cx="72" cy="15" r="5.5" fill="currentColor"/>
+        <circle cx="240" cy="15" r="5.5" fill="#fffefb"/>
+      </g>
+      <g text-anchor="middle" font-size="19"><text x="72" y="43">1</text><text x="240" y="43">4</text></g>
+    </svg></div><div class="interval-row">
+    <span>B = (2, 5]</span>
+    <svg viewBox="0 0 368 48" aria-hidden="true">
+      <path d="M4 15H364l-8 -4m8 4l-8 4" fill="none" stroke="#859b92" stroke-width="1.5"/>
+      <g stroke="currentColor" stroke-width="2.5">
+        <path d="M128 15H296" fill="none" stroke-width="4.5"/>
+        <circle cx="128" cy="15" r="5.5" fill="#fffefb"/>
+        <circle cx="296" cy="15" r="5.5" fill="currentColor"/>
+      </g>
+      <g text-anchor="middle" font-size="19"><text x="128" y="43">2</text><text x="296" y="43">5</text></g>
+    </svg></div></div></section><section class="page" hidden><div class="tag">练习　·　区间的运算</div><h1>第 13 题</h1><form class=""><p>已知 A = {x ∣ x² − 5x + 6 &gt; 0}，</p><p>B = {x ∣ x − 1 &lt; 0}。</p><p>用描述法表示 A ∩ B。</p><p>A ∩ B = {x ∈ ℝ ∣ <span style="display:inline-block;white-space:nowrap">x <label class="entry"><input class="short" type="text" inputmode="text" data-kind="文字" data-key="&lt;" aria-label="第 13 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label> <label class="entry"><input class="" type="text" inputmode="numeric" data-kind="数值" data-key="1" aria-label="第 13 题第 2 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>}</span></p><div class="note">第一空填不等号，第二空填数字。</div><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="&lt;">&lt;</button><button type="button" data-insert="≤">≤</button><button type="button" data-insert="&gt;">&gt;</button><button type="button" data-insert="≥">≥</button></div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　区间的运算</div><h1>第 14 题</h1><form class=""><p>已知全集 U = ℝ，</p><p>A = {x ∣ x ≤ 0}，</p><p>B = {x ∣ x ≥ 1}。</p><p>(A ∪ B)ᶜ = <label class="entry"><input class="medium" type="text" inputmode="text" data-kind="区间" data-key="(0,1)" aria-label="第 14 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label></p><div class="note">区间请写出两端的括号。</div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　区间的运算</div><h1>第 15 题</h1><form class=""><p>已知全集 U = ℝ，</p><p>A = {x ∣ −3 &lt; x &lt; 1}，</p><p>B = {x ∣ x + 1 ≥ 0}。</p><p>(A ∪ B)ᶜ = <label class="entry"><input class="medium" type="text" inputmode="text" data-kind="区间" data-key="(-∞,-3]" aria-label="第 15 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label></p><div class="note">区间请写出两端的括号。</div><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="∞">∞</button></div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　区间的运算</div><h1>第 16 题</h1><form class=""><p>已知 A = {x ∣ −1 ≤ x &lt; 2}，</p><p>B = {x ∣ x &lt; a}。</p><p>若 A ∩ B ≠ ∅，用区间表示 a 的取值范围。</p><p>a ∈ <label class="entry"><input class="medium" type="text" inputmode="text" data-kind="区间" data-key="(-1,+∞)" aria-label="第 16 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label></p><div class="note">区间请写出两端的括号。</div><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="∞">∞</button></div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　区间的运算</div><h1>第 17 题</h1><form class=""><p>已知 A = {x ∣ 1 &lt; x &lt; 3}，</p><p>B = {x ∣ 2m &lt; x &lt; 1 − m}，</p><p>其中 m &lt; 1/3。</p><p>用区间表示下列结果。</p><p>（1）当 m = −1 时，A ∪ B = <label class="entry"><input class="medium" type="text" inputmode="text" data-kind="区间" data-key="(-2,3)" aria-label="第 17 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label></p><p>（2）若 A ⊆ B，则 m ∈ <label class="entry"><input class="medium" type="text" inputmode="text" data-kind="区间" data-key="(-∞,-2]" aria-label="第 17 题第 2 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label></p><div class="note">区间请写出两端的括号。</div><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="∞">∞</button></div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section><section class="page" hidden><div class="tag">练习　·　区间的运算</div><h1>第 18 题</h1><form class=""><div class="venn-inputs"><div><p>已知全集 U = ℝ，</p><p>A = {x ∣ x(x + 2) &lt; 0}，</p><p>B = {x ∣ |x| ≤ 1}。</p><p>用区间表示图中的阴影部分。</p><p><label class="entry"><input class="wide" type="text" inputmode="text" data-kind="区间" data-key="(-2,-1)∪[0,1]" aria-label="第 18 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label></p></div><figure><svg viewBox="0 0 510 202" role="img" aria-label="U 内的集合 A 和 B，两侧不重叠处着色">
+    <g stroke="#35695e" stroke-width="2"><rect x="2" y="2" width="506" height="198" rx="7" fill="#fffefb"/>
+    <circle cx="202" cy="103" r="84" fill="#adddc4"/><circle cx="308" cy="103" r="84" fill="#adddc4"/>
+    <path d="M255 37.83 A84 84 0 0 1 255 168.17 A84 84 0 0 1 255 37.83Z" fill="#fffefb"/></g>
+    <g text-anchor="middle" font-size="19"><text x="26" y="32">U</text>
+    <text x="179" y="55">A</text><text x="331" y="55">B</text>
+    <text x="174" y="113" font-size="22"></text><text x="255" y="113" font-size="22"></text><text x="336" y="113" font-size="22"></text><text x="449" y="113" font-size="22"></text></g></svg></figure></div><div class="note">区间请写出两端的括号。</div><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="∪">∪</button></div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form></section></main>
+    <footer><select id="jump" aria-label="跳转到指定页"><option>1 · 封面</option><option>2 · 定义 · 韦恩图</option><option>3 · 定义 · 交集</option><option>4 · 定义 · 并集</option><option>5 · 练习 · 第 1 题</option><option>6 · 练习 · 第 2 题</option><option>7 · 练习 · 第 3 题</option><option>8 · 结论 · 容斥原理</option><option>9 · 练习 · 第 4 题</option><option>10 · 思考 · 包含关系的三种写法</option><option>11 · 练习 · 第 5 题</option><option>12 · 练习 · 第 6 题</option><option>13 · 休息</option><option>14 · 定义 · 补集</option><option>15 · 练习 · 第 7 题</option><option>16 · 练习 · 第 8 题</option><option>17 · 练习 · 第 9 题</option><option>18 · 定义 · 差集</option><option>19 · 练习 · 第 10 题</option><option>20 · 练习 · 第 11 题</option><option>21 · 练习 · 第 12 题</option><option>22 · 休息</option><option>23 · 思考 · 数轴上的集合运算</option><option>24 · 练习 · 第 13 题</option><option>25 · 练习 · 第 14 题</option><option>26 · 练习 · 第 15 题</option><option>27 · 练习 · 第 16 题</option><option>28 · 练习 · 第 17 题</option><option>29 · 练习 · 第 18 题</option></select>
     <div class="controls"><button id="prev">上一页</button><span id="count" aria-live="polite"></span>
-    <button id="next">下一页</button></div></footer></div><main hidden class="catalog guide" id="answers"><a class="back" href="03-set-operations.html">← 学生课件</a><h1>韦恩图与集合运算 · 参考答案</h1><nav class="teacher-nav"><a href="#g1">交集与并集</a><a href="#g2">补集与分区</a><a href="#g3">区间和端点</a></nav><h2 id="g1">1　交集与并集</h2><article class="q" id="p2"><h3>第 2 页　·　思考　两张名单里都出现了谁？</h3><div class="body"><p>四位同学中，甲、乙参加合唱，乙、丙参加跑步。</p><p>两项都参加的是谁？至少参加一项的有谁？丁应该放在哪里？</p></div><div class="solution"><strong>答案</strong><p>两项都参加的是乙。至少参加一项的是甲、乙、丙。丁在两圈外、方框内。</p><strong>解析</strong><p>把两份名单重合的名字只写一次，放在两圈重叠处。方框还要容纳两项都没参加的丁。</p></div></article><article class="q" id="p3"><h3>第 3 页　·　定义　用位置说明归属</h3><div class="body"><p>A 表示合唱名单，B 表示跑步名单。乙在两圈里面，丁在两圈外面。</p><figure><svg viewBox="0 0 510 202" role="img" aria-label="U 内的集合 A 和 B，无着色">
+    <button id="next">下一页</button></div></footer></div><main hidden class="catalog guide" id="answers"><a class="back" href="03-set-operations.html">← 学生课件</a><h1>韦恩图与集合运算 · 参考答案</h1><nav class="teacher-nav"><a href="#g1">韦恩图、交集与并集</a><a href="#g2">补集与差集</a><a href="#g3">区间的运算</a></nav><h2 id="g1">1　韦恩图、交集与并集</h2><article class="q" id="p2"><h3>第 2 页　·　定义　韦恩图</h3><div class="body"><div class="venn-intro"><dl><dt>全班<strong>U</strong></dt><dd>张三、李四、王五、赵六</dd><dt>画画组<strong>A</strong></dt><dd>张三、李四</dd><dt>合唱组<strong>B</strong></dt><dd>李四、王五</dd></dl><figure><svg role="img" aria-label="画画组 A 与合唱组 B" viewBox="0 -18 460 224">
+    <rect x="2" y="-16" width="456" height="220" rx="10" fill="#fffefb" stroke="#a6bbb1" stroke-width="2"/>
+    <circle cx="168" cy="94" r="82" fill="#fffefb"/><circle cx="278" cy="94" r="82" fill="#fffefb"/>
+    <path d="M223 33.18 A82 82 0 0 1 223 154.82 A82 82 0 0 1 223 33.18" fill="#fffefb"/>
+    <g fill="none" stroke-width="2.5"><circle cx="168" cy="94" r="82" stroke="#126b60"/>
+    <circle cx="278" cy="94" r="82" stroke="#47598a"/></g>
+    <g font-size="19" font-weight="600" text-anchor="middle" fill="#193c3b">
+    <text x="24" y="10">U</text><text x="149" y="47" fill="#126b60">A</text><text x="297" y="47" fill="#47598a">B</text>
+    <text x="147" y="102">张三</text><text x="223" y="102">李四</text><text x="300" y="102">王五</text>
+    <text x="407" y="102">赵六</text></g></svg></figure></div><div class="callout"><p>韦恩图用方框表示全集 U，<span>用圈表示集合。</span></p></div></div></article><article class="q" id="p3"><h3>第 3 页　·　定义　交集</h3><div class="body"><p>只有李四同时参加了两个组。</p><figure><svg role="img" aria-label="画画组 A 与合唱组 B" viewBox="0 0 460 188">
+    <rect x="2" y="2" width="456" height="184" rx="10" fill="#fffefb" stroke="#a6bbb1" stroke-width="2"/>
+    <circle cx="168" cy="94" r="82" fill="#fffefb"/><circle cx="278" cy="94" r="82" fill="#fffefb"/>
+    <path d="M223 33.18 A82 82 0 0 1 223 154.82 A82 82 0 0 1 223 33.18" fill="#f7d691"/>
+    <g fill="none" stroke-width="2.5"><circle cx="168" cy="94" r="82" stroke="#126b60"/>
+    <circle cx="278" cy="94" r="82" stroke="#47598a"/></g>
+    <g font-size="19" font-weight="600" text-anchor="middle" fill="#193c3b">
+    <text x="24" y="28">U</text><text x="149" y="47" fill="#126b60">A</text><text x="297" y="47" fill="#47598a">B</text>
+    <text x="147" y="102">张三</text><text x="223" y="102">李四</text><text x="300" y="102">王五</text>
+    <text x="407" y="102">赵六</text></g></svg></figure><p>A ∩ B = {李四}</p><div class="callout"><p>同时属于 A 和 B 的所有元素组成 A 与 B 的交集。</p><p>A ∩ B = {x ∣ x ∈ A 且 x ∈ B}</p></div></div></article><article class="q" id="p4"><h3>第 4 页　·　定义　并集</h3><div class="body"><p>张三、李四、王五都至少参加了一个组。</p><p>李四在两组名单中各出现一次，合并后只写一次。</p><figure><svg role="img" aria-label="画画组 A 与合唱组 B" viewBox="0 0 460 188">
+    <rect x="2" y="2" width="456" height="184" rx="10" fill="#fffefb" stroke="#a6bbb1" stroke-width="2"/>
+    <circle cx="168" cy="94" r="82" fill="#f7d691"/><circle cx="278" cy="94" r="82" fill="#f7d691"/>
+    <path d="M223 33.18 A82 82 0 0 1 223 154.82 A82 82 0 0 1 223 33.18" fill="#f7d691"/>
+    <g fill="none" stroke-width="2.5"><circle cx="168" cy="94" r="82" stroke="#126b60"/>
+    <circle cx="278" cy="94" r="82" stroke="#47598a"/></g>
+    <g font-size="19" font-weight="600" text-anchor="middle" fill="#193c3b">
+    <text x="24" y="28">U</text><text x="149" y="47" fill="#126b60">A</text><text x="297" y="47" fill="#47598a">B</text>
+    <text x="147" y="102">张三</text><text x="223" y="102">李四</text><text x="300" y="102">王五</text>
+    <text x="407" y="102">赵六</text></g></svg></figure><p>A ∪ B = {张三, 李四, 王五}</p><div class="callout"><p>属于 A 或属于 B 的所有元素组成 A 与 B 的并集。</p><p>A ∪ B = {x ∣ x ∈ A 或 x ∈ B}</p></div></div></article><article class="q" id="p5"><h3>第 5 页　·　练习　第 1 题</h3><div class="body"><p>设 A = {x ∣ −2 ≤ x ≤ 2}，</p><p>ℤ 为整数集。</p><p>A ∩ ℤ 中有 <span class="line"></span> 个元素。</p></div><div class="solution"><strong>答案</strong><p>5 个。</p><strong>解析</strong><p>取交集，保留区间 [−2, 2] 中的整数。</p><p>两个端点都能取到。</p><p>A ∩ ℤ = {−2, −1, 0, 1, 2}</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf#page=2" target="_blank" rel="noopener">第1讲　集合的概念与运算.pdf · 第1讲 · 第2页 · 教材衍化 2</a></div></article><article class="q" id="p6"><h3>第 6 页　·　练习　第 2 题</h3><div class="body"><p>已知 A = {1, 2, 3, 4}，</p><p>B = {y ∣ y = 2x − 3, x ∈ A}。</p><p>A ∩ B 的子集有 <span class="line"></span> 个。</p></div><div class="solution"><strong>答案</strong><p>4 个。</p><strong>解析</strong><p>把 1、2、3、4 依次代入 y = 2x − 3。</p><p>B = {−1, 1, 3, 5}</p><p>A ∩ B = {1, 3}</p><p>交集有 2 个元素，每个元素都可以选或不选。</p><p>子集个数为 2² = 4。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　高效演练分层突破.pdf#page=1" target="_blank" rel="noopener">第1讲　高效演练分层突破.pdf · 第1讲 · 第1页 · 基础题组练 3</a></div></article><article class="q" id="p7"><h3>第 7 页　·　练习　第 3 题</h3><div class="body"><p>设 A = {−1, 1, 2, 3, 5}，</p><p>B = {2, 3, 4}，</p><p>C = {x ∈ ℝ ∣ 1 ≤ x &lt; 3}。</p><p>(A ∩ C) ∪ B = <span style="display:inline-block;white-space:nowrap">{<span class="line"></span>}</span></p></div><div class="solution"><strong>答案</strong><p>{1, 2, 3, 4}。</p><strong>解析</strong><p>先找出 A 中满足 1 ≤ x &lt; 3 的数。</p><p>A ∩ C = {1, 2}</p><p>再与 B 合并，重复的 2 只写一次。</p><p>(A ∩ C) ∪ B = {1, 2, 3, 4}</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　高效演练分层突破.pdf#page=1" target="_blank" rel="noopener">第1讲　高效演练分层突破.pdf · 第1讲 · 第1页 · 基础题组练 1</a></div></article><article class="q" id="p8"><h3>第 8 页　·　结论　容斥原理</h3><div class="body"><div class="union-count"><div class="callout"><p>∣A∣ 表示有限集合 A 的元素个数。</p></div><dl><dt>参加画画组的人数</dt><dd>∣A∣ = 2</dd><dt>参加合唱组的人数</dt><dd>∣B∣ = 2</dd><dt>两个组都参加的人数</dt><dd>∣A ∩ B∣ = 1</dd><dt>至少参加一个组的人数</dt><dd>∣A ∪ B∣ = 2 + 2 − 1 = 3</dd></dl><div class="callout"><p>先相加，再减去重复计算的部分。</p><p>对任意两个有限集合 A 和 B，</p><p>∣A∪B∣ = ∣A∣ + ∣B∣ − ∣A∩B∣</p></div></div></div></article><article class="q" id="p9"><h3>第 9 页　·　练习　第 4 题</h3><div class="body"><p>已知 A = {0, 2, a}，</p><p>B = {1, a²}。</p><p>若 A ∪ B = {0, 1, 2, 4, 16}，</p><p>则 a = <span class="line"></span>。</p></div><div class="solution"><strong>答案</strong><p>a = 4。</p><strong>解析</strong><p>∣A∣ ≤ 3，∣B∣ ≤ 2，而 ∣A ∪ B∣ = 5。</p><p>由容斥原理，5 = ∣A∣ + ∣B∣ − ∣A ∩ B∣。</p><p>所以 ∣A∣ = 3，∣B∣ = 2，∣A ∩ B∣ = 0。</p><p>已知的数是 0、1、2，剩下的 4 和 16 必须由 a 和 a² 给出。</p><p>4² = 16，而 16² 不等于 4。</p><p>所以 a = 4。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf#page=6" target="_blank" rel="noopener">第1讲　集合的概念与运算.pdf · 第1讲 · 第6页 · 考点三 角度二 例 3（2）</a></div></article><article class="q" id="p10"><h3>第 10 页　·　思考　包含关系的三种写法</h3><div class="body">
+<div class="set-equivalence">
+  <div class="callout">
+    <svg viewBox="0 0 280 168" role="img" aria-label="集合 A 在集合 B 内，重叠部分是 A，合起来是 B">
+      <ellipse cx="140" cy="84" rx="134" ry="78" fill="#e3e9f4" stroke="#47598a" stroke-width="2.5"/>
+      <ellipse cx="105" cy="84" rx="73" ry="52" fill="#c1e5d5" stroke="#126b60" stroke-width="2.5"/>
+      <g text-anchor="middle" font-size="26" font-weight="600">
+        <text x="105" y="93" fill="#126b60">A</text>
+        <text x="224" y="93" fill="#47598a">B</text>
+      </g>
+    </svg>
+    <div class="relations">
+      <span>A ⊆ B</span><span aria-label="等价于">⇕</span>
+      <span>A ∩ B = A</span><span aria-label="等价于">⇕</span>
+      <span>A ∪ B = B</span>
+    </div>
+  </div>
+  <strong>想一想，为什么从任意一条都能推出另外两条？</strong>
+  <p>如果 A ⊆ B，<span>那么一定有 A ∩ B = A，</span><span>也一定有 A ∪ B = B。</span></p>
+  <p>如果 A ∩ B = A，那么……</p>
+  <p>如果 A ∪ B = B，那么……</p>
+</div></div><div class="solution"><strong>答案</strong><p>如果 <span style="display:inline-block;white-space:nowrap">A ⊆ B</span>，那么 <span style="display:inline-block;white-space:nowrap">A ∩ B = A</span>，也有 <span style="display:inline-block;white-space:nowrap">A ∪ B = B</span>。</p><p>如果 <span style="display:inline-block;white-space:nowrap">A ∩ B = A</span>，那么 <span style="display:inline-block;white-space:nowrap">A ⊆ B</span>，也有 <span style="display:inline-block;white-space:nowrap">A ∪ B = B</span>。</p><p>如果 <span style="display:inline-block;white-space:nowrap">A ∪ B = B</span>，那么 <span style="display:inline-block;white-space:nowrap">A ⊆ B</span>，也有 <span style="display:inline-block;white-space:nowrap">A ∩ B = A</span>。</p><strong>解析</strong><p>① 若 <span style="display:inline-block;white-space:nowrap">A ⊆ B</span>，A 的每个元素都在 B 中。</p><p>取交集时，A 的元素全部保留。</p><p>取并集时，B 中没有增加新元素。</p><p>② 若 <span style="display:inline-block;white-space:nowrap">A ∩ B = A</span>，A 的每个元素都在交集中，所以也都在 B 中。</p><p>由此得到 <span style="display:inline-block;white-space:nowrap">A ⊆ B</span>，再由①得到 <span style="display:inline-block;white-space:nowrap">A ∪ B = B</span>。</p><p>③ 若 <span style="display:inline-block;white-space:nowrap">A ∪ B = B</span>，加入 A 后没有增加新元素，所以 A 的每个元素原来就在 B 中。</p><p>由此得到 <span style="display:inline-block;white-space:nowrap">A ⊆ B</span>，再由①得到 <span style="display:inline-block;white-space:nowrap">A ∩ B = A</span>。</p><p>图中的两个圈也可以重合，此时 <span style="display:inline-block;white-space:nowrap">A = B</span>，三条关系仍然成立。</p></div></article><article class="q" id="p11"><h3>第 11 页　·　练习　第 5 题</h3><div class="body"><p>判断正误。</p><p>若 A ∩ B = A ∩ C，则 B = C。</p><p>判断结果　<span class="line"></span>（填“对”或“错”）</p></div><div class="solution"><strong>答案</strong><p>错。</p><strong>解析</strong><p>取 A = {1}，</p><p>B = {1, 2}，</p><p>C = {1, 3}。</p><p>A ∩ B = A ∩ C = {1}</p><p>2 属于 B，却不属于 C，所以 B ≠ C。</p><p>取交集只能看出 B 和 C 在 A 内的部分相同。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf#page=2" target="_blank" rel="noopener">第1讲　集合的概念与运算.pdf · 第1讲 · 第2页 · 思考辨析（5）</a></div></article><article class="q" id="p12"><h3>第 12 页　·　练习　第 6 题</h3><div class="body"><p>已知 A = {x ∣ x² − 3x + 2 = 0}，</p><p>B = {x ∣ ax − 2 = 0}。</p><p>若 A ∩ B = B，</p><p>则所有可能的实数 a 组成的集合为 <span style="display:inline-block;white-space:nowrap">{<span class="line"></span>}</span>。</p></div><div class="solution"><strong>答案</strong><p>{0, 1, 2}。</p><strong>解析</strong><p>由 (x − 1)(x − 2) = 0 得 A = {1, 2}。</p><p>A ∩ B = B 表示 B ⊆ A。</p><p>当 a = 0 时，方程变成 −2 = 0，无解。</p><p>此时 B = ∅，满足 B ⊆ A。</p><p>当 a ≠ 0 时，B 只有一个元素 2/a。</p><p>若 2/a = 1，则 a = 2。</p><p>若 2/a = 2，则 a = 1。</p><p>所以 a 可以是 0、1、2。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=7" target="_blank" rel="noopener">textbook1.pdf · 第1讲 · 第6页 · 例题 5 第 1 题</a></div></article><h2 id="g2">2　补集与差集</h2><article class="q" id="p14"><h3>第 14 页　·　定义　补集</h3><div class="body"><p>全班同学组成全集 U。</p><p>画画组的同学组成集合 A。</p><figure><svg role="img" aria-label="画画组 A 与合唱组 B" viewBox="0 0 460 188">
+    <rect x="2" y="2" width="456" height="184" rx="10" fill="#f7d691" stroke="#a6bbb1" stroke-width="2"/>
+    <circle cx="168" cy="94" r="82" fill="#fffefb"/><circle cx="278" cy="94" r="82" fill="#f7d691"/>
+    <path d="M223 33.18 A82 82 0 0 1 223 154.82 A82 82 0 0 1 223 33.18" fill="#fffefb"/>
+    <g fill="none" stroke-width="2.5"><circle cx="168" cy="94" r="82" stroke="#126b60"/>
+    <circle cx="278" cy="94" r="82" stroke="#47598a"/></g>
+    <g font-size="19" font-weight="600" text-anchor="middle" fill="#193c3b">
+    <text x="24" y="28">U</text><text x="149" y="47" fill="#126b60">A</text><text x="297" y="47" fill="#47598a">B</text>
+    <text x="147" y="102">张三</text><text x="223" y="102">李四</text><text x="300" y="102">王五</text>
+    <text x="407" y="102">赵六</text></g></svg></figure><div class="callout"><p>没有参加画画组的同学，也就是不在 A 里的同学，组成 A 的补集。</p><p>Aᶜ = {王五, 赵六}</p></div></div></article><article class="q" id="p15"><h3>第 15 页　·　练习　第 7 题</h3><div class="body"><p>已知全集 U，A ⊆ U。</p><p>填 ∈ 或 ∉，用描述法表示 A 的补集。</p><p>Aᶜ = {x ∣ <span style="display:inline-block;white-space:nowrap">x <span class="line"></span> U</span> 且 <span style="display:inline-block;white-space:nowrap">x <span class="line"></span> A}</span></p></div><div class="solution"><strong>答案</strong><p>Aᶜ = {x ∣ x ∈ U 且 x ∉ A}。</p><strong>解析</strong><p>x ∈ U 限定讨论范围。</p><p>x ∉ A 排除 A 中的元素。</p><p>两个条件必须同时满足。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=6" target="_blank" rel="noopener">textbook1.pdf · 第1讲 · 第5页 · 知识点三 3</a></div></article><article class="q" id="p16"><h3>第 16 页　·　练习　第 8 题</h3><div class="body"><p>已知全集 U = {1, 2, 3, 4, 5}，</p><p>A = {1, 3, 4}，</p><p>B = {3, 5}。</p><p>A ∩ B = <span style="display:inline-block;white-space:nowrap">{<span class="line"></span>}</span></p><p>Aᶜ = <span style="display:inline-block;white-space:nowrap">{<span class="line"></span>}</span></p></div><div class="solution"><strong>答案</strong><p>A ∩ B = {3}</p><p>Aᶜ = {2, 5}</p><strong>解析</strong><p>A 和 B 中只有 3 是共同元素。</p><p>从全集 U 中去掉 A 中的 1、3、4，剩下 2 和 5。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　高效演练分层突破.pdf#page=2" target="_blank" rel="noopener">第1讲　高效演练分层突破.pdf · 第1讲 · 第2页 · 基础题组练 9</a></div></article><article class="q" id="p17"><h3>第 17 页　·　练习　第 9 题</h3><div class="body"><p>已知全集 U = {−1, 0, 1}，</p><p>A = {x ∣ x = m², m ∈ U}。</p><p>Aᶜ = <span style="display:inline-block;white-space:nowrap">{<span class="line"></span>}</span></p></div><div class="solution"><strong>答案</strong><p>{−1}。</p><strong>解析</strong><p>把 −1、0、1 分别平方，得到 1、0、1。</p><p>重复的 1 只写一次。</p><p>A = {0, 1}</p><p>从 U 中去掉 0 和 1，只剩下 −1。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf#page=2" target="_blank" rel="noopener">第1讲　集合的概念与运算.pdf · 第1讲 · 第2页 · 易错纠偏 1</a></div></article><article class="q" id="p18"><h3>第 18 页　·　定义　差集</h3><div class="body"><p>张三参加了画画组，没参加合唱组。</p><figure><svg role="img" aria-label="画画组 A 与合唱组 B" viewBox="0 0 460 188">
+    <rect x="2" y="2" width="456" height="184" rx="10" fill="#fffefb" stroke="#a6bbb1" stroke-width="2"/>
+    <circle cx="168" cy="94" r="82" fill="#f7d691"/><circle cx="278" cy="94" r="82" fill="#fffefb"/>
+    <path d="M223 33.18 A82 82 0 0 1 223 154.82 A82 82 0 0 1 223 33.18" fill="#fffefb"/>
+    <g fill="none" stroke-width="2.5"><circle cx="168" cy="94" r="82" stroke="#126b60"/>
+    <circle cx="278" cy="94" r="82" stroke="#47598a"/></g>
+    <g font-size="19" font-weight="600" text-anchor="middle" fill="#193c3b">
+    <text x="24" y="28">U</text><text x="149" y="47" fill="#126b60">A</text><text x="297" y="47" fill="#47598a">B</text>
+    <text x="147" y="102">张三</text><text x="223" y="102">李四</text><text x="300" y="102">王五</text>
+    <text x="407" y="102">赵六</text></g></svg></figure><p>A ∖ B = {张三}</p><div class="callout"><p>属于 A 且不属于 B 的所有元素组成 A 与 B 的差集。</p><p>A ∖ B = {x ∈ A ∣ x ∉ B}</p><p>A ∖ B = A ∩ Bᶜ</p></div></div></article><article class="q" id="p19"><h3>第 19 页　·　练习　第 10 题</h3><div class="body"><p>已知全集 U = {1, 2, 3, 4, 5, 6, 7}，</p><p>A = {2, 3, 4, 5}，</p><p>B = {2, 3, 6, 7}。</p><p>B ∩ Aᶜ = <span style="display:inline-block;white-space:nowrap">{<span class="line"></span>}</span></p></div><div class="solution"><strong>答案</strong><p>{6, 7}。</p><strong>解析</strong><p>先从 U 中去掉 A 的元素。</p><p>Aᶜ = {1, 6, 7}</p><p>再保留其中也在 B 中的元素。</p><p>B ∩ Aᶜ = {6, 7}</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf#page=5" target="_blank" rel="noopener">第1讲　集合的概念与运算.pdf · 第1讲 · 第5-6页 · 考点三 角度一 例 2（1）</a></div></article><article class="q" id="p20"><h3>第 20 页　·　练习　第 11 题</h3><div class="body"><p>用集合符号分别表示图中的区域①、②、③。</p><p>① <span class="line"></span></p><p>② <span class="line"></span></p><p>③ <span class="line"></span></p><figure><svg viewBox="0 0 510 202" role="img" aria-label="U 内的集合 A 和 B，无着色">
     <g stroke="#35695e" stroke-width="2"><rect x="2" y="2" width="506" height="198" rx="7" fill="#fffefb"/>
     <circle cx="202" cy="103" r="84" fill="#fffefb"/><circle cx="308" cy="103" r="84" fill="#fffefb"/>
     <path d="M255 37.83 A84 84 0 0 1 255 168.17 A84 84 0 0 1 255 37.83Z" fill="#fffefb"/></g>
     <g text-anchor="middle" font-size="19"><text x="26" y="32">U</text>
     <text x="179" y="55">A</text><text x="331" y="55">B</text>
-    <text x="174" y="113" font-size="22">甲</text><text x="255" y="113" font-size="22">乙</text><text x="336" y="113" font-size="22">丙</text><text x="449" y="113" font-size="22">丁</text></g></svg></figure><div class="callout"><p>全集 U 包含当前讨论的全部对象。在韦恩图中，用方框表示全集，用圈内区域表示相应集合。</p></div></div></article><article class="q" id="p4"><h3>第 4 页　·　定义　“都参加”和“至少参加一项”</h3><div class="body"><p>点选下面的说法，看看乙在哪些名单中。</p><div class="switch"><div class="tabs"><button type="button" aria-pressed="true">都参加</button><button type="button" aria-pressed="false">至少一项</button></div><div class="view" ><figure><svg viewBox="0 0 510 202" role="img" aria-label="U 内的集合 A 和 B，重叠处着色">
-    <g stroke="#35695e" stroke-width="2"><rect x="2" y="2" width="506" height="198" rx="7" fill="#fffefb"/>
-    <circle cx="202" cy="103" r="84" fill="#fffefb"/><circle cx="308" cy="103" r="84" fill="#fffefb"/>
-    <path d="M255 37.83 A84 84 0 0 1 255 168.17 A84 84 0 0 1 255 37.83Z" fill="#adddc4"/></g>
-    <g text-anchor="middle" font-size="19"><text x="26" y="32">U</text>
-    <text x="179" y="55">A</text><text x="331" y="55">B</text>
-    <text x="174" y="113" font-size="22">甲</text><text x="255" y="113" font-size="22">乙</text><text x="336" y="113" font-size="22">丙</text><text x="449" y="113" font-size="22">丁</text></g></svg></figure><p>A ∩ B = {乙}</p></div><div class="view" hidden><figure><svg viewBox="0 0 510 202" role="img" aria-label="U 内的集合 A 和 B，两圆的并集着色">
-    <g stroke="#35695e" stroke-width="2"><rect x="2" y="2" width="506" height="198" rx="7" fill="#fffefb"/>
-    <circle cx="202" cy="103" r="84" fill="#adddc4"/><circle cx="308" cy="103" r="84" fill="#adddc4"/>
-    <path d="M255 37.83 A84 84 0 0 1 255 168.17 A84 84 0 0 1 255 37.83Z" fill="#adddc4"/></g>
-    <g text-anchor="middle" font-size="19"><text x="26" y="32">U</text>
-    <text x="179" y="55">A</text><text x="331" y="55">B</text>
-    <text x="174" y="113" font-size="22">甲</text><text x="255" y="113" font-size="22">乙</text><text x="336" y="113" font-size="22">丙</text><text x="449" y="113" font-size="22">丁</text></g></svg></figure><p>A ∪ B = {甲, 乙, 丙}</p></div></div><div class="callout"><p>交集 A ∩ B 由同时属于 A 和 B 的所有元素组成。</p><p>并集 A ∪ B 由至少属于其中一个集合的所有元素组成。</p></div></div></article><article class="q" id="p5"><h3>第 5 页　·　记法　把“且”和“或”写进条件</h3><div class="body"><p>合唱和跑步各有 2 人。若直接相加，乙会被数两次。</p><div class="callout"><p>A ∩ B = {x ∣ x ∈ A 且 x ∈ B}。</p><p>A ∪ B = {x ∣ x ∈ A 或 x ∈ B}。</p></div><p>用 ∣A∣ 表示有限集合 A 的元素个数。</p><p>∣A ∪ B∣ = ∣A∣ + ∣B∣ − ∣A ∩ B∣，这里是 2 + 2 − 1 = 3。</p></div></article><article class="q" id="p6"><h3>第 6 页　·　练习　第 1 题</h3><div class="body"><p>设 A = {x ∣ −2 ≤ x ≤ 2}，ℤ 为整数集。</p><p>A ∩ ℤ 中有 <span class="line"></span> 个元素。</p></div><div class="solution"><strong>答案</strong><p>5 个。</p><strong>解析</strong><p>“同时在两边”要求既在闭区间内又是整数。逐个列出 −2，−1，0，1，2，两个端点都计入。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf#page=2" target="_blank" rel="noopener">第1讲　集合的概念与运算.pdf · 第1讲 · 第2页 · 教材衍化 2</a></div></article><article class="q" id="p7"><h3>第 7 页　·　练习　第 2 题</h3><div class="body"><p>设 A = {−1, 1, 2, 3, 5}，B = {2, 3, 4}，</p><p>C = {x ∈ ℝ ∣ 1 ≤ x &lt; 3}。</p><p>求 (A ∩ C) ∪ B。</p></div><div class="solution"><strong>答案</strong><p>{1, 2, 3, 4}。</p><strong>解析</strong><p>先看括号，A 中只有 1 和 2 在 C 里。把 {1, 2} 和 B 合并，2 只写一次。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　高效演练分层突破.pdf#page=1" target="_blank" rel="noopener">第1讲　高效演练分层突破.pdf · 第1讲 · 第1页 · 基础题组练 1</a></div></article><article class="q" id="p8"><h3>第 8 页　·　练习　第 3 题</h3><div class="body"><p>已知 A = {1, 2, 3, 4}，B = {y ∣ y = 2x − 3, x ∈ A}。</p><p>A ∩ B 的子集有 <span class="line"></span> 个。</p></div><div class="solution"><strong>答案</strong><p>4 个。</p><strong>解析</strong><p>按顺序代入得到 B = {−1, 1, 3, 5}。共同元素为 1 和 3，所以交集有 2² = 4 个子集。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　高效演练分层突破.pdf#page=1" target="_blank" rel="noopener">第1讲　高效演练分层突破.pdf · 第1讲 · 第1页 · 基础题组练 3</a></div></article><article class="q" id="p9"><h3>第 9 页　·　练习　第 4 题</h3><div class="body"><p>判断正误。若 A ∩ B = A ∩ C，则 B = C。</p></div><div class="solution"><strong>答案</strong><p>错。</p><strong>解析</strong><p>例如 A = {1}，B = {1, 2}，C = {1, 3}。两次交集都是 {1}，但 2 只在 B 中。取交后看不到 A 外面的区别。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf#page=2" target="_blank" rel="noopener">第1讲　集合的概念与运算.pdf · 第1讲 · 第2页 · 思考辨析（5）</a></div></article><h2 id="g2">2　补集与分区</h2><article class="q" id="p11"><h3>第 11 页　·　定义　没参加合唱的有哪些人？</h3><div class="body"><p>仍然只看这四位同学。把合唱名单 A 中的人划掉，就留下丙和丁。</p><figure><svg viewBox="0 0 510 202" role="img" aria-label="U 内的集合 A 和 B，A 外着色">
-    <g stroke="#35695e" stroke-width="2"><rect x="2" y="2" width="506" height="198" rx="7" fill="#adddc4"/>
-    <circle cx="202" cy="103" r="84" fill="#fffefb"/><circle cx="308" cy="103" r="84" fill="#adddc4"/>
-    <path d="M255 37.83 A84 84 0 0 1 255 168.17 A84 84 0 0 1 255 37.83Z" fill="#fffefb"/></g>
-    <g text-anchor="middle" font-size="19"><text x="26" y="32">U</text>
-    <text x="179" y="55">A</text><text x="331" y="55">B</text>
-    <text x="174" y="113" font-size="22">甲</text><text x="255" y="113" font-size="22">乙</text><text x="336" y="113" font-size="22">丙</text><text x="449" y="113" font-size="22">丁</text></g></svg></figure><div class="callout"><p>给定全集 U 和 A ⊆ U，A 的补集为 ∁<sub>U</sub>A = {x ∈ U ∣ x ∉ A}。</p></div><p>本例中 ∁<sub>U</sub>A = {丙, 丁}。换了全集，补集也可能改变。</p></div></article><article class="q" id="p12"><h3>第 12 页　·　练习　第 5 题</h3><div class="body"><p>已知全集 U = {1, 2, 3, 4, 5}，A = {1, 3, 4}，B = {3, 5}。</p><p>A ∩ B = <span class="line"></span>，∁<sub>U</sub>A = <span class="line"></span>。</p></div><div class="solution"><strong>答案</strong><p>A ∩ B = {3}，∁<sub>U</sub>A = {2, 5}。</p><strong>解析</strong><p>两份清单都含有 3。再从 U 中去掉 1、3、4，剩下 2、5。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　高效演练分层突破.pdf#page=2" target="_blank" rel="noopener">第1讲　高效演练分层突破.pdf · 第1讲 · 第2页 · 基础题组练 9</a></div></article><article class="q" id="p13"><h3>第 13 页　·　练习　第 6 题</h3><div class="body"><p>已知 U = {−1, 0, 1}，A = {x ∣ x = m², m ∈ U}。</p><p>∁<sub>U</sub>A = <span class="line"></span>。</p></div><div class="solution"><strong>答案</strong><p>{−1}。</p><strong>解析</strong><p>三个平方依次是 1，0，1，所以 A = {0, 1}。从 U 中删去这两项，余下 −1。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf#page=2" target="_blank" rel="noopener">第1讲　集合的概念与运算.pdf · 第1讲 · 第2页 · 易错纠偏 1</a></div></article><article class="q" id="p14"><h3>第 14 页　·　定义　只参加合唱，怎样写？</h3><div class="body"><p>“只参加合唱”包含两件事，参加合唱，且没参加跑步。</p><figure><svg viewBox="0 0 510 202" role="img" aria-label="U 内的集合 A 和 B，仅左侧着色">
-    <g stroke="#35695e" stroke-width="2"><rect x="2" y="2" width="506" height="198" rx="7" fill="#fffefb"/>
-    <circle cx="202" cy="103" r="84" fill="#adddc4"/><circle cx="308" cy="103" r="84" fill="#fffefb"/>
-    <path d="M255 37.83 A84 84 0 0 1 255 168.17 A84 84 0 0 1 255 37.83Z" fill="#fffefb"/></g>
-    <g text-anchor="middle" font-size="19"><text x="26" y="32">U</text>
-    <text x="179" y="55">A</text><text x="331" y="55">B</text>
-    <text x="174" y="113" font-size="22">甲</text><text x="255" y="113" font-size="22">乙</text><text x="336" y="113" font-size="22">丙</text><text x="449" y="113" font-size="22">丁</text></g></svg></figure><div class="callout"><p>属于 A 且不属于 B 的元素组成 A ∩ (∁<sub>U</sub>B)，也记作 A ∖ B，叫作差集。</p></div><p>两项都没参加，则在并集外，写作 ∁<sub>U</sub>(A ∪ B)。</p></div></article><article class="q" id="p15"><h3>第 15 页　·　练习　第 7 题</h3><div class="body"><p>用集合符号表示韦恩图中的区域。</p><p>① <span class="line"></span>　　 ② <span class="line"></span>　　 ③ <span class="line"></span></p><figure><svg viewBox="0 0 510 202" role="img" aria-label="U 内的集合 A 和 B，无着色">
-    <g stroke="#35695e" stroke-width="2"><rect x="2" y="2" width="506" height="198" rx="7" fill="#fffefb"/>
-    <circle cx="202" cy="103" r="84" fill="#fffefb"/><circle cx="308" cy="103" r="84" fill="#fffefb"/>
-    <path d="M255 37.83 A84 84 0 0 1 255 168.17 A84 84 0 0 1 255 37.83Z" fill="#fffefb"/></g>
-    <g text-anchor="middle" font-size="19"><text x="26" y="32">U</text>
-    <text x="179" y="55">A</text><text x="331" y="55">B</text>
-    <text x="174" y="113" font-size="22">②</text><text x="255" y="113" font-size="22">③</text><text x="336" y="113" font-size="22">④</text><text x="61" y="113" font-size="22">①</text></g></svg></figure></div><div class="solution"><strong>答案</strong><p>① ∁<sub>U</sub>(A ∪ B)　② A ∩ (∁<sub>U</sub>B)　③ A ∩ B。</p><strong>解析</strong><p>① 在方框内、两圈外。② 在 A 内、B 外。③ 同时在两圈内。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=6" target="_blank" rel="noopener">textbook1.pdf · 第1讲 · 第5页 · 知识点三 5</a></div></article><article class="q" id="p16"><h3>第 16 页　·　练习　第 8 题</h3><div class="body"><p>已知 A = {−1, 0, 1, 2}，B = {x ∣ x² − 1 ≥ 0}。</p><p>写出图中阴影部分表示的集合。</p><figure><svg viewBox="0 0 510 202" role="img" aria-label="ℝ 内的集合 A 和 B，仅左侧着色">
+    <text x="174" y="113" font-size="22">②</text><text x="255" y="113" font-size="22">③</text><text x="336" y="113" font-size="22">④</text><text x="61" y="113" font-size="22">①</text></g></svg></figure></div><div class="solution"><strong>答案</strong><p>① (A ∪ B)ᶜ</p><p>② A ∖ B = A ∩ Bᶜ</p><p>③ A ∩ B</p><strong>解析</strong><p>① 两圈外的部分是并集在 U 中的补集。</p><p>② 在 A 内、B 外，取 A 与 B 的差集。</p><p>③ 两圈重叠的部分是 A 与 B 的交集。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=6" target="_blank" rel="noopener">textbook1.pdf · 第1讲 · 第5页 · 知识点三 5</a></div></article><article class="q" id="p21"><h3>第 21 页　·　练习　第 12 题</h3><div class="body"><p>已知 A = {−1, 0, 1, 2}，</p><p>B = {x ∣ x² − 1 ≥ 0}。</p><p>图中阴影部分表示的集合是 <span style="display:inline-block;white-space:nowrap">{<span class="line"></span>}</span>。</p><figure><svg viewBox="0 0 510 202" role="img" aria-label="ℝ 内的集合 A 和 B，仅左侧着色">
     <g stroke="#35695e" stroke-width="2"><rect x="2" y="2" width="506" height="198" rx="7" fill="#fffefb"/>
     <circle cx="202" cy="103" r="84" fill="#adddc4"/><circle cx="308" cy="103" r="84" fill="#fffefb"/>
     <path d="M255 37.83 A84 84 0 0 1 255 168.17 A84 84 0 0 1 255 37.83Z" fill="#fffefb"/></g>
     <g text-anchor="middle" font-size="19"><text x="26" y="32">ℝ</text>
     <text x="179" y="55">A</text><text x="331" y="55">B</text>
-    <text x="174" y="113" font-size="22"></text><text x="255" y="113" font-size="22"></text><text x="336" y="113" font-size="22"></text><text x="449" y="113" font-size="22"></text></g></svg></figure></div><div class="solution"><strong>答案</strong><p>{0}。</p><strong>解析</strong><p>阴影在 A 中、B 外。逐个代入，−1、1、2 的平方都至少是 1，只有 0 不满足 B 的条件。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf#page=7" target="_blank" rel="noopener">第1讲　集合的概念与运算.pdf · 第1讲 · 第7页 · 考点三 考法全练 2</a></div></article><h2 id="g3">3　区间和端点</h2><article class="q" id="p18"><h3>第 18 页　·　例子　数轴上的“且”和“或”</h3><div class="body"><p>设 A = [1, 4)，B = (2, 5]。先看 2 和 4 各落在哪一段。</p><div class="switch"><div class="tabs"><button type="button" aria-pressed="true">A</button><button type="button" aria-pressed="false">B</button><button type="button" aria-pressed="false">A ∩ B</button><button type="button" aria-pressed="false">A ∪ B</button></div><div class="view" ><figure><svg viewBox="0 0 500 72" role="img" aria-label="区间数轴">
-    <path d="M15 29H485l-10 -5m10 5l-10 5" stroke="#61796f" fill="none" stroke-width="2"/>
-    <g text-anchor="middle"><path d="M50.0 23v12" stroke="#61796f"/><text x="50.0" y="62" font-size="20">1</text><path d="M150.0 23v12" stroke="#61796f"/><text x="150.0" y="62" font-size="20">2</text><path d="M250.0 23v12" stroke="#61796f"/><text x="250.0" y="62" font-size="20">3</text><path d="M350.0 23v12" stroke="#61796f"/><text x="350.0" y="62" font-size="20">4</text><path d="M450.0 23v12" stroke="#61796f"/><text x="450.0" y="62" font-size="20">5</text></g>
-    <g stroke="#166f61" stroke-width="3"><path d="M50.0 29H350.0" stroke-width="6"/><circle cx="50.0" cy="29" r="7" fill="#166f61"/><circle cx="350.0" cy="29" r="7" fill="#fffefb"/></g></svg></figure><p>1 ≤ x &lt; 4</p></div><div class="view" hidden><figure><svg viewBox="0 0 500 72" role="img" aria-label="区间数轴">
-    <path d="M15 29H485l-10 -5m10 5l-10 5" stroke="#61796f" fill="none" stroke-width="2"/>
-    <g text-anchor="middle"><path d="M50.0 23v12" stroke="#61796f"/><text x="50.0" y="62" font-size="20">1</text><path d="M150.0 23v12" stroke="#61796f"/><text x="150.0" y="62" font-size="20">2</text><path d="M250.0 23v12" stroke="#61796f"/><text x="250.0" y="62" font-size="20">3</text><path d="M350.0 23v12" stroke="#61796f"/><text x="350.0" y="62" font-size="20">4</text><path d="M450.0 23v12" stroke="#61796f"/><text x="450.0" y="62" font-size="20">5</text></g>
-    <g stroke="#166f61" stroke-width="3"><path d="M150.0 29H450.0" stroke-width="6"/><circle cx="150.0" cy="29" r="7" fill="#fffefb"/><circle cx="450.0" cy="29" r="7" fill="#166f61"/></g></svg></figure><p>2 &lt; x ≤ 5</p></div><div class="view" hidden><figure><svg viewBox="0 0 500 72" role="img" aria-label="区间数轴">
-    <path d="M15 29H485l-10 -5m10 5l-10 5" stroke="#61796f" fill="none" stroke-width="2"/>
-    <g text-anchor="middle"><path d="M50.0 23v12" stroke="#61796f"/><text x="50.0" y="62" font-size="20">1</text><path d="M150.0 23v12" stroke="#61796f"/><text x="150.0" y="62" font-size="20">2</text><path d="M250.0 23v12" stroke="#61796f"/><text x="250.0" y="62" font-size="20">3</text><path d="M350.0 23v12" stroke="#61796f"/><text x="350.0" y="62" font-size="20">4</text><path d="M450.0 23v12" stroke="#61796f"/><text x="450.0" y="62" font-size="20">5</text></g>
-    <g stroke="#166f61" stroke-width="3"><path d="M150.0 29H350.0" stroke-width="6"/><circle cx="150.0" cy="29" r="7" fill="#fffefb"/><circle cx="350.0" cy="29" r="7" fill="#fffefb"/></g></svg></figure><p>2 &lt; x &lt; 4</p></div><div class="view" hidden><figure><svg viewBox="0 0 500 72" role="img" aria-label="区间数轴">
-    <path d="M15 29H485l-10 -5m10 5l-10 5" stroke="#61796f" fill="none" stroke-width="2"/>
-    <g text-anchor="middle"><path d="M50.0 23v12" stroke="#61796f"/><text x="50.0" y="62" font-size="20">1</text><path d="M150.0 23v12" stroke="#61796f"/><text x="150.0" y="62" font-size="20">2</text><path d="M250.0 23v12" stroke="#61796f"/><text x="250.0" y="62" font-size="20">3</text><path d="M350.0 23v12" stroke="#61796f"/><text x="350.0" y="62" font-size="20">4</text><path d="M450.0 23v12" stroke="#61796f"/><text x="450.0" y="62" font-size="20">5</text></g>
-    <g stroke="#166f61" stroke-width="3"><path d="M50.0 29H450.0" stroke-width="6"/><circle cx="50.0" cy="29" r="7" fill="#166f61"/><circle cx="450.0" cy="29" r="7" fill="#166f61"/></g></svg></figure><p>1 ≤ x ≤ 5</p></div></div><div class="callout"><p>求交集要两段都覆盖，求并集只需一段覆盖。端点也按同一条规则判断。</p></div></div></article><article class="q" id="p19"><h3>第 19 页　·　练习　第 9 题</h3><div class="body"><p>已知全集 U = ℝ，A = {x ∣ x ≤ 0}，B = {x ∣ x ≥ 1}。</p><p>求 ∁<sub>U</sub>(A ∪ B)。</p></div><div class="solution"><strong>答案</strong><p>(0, 1)。</p><strong>解析</strong><p>并集覆盖了 0 及其左侧、1 及其右侧。只有同时满足 x &gt; 0 且 x &lt; 1 的数留在外面。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　高效演练分层突破.pdf#page=2" target="_blank" rel="noopener">第1讲　高效演练分层突破.pdf · 第1讲 · 第2页 · 基础题组练 10</a></div></article><article class="q" id="p20"><h3>第 20 页　·　练习　第 10 题</h3><div class="body"><p>（1）已知 U = {1, 2, 3, 4, 5, 6, 7}，A = {2, 3, 4, 5}，B = {2, 3, 6, 7}。求 B ∩ (∁<sub>U</sub>A)。</p><p>（2）设 U = ℝ，A = {x ∣ −3 &lt; x &lt; 1}，B = {x ∣ x + 1 ≥ 0}。求 ∁<sub>U</sub>(A ∪ B)。</p></div><div class="solution"><strong>答案</strong><p>（1）{6, 7}。</p><p>（2）(−∞, −3]。</p><strong>解析</strong><p>（1）∁<sub>U</sub>A = {1, 6, 7}。只保留其中也在 B 中的 6 和 7。</p><p>（2）B 从 −1 开始向右延伸，和 A 有重叠，A ∪ B = (−3, +∞)。−3 不在并集中，取补集时要保留。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf#page=5" target="_blank" rel="noopener">第1讲　集合的概念与运算.pdf · 第1讲 · 第5-6页 · 考点三 角度一 例 2</a></div></article></main><script>
+    <text x="174" y="113" font-size="22"></text><text x="255" y="113" font-size="22"></text><text x="336" y="113" font-size="22"></text><text x="449" y="113" font-size="22"></text></g></svg></figure></div><div class="solution"><strong>答案</strong><p>{0}。</p><strong>解析</strong><p>阴影在 A 内、B 外，表示 A ∖ B。</p><p>−1、1、2 都满足 x² − 1 ≥ 0，属于 B。</p><p>0² − 1 = −1 &lt; 0，只有 0 不属于 B。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf#page=7" target="_blank" rel="noopener">第1讲　集合的概念与运算.pdf · 第1讲 · 第7页 · 考点三 考法全练 2</a></div></article><h2 id="g3">3　区间的运算</h2><article class="q" id="p23"><h3>第 23 页　·　思考　数轴上的集合运算</h3><div class="body"><div class="interval-question"><p>已知全集 U = ℝ。</p><p>下面三个集合分别怎样用区间表示？</p><div class="interval-targets"><span>① A ∩ B</span><span>② A ∪ B</span><span>③ (A ∪ B)ᶜ</span></div><div class="interval-row">
+    <span>A = [1, 4)</span>
+    <svg viewBox="0 0 368 48" aria-hidden="true">
+      <path d="M4 15H364l-8 -4m8 4l-8 4" fill="none" stroke="#859b92" stroke-width="1.5"/>
+      <g stroke="currentColor" stroke-width="2.5">
+        <path d="M72 15H240" fill="none" stroke-width="4.5"/>
+        <circle cx="72" cy="15" r="5.5" fill="currentColor"/>
+        <circle cx="240" cy="15" r="5.5" fill="#fffefb"/>
+      </g>
+      <g text-anchor="middle" font-size="19"><text x="72" y="43">1</text><text x="240" y="43">4</text></g>
+    </svg></div><div class="interval-row">
+    <span>B = (2, 5]</span>
+    <svg viewBox="0 0 368 48" aria-hidden="true">
+      <path d="M4 15H364l-8 -4m8 4l-8 4" fill="none" stroke="#859b92" stroke-width="1.5"/>
+      <g stroke="currentColor" stroke-width="2.5">
+        <path d="M128 15H296" fill="none" stroke-width="4.5"/>
+        <circle cx="128" cy="15" r="5.5" fill="#fffefb"/>
+        <circle cx="296" cy="15" r="5.5" fill="currentColor"/>
+      </g>
+      <g text-anchor="middle" font-size="19"><text x="128" y="43">2</text><text x="296" y="43">5</text></g>
+    </svg></div></div></div><div class="solution"><strong>答案</strong><p>① A ∩ B = (2, 4)</p><p>② A ∪ B = [1, 5]</p><p>③ (A ∪ B)ᶜ = <span style="display:inline-block;white-space:nowrap">(−∞, 1) ∪ (5, +∞)</span></p><strong>解析</strong><p>① 两段重叠的部分满足 2 &lt; x &lt; 4。</p><p>2 不在 B 中，4 不在 A 中。</p><p>② 两段合起来从 1 到 5，中间没有空隙。</p><p>1 在 A 中，5 在 B 中。</p><p>③ 从 ℝ 中去掉 [1, 5]，剩下 x &lt; 1 或 x &gt; 5 的部分。</p></div></article><article class="q" id="p24"><h3>第 24 页　·　练习　第 13 题</h3><div class="body"><p>已知 A = {x ∣ x² − 5x + 6 &gt; 0}，</p><p>B = {x ∣ x − 1 &lt; 0}。</p><p>用描述法表示 A ∩ B。</p><p>A ∩ B = {x ∈ ℝ ∣ <span style="display:inline-block;white-space:nowrap">x <span class="line"></span> <span class="line"></span>}</span></p></div><div class="solution"><strong>答案</strong><p>A ∩ B = {x ∈ ℝ ∣ x &lt; 1}。</p><strong>解析</strong><p>x − 1 &lt; 0 表示 x &lt; 1。</p><p>当 x &lt; 1 时，x − 2 和 x − 3 都是负数。</p><p>x² − 5x + 6 = (x − 2)(x − 3) &gt; 0</p><p>所以 B 中的每个数都属于 A。</p><p>A ∩ B = B = (−∞, 1)</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　高效演练分层突破.pdf#page=1" target="_blank" rel="noopener">第1讲　高效演练分层突破.pdf · 第1讲 · 第1页 · 基础题组练 2</a></div></article><article class="q" id="p25"><h3>第 25 页　·　练习　第 14 题</h3><div class="body"><p>已知全集 U = ℝ，</p><p>A = {x ∣ x ≤ 0}，</p><p>B = {x ∣ x ≥ 1}。</p><p>(A ∪ B)ᶜ = <span class="line"></span></p></div><div class="solution"><strong>答案</strong><p>(0, 1)。</p><strong>解析</strong><p>先合并两段区间。</p><p>A ∪ B = (−∞, 0] ∪ [1, +∞)</p><p>0 和 1 已经在并集中，补集不取这两个端点。</p><p>剩下的实数满足 0 &lt; x &lt; 1。</p><p>(A ∪ B)ᶜ = (0, 1)</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　高效演练分层突破.pdf#page=2" target="_blank" rel="noopener">第1讲　高效演练分层突破.pdf · 第1讲 · 第2页 · 基础题组练 10</a></div></article><article class="q" id="p26"><h3>第 26 页　·　练习　第 15 题</h3><div class="body"><p>已知全集 U = ℝ，</p><p>A = {x ∣ −3 &lt; x &lt; 1}，</p><p>B = {x ∣ x + 1 ≥ 0}。</p><p>(A ∪ B)ᶜ = <span class="line"></span></p></div><div class="solution"><strong>答案</strong><p>(−∞, −3]。</p><strong>解析</strong><p>由 x + 1 ≥ 0 得 x ≥ −1。</p><p>A = (−3, 1)</p><p>B = [−1, +∞)</p><p>两段有重叠，合起来覆盖所有大于 −3 的实数。</p><p>A ∪ B = (−3, +∞)</p><p>−3 不在并集中，取补集时要保留。</p><p>(A ∪ B)ᶜ = (−∞, −3]</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf#page=6" target="_blank" rel="noopener">第1讲　集合的概念与运算.pdf · 第1讲 · 第6页 · 考点三 角度一 例 2（2）</a></div></article><article class="q" id="p27"><h3>第 27 页　·　练习　第 16 题</h3><div class="body"><p>已知 A = {x ∣ −1 ≤ x &lt; 2}，</p><p>B = {x ∣ x &lt; a}。</p><p>若 A ∩ B ≠ ∅，用区间表示 a 的取值范围。</p><p>a ∈ <span class="line"></span></p></div><div class="solution"><strong>答案</strong><p>a ∈ (−1, +∞)。</p><strong>解析</strong><p>A 中最小的数是 −1。</p><p>若 a ≤ −1，B 中的数都小于 −1，交集为空。</p><p>若 a &gt; −1，−1 就是两个集合的公共元素。</p><p>所以 a &gt; −1。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf#page=6" target="_blank" rel="noopener">第1讲　集合的概念与运算.pdf · 第1讲 · 第6页 · 考点三 角度二 例 3（1）</a></div></article><article class="q" id="p28"><h3>第 28 页　·　练习　第 17 题</h3><div class="body"><p>已知 A = {x ∣ 1 &lt; x &lt; 3}，</p><p>B = {x ∣ 2m &lt; x &lt; 1 − m}，</p><p>其中 m &lt; 1/3。</p><p>用区间表示下列结果。</p><p>（1）当 m = −1 时，A ∪ B = <span class="line"></span></p><p>（2）若 A ⊆ B，则 m ∈ <span class="line"></span></p></div><div class="solution"><strong>答案</strong><p>（1）A ∪ B = (−2, 3)</p><p>（2）m ∈ (−∞, −2]</p><strong>解析</strong><p>（1）当 m = −1 时，A = (1, 3)，B = (−2, 2)。</p><p>两段在 (1, 2) 上重叠，合并得 (−2, 3)。</p><p>（2）B 必须覆盖整个 (1, 3)。</p><p>左端点满足 2m ≤ 1，即 m ≤ 1/2。</p><p>右端点满足 1 − m ≥ 3，即 m ≤ −2。</p><p>同时满足这两个条件和 m &lt; 1/3，得到 m ≤ −2。</p><p>当 m = −2 时，B = (−4, 3)。</p><p>A 本身也不含 3，所以 m = −2 可以取到。</p></div><div class="small">原题　<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=7" target="_blank" rel="noopener">textbook1.pdf · 第1讲 · 第6页 · 例题 5 第 2 题</a></div></article><article class="q" id="p29"><h3>第 29 页　·　练习　第 18 题</h3><div class="body"><p>已知全集 U = ℝ，</p><p>A = {x ∣ x(x + 2) &lt; 0}，</p><p>B = {x ∣ |x| ≤ 1}。</p><p>用区间表示图中的阴影部分。</p><p><span class="line"></span></p><figure><svg viewBox="0 0 510 202" role="img" aria-label="U 内的集合 A 和 B，两侧不重叠处着色">
+    <g stroke="#35695e" stroke-width="2"><rect x="2" y="2" width="506" height="198" rx="7" fill="#fffefb"/>
+    <circle cx="202" cy="103" r="84" fill="#adddc4"/><circle cx="308" cy="103" r="84" fill="#adddc4"/>
+    <path d="M255 37.83 A84 84 0 0 1 255 168.17 A84 84 0 0 1 255 37.83Z" fill="#fffefb"/></g>
+    <g text-anchor="middle" font-size="19"><text x="26" y="32">U</text>
+    <text x="179" y="55">A</text><text x="331" y="55">B</text>
+    <text x="174" y="113" font-size="22"></text><text x="255" y="113" font-size="22"></text><text x="336" y="113" font-size="22"></text><text x="449" y="113" font-size="22"></text></g></svg></figure></div><div class="solution"><strong>答案</strong><p>(−2, −1) ∪ [0, 1]。</p><strong>解析</strong><p>阴影在两个圈的并集内，但不包括重叠处。</p><p>x(x + 2) &lt; 0 要求两因数异号，只有 −2 &lt; x &lt; 0 时成立。</p><p>所以 A = (−2, 0)。</p><p>由 |x| ≤ 1 得 −1 ≤ x ≤ 1，所以 B = [−1, 1]。</p><p>A ∩ B = [−1, 0)</p><p>A ∪ B = (−2, 1]</p><p>从并集中去掉交集。</p><p>−1 在两个集合中，要去掉。</p><p>0 只在 B 中，要保留。</p><p>结果是 (−2, −1) ∪ [0, 1]。</p></div><div class="small">原题　<a href="../../reference/pdf/01-集合与常用逻辑用语/第1讲　高效演练分层突破.pdf#page=1" target="_blank" rel="noopener">第1讲　高效演练分层突破.pdf · 第1讲 · 第1-2页 · 基础题组练 5</a></div></article></main><script>
 const $=s=>document.querySelector(s);
 const answers=new URLSearchParams(location.search).has('teacher');
 if(answers){
@@ -213,34 +475,181 @@ if(answers){
    e.preventDefault();show(jump.selectedIndex+(e.key==='ArrowRight'?1:-1));
   }
  });
- document.querySelectorAll('.switch').forEach(box=>{
-  const buttons=[...box.querySelectorAll('button')];
-  buttons.forEach((b,i)=>b.onclick=()=>{
-   buttons.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
-   box.querySelectorAll('.view').forEach((v,j)=>v.hidden=i!==j);
-  });
- });
- document.querySelectorAll('form').forEach(form=>{
-  const inputs=[...form.querySelectorAll('input')], status=form.querySelector('[role=status]');
-  form.onsubmit=e=>{
-   e.preventDefault();
-   let correct=0;
-   inputs.forEach(el=>{
-    const value=el.value.normalize('NFKC').trim();
-    const ok=/^[+]?\d+(?:\.0+)?$/.test(value)&&Number(value)===Number(el.dataset.key);
-    const mark=!value?'pending':ok?'right':'wrong';
-    el.parentNode.dataset.mark=mark;
-    el.setAttribute('aria-invalid',String(mark==='wrong'));
-    el.nextElementSibling.textContent={right:'✓',wrong:'×',pending:'未填'}[mark];
-    if(ok)correct++;
-   });
-   status.textContent=correct===inputs.length?'回答正确':'请再检查一下。';
+// Every question is self-contained so answers survive navigation in this deck.
+const clean = text => text.replace(/ᶜ/g,"'").replace(/²/g,'^2').normalize('NFKC').trim()
+ .replace(/[−–﹣]/g,'-').replace(/、/g,',').replace(/\s+/g,'')
+ .replace(/<=/g,'≤').replace(/>=/g,'≥').replace(/!=|<>/g,'≠')
+ .replace(/∗/g,'*').replace(/\^([+*])$/,'$1');
+
+const synonyms = {
+ '对':['正确','真','真命题','√','✓','✔','T','t'],
+ '错':['错误','假','假命题','×','✗','✘','F','f'],
+ '∈':['属于','in'], '∉':['不属于','notin'],
+ '∀':['任意','任意的','所有','每个','对于任意','forall'], '∃':['存在','至少存在一个','exists'],
+ '存在':['有','存在着','至少有','至少存在'], '不相等':['不等','不同','不一样','并不相等','≠'],
+ '所有':['所有的','每个','每一个','任意','任意一个','一切','任何','全部','全部的'],
+ '不是':['并非','不是一个','不属于'], '没有':['无','不存在','不含','没有任何','不具有'],
+ '或':['∨','或者'], '且':['∧','并且'],
+ '充分不必要':['充分非必要','充分但不必要','充分而不必要','充分且不必要','充分但非必要','充分而非必要','充分且非必要'],
+ '必要不充分':['必要非充分','必要但不充分','必要而不充分','必要且不充分','必要但非充分','必要而非充分','必要且非充分'],
+ '充要':['充分必要','充分且必要','充分又必要','既充分又必要','必要且充分','充分和必要','充分与必要','充分并且必要','⇔'],
+ '图示法':['图示','图形法','图形表示法','韦恩图','韦恩图法','文氏图法','Venn图法','Venn图'],
+ '自然语言':['自然语言法','自然语言表示法','自然语言描述法','语言描述法','文字法','文字描述法','自然语言描述'],
+ '列举法':['列举','枚举法','列举表示法'], '描述法':['描述','特征性质描述法','特征描述法','性质描述法']
+};
+function matchesWord(value,key){
+ if(key==='真')key='对';
+ if(key==='假')key='错';
+ if(['充分不必要','必要不充分','充要'].includes(key))value=value.replace(/条件$/,'');
+ return value===key || (synonyms[key]||[]).includes(value);
+}
+
+// Four bits represent the four truth assignments or the four Venn regions.
+// Parse only the permitted symbols. No submitted text is executed.
+function regions(value,isSet){
+ let s=isSet ? value.replace(/∁_?U|C_?U(?=[(AB])|C(?=[(AB])/g,'∁')
+                    .replace(/[\\-]/g,'∖').replace(/补/g,'∁').replace(/交/g,'∩').replace(/并/g,'∪')
+             : value.replace(/并且|且|&&|&/g,'∧').replace(/或者|或|\|\|/g,'∨').replace(/非|!|~/g,'¬');
+ if(isSet ? /[^ABU∁∩∪∖'()]/.test(s) : /[^pq¬∧∨()]/.test(s))return null;
+ const names=isSet?{A:12,B:10,U:15}:{p:12,q:10};
+ const neg=isSet?'∁':'¬', meet=isSet?'∩':'∧',join=isSet?'∪':'∨';
+ let i=0;
+ function atom(){
+  if(s[i]===neg){i++;return 15^atom()}
+  let bits;
+  if(s[i]==='('){
+   i++;bits=union();
+   if(s[i++]!==')')throw Error();
+  }else{
+   bits=names[s[i++]];
+   if(bits===undefined)throw Error();
+  }
+  while(s[i]==="'"){bits^=15;i++}
+  return bits;
+ }
+ function intersection(){
+  let x=atom();
+  while(s[i]===meet||s[i]==='∖'){
+   const op=s[i++],y=atom();
+   x&=op===meet?y:15^y;
+  }
+  return x;
+ }
+ function union(){
+  let x=intersection();
+  while(s[i]===join){i++;x|=intersection()}
+  return x;
+ }
+ try{const bits=union();return i===s.length?bits:null}catch{return null}
+}
+function finiteSet(raw,key){
+ // Keep spaces between digits from silently joining two elements.
+ const parts=raw.normalize('NFKC').trim().replace(/^\{(.*)\}$/,'$1').split(/[,、]/)
+  .map(part=>part.trim().replace(/[−–]/g,'-'));
+ if(!parts.every(part=>/^[+-]?\d+$/.test(part)))return false;
+ const actual=parts.map(Number),expected=key.split(',').map(Number);
+ return actual.length===expected.length && expected.every(n=>actual.includes(n));
+}
+function interval(value){
+ // Normalize complete integer endpoints only. Keep extra signs and nonzero decimals.
+ return value.replace(/infinity|inf|oo|无穷大?/gi,'∞').replace(/,\+∞/g,',∞')
+  .replace(/([[(,])([+-]?\d+)(?:\.0+)?(?=[,\])])/g,(_,before,n)=>before+BigInt(n))
+  .split(/[∪U]/).sort().join('∪');
+}
+function range(value,key){
+ if(key==='m≤-2或m≥2'){
+  if(['|m|≥2','∣m∣≥2','2≤|m|','m^2≥4','4≤m^2'].includes(value))return true;
+  const sides=value.split(/[或∨]/).map(x=>x==='-2≥m'?'m≤-2':x==='2≤m'?'m≥2':x);
+  return sides.sort().join('或')===key.split('或').sort().join('或')||
+         interval(value.replace(/^m∈/,''))===interval('(-∞,-2]∪[2,+∞)');
+ }
+ const cut=key.slice(2);
+ return value===key||value===cut+'≤a'||interval(value.replace(/^a∈/,''))==='['+cut+',∞)';
+}
+function statement(value,key){
+ if(key==='a=0或b=0'||key==='a≠0且b≠0'){
+  const zero=key.startsWith('a=');
+  const words=value.replace(/^[ab][,和与][ab]中?/,'').replace(/零/g,'0');
+  if(/^(a[,和与]b|b[,和与]a)/.test(value)&&
+     (zero?/^至少有?一个(为|等于|是)0$/:/^(都|均)(不为|不是|不等于|非)0$/).test(words))return true;
+  const parts=value.replace(/且/g,'∧').replace(/或/g,'∨').split(zero?'∨':'∧');
+  return parts.map(x=>x.replace(/^0([=≠])([ab])$/,(_,op,v)=>v+op+'0')).sort().join(zero?'或':'且')===key;
+ }
+ const match=value.match(/^([^=≠<>≤≥]+)([=≠<>≤≥])([^=≠<>≤≥]+)$/);
+ if(!match)return false;
+ let [,left,op,right]=match;
+ if(left==='0'||left==='3'){
+  [right,left]=[left,right];
+  op=({'<':'>','>':'<','≥':'≤','≤':'≥'})[op]||op;
+ }
+ left=left.replace(/^(a|b)[*×·](a|b)$/,'$1$2').replace(/^ba$/,'ab');
+ return left.split('+').sort().join('+')+op+right===key;
+}
+function valid(el){
+ const {kind,key}=el.dataset,raw=el.value,value=clean(raw);
+ switch(kind){
+  case '数值':return /^\+?\d+(?:\.0+)?$/.test(raw.normalize('NFKC').trim())&&Number(value)===Number(key);
+  case '数集':return key.split(',').includes(value);
+  case '集合':return finiteSet(raw,key);
+  case '序号':return /^[1-4](,?[1-4])*$/.test(value)&&value.replace(/,/g,'').split('').sort().join('')===key;
+  case '区间':return interval(value)===interval(key);
+  case '范围':return range(value,key);
+  case '式':return statement(value,clean(key));
+  case '逻辑':case '区域':{
+   const set=kind==='区域',result=regions(value,set);
+   return result!==null&&result===regions(key,set);
+  }
+  default:return matchesWord(value,key);
+ }
+}
+document.querySelectorAll('form').forEach(form=>{
+ const inputs=[...form.querySelectorAll('input')],status=form.querySelector('[role=status]');
+ let active=inputs[0];
+ function clear(el){
+  el.parentNode.removeAttribute('data-mark');
+  el.nextElementSibling.textContent='';
+  el.removeAttribute('aria-invalid');
+ }
+ inputs.forEach(el=>{
+  el.onfocus=()=>{active=el};
+  el.oninput=()=>{
+   clear(el);
+   if(el.dataset.group)inputs.filter(other=>other.dataset.group===el.dataset.group).forEach(clear);
+   status.textContent='';
   };
-  inputs.forEach(el=>el.oninput=()=>{
-   el.parentNode.dataset.mark='';el.nextElementSibling.textContent='';
-   el.removeAttribute('aria-invalid');status.textContent='';
-  });
  });
+ form.querySelectorAll('[data-insert]').forEach(btn=>{
+  btn.onmousedown=e=>e.preventDefault();
+  btn.onclick=()=>{
+   const value=btn.dataset.insert;
+   active.focus();
+   if(active.classList.contains('short'))active.value=value;
+   else active.setRangeText(value,active.selectionStart,active.selectionEnd,'end');
+   active.dispatchEvent(new Event('input',{bubbles:true}));
+  };
+ });
+ form.onsubmit=e=>{
+  e.preventDefault();
+  let correct=0;
+  const used=new Set();
+  for(const el of inputs){
+   const {group}=el.dataset;
+   let ok=valid(el);
+   if(group){
+    const match=inputs.find(other=>other.dataset.group===group&&matchesWord(clean(el.value),other.dataset.key));
+    ok=!!match&&!used.has(match);
+    if(ok)used.add(match);
+   }
+   const mark=!el.value.trim()?'pending':ok?'right':'wrong';
+   el.parentNode.dataset.mark=mark;
+   el.setAttribute('aria-invalid',String(mark==='wrong'));
+   el.nextElementSibling.textContent={right:'✓',wrong:'×',pending:'未填'}[mark];
+   if(ok)correct++;
+  }
+  status.textContent=correct===inputs.length?'回答正确':inputs.length===1?'请再检查一下。':'答对 '+correct+' / '+inputs.length+' 空';
+ };
+});
+
  openPage();
 }
 </script></body></html>
