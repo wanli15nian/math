@@ -111,6 +111,28 @@ function statement(value,key){
 function valid(el){
  const {kind,key}=el.dataset,raw=el.value,value=clean(raw);
  switch(kind){
+  // optional:命题
+  case '命题':return value.toLowerCase().replace(/^(非|~|!)/,'¬')===key;
+  // end optional
+  // optional:条件词
+  case '条件词':{
+   const word=value.replace(/条件$/,'');
+   if(key==='既不充分也不必要')return /^(既)?不充分(也|又|且|和|、|,)?不必要$/.test(word);
+   return word===key;
+  }
+  // end optional
+  // optional:判推
+  case '判推':{
+   const pair=raw.normalize('NFKC').trim().replace(/[−–]/g,'-').replace(/^\((.*)\)$/,'$1')
+    .match(/^\s*([+-]?\d+)\s*[,、]\s*([+-]?\d+)\s*$/);
+   if(!pair)return false;
+   const a=BigInt(pair[1]),b=BigInt(pair[2]);
+   if(key==='绝对值到大小')return a*a>b*b&&a<=b;
+   if(key==='大小到绝对值')return a>b&&a*a<=b*b;
+   // a/b > 1 and a <= b require a negative denominator.
+   return key==='商与大小'&&b<0n&&a<b;
+  }
+  // end optional
   // optional:反例
   case '反例':{
    const pair=raw.normalize('NFKC').trim().replace(/[−–]/g,'-').replace(/^\((.*)\)$/,'$1')
