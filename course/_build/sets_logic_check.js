@@ -111,6 +111,15 @@ function statement(value,key){
 function valid(el){
  const {kind,key}=el.dataset,raw=el.value,value=clean(raw);
  switch(kind){
+  // optional:反例
+  case '反例':{
+   const pair=raw.normalize('NFKC').trim().replace(/[−–]/g,'-').replace(/^\((.*)\)$/,'$1')
+    .match(/^\s*([+-]?\d+)\s*[,、]\s*([+-]?\d+)\s*$/);
+   if(!pair)return false;
+   const a=BigInt(pair[1]),b=BigInt(pair[2]);
+   return key==='平方比较'&&a*a>b*b&&a<b;
+  }
+  // end optional
   case '数值':return /^\+?\d+(?:\.0+)?$/.test(raw.normalize('NFKC').trim())&&Number(value)===Number(key);
   case '数集':return key.split(',').includes(value);
   case '集合':return finiteSet(raw,key);
