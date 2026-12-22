@@ -701,7 +701,7 @@ page('定义', '真值表',
      '<div class="callout">'+lines('真值表列出几个命题的所有真假组合。|每一行还写出这些命题用“且”“或”等联结词连接后的真假。')+'</div>'
      + lines('例如：|'+arrival)
      + table('p/q/p ∧ q/p ∨ q|真/真/真/真|真/假/假/真|假/真/假/真|假/假/假/假')
-     + lines('第二行表示只有小明到了。|“两人都到了”为假。|“至少有一人到了”为真。'),
+     + lines('第二行中，只有小明到了，所以 p ∧ q 为假，p ∨ q 为真。'),
      en='Truth table',
      teacher_note='“且”“或”“非”都是逻辑联结词（logical connectives）。'
                   '|设 A、B 是全集 U 的子集，x ∈ U。|x ∈ A ∩ B~等价于 x ∈ A 且 x ∈ B。'
