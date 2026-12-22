@@ -641,6 +641,9 @@ lessons[-1]['css'] = """
 .page table tr:nth-child(3),.guide table tr:nth-child(3){background:#e2f1ec;font-weight:600}
 .page table :is(th,td){padding-block:.36em}
 .page .paired,.guide .paired{grid-template-columns:7.6em minmax(0,1fr);column-gap:.5em}
+.reading .paired{grid-template-columns:5.3em minmax(0,1fr)}
+.reading{margin-block:.85em}
+.reading .paired>span:first-child{font-weight:600}
 .examples .paired{grid-template-columns:10em 1fr;margin-block:.6em}
 .negation+.negation{margin-top:1.2em}
 .negation p,.guide .q .negation p{margin:.15em 0}
@@ -651,6 +654,10 @@ lessons[-1]['css'] = """
 @media(min-width:701px){
  .awards p:has(input){display:grid;grid-template-columns:10em 1fr;justify-items:start}
  .page:has(table) .callout{padding-block:8px}
+}
+@media(min-width:701px) and (max-height:800px){
+ .page table :is(th,td){padding-block:.16em}
+ .page table{margin-block:.5em}
 }
 @media(max-width:700px){
  .page .paired,.guide .paired{display:block}
@@ -683,25 +690,26 @@ page('定义', '非',
      + '<div class="negation">'+lines('命题 p 是“分数超过 80”。|¬p 是“分数不超过 80”。')+'</div>',
      en='Negation')
 arrival = '命题 p 是“小明到了”。|命题 q 是“小红到了”。'
-teach('且', arrival,
+teach('且', '',
       'p ∧ q 读作“p 且 q”。|p 和 q 都为真，p ∧ q 才为真。', 'Conjunction',
-      'p ∧ q 表示“小明和小红都到了”。|只有小明到了，p ∧ q 为假。|两人都到了，p ∧ q 才为真。')
+      '例如：|'+arrival+'|p ∧ q 表示“小明和小红都到了”。'
+      '|只有小明到了，p ∧ q 为假。|两人都到了，p ∧ q 才为真。')
 teach('或', arrival,
       'p ∨ q 读作“p 或 q”。|p 和 q 中至少一个为真，p ∨ q 就为真。', 'Disjunction',
       'p ∨ q 表示“两人中至少有一人到了”。|只有小明到了，p ∨ q 为真。|两人都到了，p ∨ q 也为真。')
 page('例子', '真值表',
-     lines('p 表示“小明到了”，q 表示“小红到了”。|每一行表示一种到校情况。')
+     lines(arrival+'|每一行表示一种到校情况。')
      + table('p/q/p ∧ q/p ∨ q|真/真/真/真|真/假/假/真|假/真/假/真|假/假/假/假')
      + '<div class="callout">'+lines('看第二行，只有小明到了。|“两人都到了”为假。|“至少有一人到了”为真。')+'</div>',
      en='Truth table',
      teacher_note='“且”“或”“非”都是逻辑联结词（logical connectives）。'
                   '|设 A、B 是全集 U 的子集，x ∈ U。|x ∈ A ∩ B~等价于 x ∈ A 且 x ∈ B。'
                   '|x ∈ A ∪ B~等价于 x ∈ A 或 x ∈ B。|x ∈ Aᶜ~等价于 x ∉ A。')
-teach('“且”的否定', 'p 表示“小明到了”，q 表示“小红到了”。|p ∧ q 表示“两人都到了”。'
+teach('“且”的否定', arrival+'|p ∧ q 表示“两人都到了”。'
       '|例如，小明到了，小红没到。|这时“两人都到了”为假。'
       '|只要小明没到，或小红没到，原命题就为假。',
       '“两人都到了”的否定是“至少有一人没到”。|¬(p ∧ q) 等价于 ¬p ∨ ¬q。', 'Negating “and”', kind='结论')
-teach('“或”的否定', 'p 表示“小明到了”，q 表示“小红到了”。|p ∨ q 表示“至少有一人到了”。'
+teach('“或”的否定', arrival+'|p ∨ q 表示“至少有一人到了”。'
       '|例如，小明到了，小红没到。|这时“至少有一人到了”仍然为真。'
       '|只有小明没到，且小红也没到，原命题才为假。',
       '“至少有一人到了”的否定是“两人都没到”。|¬(p ∨ q) 等价于 ¬p ∧ ¬q。', 'Negating “or”', kind='结论')
@@ -713,16 +721,20 @@ q('A13 例题 2（1）', '甲、乙参加一次竞赛。|设 p 表示“甲获�
   '|把这两种情况用“或”连接，也可以写成 (p ∨ q) ∧ ¬(p ∧ q)。', use='用逻辑联结词区分两人都未获奖、至少一人获奖和恰有一人获奖')
 
 group('全称量词与存在量词', '用整数的平方分两页讲“每一个”和“至少一个”，逐句读出符号表示的范围和条件。再说明一个例子或一个反例能证明什么。第 2 题把文字写成符号，第 3 题读出量词并判断真假。')
-teach('全称量词', '每个整数的平方都大于或等于 0。|∀x ∈ ℤ，x² ≥ 0。'
-      '|∀x ∈ ℤ 表示“任取一个整数 x”。|x² ≥ 0 表示“这个整数的平方大于或等于 0”。'
-      '|无论取哪个整数，平方都不会是负数。',
-      '∀ 读作“任意一个”，叫作全称量词。|含有全称量词的命题叫作全称命题。|范围内的每个对象都满足条件，全称命题才为真。',
-      'Universal quantifier')
-teach('存在量词', '至少有一个整数的平方等于 4。|∃x ∈ ℤ，x² = 4。'
-      '|∃x ∈ ℤ 表示“至少有一个整数 x”。|x² = 4 表示“这个整数的平方等于 4”。'
-      '|2 和 −2 的平方都等于 4。|“至少一个”允许有多个。',
-      '∃ 读作“存在”，叫作存在量词。|含有存在量词的命题叫作存在命题，也叫特称命题。|范围内有一个对象满足条件，存在命题就为真。',
-      'Existential quantifier')
+page('定义', '全称量词',
+     lines('每个整数的平方都大于或等于 0。|∀x ∈ ℤ，x² ≥ 0。')
+     + '<div class="reading">'+lines('∀x ∈ ℤ~表示“任取一个整数 x”。|x² ≥ 0~表示“x 的平方大于或等于 0”。')+'</div>'
+     + lines('正整数、负整数和 0 的平方都不小于 0，所以这个命题为真。')
+     + '<div class="callout">'+lines('“每个”“任意一个”都是全称量词，记作 ∀。|使用全称量词的命题叫作全称命题。'
+                                    '|给定范围内的每个对象都满足条件，全称命题才为真。')+'</div>',
+     en='Universal quantifier')
+page('定义', '存在量词',
+     lines('至少有一个整数的平方等于 4。|∃x ∈ ℤ，x² = 4。')
+     + '<div class="reading">'+lines('∃x ∈ ℤ~表示“至少有一个整数 x”。|x² = 4~表示“x 的平方等于 4”。')+'</div>'
+     + lines('2 的平方等于 4，所以这个命题为真。|−2 也符合条件，可见“至少一个”允许有多个。')
+     + '<div class="callout">'+lines('“存在”“至少有一个”都是存在量词，记作 ∃。|使用存在量词的命题叫作存在命题，也叫特称命题。'
+                                    '|给定范围内有一个对象满足条件，存在命题就为真。')+'</div>',
+     en='Existential quantifier')
 teach('反例', '命题 p 是“每个整数的平方都大于 0”。|取 x = 2，2² = 4，确实大于 0。'
       '|这只能说明 2 符合条件。|取 x = 0，0² = 0，不大于 0。|0 是一个不符合条件的整数，所以命题 p 为假。',
       '在给定范围内，能推翻原命题的例子叫作反例。|要说明一个全称命题为假，找出一个反例就够了。', 'Counterexample', kind='结论')
