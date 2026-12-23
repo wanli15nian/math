@@ -4,6 +4,8 @@
 class LinearDeck:
     chapter = 7
     category = '分类题型'
+    pause_between_groups = True
+    show_topics = False
     styles = ('inequalities.css', 'linear.css')
 
     def __init__(self, slug, title, english, description, art):
@@ -13,7 +15,7 @@ class LinearDeck:
         self.slides = [dict(kind='封面', id=1, title=title)]
 
     def group(self, title, principle, example, use, warning):
-        if self.groups:
+        if self.groups and self.pause_between_groups:
             pause = dict(kind='休息', title='休息', id=len(self.slides)+1)
             self.slides.append(pause)
             self.pages.append(pause)
@@ -44,12 +46,18 @@ class LinearDeck:
             return ''.join(f'<a href="#p{page}"><small>{i:02}</small>{name}</a>'
                            for i,(page,name) in enumerate(self.contents,1))
         links = []
-        for i in range(1, len(self.groups)+1):
+        if self.show_topics:
+            links.extend(f'<a class="topic" href="#p{p["id"]}">{p["title"]}<small>第 {p["id"]} 页</small></a>'
+                         for p in self.slides if p['kind'] == '知识点')
+        for i, title in enumerate(self.groups, 1):
             qs = [p for p in self.questions if p['group'] == i]
             span = f'{qs[0]["num"]:02}'
             if len(qs) > 1:
                 span += f'–{qs[-1]["num"]:02}'
-            links.append(f'<a href="#p{qs[0]["id"]}"><small>{i:02}</small>第 {span} 题</a>')
+            if self.show_topics:
+                links.append(f'<a class="topic practice" href="#p{qs[0]["id"]}">{title}<small>第 {span} 题</small></a>')
+            else:
+                links.append(f'<a href="#p{qs[0]["id"]}"><small>{i:02}</small>第 {span} 题</a>')
         return ''.join(links)
 
 

@@ -320,8 +320,8 @@ def build(only=None):
     build_catalog()
     write('sources.html', '不等式题源索引', f"""<article class="catalog"><a href="index.html">← 不等式</a>
     <h1>不等式 · 题源索引</h1><p>共 {n} 题。主教材按印刷页码，配套讲义按 PDF 页码。</p>
-    <p>点击题号打开课件，点击出处打开原题。网页题源需联网。<br>OpenStax《Intermediate Algebra》和《College Algebra》经 LibreTexts 发布（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>），题干译为中文，按课堂要求调整作答形式，解析独立编写。<br>05 第 07 题选自 Cosumnes River College《Math 372》。
-    第 09 题选自 Lydia de Wolf《Preparation for College Mathematics》§6.1E（Siena College，<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>），中文题干沿用该许可。</p>{''.join(sections)}</article>""")
+    <p>点击题号打开课件，点击出处打开原题。网页题源需联网。<br>OpenStax《Intermediate Algebra》和《College Algebra》经 LibreTexts 发布（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>），题干译为中文，按课堂要求调整作答形式，解析独立编写。<br>05 第 04 题选自 Cosumnes River College《Math 372》。
+    第 06 题选自 Lydia de Wolf《Preparation for College Mathematics》§6.1E（Siena College，<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>），中文题干沿用该许可。</p>{''.join(sections)}</article>""")
     build_index()
 
 

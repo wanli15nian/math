@@ -5,6 +5,14 @@
 .half p{display:block;color:var(--green);font-size:.84em;font-weight:bold;margin-top:.25em}
 .cover h1{font-size:clamp(35px,3.7vw,51px);text-wrap:balance}
 .cover nav{max-width:30em}
+.cover .topic{justify-content:space-between;gap:.5em}
+.cover .topic small{font-family:inherit;font-style:normal;font-size:.8em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cover .topic:not(.practice)+.practice{margin-top:.55em}
+@media(max-width:380px){
+ .cover .topic{font-size:16px}
+ .cover:has(.topic) .tag{font-size:13px;letter-spacing:0}
+ .cover:has(.topic) p[lang=en]{font-size:5.6vw}
+}
 section .eq math,#teacher .eq math{font-family:"Cambria Math",math;math-style:normal}
 form .eq math{font-size:1.16em;margin-block:.45em}
 #teacher .eq math{margin-block:.2em}
