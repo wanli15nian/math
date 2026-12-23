@@ -1,6 +1,7 @@
 """Generate self-contained Chapter 1 slides, answer views, plan and catalogs."""
 from pathlib import Path
 import re
+from build_index import build_index
 from html import escape
 from sets_logic_data import BOOKS, lessons, lines
 
@@ -393,16 +394,7 @@ def catalogs(total):
     <h2 class="section-title">老师资料</h2><nav class="site-links"><a href="课件规划.md">课件规划</a>
     <a href="sources.html">题源索引</a></nav><footer>用左右方向键翻页，或从页码菜单跳转。每课的老师入口可打开当前页的讲解与答案。</footer></main>"""
     save('index.html','第 1 章',body)
-    index = COURSE/'index.html'
-    html = index.read_text('utf8')
-    entry = (f'<a class="card" href="{OUT.name}/index.html"><small>第 1 章 · Sets and simple logic</small>'
-             f'<h2>集合与简易逻辑</h2><p>基础过关、分类题型 · {len(lessons)} 个课件 · {total} 题</p></a>')
-    updated,n = re.subn(f'<a class="card" href="{OUT.name}/index[.]html">.*?</a>',entry,html,flags=re.S)
-    if not n:
-        updated = html.replace('<nav class="grid">','<nav class="grid">'+entry,1)
-    assert updated.count(entry)==1
-    if updated!=html:
-        index.write_text(updated,encoding='utf8')
+    build_index()
 
 
 def planning(total):

@@ -1,46 +1,323 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>深国交 A1 数学 · 新课程</title><style>:root{color-scheme:light;--paper:#faf9f4;--ink:#193e39;--muted:#566d65;--accent:#166f61;--line:#d9e3d9;--wash:#eef4eb;--white:#fffefb}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.7}a{color:var(--accent);text-underline-offset:4px}button,select,input{font:inherit;color:inherit}button,select{border:1px solid #a7beb2;background:var(--white);border-radius:8px;padding:8px 13px}button,summary,select{cursor:pointer}button:hover:not(:disabled){background:var(--wash)}button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid #bc783c;outline-offset:3px}.deck{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}.deck header,.deck footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 3vw;border-bottom:1px solid var(--line);flex-wrap:wrap}.deck footer{border-top:1px solid var(--line);border-bottom:0;background:var(--paper)}.deck nav,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.deck header{font-size:14px}.deck header a{text-decoration:none}.deck main{overflow-y:auto;min-height:0;scrollbar-gutter:stable;padding:clamp(18px,4vh,40px) max(5vw,calc((100vw - 1080px)/2));overscroll-behavior:contain}.page{margin:auto;max-width:1000px;font-size:clamp(21px,2.2vw,29px)}h1,h2,h3{line-height:1.35;margin:0 0 .65em;font-weight:600}.page h1{font-size:clamp(30px,3.8vw,48px)}.page p{margin:.65em 0}.tag{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:.08em;margin-bottom:10px}.tag[data-kind="定理"],.tag[data-kind="命题"]{color:#884c27}.tag[data-kind="方法"]{color:#69518d}.subtitle{color:var(--muted);font-size:clamp(20px,2.4vw,28px)}.small,.note{font-size:15px;color:var(--muted)}.callout{background:var(--wash);border-left:4px solid var(--accent);padding:14px 20px;margin:20px 0}.entry{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;margin:.15em .12em;max-width:100%}.entry input{background:white;border:1px solid #9ab2a7;border-bottom:2px solid var(--accent);border-radius:6px;padding:4px 8px;text-align:center;width:5.1em;max-width:70vw;min-width:0;font-size:.9em;line-height:1.4}.entry input.wide{width:13em}.entry b{font-size:15px;white-space:nowrap}.entry[data-mark="right"] input{background:#edf8ee;border-color:#258156}.entry[data-mark="wrong"] input{background:#fff0e9;border-color:#b15432}.entry[data-mark="format"] input{border-color:#ad813a}.marking{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:22px;font-size:17px}.marking button{background:var(--accent);color:white}.work-note{padding-top:20px;color:var(--muted);font-size:15px}.format-help{font-size:15px;margin-top:15px;color:var(--muted)}.format-help summary{font-weight:400}figure{margin:16px auto;max-width:650px}svg{display:block;width:100%;height:auto;max-height:310px;fill:var(--ink)}figcaption{font-size:14px;line-height:1.5;text-align:center}select{max-width:min(390px,50vw);font-size:14px}#count{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}.catalog{max-width:1120px;margin:30px auto;padding:0 24px 40px}.catalog h1{font-size:clamp(30px,4vw,48px);margin-top:14px}.catalog header{margin-bottom:28px}.catalog .lead{font-size:18px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px;text-decoration:none;display:block;color:var(--ink)}a.card:hover{border-color:var(--accent);background:var(--wash)}.card h2{font-size:23px;margin:6px 0}.card p{margin:8px 0;color:var(--muted)}.card small{color:var(--accent)}.section-title{font-size:25px;margin:30px 0 14px}.practice{grid-template-columns:repeat(4,minmax(0,1fr))}.practice .card{padding:16px}.practice h2{font-size:20px}.back{display:inline-block;margin:0 0 14px}.guide{font-size:17px}.guide h2{font-size:28px;margin-top:35px}.guide h3{font-size:21px;margin-top:24px}.guide .q{padding:24px;background:var(--white);border:1px solid var(--line);border-radius:10px;margin:18px 0;scroll-margin-top:20px}.guide details{border-top:1px solid var(--line);padding:10px 0}.guide summary{font-weight:600}.guide .answer{color:#1d5d43}.guide .prompt{font-size:20px}.guide .q .small{overflow-wrap:anywhere}.teacher-nav{display:flex;flex-wrap:wrap;gap:8px 16px}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;border-bottom:1px solid var(--line);vertical-align:top;padding:12px 10px}th{background:var(--wash)}.catalog footer{margin-top:30px;color:var(--muted);font-size:14px}.search{width:100%;background:white;border:1px solid #a7beb2;border-radius:10px;padding:12px 16px;margin:15px 0;font-size:17px}.chapter-card{scroll-margin-top:20px}.chapter-card ul{padding-left:20px}.chapter-card li{margin:7px 0}.chapter-card .topic-list{font-size:15px}.status{background:#e9f2e6;border-radius:20px;padding:3px 10px;display:inline-block;font-size:13px}.status.pending{background:#f2eadb;color:#775a2d}.hidden,[hidden]{display:none!important}.empty{padding:30px;background:var(--wash)}.site-links{display:flex;gap:16px;flex-wrap:wrap}.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.formula{font-family:Cambria,Georgia,"Microsoft YaHei",serif;overflow-wrap:anywhere}.cover-links{margin-top:30px;font-size:17px}sup,sub{font-size:.7em;line-height:0}.guide .blank-print{display:inline-block;border-bottom:1px solid;min-width:50px}noscript{display:block;background:#fff0e9;padding:20px}
-@media(max-width:700px){.grid,.two-cols{grid-template-columns:1fr}.practice{grid-template-columns:1fr 1fr}.catalog{padding:0 16px 30px;margin:20px auto}.card{padding:17px}.deck header,.deck footer{padding:8px 12px}.deck header strong{max-width:100%;overflow-wrap:anywhere}.deck main{padding:22px 18px}.page{font-size:21px}.page h1{font-size:30px}.entry input{width:4.3em}.entry input.wide{width:11em}.deck nav{gap:8px}.deck footer{gap:8px}select{max-width:58vw}.controls{flex:1;justify-content:flex-end}.deck footer button{font-size:14px;padding:8px}.guide .q{padding:17px}.guide .prompt{font-size:18px}.deck header nav{font-size:13px}.deck .work-note{padding-top:12px}svg{max-height:260px}}
-@media print{body{background:white}.catalog{max-width:none;margin:0;padding:0}.back,.search,.teacher-nav,.site-links{display:none}.guide details{display:block}.guide .q{break-inside:avoid}.deck{display:block;height:auto}.deck header,.deck footer{display:none}.deck main{overflow:visible}.card{break-inside:avoid}}
-
-@media(min-width:800px) and (max-height:820px){.deck main{padding-top:20px;padding-bottom:20px}.page{font-size:25px}.page h1{font-size:38px}.page p{margin:.5em 0}figure{margin:12px auto}svg{max-height:245px}.tag{margin-bottom:7px}.callout{margin:16px 0}.marking{margin-top:18px}}
-
-.page .callout{padding:14px 22px;background:#edf5eb;border-left:4px solid #277966;}
-.page .callout p:first-child{margin-top:0}.page .callout p:last-child{margin-bottom:0}
-.pair{font-family:Cambria,"Microsoft YaHei",serif;background:#fffefb;border:1px solid var(--line);padding:12px 18px;margin:16px 0;overflow-wrap:anywhere}
-.pair p{margin:.25em 0}.question,.page .formula,.page p{overflow-wrap:anywhere}
-.question table{width:min(100%,26em);font-size:.92em;background:var(--white)}
-.question table th,.question table td{text-align:center;border:1px solid var(--line);padding:.38em .48em}
-.question table th{background:var(--wash);width:32%}
-.cycles{display:flex;align-items:center;gap:.42em;flex-wrap:wrap;font-variant-numeric:tabular-nums}
-.cycles span{padding:.16em .5em;background:var(--wash);border-bottom:2px solid var(--accent);white-space:nowrap}
-@media(max-width:520px){.cycles{font-size:16px;gap:.28em}.cycles span{padding:.2em .32em}}
-.page .formula{line-height:1.6}
-.tag[data-kind="课件"]{letter-spacing:0}.page .work-note{margin:10px 0}.guide .discussion{padding:16px 20px}
-.guide .discussion p{margin:.6em 0}.guide .prompt{overflow-wrap:anywhere}.guide .q .answer{overflow-wrap:anywhere}
-.explore-answer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px}.explore-answer summary{font-size:18px;color:var(--accent);font-weight:600}
-.derivation-boxes{align-items:start;gap:12px}.derivation-boxes .pair{margin:0;padding:12px 14px;font-size:clamp(18px,1.8vw,24px);line-height:1.4}
-.explore-answer .callout:has(.derivation-boxes){margin:10px 0;padding:0;border:0;background:transparent}
-.derivation-boxes .pair p{margin:.12em 0}.derivation-boxes .pair .sum-start{margin-top:1.4em}
-.fraction{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;white-space:nowrap;margin:0 .12em;font-size:.9em}
-.fraction>span:first-child{border-bottom:1px solid currentColor;padding:0 .15em .08em}.fraction>span:last-child{padding-top:.08em}
-.divider-page{min-height:100%;display:grid;place-items:center}
-.divider-art{position:relative;width:116px;height:112px;color:#789487}
-.rest-cup{position:absolute;left:16px;top:43px;width:76px;height:49px;border:2px solid currentColor;border-radius:3px 3px 24px 24px}
-.rest-cup::after{content:"";position:absolute;left:100%;top:7px;width:18px;height:25px;border:2px solid currentColor;border-left:0;border-radius:0 12px 12px 0}
-.divider-art::after{content:"";position:absolute;left:7px;right:7px;top:100px;height:2px;background:currentColor;border-radius:2px}
-.rest-steam::before,.rest-steam::after{content:"";position:absolute;top:15px;width:11px;height:19px;border-left:2px solid currentColor;border-radius:50%;transform:rotate(14deg)}
-.rest-steam::before{left:44px}.rest-steam::after{left:62px;top:8px}
-@media (min-width:701px){.derivation-boxes{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
-@media (min-width:701px) and (max-height:850px){
- .page:has(.explore-answer[open]) #content>p{margin:.25em 0;line-height:1.5}
- .question:has(+.explore-answer[open]) p{margin:.25em 0;line-height:1.55}
- .explore-answer[open]~.marking{margin-top:10px}
- .explore-answer[open]~.work-note{padding-top:0}
- .explore-answer{margin-top:14px;padding-top:8px}
- .explore-answer .callout{margin:10px 0}
- .explore-answer .callout p+p{margin-top:.35em}
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深国交 A1 数学 · 课程目录</title>
+<style>
+/* Chapter index layout, matching the Sets and simple logic catalog. */
+:root{color-scheme:light;--paper:#faf9f4;--ink:#193e39;--muted:#566d65;--accent:#166f61;--line:#d9e3d9;--wash:#eef4eb;--white:#fffefb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.7}
+a{color:var(--accent);text-underline-offset:4px}
+:focus-visible{outline:3px solid #bc783c;outline-offset:3px}
+h1,h2{line-height:1.35;margin:0 0 .65em;font-weight:600}
+.small{font-size:15px;color:var(--muted)}
+.catalog{max-width:1120px;margin:30px auto;padding:0 24px 40px}
+.back{display:inline-block;margin:0 0 14px}
+.chapter{margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:20px}
+.chapter h1{font-size:clamp(30px,4vw,48px);margin:14px 0 5px}
+.lead{font-size:18px;color:var(--muted)}
+.section-title{font-size:25px;margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px;text-decoration:none;display:block;color:var(--ink)}
+.card:hover{border-color:var(--accent);background:var(--wash)}
+.card h2{font-size:24px;margin:6px 0}
+.card p{margin:8px 0 0;color:var(--muted)}
+.card small{color:var(--accent);font-variant-numeric:tabular-nums}
+.site-links{display:flex;gap:16px;flex-wrap:wrap}
+.catalog footer{margin-top:30px;color:var(--muted);font-size:14px}
+@media(max-width:700px){
+ .grid{grid-template-columns:1fr}
+ .catalog{padding:0 16px 30px;margin:20px auto}
+ .card{padding:17px}
 }
-@media (max-width:700px){.page .callout{padding:12px 14px}.pair{padding:10px 12px}.page .callout p{margin:.55em 0}.entry input.wide{max-width:72vw}}
-@media (max-width:360px){.question .entry input{width:3.7em;padding-inline:4px}}
-</style></head><body><main class="catalog"><header><small>深国交 A1 · 数学课程</small><h1>课程目录</h1></header><nav class="grid"><a class="card" href="01-sets-and-logic/index.html"><small>第 1 章 · Sets and simple logic</small><h2>集合与简易逻辑</h2><p>基础过关、分类题型 · 6 个课件 · 102 题</p></a><a class="card" href="04-sequences/index.html"><small>第 4 章 · Sequences</small><h2>数列</h2><p>基础过关、分类题型、综合题 · 12 个课件 · 277 题</p></a><a class="card" href="07-inequalities/index.html"><small>第 7 章 · Inequalities</small><h2>不等式</h2><p>不等式基本原理、不等式的基本性质、基本不等式、二次函数、一次不等式与不等式组 · 5 个课件 · 102 题</p></a><a class="card" href="08-permutations-combinations-binomial/index.html"><small>第 8 章 · Permutations, Combinations and the Binomial Theorem</small><h2>排列、组合与二项式定理</h2><p>基础过关、习题集 · 5 个课件 · 72 题</p></a><a class="card" href="09-probability/index.html"><small>第 9 章 · Probability</small><h2>概率</h2><p>基础过关、习题集 · 4 个课件 · 39 题</p></a></nav></main></body></html>
+@media print{
+ body{background:white}
+ .catalog{max-width:none;margin:0;padding:0}
+ .back,.site-links{display:none}
+ .card{break-inside:avoid}
+}
+.chapter{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.chapter h1{margin:6px 0}
+.views{display:flex;gap:2px;padding:4px;border:1px solid var(--line);background:var(--white);border-radius:10px}
+.views label{position:relative;padding:6px 14px;border-radius:6px;font-size:15px;cursor:pointer}
+.views input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.views label:hover{background:var(--wash)}
+.views label:has(:checked){background:var(--accent);color:white}
+.views label:has(:focus-visible){outline:3px solid #bc783c;outline-offset:2px}
+.chapters{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.chapters section{border:1px solid var(--line);background:var(--white);border-radius:12px;overflow-wrap:anywhere}
+.card{border:0;border-radius:12px 12px 0 0;padding:18px 24px;background:#f0f6ef}
+a.card:hover{background:#e3efe4}
+.card small{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;font-size:14px}
+.card small span{font-weight:600}
+.card b{margin-left:16px;white-space:nowrap}
+.card h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:6px 0 0}
+.card h2 span{font-size:17px;font-weight:400}
+[lang=en],.card.pending{color:var(--muted)}
+.card p{font-size:15px;margin-top:4px}
+.card.pending{background:#f2f2ed;color:#5f6965}
+.pending small,.pending [lang=en]{color:inherit}
+.points{list-style:none;padding:0 24px;margin:0}
+.points li{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:baseline;padding:11px 0;line-height:1.55}
+.points li+li{border-top:1px solid #e7ece5}
+.code{color:var(--accent);font-variant-numeric:tabular-nums;font-size:14px;font-weight:600}
+.points [lang=en]{font-size:15px}
+.original{display:none;padding:18px 24px;line-height:1.85}
+.original p{margin:0}
+.original p+p{margin-top:12px}
+.original ul{padding-left:1.5em;margin:8px 0}
+.formula{font-family:Cambria,Georgia,serif;font-size:1.08em}
+sup,sub{line-height:0}
+.catalog:has(#original:checked) .original{display:block}
+.catalog:has(#original:checked,#compact:checked) .points{display:none}
+.catalog:has(#compact:checked) .card{border-radius:12px;height:100%}
+@media(min-width:850px){
+ .catalog:has(#compact:checked) .chapters{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+@media(max-width:760px){
+ .chapter{gap:14px;margin-bottom:16px}
+ .views{width:100%;max-width:360px}
+ .views label{flex:1 0 auto;padding:7px 4px;font-size:14px;text-align:center}
+ .chapters{gap:16px}
+ .card,.original{padding:16px}
+ .card h2{display:block;font-size:22px}
+ .card h2 span{display:block;margin-top:4px;font-size:15px}
+ .card b{margin-left:6px}
+ .points{padding:0 16px}
+ .points li{grid-template-columns:2.35em minmax(0,1fr);gap:3px 6px}
+ .points [lang=en]{grid-column:2;font-size:14px}
+}
+@media print{
+ .views{display:none}
+ .card{break-after:avoid}
+ .points li{break-inside:avoid}
+}
+
+</style></head>
+<body><main class="catalog">
+<header class="chapter">
+  <div><small>深国交 A1 · 数学课程</small><h1>课程目录</h1>
+    <div class="small">考纲共 10 章 · 89 个知识点 · 5 章已有课件</div>
+  </div>
+  <div class="views" role="radiogroup" aria-label="章节说明">
+    <label><input type="radio" name="view" id="points" checked>知识点对照</label>
+    <label><input type="radio" name="view" id="original">考纲原文</label>
+    <label><input type="radio" name="view" id="compact">仅看目录</label>
+  </div>
+</header>
+<div class="chapters">
+<section aria-labelledby="ch1">
+  <a class="card" href="01-sets-and-logic/index.html">
+    <small>第 1 章 · 7 个知识点<span>6 个课件 · 102 题 <b>进入本章 →</b></span></small>
+    <h2 id="ch1">集合与简易逻辑 <span lang="en">Sets and simple logic</span></h2>
+    <p>基础过关、分类题型</p></a>
+  <ol class="points" aria-label="考纲知识点">
+    <li><span class="code">1.1</span><span>集合的含义与表示（列举法、描述法）</span><span lang="en">Definition and representation of sets</span></li>
+    <li><span class="code">1.2</span><span>元素与集合的关系</span><span lang="en">Elements in a set</span></li>
+    <li><span class="code">1.3</span><span>用集合语言、韦恩图描述具体问题</span><span lang="en">Use language, notation and Venn diagrams to describe sets</span></li>
+    <li><span class="code">1.4</span><span>集合之间的关系：子集、全集、空集</span><span lang="en">Subset, universal set and empty set</span></li>
+    <li><span class="code">1.5</span><span>集合的基本运算（交集、并集等）</span><span lang="en">Union, intersection, etc.</span></li>
+    <li><span class="code">1.6</span><span>逻辑联结词</span><span lang="en">Logical connectives</span></li>
+    <li><span class="code">1.7</span><span>充分条件与必要条件</span><span lang="en">Sufficient and necessary conditions</span></li>
+  </ol>
+  <div class="original">
+    <p>集合的含义与表示，元素与集合关系。能用集合语言（列举法或描述法）描述不同的具体问题；集合之间的关系，集合的子集、全集与空集；集合的基本运算；逻辑联结词；充分必要条件。</p>
+    <p lang="en">Definition and representation of set; elements in a set; Use language, notation and Venn diagrams to describe sets and represent relationships between sets (union or intersection, etc.); subset, universal set and empty set; logical connectives; Sufficient and necessary conditions.</p>
+  </div>
+</section>
+<section aria-labelledby="ch2">
+  <div class="card pending" aria-disabled="true">
+    <small>第 2 章 · 15 个知识点<span>暂无课件</span></small>
+    <h2 id="ch2">函数 <span lang="en">Functions</span></h2>
+    </div>
+  <ol class="points" aria-label="考纲知识点">
+    <li><span class="code">2.1</span><span>函数的概念、定义域和值域</span><span lang="en">Definition of functions, domain, range</span></li>
+    <li><span class="code">2.2</span><span>映射</span><span lang="en">Mapping</span></li>
+    <li><span class="code">2.3</span><span>复合函数</span><span lang="en">Composition of functions</span></li>
+    <li><span class="code">2.4</span><span>函数的奇偶性</span><span lang="en">Odd functions and even functions</span></li>
+    <li><span class="code">2.5</span><span>函数的单调性</span><span lang="en">Increasing or decreasing functions</span></li>
+    <li><span class="code">2.6</span><span>函数的最大（小）值</span><span lang="en">The maximum or the minimum of functions</span></li>
+    <li><span class="code">2.7</span><span>函数图像</span><span lang="en">Graphs of functions</span></li>
+    <li><span class="code">2.8</span><span>幂函数：定义、图像</span><span lang="en">Power functions: definition and graph</span></li>
+    <li><span class="code">2.9</span><span>有理指数幂的运算性质</span><span lang="en">Algebraic calculation with rational indices</span></li>
+    <li><span class="code">2.10</span><span>指数函数：定义、图像</span><span lang="en">Exponential functions: definition and graph</span></li>
+    <li><span class="code">2.11</span><span>对数的定义与运算法则</span><span lang="en">Logarithms; the laws of logarithms</span></li>
+    <li><span class="code">2.12</span><span>对数函数：定义、图像、性质</span><span lang="en">Logarithmic functions: properties and graph</span></li>
+    <li><span class="code">2.13</span><span>指数与对数的关系</span><span lang="en">Relationship between logarithms and exponential functions</span></li>
+    <li><span class="code">2.14</span><span>反函数：互为反函数的两个函数的图像关系</span><span lang="en">Graphical relationship between two inverse functions</span></li>
+    <li><span class="code">2.15</span><span>用对数解方程 a<sup>x</sup> = b 及类似的不等式</span><span lang="en">Use logarithms to solve a<sup>x</sup> = b and similar inequalities</span></li>
+  </ol>
+  <div class="original">
+    <p>函数的概念，函数的定义域和值域；映射，复合函数；函数的奇偶性、单调性、最大（小）值。函数图像；幂函数：定义、图像、有理指数幂的运算性质；指数函数：定义、图像；对数函数的定义、图像、性质和计算；指数方程与对数方程的关系；互为反函数的函数之间的图像关系；用对数解方程 <span class="formula">a<sup>x</sup> = b</span> 或者不等式。</p>
+    <p lang="en">Understand the definition of functions, domain, range, mapping, composition of functions; odd functions or even functions; increasing or decreasing functions; The maximum or the minimum of the functions; power functions: its definition, graph and algebraic calculation; Understand the definition, the properties and the graph of exponential functions and logarithms, understand the relationship between logarithms and exponential functions and know and apply the laws of logarithms; Understand the graphical relationship between two inverse functions; Use logarithms to solve equations of the form <span class="formula">a<sup>x</sup> = b</span>, and similar inequalities.</p>
+  </div>
+</section>
+<section aria-labelledby="ch3">
+  <div class="card pending" aria-disabled="true">
+    <small>第 3 章 · 18 个知识点<span>暂无课件</span></small>
+    <h2 id="ch3">三角 <span lang="en">Trigonometry</span></h2>
+    </div>
+  <ol class="points" aria-label="考纲知识点">
+    <li><span class="code">3.1</span><span>角的概念推广（任意角）、弧度制</span><span lang="en">Angles in degrees and in radians</span></li>
+    <li><span class="code">3.2</span><span>任意角的三角函数值、单位圆中的三角函数线</span><span lang="en">Trigonometric functions of a unit circle</span></li>
+    <li><span class="code">3.3</span><span>同角三角函数的基本关系式</span><span lang="en">Relationships between sin, cos, tan of the same angle</span></li>
+    <li><span class="code">3.4</span><span>正割 sec、余割 csc、余切 cot，以及它们和 cos、sin、tan 的关系</span><span lang="en">Secant, cosecant and cotangent</span></li>
+    <li><span class="code">3.5</span><span>正弦、余弦的诱导公式</span><span lang="en">Reduction formulae</span></li>
+    <li><span class="code">3.6</span><span>两角和与差：sin(A ± B)、cos(A ± B)、tan(A ± B)</span><span lang="en">Expansions of sin(A ± B), cos(A ± B), tan(A ± B)</span></li>
+    <li><span class="code">3.7</span><span>二倍角：sin 2A、cos 2A、tan 2A</span><span lang="en">Formulae for sin 2A, cos 2A and tan 2A</span></li>
+    <li><span class="code">3.8</span><span>辅助角公式：a sin θ + b cos θ 化成 R sin(θ ± α) 或 R cos(θ ± α)</span><span lang="en">a sin θ + b cos θ in the forms R sin(θ ± α) and R cos(θ ± α)</span></li>
+    <li><span class="code">3.9</span><span>三角恒等式的化简、求值与证明</span><span lang="en">Use identities to simplify, evaluate and prove</span></li>
+    <li><span class="code">3.10</span><span>正弦函数、余弦函数的图像和性质</span><span lang="en">Graphs and properties of sine and cosine</span></li>
+    <li><span class="code">3.11</span><span>正切函数的图像和性质</span><span lang="en">Graph and properties of tangent</span></li>
+    <li><span class="code">3.12</span><span>三角函数的定义域、值域</span><span lang="en">Domain and range of trigonometric functions</span></li>
+    <li><span class="code">3.13</span><span>周期、振幅，函数 y = A sin(ωx + φ) 的图像</span><span lang="en">Period, amplitude and graph of y = A sin(ωx + φ)</span></li>
+    <li><span class="code">3.14</span><span>已知三角函数值求角（解三角方程）</span><span lang="en">Find angles from values; solve trigonometric equations</span></li>
+    <li><span class="code">3.15</span><span>反三角函数</span><span lang="en">Inverse of trigonometric functions</span></li>
+    <li><span class="code">3.16</span><span>三角形面积公式</span><span lang="en">Area of a triangle</span></li>
+    <li><span class="code">3.17</span><span>正弦定理</span><span lang="en">Sine Rule</span></li>
+    <li><span class="code">3.18</span><span>余弦定理</span><span lang="en">Cosine Rule</span></li>
+  </ol>
+  <div class="original">
+    <p>角的概念的推广；弧度制；任意角的三角函数值；单位圆中的三角函数线；同角三角函数的基本关系式（正弦，余弦，正切，余切，正割，余割）；正弦、余弦的诱导公式；两角和与差的正弦、余弦、正切；二倍角的正弦、余弦、正切；三角恒等式证明；正弦函数、余弦函数的图像和性质；周期函数，振幅。函数 <span class="formula">y = A sin(ωx + φ)</span> 的图像；正切函数的图像和性质；已知三角函数值求角，反三角函数。三角函数的定义域，值域；三角形面积公式。正弦定理。余弦定理。</p>
+    <p lang="en">Understand the concept of angle in degrees and in radians; the trigonometric functions of a unit circle; Understand the relationship of trigonometric functions of the secant, cosecant and cotangent functions to cosine, sine and tangent, and use properties and graphs of all six trigonometric functions for angles of any magnitude; use trigonometrical identities for the simplification and exact evaluation of expressions and in the course of solving equations, and select an identity or identities appropriate to the context, showing familiarity in particular with the use of:</p>
+    <ul lang="en"><li>the expansions of <span class="formula">sin(A ± B)</span>, <span class="formula">cos(A ± B)</span> and <span class="formula">tan(A ± B)</span>,</li><li>the formulae for <span class="formula">sin 2A</span>, <span class="formula">cos 2A</span> and <span class="formula">tan 2A</span>,</li><li>the expressions of <span class="formula">a sin θ + b cos θ</span> in the forms <span class="formula">R sin(θ ± α)</span> and <span class="formula">R cos(θ ± α)</span>.</li></ul>
+    <p lang="en">Period, amplitude and graph of function <span class="formula">y = A sin(ωx + φ)</span>; inverse of trigonometric functions; Sine Rule and Cosine Rule.</p>
+  </div>
+</section>
+<section aria-labelledby="ch4">
+  <a class="card" href="04-sequences/index.html">
+    <small>第 4 章 · 5 个知识点<span>12 个课件 · 277 题 <b>进入本章 →</b></span></small>
+    <h2 id="ch4">数列 <span lang="en">Sequences</span></h2>
+    <p>基础过关、分类题型、习题集（综合题）</p></a>
+  <ol class="points" aria-label="考纲知识点">
+    <li><span class="code">4.1</span><span>数列的概念，求第 n 项的通项公式</span><span lang="en">Find the nth term of a sequence</span></li>
+    <li><span class="code">4.2</span><span>等差数列：通项、前 n 项和</span><span lang="en">Arithmetic progressions</span></li>
+    <li><span class="code">4.3</span><span>等比数列：通项、前 n 项和</span><span lang="en">Geometric progressions</span></li>
+    <li><span class="code">4.4</span><span>等差、等比数列的应用题</span><span lang="en">Problems involving arithmetic or geometric progressions</span></li>
+    <li><span class="code">4.5</span><span>等差、等比以外的数列问题</span><span lang="en">Sequences not limited to AP and GP</span></li>
+  </ol>
+  <div class="original">
+    <p>能够认识以及解决数列的问题，包含但不仅限于等比数列，等差数列的问题。能够表达出数列的第 <span class="formula">n</span> 项的通项公式，能够解决关于包含有等差数列或者等比数列的应用问题。</p>
+    <p lang="en">Recognize and solve problems in sequences. Sequences include but not limited to arithmetic and geometric progressions; being able to find the <span class="formula">n</span>th term of the sequence and to solve problems involving arithmetic or geometric progressions.</p>
+  </div>
+</section>
+<section aria-labelledby="ch5">
+  <div class="card pending" aria-disabled="true">
+    <small>第 5 章 · 10 个知识点<span>暂无课件</span></small>
+    <h2 id="ch5">向量（二维和三维空间） <span lang="en">Vectors (2 and 3 dimensional spaces)</span></h2>
+    </div>
+  <ol class="points" aria-label="考纲知识点">
+    <li><span class="code">5.1</span><span>向量的概念与记号（二维、三维）</span><span lang="en">Standard notations for vectors in 2D and 3D</span></li>
+    <li><span class="code">5.2</span><span>向量的坐标表示</span><span lang="en">Vectors in coordinate form</span></li>
+    <li><span class="code">5.3</span><span>位置向量（点的坐标向量）与平移向量</span><span lang="en">Position vectors and translation vectors</span></li>
+    <li><span class="code">5.4</span><span>向量的加法、减法，实数与向量的积</span><span lang="en">Addition, subtraction, multiplication by a scalar</span></li>
+    <li><span class="code">5.5</span><span>向量的模（长度）</span><span lang="en">Magnitude of a vector</span></li>
+    <li><span class="code">5.6</span><span>向量的数量积</span><span lang="en">Scalar product of two vectors</span></li>
+    <li><span class="code">5.7</span><span>用数量积求两个方向的夹角</span><span lang="en">Use the scalar product to find the angle between two directions</span></li>
+    <li><span class="code">5.8</span><span>判定两向量垂直</span><span lang="en">Perpendicularity of vectors</span></li>
+    <li><span class="code">5.9</span><span>判定两向量平行</span><span lang="en">Parallel vectors</span></li>
+    <li><span class="code">5.10</span><span>定比分点（同一直线上线段的比）</span><span lang="en">Ratio between line segments on the same straight line</span></li>
+  </ol>
+  <div class="original">
+    <p>向量；向量的坐标表示；点坐标向量和平移向量；坐标运算（向量的加法与减法，实数与向量的积，向量的数量积）；向量的数量积求解夹角；判定向量垂直；向量平行；应用定比分点。</p>
+    <p lang="en">Use standard notations for vectors in both 2 and 3 dimensional spaces; position vectors and translation vectors; carry out addition and subtraction of vectors and multiplication of a vector by a scalar; calculate the magnitude of a vector and the scalar product of two vectors; use the scalar product to determine the angle between two directions and to solve problems concerning perpendicularity of vectors; determine whether two vectors are parallel or are perpendicular; find the ratio between line segments on the same straight line.</p>
+  </div>
+</section>
+<section aria-labelledby="ch6">
+  <div class="card pending" aria-disabled="true">
+    <small>第 6 章 · 13 个知识点<span>暂无课件</span></small>
+    <h2 id="ch6">平面解析几何 <span lang="en">Analytic geometry in the plane</span></h2>
+    </div>
+  <ol class="points" aria-label="考纲知识点">
+    <li><span class="code">6.1</span><span>直线的倾斜角和斜率</span><span lang="en">Gradient and the angle of a line</span></li>
+    <li><span class="code">6.2</span><span>过两点的直线斜率公式</span><span lang="en">Gradient of a line through two given points</span></li>
+    <li><span class="code">6.3</span><span>判定两条直线平行或垂直</span><span lang="en">Parallel or perpendicular lines</span></li>
+    <li><span class="code">6.4</span><span>直线方程：点斜式、两点式、一般式</span><span lang="en">Line equations: point and gradient, two points, general form</span></li>
+    <li><span class="code">6.5</span><span>斜截式 y = mx + c 与一次函数的关系；y − y₁ = m(x − x₁)</span><span lang="en">The forms y = mx + c and y − y₁ = m(x − x₁)</span></li>
+    <li><span class="code">6.6</span><span>两直线的交点坐标</span><span lang="en">Intersection of two lines</span></li>
+    <li><span class="code">6.7</span><span>两点间距离公式</span><span lang="en">Distance between two points</span></li>
+    <li><span class="code">6.8</span><span>点到直线的距离公式</span><span lang="en">Distance from a point to a straight line</span></li>
+    <li><span class="code">6.9</span><span>图像交点与方程的解；直线与曲线相切对应方程有重根</span><span lang="en">Intersections and solutions of equations; tangent ↔ repeated root</span></li>
+    <li><span class="code">6.10</span><span>圆的标准方程与一般方程</span><span lang="en">Standard and general equation of a circle</span></li>
+    <li><span class="code">6.11</span><span>圆的参数方程</span><span lang="en">Parametric equation of a circle</span></li>
+    <li><span class="code">6.12</span><span>用二元一次不等式表示平面区域</span><span lang="en">Represent inequalities graphically</span></li>
+    <li><span class="code">6.13</span><span>简单的线性规划</span><span lang="en">Simple linear programming problems</span></li>
+  </ol>
+  <div class="original">
+    <p>直线与方程；直线的倾斜角和斜率的概念；过两点的直线斜率的计算公式；判定两条直线平行或垂直；直线方程的几种形式（点斜式、两点式及一般式等），了解斜截式与一次函数的关系；两直线的交点坐标；两点间的距离公式、点到直线的距离公式；了解切线和曲线的关系可看出方程的重根问题；圆的标准方程与一般方程。圆的参数方程；用二元一次不等式表示平面区域。简单的线性规划问题。</p>
+    <p lang="en">Straight lines and equations; the concepts of gradient and the angle. Understand the formula to compute the gradient of line which passes through two given points; Determine whether two straight lines are parallel or perpendicular; understand several forms of expression of a straight line given conditions such as (i) one point and gradient; (ii) two points; (iii) general form; know the formula to compute the distance between two points and the distance from a point to a straight line; interpret and use linear equations, particularly the forms <span class="formula">y = mx + c</span> and <span class="formula">y - y<sub>1</sub> = m(x - x<sub>1</sub>)</span>; understand the relationship between a graph and its algebraic equation, and use the relationship between points of intersection of graphs and solutions of equations (including, in simple cases, the correspondence between a line being tangent to a curve and a repeated root of an equation). Use the standard equation, general equation or parametric equation of a circle to solve relevant problems; represent inequalities graphically and use this representation in the solution of simple linear programming problems (the conventions of using broken lines for strict inequalities and shading unwanted regions will be expected).</p>
+  </div>
+</section>
+<section aria-labelledby="ch7">
+  <a class="card" href="07-inequalities/index.html">
+    <small>第 7 章 · 6 个知识点<span>5 个课件 · 102 题 <b>进入本章 →</b></span></small>
+    <h2 id="ch7">不等式 <span lang="en">Inequalities</span></h2>
+    <p>不等式基本原理、不等式的基本性质、基本不等式、二次函数、一次不等式与不等式组</p></a>
+  <ol class="points" aria-label="考纲知识点">
+    <li><span class="code">7.1</span><span>不等式的基本性质</span><span lang="en">Basic properties of inequalities</span></li>
+    <li><span class="code">7.2</span><span>一元一次不等式（组）、二元一次不等式组</span><span lang="en">Linear inequalities; simultaneous linear inequalities</span></li>
+    <li><span class="code">7.3</span><span>一元二次不等式</span><span lang="en">Quadratic inequalities</span></li>
+    <li><span class="code">7.4</span><span>含绝对值的不等式</span><span lang="en">Inequalities with modulus</span></li>
+    <li><span class="code">7.5</span><span>基本不等式（均值不等式）及其应用</span><span lang="en">Arithmetic mean – geometric mean inequality and applications</span></li>
+    <li><span class="code">7.6</span><span>不等式的证明</span><span lang="en">Prove inequalities</span></li>
+  </ol>
+  <div class="original">
+    <p>不等式的基本性质，包括基本不等式（均值不等式）的性质及应用；不等式的证明；不等式的解法，包括一元二次不等式、二元一次不等式组及含绝对值的不等式的解法。</p>
+    <p lang="en">Solve linear inequalities, quadratic inequalities; solve simultaneous linear inequalities and inequalities with modulus; prove inequalities; use basic inequality properties (including the arithmetic mean and geometric mean) to prove inequalities and to apply it to in practical questions.</p>
+  </div>
+</section>
+<section aria-labelledby="ch8">
+  <a class="card" href="08-permutations-combinations-binomial/index.html">
+    <small>第 8 章 · 7 个知识点<span>5 个课件 · 72 题 <b>进入本章 →</b></span></small>
+    <h2 id="ch8">排列、组合、二项式定理 <span lang="en">Permutation and combination, the Binomial theorem</span></h2>
+    <p>基础过关、习题集</p></a>
+  <ol class="points" aria-label="考纲知识点">
+    <li><span class="code">8.1</span><span>分类计数原理与分步计数原理</span><span lang="en">Addition and multiplication principles of counting</span></li>
+    <li><span class="code">8.2</span><span>树状图</span><span lang="en">Tree diagrams</span></li>
+    <li><span class="code">8.3</span><span>排列、排列数公式</span><span lang="en">Permutations and their formula</span></li>
+    <li><span class="code">8.4</span><span>组合、组合数公式</span><span lang="en">Combinations and their formula</span></li>
+    <li><span class="code">8.5</span><span>排列组合应用题（选取、排队）</span><span lang="en">Selections and arrangements of objects</span></li>
+    <li><span class="code">8.6</span><span>二项式定理：(a + b)<sup>n</sup> 展开（n 为正整数）</span><span lang="en">Binomial expansion of (a + b)<sup>n</sup>, n a positive integer</span></li>
+    <li><span class="code">8.7</span><span>二项展开式的性质</span><span lang="en">Properties of the binomial expansion</span></li>
+  </ol>
+  <div class="original">
+    <p>分类计数原理与分步计数原理、树状图。排列，排列数公式、组合、组合数公式、二项式定理及二项展开式的性质。</p>
+    <p lang="en">Use tree diagrams. Understand the terms permutation and combination, and solve simple problems involving selections; know the formulae of evaluating permutation and combination; solve problems about arrangements of objects; be familiar with Binomial expansion theorem, use the expansion of <span class="formula">(a + b)<sup>n</sup></span>, where <span class="formula">n</span> is a positive integer.</p>
+  </div>
+</section>
+<section aria-labelledby="ch9">
+  <a class="card" href="09-probability/index.html">
+    <small>第 9 章 · 4 个知识点<span>4 个课件 · 39 题 <b>进入本章 →</b></span></small>
+    <h2 id="ch9">概率 <span lang="en">Probability</span></h2>
+    <p>基础过关、习题集</p></a>
+  <ol class="points" aria-label="考纲知识点">
+    <li><span class="code">9.1</span><span>等可能事件的概率（列举法，如掷两枚骰子的点数和）</span><span lang="en">Equiprobable elementary events by enumeration (e.g. two fair dice)</span></li>
+    <li><span class="code">9.2</span><span>用排列、组合计算概率</span><span lang="en">Probability using permutations or combinations</span></li>
+    <li><span class="code">9.3</span><span>互斥事件的概率（概率相加）</span><span lang="en">Mutually exclusive events; addition of probabilities</span></li>
+    <li><span class="code">9.4</span><span>独立事件的概率（概率相乘）</span><span lang="en">Independent events; multiplication of probabilities</span></li>
+  </ol>
+  <div class="original">
+    <p>概率；等可能事件的概率（如两枚均匀色子投掷的出现的数字的概率）；用排列或者组合计算概率，简单的概率相加或者相乘，理解互斥事件的概率、独立事件的概率。</p>
+    <p lang="en">Evaluate probabilities in simple cases by means of enumeration of equiprobable elementary events (e.g. for the total score when two fair dices are thrown), or by calculation using permutations or combinations; use addition and multiplication of probabilities, as appropriate, in simple cases; understand the meaning of exclusive and independent events and calculate them where needed.</p>
+  </div>
+</section>
+<section aria-labelledby="ch10">
+  <div class="card pending" aria-disabled="true">
+    <small>第 10 章 · 4 个知识点<span>暂无课件</span></small>
+    <h2 id="ch10">空间立体几何 <span lang="en">3 Dimensional Geometry</span></h2>
+    </div>
+  <ol class="points" aria-label="考纲知识点">
+    <li><span class="code">10.1</span><span>圆柱、圆锥、球的表面积和体积</span><span lang="en">Surface area and volume of cylinder, cone and sphere</span></li>
+    <li><span class="code">10.2</span><span>正棱柱、正棱锥的表面积和体积</span><span lang="en">Surface area and volume of prism and pyramid</span></li>
+    <li><span class="code">10.3</span><span>空间直角坐标系中用向量表示点的位置</span><span lang="en">Vector position of a point in 3D space</span></li>
+    <li><span class="code">10.4</span><span>用向量求空间两直线的夹角</span><span lang="en">Use vectors to find the angle between two lines in 3D</span></li>
+  </ol>
+  <div class="original">
+    <p>会求解圆柱、正棱柱、圆锥、正棱锥和球的表面积和体积。在三维直角坐标系中会用向量表达三维空间点的位置、会用向量求空间两直线的夹角；</p>
+    <p lang="en">Be able to find the surface area and volume of Cylinder, prism, cone, pyramid and sphere. Be able to find the vector position of a point in 3-dimensional space; be able to use vectors to find angle between two lines in 3-dimensional space.</p>
+  </div>
+</section>
+</div>
+<footer>考纲来源　《深国交 2025 秋季招生考试 A1 考生手册》（2025 年 1 月修订）</footer>
+</main></body></html>

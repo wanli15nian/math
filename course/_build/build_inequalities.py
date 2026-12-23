@@ -3,6 +3,7 @@ from html import escape
 from inequality_inputs import controls
 from pathlib import Path
 import re
+from build_index import build_index
 
 from inequality_basics import GROUPS, PAGES
 from inequality_nav import HEADER_CSS, header
@@ -309,16 +310,7 @@ def build(only=None):
     write('sources.html', '不等式题源索引', f"""<article class="catalog"><a href="index.html">← 不等式</a>
     <h1>不等式 · 题源索引</h1><p>共 {n} 题。主教材按印刷页码，配套讲义按 PDF 页码。</p>
     <p>点击题号打开课件，点击出处打开原题。网页题源需联网。<br>OpenStax《Intermediate Algebra》经 LibreTexts 发布（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>），题干译为中文，按课堂要求调整作答形式，解析独立编写。</p>{''.join(sections)}</article>""")
-    index = COURSE / 'index.html'
-    html = index.read_text('utf-8')
-    card = ('<a class="card" href="07-inequalities/index.html"><small>第 7 章 · Inequalities</small>'
-            f'<h2>不等式</h2><p>{"、".join(d.title for d in DECKS)} · {len(DECKS)} 个课件 · {n} 题</p></a>')
-    other = re.sub(r'<a class="card" href="07-inequalities/index.html">.*?</a>', '', html, flags=re.S)
-    anchor = '<a class="card" href="08-permutations-combinations-binomial/'
-    assert anchor in other
-    updated = other.replace(anchor, card + anchor, 1)
-    if updated != html:
-        index.write_text(updated, encoding='utf-8')
+    build_index()
 
 
 if __name__ == '__main__':

@@ -4,6 +4,7 @@ from html import escape
 from pathlib import Path
 import json
 import re
+from build_index import build_index
 
 import arithmetic_properties
 import textbook3_lesson6
@@ -699,7 +700,6 @@ def catalog_and_sources():
     question_count = sum(total.values())
     practice_count = sum(map(count, PRACTICE))
     group_count = sum(len({p['purpose'] for p in l['pages'] if p['kind'] == '练习'}) for l in PRACTICE)
-    overall = question_count + practice_count + count(REVIEW)
     chapter = ('<main class="catalog"><a class="back" href="../index.html">← 新课程总入口</a><header>'
                '<small>深国交 A1 数学 · 第 4 章</small><h1>数列</h1><p class="lead" lang="en">Sequences</p>'
                '</header><h2 class="section-title">基础过关</h2>'
@@ -717,20 +717,7 @@ def catalog_and_sources():
     .card p{margin:0}
     .catalog header{margin-bottom:0}.catalog .lead{margin:0}.catalog h1{margin-bottom:0}
     ''')
-    # Other chapters share the course index. Update just the sequences card.
-    index = COURSE / 'index.html'
-    card = ('<a class="card" href="04-sequences/index.html"><small>第 4 章 · Sequences</small>'
-            f'<h2>数列</h2><p>基础过关、分类题型、综合题 · {len(ALL_LESSONS)} 个课件 · {overall} 题</p></a>')
-    if index.exists():
-        html = index.read_text(encoding='utf-8')
-        html, changes = re.subn(r'<a class="card" href="04-sequences/index[.]html">.*?</a>', card, html, flags=re.S)
-        if not changes:
-            html = html.replace('<nav class="grid">', '<nav class="grid">' + card, 1)
-        index.write_text(html, encoding='utf-8')
-    else:
-        write(index, '深国交 A1 数学 · 新课程',
-              '<main class="catalog"><header><small>深国交 A1 · 数学课程</small><h1>课程目录</h1></header>'
-              f'<nav class="grid">{card}</nav></main>')
+    build_index()
 
     def breakdown(c):
         if not c:
