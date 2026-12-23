@@ -16,6 +16,7 @@
 .practice summary{cursor:pointer;color:var(--jade);width:fit-content}
 .practice details[open]{border-top:1px solid var(--edge);padding-top:.6em}
 .practice details p,.solution p{margin:.4em 0;overflow-wrap:anywhere}
+.practice details .result{border-top:1px solid var(--edge);padding-top:.5em;color:var(--jade)}
 .practice details h3{margin:.6em 0 .2em}
 .practice:has(details[open]){margin-block:0}
 .solution .paperblank{width:4.5em}
@@ -157,6 +158,11 @@
 .practice .slot[data-mark] b{left:auto;right:4px}
 .practice .slot[data-mark="pending"] b{left:0}
 .practice form input[data-kind="区间"]{width:min(10em,65vw)}
+.practice:has(details) form input[data-kind="数值"]{width:5.6em}
+@media(max-width:560px){
+ .practice:has(form) details[open]{margin-top:.55em;padding-top:.35em}
+ .practice:has(form) details p{margin:.28em 0;line-height:1.5}
+}
 @media(min-width:950px){
  .practice:has(details[open]){font-size:clamp(19px,2.75vh,25px);margin:auto;max-width:1140px}
  .practice:has(details[open])>div{display:grid;grid-template-columns:39% minmax(0,1fr);column-gap:4%;align-content:center}

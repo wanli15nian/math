@@ -38,17 +38,20 @@ def exercise_body(q, teacher=False):
             '<b aria-live="polite"></b></label>')
         body += f'<p>{q["ask"]}　{blank}{q["suffix"]}</p>'
         if not teacher:
-            return '<form>'+body+controls([q['key']])+'</form>'
-    solution = f'<h3>答案</h3><p>{q["answer"]}</p><h3>解析</h3>'+lines(q['steps'])
+            body = '<form>'+body+controls([q['key']])+'</form>'
+            if not q['worked']:
+                return body
     if teacher:
+        solution = f'<h3>答案</h3><p>{q["answer"]}</p><h3>解析</h3>'+lines(q['steps'])
         if q.get('alternative'):
             heading = q['alternative_title']
             solution += f'<h3>{heading}</h3>'+lines(q['alternative'])
         return body+solution
-    if not q['notice']:
+    if not q['key'] and not q['notice']:
         body += '<small>请在纸上写出证明。</small>'
     if q['teacher_only']:
         return body
+    solution = lines(q['steps']) + f'<p class="result"><strong>答案　{q["answer"]}</strong></p>'
     return body+'<details><summary>查看答案</summary>'+solution+'</details>'
 
 
@@ -78,10 +81,14 @@ practice = [
         question(32, '例题 3（1）', '简单', '固定 4a 与 b 的和',
                  ['已知 a > 0，b > 0，且 4a + b = 1。'],
                  '最大值为 1/16。', [
-                     '和为 1 的两个正数是 4a 和 b。',
-                     math('4ab≤({4a+b/2})²={1/4}'),
-                     '两边除以 4，得 ab ≤ 1/16。',
-                     '当 4a = b = 1/2，即 a = 1/8，b = 1/2 时取到最大值。'],
+                     '由 4a + b = 1，知道 4a 和 b 这两个正数的和固定。',
+                     '它们的积是 4ab，恰好是所求的 ab 的 4 倍。',
+                     '和一定时，两个正数的积不超过它们的平均数的平方。',
+                     math('4a×b≤({4a+b/2})²=({1/2})²={1/4}'),
+                     '两边除以 4，得 '+math('ab≤{1/16}')+'。',
+                     '两个数相等时取等号，即 4a = b。',
+                     '又因为 4a + b = 1，所以 4a = b = 1/2。',
+                     '取 a = 1/8，b = 1/2，恰好有 ab = 1/16。'],
                  key='1/16', ask='ab 的最大值为'),
         question(32, '例题 2（1）', '简单', '两项的积为定值',
                  ['已知 x > 0。', math('f(x)={12/x}+3x')],
@@ -239,24 +246,6 @@ practice = [
                      '当 a = 3，b = 2，c = 1 时，u = v = 1，右边恰为 4。',
                      '这组数排除了所有 m > 4。'],
                  key='(-inf,4]', ask='m ∈'),
-        question(33, '变式 3（3）', '难', '判断下界能否取到',
-                 ['已知 a > 0，b > 0，且 5a + 3b = 4。',
-                  math('y={1/2a+b}+{1/3a+2b}'),
-                  'y 有最小值吗？请说明理由。', '若有，求出最小值。'],
-                 '没有最小值。', [
-                     '两个分母的和为 4，后者比前者大 a + b，不能相等。',
-                     '仅凭这一点，还不能断定没有最小值。',
-                     '由条件得 a = (4 − 3b)/5，且 0 < b < 4/3。',
-                     math('2a+b={8-b/5}'),
-                     math('3a+2b={12+b/5}'),
-                     math('y={5/8-b}+{5/12+b}'),
-                     math('={100/96-4b-b²}'),
-                     '对任意允许的 b，把它换成 b/2，再按条件求出新的 a。',
-                     '新的 a、b 仍为正，分母变大，y 就变小。',
-                     '所以每个可取的 y 都有更小的值。'],
-                 alternative_title='教材条件核对', alternative=['原题直接要求最小值。保留严格正数条件时，这个值不存在。',
-                              '当 b 从正数一侧接近 0 时，y 接近 100/96 = 25/24。',
-                              '要取到 25/24 必须有 b = 0，与题设矛盾。']),
         question(32, '例题 3（2）', '难', '乘以 x + y，配出乘积为 4 的两项',
                  ['已知 x > 0，y > 0，且 x + y = 1。', math('{4/x}+{1/y}')],
                  '最小值为 9。', [
@@ -284,10 +273,13 @@ practice = [
         supplement(4, '综合题组练 3①', '简单', '已知和，求平方和的最小值',
                    ['已知正实数 x、y 满足 x + y = 1。'],
                    '最小值为 1/2。', [
-                       '算术平均数不超过平方平均数。',
+                       '已知 x + y，要求 x² + y²。算术平均数和平方平均数正好包含这两个式子。',
+                       'x、y 都是正数，算术平均数不超过平方平均数。',
                        math('{1/2}={x+y/2}≤√{x²+y²/2}'),
-                       '两边平方后乘 2，得 x² + y² ≥ 1/2。',
-                       '当 x = y = 1/2 时取等号。'],
+                       '两边都是正数，平方得',
+                       math('{1/4}≤{x²+y²/2}'),
+                       '两边乘 2，得 x² + y² ≥ 1/2。',
+                       '当 x = y 时取等号。由 x + y = 1，得 x = y = 1/2。'],
                    key='1/2', ask='x² + y² 的最小值为'),
         question(33, '变式 4（2）', '简单', '比较根式的和与平方和',
                  ['已知 x > 0，y > 0。', '若下列不等式恒成立，求 a 的最小值。',
@@ -314,10 +306,14 @@ practice = [
         supplement(4, '综合题组练 5（1）', '简单', '用平方和替换分子',
                    ['已知 x > 0，y > 0，且 x² + y² = x + y。', math('{1/x}+{1/y}')],
                    '最小值为 2。', [
-                       '由几何平均数不超过平方平均数，得 x² + y² ≥ 2xy。',
-                       math('{1/x}+{1/y}={x+y/xy}'),
-                       math('={x²+y²/xy}≥{2xy/xy}=2'),
-                       '等号要求 x = y。代回条件得 x = y = 1。'],
+                       '先通分，分子中就出现了已知条件里的 x + y。',
+                       math('{1/x}+{1/y}={x+y/xy}={x²+y²/xy}'),
+                       '比较平方平均数和几何平均数。',
+                       math('√{x²+y²/2}≥√{xy}'),
+                       '两边平方再乘 2，得 x² + y² ≥ 2xy。',
+                       '因为 xy > 0，所以',
+                       math('{x²+y²/xy}≥{2xy/xy}=2'),
+                       '当 x = y 时，2x² = 2x。由 x > 0 得 x = y = 1。'],
                    key='2', ask='上式的最小值为'),
         question(33, '变式 4（1）', '难', '由平方和固定求乘积上界',
                  ['已知 a、b ∈ ℝ*，且 '+math('a²+{b²/2}=1')+'。', math('y=a√{1+b²}')],
@@ -333,14 +329,19 @@ practice = [
         dict(question(None, '课堂补充', '简单', '把互为倒数的两项配成一组',
                       ['已知 x、y、z 均为正数。', math('{y/x}+{z/y}+{x/z}+{z/x}+{x/y}+{y/z}')],
                       '最小值为 6。', [
-                          '把互为倒数的两项放在一起。',
-                          math('{y/x}+{x/y}≥2'),
-                          math('{z/x}+{x/z}≥2'),
-                          math('{z/y}+{y/z}≥2'),
-                          '三式相加，得原式 ≥ 2 + 2 + 2 = 6。',
-                          '当 x = y = z 时，六项都等于 1，原式等于 6。'],
+                          '要求六个正数的和的最小值，先看它们的积是否固定。',
+                          '把互为倒数的两项配成一对，每对的积都是 1。',
+                          math('{y/x}×{x/y}=1')+'，'+math('{z/y}×{y/z}=1')+'，'+math('{x/z}×{z/x}=1')+'。',
+                          '所以六项的积为 1。记六项的和为 S。',
+                          '对这六个正数用基本不等式，得',
+                          '<math><mfrac><mi>S</mi><mn>6</mn></mfrac><mo>≥</mo><mroot><mn>1</mn><mn>6</mn></mroot><mo>=</mo><mn>1</mn></math>',
+                          '因此 S ≥ 6。当 x = y = z 时，六项都等于 1，S = 6。'],
                       key='6', ask='上式的最小值为', alternative_title='另一种解法',
-                      alternative=['六项的乘积为 1。由六个正数的基本不等式，它们的和至少为 6。',
+                      alternative=['把互为倒数的两项放在一起，分别对每一对用基本不等式。',
+                                   math('{y/x}+{x/y}≥2'),
+                                   math('{z/x}+{x/z}≥2'),
+                                   math('{z/y}+{y/z}≥2'),
+                                   '三式相加，得原式 ≥ 2 + 2 + 2 = 6。',
                                    '当 x = y = z 时取等号。']),
              local_source='课堂补充 · 根据三组倒数不等式编写'),
         question(31, '知识点二 · 基本不等式的拓展（改编）', '简单', '三个正数的立方和',
@@ -376,7 +377,7 @@ practice = [
                      '分子 ≥ 8√(x²y²z²) = 8xyz。',
                      '再除以正数 xyz，就得到所证的下界 8。',
                      '三个等号同时成立，恰好要求 x = y = z。'],
-                 teacher_only=True, notice='（很难，可以不答）', alternative=[
+                 teacher_only=True, alternative=[
                      '把三个括号相乘。八项中有两项是 1，其余六项分成两组。',
                      '左边 = 2 + (x/y + y/z + z/x)',
                      '　　　　+ (y/x + z/y + x/z)。',
@@ -405,16 +406,24 @@ practice = [
                      '所以',
                      math(triangle_sum+'≥{1/2}×6=3'),
                      '当且仅当 x = y = z，即 a = b = c 时取等号。此时三角形 ABC 是等边三角形。证毕。'],
-                 teacher_only=True),
+                 teacher_only=True, notice='（很难，可以不答）'),
     ],
     [
-        dict(question(None, '课堂补充', '简单', '已知平方和，求两两乘积之和的最大值',
-                      ['已知 a、b、c 为实数，且', math('a²+b²+c²=12')+'。'],
-                      '最大值为 12。', [
-                          math('ab+bc+ca≤a²+b²+c²=12'),
-                          '当 a = b = c = 2 或 a = b = c = −2 时，等号成立。'],
-                      key='12', ask='ab + bc + ca 的最大值为'),
-             local_source='课堂补充 · 三个数的平方和（1）'),
+        dict(question(None, '§14.8 第 1 题（d）最小值部分', '难', '把四次方和看成三个数的平方和',
+                      ['已知 x、y、z 为实数，且', math('x²+y²+z²=1')+'。'],
+                      '最小值为 1/3。', [
+                          '因为 x⁴ = (x²)²，可以把 x²、y²、z² 看成三个数。',
+                          '令 a = x²，b = y²，c = z²，则 a + b + c = 1。',
+                          '要求的四次方和就是 '+math('S=a²+b²+c²')+'。',
+                          '把已知的和平方，得到',
+                          math('1=(a+b+c)²'),
+                          math('=S+2(ab+bc+ca)'),
+                          '由三个数的平方和不等式，'+math('ab+bc+ca≤S')+'。',
+                          math('1≤S+2S=3S'),
+                          '所以 S ≥ 1/3。当 a = b = c = 1/3 时取等号。',
+                          '例如取 '+math('x=y=z={1/√{3}}')+'，就能达到这个下界。'],
+                      key='1/3', ask='x⁴ + y⁴ + z⁴ 的最小值为'),
+             web=('UC Irvine · Math 2D 第 14 章练习', 'https://www.math.uci.edu/~ndonalds/math2d/exs-ch14.pdf#page=4')),
         dict(question(None, '课堂补充', '难', '已知三个数的和，求平方和的最小值',
                       ['已知 a、b、c 为实数，且', math('a+b+c=6')+'。'],
                       '最小值为 12。', [

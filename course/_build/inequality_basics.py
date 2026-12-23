@@ -80,7 +80,7 @@ learn('性质', '取倒数', 'Reciprocals', """
     </p>
   </div>
 </div>
-<div class="box"><strong><span class="condition">同号</span>取倒数</strong>
+<div class="box"><strong><i>a</i>、<i>b</i> <span class="condition">同为正数</span><br>或<span class="condition">同为负数</span></strong>
   <p><span><i>a</i> &gt; <i>b</i>，<i>ab</i> &gt; 0</span><span>⇒</span>
     <math><mfrac><mn>1</mn><mi>a</mi></mfrac><mo>&lt;</mo><mfrac><mn>1</mn><mi>b</mi></mfrac></math>
   </p>
@@ -156,7 +156,8 @@ exercise('基础题组练 6', 8, '简单', '同为正数、同为负数时取倒
 =① b > 0 > a|② 0 > a > b
 =③ a > 0 > b|④ a > b > 0
 """, '3', '3 个，①②④。', """
-②④ 中，a、b 同号，且 a > b，所以 1/a < 1/b。
+② 中，a、b 都是负数。④ 中，a、b 都是正数。
+两种情况都有 a > b，取倒数后不等号反向，所以 1/a < 1/b。
 ① 中，1/a < 0 < 1/b。
 ③ 中，1/a > 0 > 1/b。
 """, supplement=True)
@@ -302,14 +303,6 @@ exercise('综合题组练 4', 4, '难', '同除以一个数时判断符号与方
 """, supplement=True, reference=SET1)
 
 PAGES.append(dict(kind='休息', title='休息', group=1))
-learn('方法', '怎样确定取值范围', 'Finding the range', '''
-例如 1 < u < 3，2 < v < 4，u、v 可独立取值。
-~−4 < −v < −2
-~−3 < u − v < 1
->求差时，先把减 v 写成加 (−v)。|求商时，先确认分母不为零，再求倒数的范围。
-若还有 u < v，则 u − v 一定小于 0。
->各自的范围不能代替两者之间的限制。|还要核对端点和中间的值能否取到。
-''')
 exercise('基础题组练 12', 3, '简单', '独立变量的差与商', '''
 已知 12 < a < 60，15 < b < 36。
 分别求下列表达式的取值范围。

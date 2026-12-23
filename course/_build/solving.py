@@ -132,57 +132,51 @@ task('作差后提公因式', '基础题组练 9', 2, '''已知 a₁ < a₂，b�
     两个因子都为负，乘积为正。
     所以 A > B，不必假设四个数都为正。''', ref=SET1, hard=True, field='A　□　B')
 
-task('作差通分后比较两个负分数', '易错纠偏 1', 2,
-    '已知 a > b > 0，c < d < 0。\n比较下列两个数的大小。', '<',
-    '''两个分母都为负，通分后的分母 cd 为正。
-    ~{a/d} − {b/c} = {ac − bd/cd}
-    因为 a > b，乘以负数 c，得 ac < bc。
-    因为 c < d，乘以正数 b，得 bc < bd。
-    ~ac < bc < bd
-    所以分子 ac − bd 为负，差为负。''',
-    ref=NOTES, hard=True, field='{a/d}　□　{b/c}')
+reciprocal_steps = '''比较两个倒数，先用左边减去右边。
+    ~{1/a} − {1/b} = {b − a/ab}
+    因为 a < b，所以分子 b − a > 0。
+    要使差为负，分母 ab 必须为负。
+    反过来，若 ab < 0，正数除以负数，差就小于 0。'''
+task('两个倒数作差，由差的符号判断分母的正负', '基础题组练 10', 2,
+    '''已知 a、b 为非零实数，且 a < b。
+    ~{1/a} < {1/b}
+    要使上式成立，ab 应满足什么条件？''', '<',
+    reciprocal_steps + '''
+    所以条件是 ab < 0，即 a、b 异号。
+    结合 a < b，得到 a < 0 < b。''',
+    ref=SET1, hard=True, field='ab　□　0', student_steps=reciprocal_steps)
 
 comparison('a/b > 1', '比较两个正数的大小，也可以相除，看商是否大于 1。', 'a > 0，b > 0')
 
-power_steps = '''两个幂都是正数，用左边的数除以右边的数。
-    ~5^−1.1 ÷ 6^−1.1 = ({5/6})^−1.1
-    ~= ({6/5})^1.1 > 1
-    商大于 1，所以左边的数更大。'''
-task('用商比较同指数的幂', '例题 3（1）右上', 71, '用相除的方法比较大小。', '>',
-    power_steps, field='5^−1.1　□　6^−1.1', book_lesson=8, pdf_index=65, student_steps=power_steps)
-
+power_steps = '''三个数都为正，可以把商与 1 比较。
+    a 和 b 同底，相除时指数相减。
+    ~{a/b} = 0.3^−1 = {10/3} > 1
+    a 和 c 同指数，相除时底数相除。
+    ~{a/c} = ({0.3/1.3})^0.3 < 1
+    所以 a > b 且 a < c，合起来得 c > a > b。'''
 task('用两个商判断三个数的大小', '例题 3（2）', 71, '''已知
     ~a = 0.3^0.3，b = 0.3^1.3，c = 1.3^0.3
     用相除的方法比较 a、b、c 的大小。''', 'A',
-    '''三个数都为正。
-    先比较同底数的 a 和 b。
-    ~{a/b} = 0.3^0.3 ÷ 0.3^1.3
-    ~= 0.3^−1 = {10/3} > 1
-    因此 a > b。
-    再比较同指数的 a 和 c。
-    ~{a/c} = ({0.3/1.3})^0.3 = ({3/13})^0.3 < 1
-    因此 a < c。
-    ~c > a > b，选 A。''',
+    power_steps, student_steps=power_steps,
     field='选项', options=('c > a > b', 'c > b > a', 'b > c > a', 'a > b > c'),
     book_lesson=8, pdf_index=65, hard=True)
 
-task('相除比较两个正分数', '考点一 第 2 题', 3, '''已知 a > b > 0，m > 0。
-    ~A = {b/a}，　B = {b + m/a + m}
-    用相除的方法比较 A 和 B 的大小。''', '<',
-    '''A 和 B 都是正数。
-    ~{A/B} = {b/a} ÷ {b + m/a + m}
-    ~= {b/a} × {a + m/b + m}
-    ~= {ab + bm/ab + am}
-    因为 a > b，m > 0，所以 bm < am。
-    分子小于分母，且分母为正。
-    ~{A/B} < 1
-    因此 A < B，填 <。''', ref=NOTES, field='A　□　B',
-    student_steps='''A、B 都是正数，用 A 除以 B。
-    ~{A/B} = {b/a} ÷ {b + m/a + m}
-    ~= {b/a} × {a + m/b + m}
-    ~= {ab + bm/ab + am}
-    因为 a > b，m > 0，所以 bm < am。
-    分子比分母小，分母为正，所以商小于 1。''')
+negative_steps = '''相除后，分别比较 a 与 b、c 与 d。
+    ~{a/d} ÷ {b/c} = {a/b} × {c/d}
+    因为 a > b > 0，所以 a/b > 1。
+    将 c < d 两边同除以负数 d，得 c/d > 1。
+    两个因数都大于 1，所以商大于 1。
+    ~{a/d} ÷ {b/c} > 1
+    两边同乘负数 b/c，不等号反向。'''
+task('作商比较两个负分数', '易错纠偏 1', 2,
+    '''已知 a > b > 0，c < d < 0。
+    比较下列两个数的大小。''', '<',
+    negative_steps + '''
+    ~{a/d} < {b/c}
+    从 {A/B} > 1 推回 A 和 B 的大小关系时，要看除数 B 的正负。
+    ~B > 0 时，A > B。
+    ~B < 0 时，A < B。''',
+    ref=NOTES, hard=True, field='{a/d}　□　{b/c}', student_steps=negative_steps)
 
 task('相除后用对数法则化简', '考点一 第 3 题', 3, '''已知
     ~a = {ln 3/3}，　b = {ln 2/2}
@@ -214,6 +208,23 @@ task('移项通分', '变式 1（2）', 30, '解不等式。\n~{x + 1/2x − 1} 
     ~x < 1/2 或 x ≥ 2''', hard=True)
 
 
+task('相除比较两个正分数', '考点一 第 2 题', 3, '''已知 a > b > 0，m > 0。
+    ~A = {b/a}，　B = {b + m/a + m}''', '<',
+    '''A 和 B 都是正数。
+    ~{A/B} = {b/a} ÷ {b + m/a + m}
+    ~= {b/a} × {a + m/b + m}
+    ~= {ab + bm/ab + am}
+    因为 a > b，m > 0，所以 bm < am。
+    分子小于分母，且分母为正。
+    ~{A/B} < 1
+    因此 A < B，填 <。''', ref=NOTES, field='A　□　B',
+    student_steps='''A、B 都是正数，用 A 除以 B。
+    ~{A/B} = {b/a} ÷ {b + m/a + m}
+    ~= {b/a} × {a + m/b + m}
+    ~= {ab + bm/ab + am}
+    因为 a > b，m > 0，所以 bm < am。
+    分子比分母小，分母为正，所以商小于 1。''')
+
 fraction_condition = '若 a > b > 0，m > 0，则'
 fraction_rule_1 = '~①　{b/a} < {b + m/a + m}'
 fraction_rule_2 = '~②　{a/b} > {a + m/b + m}'
@@ -243,7 +254,7 @@ def fraction_shift(number, numerator, denominator, notes):
     original = inline_math(f'{{{numerator}/{denominator}}}')
     shifted = inline_math(f'{{{numerator} + m/{denominator} + m}}')
     sign = '&lt;' if n < d else '&gt;'
-    takeaway = ('在 m > −b 时，', 'm 越大，分数越接近 1，', 'm 越小，分数越远离 1。')
+    takeaway = ('m 越大，分数越接近 1，', 'm 越小，分数越远离 1。')
     body = f'''<div class="fraction-shift" data-numerator="{n}" data-denominator="{d}">
       <div class="shift-rows" aria-live="polite" aria-atomic="true">
         <div class="shift-row">
@@ -278,7 +289,7 @@ fraction_shift('①', 'b', 'a',
     ~m = 2　　{5/9} < {7/11}
     ~m = 0　　{5/9} = {5/9}
     ~m = −2　 {5/9} > {3/7}
-    在 a > b > 0，m > −b 的条件下，两个分数都为正。
+    滑块最小值是 −4，分子最小是 1，分母最小是 5，两个分数始终为正。
     ~{b/a} ÷ {b + m/a + m} = {ab + bm/ab + am}
     m < 0 时，bm > am，商大于 1。
     ~{b/a} > {b + m/a + m}''')
@@ -288,7 +299,7 @@ fraction_shift('②', 'a', 'b',
     ~m = 2　　{9/5} > {11/7}
     ~m = 0　　{9/5} = {9/5}
     ~m = −2　 {9/5} < {7/3}
-    在 a > b > 0，m > −b 的条件下，两个分数都为正。
+    滑块最小值是 −4，分子最小是 5，分母最小是 1，两个分数始终为正。
     ~{a/b} ÷ {a + m/b + m} = {ab + am/ab + bm}
     m < 0 时，am < bm，商小于 1。
     ~{a/b} < {a + m/b + m}''')
@@ -312,7 +323,6 @@ product_cases = '''~①　a > 0　且　b > 0
     ~②　a < 0　且　b < 0'''
 square_case = '''**特例**
     当 b = a 且 a ≠ 0 时，两个因数同号，积为正。
-    当 a = 0 时，积为 0。
     ~a² ≥ 0　（a = 0 时取等号）'''
 explain('ab > 0', '',
     '<div class="key"><h1>ab &gt; 0</h1> 只有两种可能' + paragraphs(product_cases) + '</div>' +
@@ -451,13 +461,15 @@ absolute_steps = '''~|a| ≥ b　⇔　a ≥ b 或 a ≤ −b
 task('绝对值与并集', '变式 1（4）', 30, '解不等式。\n~|2x − 1| ≥ x',
     '(−∞, 1/3] ∪ [1, +∞)', absolute_steps, student_steps=absolute_steps)
 task('绝对值与交集', '课后巩固 1（2）', 35, '解不等式。\n~|x − 1| ≤ 2x + 3', '[-2/3,inf)',
-    '''|a| ≤ b 要求 a 和 −a 同时不超过 b。
-    ~|a| ≤ b　⇔　a ≤ b 且 −a ≤ b
-    取 a = x − 1，b = 2x + 3。
-    ~x − 1 ≤ 2x + 3　⇒　x ≥ −4
-    ~1 − x ≤ 2x + 3　⇒　3x ≥ −2
-    ~x ≥ −2/3
-    两条下界必须同时满足，取较大的 −2/3。
+    '''~|a| ≤ b　⇔　−b ≤ a ≤ b
+    取 a = x − 1，b = 2x + 3，得到
+    ~−(2x + 3) ≤ x − 1 ≤ 2x + 3
+    左右两个不等式要同时成立。
+    ~①　−(2x + 3) ≤ x − 1
+    ~3x ≥ −2　⇒　x ≥ −2/3
+    ~②　x − 1 ≤ 2x + 3
+    ~x ≥ −4
+    取两个范围的交集，得 x ≥ −2/3。
     此时 2x + 3 ≥ 5/3 > 0。
     端点处两边同为 5/3。''')
 task('绝对值与原式', '基础题组练 6', 2, '解不等式。\n~|x(x − 2)| > x(x − 2)', '(0,2)',
@@ -475,12 +487,12 @@ explain('绝对值表示距离', 'Distance on a number line',
     ~|x − a| ≥ 0'''),
     '''数轴上固定一点 a，x 到 a 的距离是 |x − a|。
     ~|x − a| ≥ 0
-    固定 a = 6，拖动 x，口答 |x − a| 的值。
+    固定 a = 6，拖动 x，观察线段长度和 |x − a| 的值如何一起变化。
     x 与 a 重合时，距离为 0。''',
     '''<figure class="distance-plot fixed-distance">
       <svg data-plot="distance" viewBox="0 0 500 152" role="img"></svg>
-      <input type="range" min="-6" max="18" value="2" step="1" aria-label="移动点 x">
-      <figcaption class="expr">|x − a| = ？</figcaption>
+      <input type="range" id="distance-x" min="-6" max="18" value="2" step="1" aria-label="移动点 x">
+      <figcaption class="expr">|x − a| = <output for="distance-x">4</output></figcaption>
     </figure>''')
 
 explain('到两点的距离和', 'Sum of distances',
@@ -581,7 +593,7 @@ def task_html(q, teacher=False):
         return (f'<label class="slot"><input aria-label="第 {q["num"]} 题第 {index} 空" data-answer="{escape(answer)}" '
                 'autocomplete="off" spellcheck="false" maxlength="120"><b></b></label>')
     if compare:
-        field = ''.join((blank(i) if i else '') + f'<span>{inline_math(part)}</span>'
+        field = ''.join((blank(i) if i else '') + f'<span>{inline_math(part.strip() if "{" in part else part)}</span>'
                         for i, part in enumerate(q['field'].split('□')))
     else:
         field = q['field']+'　'+blank()

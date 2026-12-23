@@ -18,7 +18,7 @@ function prepare(svg) {
   const low=Number(slider.min), high=Number(slider.max);
   const X=t=>40+420*(t-low)/(high-low);
   function fixedDistance(v) {
-    const a=6, x=X(v), center=X(a);
+    const a=6, x=X(v), center=X(a), distance=Math.abs(v-a);
     let drawing=axis(85,12,488);
     for(let i=low;i<=high;i++) {
       const major=i%6===0;
@@ -29,7 +29,8 @@ function prepare(svg) {
     const textX=Math.max(48,Math.min(452,x));
     drawing+=line(x,45,x,79,rust,2)+point(x,85,true,rust)+label(textX,33,'x = '+num(v),rust,25);
     svg.innerHTML=drawing;
-    svg.setAttribute('aria-label','数轴上 a = 6，x = '+num(v));
+    host.querySelector('output').value=distance;
+    svg.setAttribute('aria-label','数轴上 a = '+a+'，x = '+num(v)+'，距离为 '+distance);
   }
   function distanceSum(v) {
     const a=0, b=6, x=X(v), blue='#285ca0';

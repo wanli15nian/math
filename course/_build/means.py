@@ -2,6 +2,7 @@
 from pathlib import Path
 from parabola import formula as math
 from inequality_nav import HEADER_CSS, header
+from inequality_sources import web_link
 from means_practice import practice, exercise_body
 
 lesson, printed, pdf_page = 4, 31, 29
@@ -29,12 +30,14 @@ def exercises(items=None):
     group.setdefault('begin', len(questions)+1)
     if items is None:
         items = practice[len(groups)-1]
-    for data in items:
+    # Each call follows a new explanation, including the two parts of 三种平均数.
+    for index, data in enumerate(items):
         num = len(questions)+1
-        q = dict(data, num=num, id=len(slides)+1, title=f'第 {num:02} 题'+data['notice'])
+        q = dict(data, num=num, id=len(slides)+1, title=f'第 {num:02} 题'+data['notice'],
+                 worked=index == 0)
         questions.append(q)
         add(q['title'], '', exercise_body(q), exercise_body(q, teacher=True),
-            'practice', '练习')
+            'practice', '例题' if q['worked'] else '练习')
         slides[-1]['question'] = q
     group['end'] = len(questions)
 
@@ -228,7 +231,9 @@ def note(p, book):
         return ''
     source = ''
     q = p.get('question')
-    if q and 'local_source' in q:
+    if q and 'web' in q:
+        source = web_link(q)
+    elif q and 'local_source' in q:
         source = f'<small>{q["local_source"]}</small>'
     elif q:
         if q['supplement']:
@@ -252,7 +257,7 @@ def write(dest, book):
     def option(p):
         label = p['title']
         q = p.get('question')
-        if q and 'local_source' in q:
+        if q and ('local_source' in q or 'web' in q):
             label += f' · {q["source"]}'
         elif q:
             ref = f'配套第 {q["pdf"]} 页' if q['supplement'] else f'教材第 {q["printed"]} 页'

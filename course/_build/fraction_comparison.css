@@ -69,6 +69,7 @@
 .practice:has(.worked-answer[open]) form small{display:none}
 main:has(.practice:not([hidden]) .worked-answer[open]){padding-block:.4vh}
 .practice:has(.worked-answer[open]) summary{padding-block:.32em}
+.practice:has(.worked-answer[open]) .order-options{margin-block:0}
 @media(min-width:1000px){
  .practice:has(.worked-answer[open]) form{display:grid;grid-template-columns:max-content 1fr;column-gap:1em;align-items:center}
  .practice:has(.worked-answer[open]) form p{grid-column:1/-1;margin:0}
