@@ -5,7 +5,7 @@ from inequality_nav import HEADER_CSS, header
 from means_practice import practice, exercise_body
 
 lesson, printed, pdf_page = 4, 31, 29
-slug = '04-am-gm.html'
+slug = '03-am-gm.html'
 title = '基本不等式'
 description = '平方非负、和与积的最值、三种平均数与三元不等式'
 slides, questions = [], []
@@ -52,7 +52,7 @@ def mean_statement(expr, condition='(a>0,b>0)', equality='a = b'):
     </div>'''
 
 
-add(title, 'The AM–GM inequality', '', '', 'front', 'A1 数学　/　第一册　第 4 讲')
+add(title, 'The AM–GM inequality', '', '', 'front', 'A1 数学　/　第 7 章　/　03')
 
 start_group('基本不等式')
 add('平方非负', 'Non-negative squares',
@@ -260,6 +260,8 @@ def write(dest, book):
     here = Path(__file__).parent
     css = '\n'.join((here / f).read_text('utf-8-sig') for f in ['parabola.css', 'means.css'])
     js = (here / 'means.js').read_text('utf-8')
+    css += (here/'inequality_inputs.css').read_text('utf8')
+    js += '\n' + (here/'inequality_inputs.js').read_text('utf8')
     def option(p):
         label = p['title']
         if q := p.get('question'):
@@ -273,7 +275,7 @@ def write(dest, book):
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · A1 数学</title><style>{css}{HEADER_CSS}</style></head><body>
 <div id="deck">
-{header('第 4 讲', title)}
+{header(slug[:2], title)}
 <main>{''.join(map(render,slides))}</main>
 <footer><select aria-label="跳转到页面">{options}</select>
 <span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></footer>

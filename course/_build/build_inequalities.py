@@ -1,5 +1,6 @@
 """Run with Python 3.10+ to rebuild the standalone inequalities lessons and indexes."""
 from html import escape
+from inequality_inputs import controls
 from pathlib import Path
 import re
 
@@ -7,6 +8,7 @@ from inequality_basics import GROUPS, PAGES
 from inequality_nav import HEADER_CSS, header
 import parabola
 from inequality_sources import web_link
+import linear_inequalities
 import solving
 import means
 
@@ -42,8 +44,9 @@ class Deck:
 
     def toc(self):
         if len(self.groups) == 1:
-            items = [(p['id'], p['title']) for p in self.slides[1:] if 'num' not in p]
-            items.append((self.questions[0]['id'], '练习'))
+            items = [(p['id'], p['title']) for p in self.slides[1:] if 'num' not in p and p['kind'] != '休息']
+            items.append((self.questions[0]['id'], '性质练习'))
+            items.sort()
         else:
             items = [(next(p['id'] for p in self.slides
                            if p.get('group') == i and p['kind'] != '休息'), name)
@@ -54,10 +57,11 @@ class Deck:
 
 DECKS = [
     solving,
-    Deck('03-inequalities.html', '不等式的基本性质', 'Properties of inequalities',
+    Deck('02-properties-of-inequalities.html', '不等式的基本性质', 'Properties of inequalities',
          '不等式的运算、取倒数、乘方与开方、求取值范围', [1], 'number-line'),
     means,
     parabola,
+    linear_inequalities,
 ]
 
 
@@ -101,12 +105,14 @@ def lines(text, keys=(), teacher=False):
         cls = 'range' if k[0] in '[(' or k == 'empty' else 'short'
         if teacher:
             return f'<span class="blank {cls}"></span>'
-        return (f'<label class="entry {cls}"><input data-key="{k}" aria-label="第 {n} 空" '
+        return (f'<label class="entry {cls}"><input data-key="{escape(k)}" aria-label="第 {n} 空" '
                 'autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label>')
     return re.sub(r'\?', blank, ''.join(html))
 
 
 def graph(name):
+    if name.startswith('<figure'):
+        return name
     if name == 'number-line':
         return """<figure><svg viewBox="0 0 460 320" role="img" aria-label="数轴上 3 在 2 的右边，三分之一在二分之一的左边">
         <g fill="none" stroke="#59766e" stroke-width="2">
@@ -144,7 +150,14 @@ def link(p):
 
 
 def solution(p):
-    return f'<div class="box answer">{lines(p["answer"])}</div><h4>解析</h4>{lines(p["proof"])}'
+    result = f'<div class="box answer">{lines(p["answer"])}</div><h4>解析</h4>{lines(p["proof"])}'
+    return illustrated(result, p)
+
+
+def illustrated(content, p):
+    if p.get('illustration'):
+        return f'<div class="split"><div>{content}</div>{p["illustration"]}</div>'
+    return content
 
 
 def prompt(p, teacher=False):
@@ -174,39 +187,24 @@ def slide(deck, p):
         return deck.render(p)
     if kind == '封面':
         return f"""<section {attr} class="cover split"><div>
-        <div class="tag">A1 数学　/　第一册　第 3 讲</div><h1>{deck.title}</h1>
+        <div class="tag">A1 数学　/　第 7 章　/　{deck.slug[:2]}</div><h1>{deck.title}</h1>
         <p lang="en">{deck.english}</p><nav>{deck.toc()}</nav></div>{graph(deck.art)}</section>"""
     group = p['group']
     if 'num' in p:
         tag = kind
         body = prompt(p)
         if p['keys']:
-            helptext = '数字可填整数、分数或小数。'
-            if any(k[0] in '[(' for k in p['keys']):
-                helptext = '范围用区间表示，如 (1,3]。分数用 /。'
-                if any('-inf' in k for k in p['keys']):
-                    helptext += '负无穷可写 -inf。'
-                if any(',inf' in k for k in p['keys']):
-                    helptext += '正无穷可写 inf。'
-                if 'empty' in p['keys'] or 'a ∈ ?' in p['prompt']:
-                    helptext += '空集可填 ∅ 或“无解”。'
-            if p['choices']:
-                helptext = '点击选项或填入字母。'
-            elif '? 个' in p['prompt']:
-                helptext = '填入个数。'
-            elif len(p['keys']) == 1 and p['keys'][0] in 'ABCD':
-                helptext = '选择题填字母。'
-            elif any(k in 'ABCD' for k in p['keys']):
-                helptext += '选择题填字母。'
-            body = f"""<form>{body}<div class="check"><button>检查</button>
-                <span role="status">按回车也能检查</span></div><small>{helptext}</small></form>"""
+            hint = '点击选项或填入字母。' if p['choices'] else (
+                '选择题填字母。' if p['keys'][0] in 'ABCD' else '')
+            body = f'<form>{body}{controls(p["keys"], hint)}</form>'
         else:
-            body += ('<p class="note">请在纸上写出分类过程。</p><details><summary>查看答案</summary>'
+            body += (f'<p class="note">{p.get("note", "请在纸上写出分类过程。")}</p><details><summary>查看答案</summary>'
                      f'<div class="work">{solution(p)}</div></details>')
     else:
         tag = kind if p['layout'] == 'laws' else f'{kind}　/　{deck.groups[group-1]}'
         body = (f'<div class="{p["layout"]}">{p["body"]}</div>'
                 if p['layout'] else lines(p['body']))
+        body = illustrated(body, p)
         if p['diagram']:
             body = '<div class="split"><div>' + body + '</div>' + graph(p['diagram']) + '</div>'
     return f"""<section {attr}><div class="tag">{tag}</div>
@@ -223,6 +221,8 @@ def teacher(deck):
             out.append(f"""<h2 id="g{p['group']}">{p['group']}　{p['title']}</h2>
             <div class="box"><h3>{title}</h3>{lines(why)}<h4>逐题安排</h4>{lines(use)}
             <h4>易错处</h4>{lines(trap)}</div>""")
+        elif 'num' not in p and p['kind'] != '休息':
+            out.append(f'<h3 id="n{p["id"]}">第 {p["id"]} 页　{p["title"]}</h3>'+illustrated(f'<div class="{p["layout"]}">{p["body"]}</div>' if p['layout'] else lines(p['body']),p))
         elif 'num' in p:
             out.append(f"""<article id="q{p['num']}"><small>练习　/　课件第 {p['id']} 页</small>
             <h3>{p['title']}</h3>{prompt(p, teacher=True)}
@@ -233,9 +233,9 @@ def teacher(deck):
 def write(name, title, content, script='', styles=('inequalities.css',), *, out=None):
     css = '\n'.join((HERE / style).read_text('utf-8-sig') for style in styles)
     if script:
-        css += HEADER_CSS
+        css += HEADER_CSS + (HERE/'inequality_inputs.css').read_text('utf8')
         files = (script,) if isinstance(script, str) else script
-        script = '\n'.join((HERE / file).read_text('utf-8') for file in files)
+        script = '\n'.join((HERE / file).read_text('utf-8') for file in (*files, 'inequality_inputs.js'))
         script = '<script>' + script + '</script>'
     ((out or OUT) / name).write_text(f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -246,7 +246,7 @@ def write(name, title, content, script='', styles=('inequalities.css',), *, out=
 def build_deck(deck):
     options = ''.join(f'<option value="{p["id"]}">{p["id"]:02}　{p.get("menu",p["title"])}</option>' for p in deck.slides)
     notes = deck.teacher(BOOK, link) if hasattr(deck, 'teacher') else teacher(deck)
-    label = getattr(deck, 'label', f"第 {getattr(deck,'lesson',3)} 讲")
+    label = deck.slug[:2]
     write(deck.slug, deck.title, f"""<div id="deck">
     {header(label, deck.title)}
     <main>{''.join(slide(deck, p) for p in deck.slides)}</main>
@@ -263,10 +263,7 @@ def build_catalog():
     decks = [d for d in DECKS if (OUT / d.slug).is_file()]
     cards = []
     for deck in decks:
-        number = getattr(deck, 'label', deck.slug[:2])
-        parts = [d for d in decks if getattr(d, 'label', d.slug[:2]) == number]
-        if len(parts) == 2:
-            number += ' ' + ('上' if deck is parts[0] else '下')
+        number = deck.slug[:2]
         amount = f'{len(deck.questions)} 题' if deck.questions else '知识点'
         cards.append(f'<a class="card" href="{deck.slug}"><small>{number}　·　{amount}　·　{len(deck.slides)} 页</small>'
                      f'<h2>{escape(deck.title)}</h2><p>{escape(deck.description.rstrip("。"))}。</p></a>')
@@ -284,14 +281,15 @@ def build_catalog():
 def build():
     OUT.mkdir(exist_ok=True)
     sections = []
-    for deck in DECKS:
+    for number, deck in enumerate(DECKS, 1):
+        assert deck.slug.startswith(f'{number:02}-'), deck.slug
         if deck in (parabola, means):
             deck.write(OUT, BOOK)
         else:
             build_deck(deck)
         lesson = getattr(deck, 'lesson', 3)
         if not deck.questions:
-            sections.append(f'<h2>{deck.title}</h2><p><a href="{deck.slug}#p2">知识点讲解</a> · '
+            sections.append(f'<h2>{deck.slug[:2]}　{deck.title}</h2><p><a href="{deck.slug}#p2">知识点讲解</a> · '
                             f'<a href="{BOOK}#page={deck.pdf_page}">第一册 · 第 {lesson} 讲 · 第 {deck.printed} 页 ↗</a></p>')
             continue
         rows = ''.join(f"""<div class="row"><a href="{deck.slug}#p{p['id']}">{p['title']}</a>
@@ -304,7 +302,7 @@ def build():
             if p.get('example') and p.get('kind') == '例题':
                 intro += (f'<p><a href="{deck.slug}#p{p["id"]}">课堂例题 · {escape(p["example"])}</a>'
                           ' · 指定例题，未计入练习题数</p>')
-        sections.append(f'<h2>{deck.title}</h2>{intro}{rows}')
+        sections.append(f'<h2>{deck.slug[:2]}　{deck.title}</h2>{intro}{rows}')
     n = sum(len(d.questions) for d in DECKS)
     build_catalog()
     write('sources.html', '不等式题源索引', f"""<article class="catalog"><a href="index.html">← 不等式</a>

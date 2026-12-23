@@ -13,71 +13,10 @@ function showPage() {
   one('#count').textContent = page + ' / ' + pages.length;
   one('.progress').style.width = page / pages.length * 100 + '%';
   one('main').scrollTop = 0;
-  one('#guide').href = '?teacher#' + (current.dataset.num ? 'q' + current.dataset.num : 'teacher');
+  one('#guide').href = '?teacher#' + (current.dataset.num ? 'q' + current.dataset.num : document.getElementById('n'+page) ? 'n'+page : 'teacher');
 }
 function turn(to) {
   if (pages[to-1]) location.hash = 'p' + to;
-}
-
-// Compare exact decimal and fractional values by cross multiplication.
-function rational(s) {
-  const m = /^([+-]?)(\d+(?:\.\d*)?|\.\d+)(?:\/([+-]?\d+))?$/.exec(s);
-  if (!m) return null;
-  const places = (m[2].split('.')[1] || '').length;
-  const d = 10n ** BigInt(places) * BigInt(m[3] || 1);
-  return d ? [BigInt(m[1]+m[2].replace('.','')), d] : null;
-}
-function equal(a,b) {
-  if (b === 'inf') return a === 'inf' || a === '+inf';
-  if (b === '-inf') return a === '-inf';
-  const x = rational(a), y = rational(b);
-  return !!(x && y && x[0]*y[1] === x[1]*y[0]);
-}
-function matches(value,key) {
-  let s = value.trim().normalize('NFKC').toLowerCase().replace(/[−–]/g,'-')
-    .replace(/∞|infinity/g,'inf').replace(/⁄/g,'/');
-  if (!s || s.length > 100 || /\d\s+\d/.test(s)) return false;
-  s = s.replace(/\s/g,'');
-  if (/^[A-D]$/.test(key)) return s === key.toLowerCase();
-  if (key === 'empty') return ['无解','空集','{}','∅','ø','empty','不存在'].includes(s);
-  if (!/^[[(]/.test(key)) return equal(s,key);
-  if (s[0] !== key[0] || s.at(-1) !== key.at(-1)) return false;
-  const pair = s.slice(1,-1).split(','), answer = key.slice(1,-1).split(',');
-  return pair.length === 2 && pair.every((v,i)=>equal(v,answer[i]));
-}
-for (const form of document.forms) {
-  const status = form.querySelector('[role=status]');
-  const fields = [...form.querySelectorAll('input')];
-  const choices = form.querySelectorAll('.choice-table button');
-  for (const button of choices) {
-    button.closest('tr').onclick = () => {
-      fields[0].value = button.value;
-      fields[0].dispatchEvent(new Event('input', {bubbles:true}));
-      fields[0].focus({preventScroll:true});
-    };
-  }
-  form.oninput = e => {
-    for (const button of choices) {
-      button.setAttribute('aria-pressed', String(matches(e.target.value,button.value)));
-    }
-    const label = e.target.parentNode;
-    delete label.dataset.ok;
-    label.querySelector('b').textContent = '';
-    e.target.removeAttribute('aria-invalid');
-    status.textContent = '按回车也能检查';
-  };
-  form.onsubmit = e => {
-    e.preventDefault();
-    let right = 0;
-    for (const input of fields) {
-      const ok = matches(input.value,input.dataset.key);
-      input.parentNode.dataset.ok = ok ? 'yes':'no';
-      input.setAttribute('aria-invalid', String(!ok));
-      input.nextElementSibling.textContent = ok ? '✓':'×';
-      if (ok) right++;
-    }
-    status.textContent = right === fields.length ? '全部正确' : '答对 ' + right + ' / ' + fields.length + ' 空，修改后再检查。';
-  };
 }
 
 const green = '#087967', grey = '#59766e', orange = '#bc4c24', ink = '#143f38';

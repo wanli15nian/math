@@ -1,10 +1,11 @@
 """第一册第三讲下。运行 build_inequalities.py 生成课件和全章目录。"""
 from html import escape
+from inequality_inputs import controls
 from inequality_nav import HEADER_CSS, header
 from pathlib import Path
 import re
 
-slug = '03-quadratic-functions.html'
+slug = '04-quadratic-functions.html'
 title = '二次函数'
 description = '配方求根、从图像解二次不等式、判别式与最值'
 slides, questions, units = [], [], []
@@ -61,7 +62,7 @@ def unit(name, explain):
     units.append((name, len(slides)+1, explain))
 
 
-page('第一册 · 第 3 讲','二次函数','', 'front', 'Quadratic functions',
+page('A1 数学　/　第 7 章　/　04','二次函数','', 'front', 'Quadratic functions',
      plot('title','二次函数的图像与一对等高点'))
 
 page('复习','从平方求根',
@@ -279,20 +280,13 @@ def task(q, printing=False):
         wide=key[0] in '(['
         if printing:
             return '<span class="paperblank"></span>'
-        return (f'<label class="slot"><input class="{"wide" if wide else "short"}" data-solution="{key}" '
+        return (f'<label class="slot"><input class="{"wide" if wide else "short"}" data-solution="{escape(key)}" '
                 f'aria-label="第 {order} 空" autocomplete="off" spellcheck="false"><b></b></label>')
     body=re.sub('_',field,paragraphs(q['prompt']))
     if printing:
         return body
-    helptext='填写数值，可用分数或小数。'
-    if keys[0][0] in '([':
-        helptext='用区间表示，例如 (1,3]。'
-        if keys[0].startswith('('):
-            helptext='用区间表示，无穷大可写 inf，全体实数可写 R。'
-        elif any('inf' in v for v in keys):
-            helptext+='正无穷可写 inf。'
     feedback=explanation(q) if q['model']=='positive' else ''
-    return f'<form>{body}<div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>{helptext}</small>{feedback}</form>'
+    return f'<form>{body}{controls(keys)}{feedback}</form>'
 
 
 def render(p):
@@ -373,6 +367,8 @@ def write(dest,book):
     here=Path(__file__).resolve().parent
     css=(here/'parabola.css').read_text('utf-8-sig')
     js=(here/'parabola.js').read_text('utf-8-sig')
+    css += (here/'inequality_inputs.css').read_text('utf8')
+    js += '\n' + (here/'inequality_inputs.js').read_text('utf8')
     def option(p):
         label=f'{p["id"]:02}　{p["title"]}'
         if q := p.get('question'):
@@ -383,7 +379,7 @@ def write(dest,book):
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>二次函数 · A1 数学</title><style>{css}{HEADER_CSS}</style></head><body>
 <div id="deck">
-{header('第 3 讲', title)}
+{header(slug[:2], title)}
 <main>{''.join(render(p) for p in slides)}</main>
 <footer><select aria-label="跳转到页面">{choices}</select>
 <span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></footer><div id="progress"></div>

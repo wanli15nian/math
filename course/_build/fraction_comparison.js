@@ -25,13 +25,3 @@ for (const panel of document.querySelectorAll('.fraction-shift')) {
   panel.querySelector('input').addEventListener('input', () => updateFractionComparison(panel));
   updateFractionComparison(panel);
 }
-
-for (const button of document.querySelectorAll('button[data-insert]')) {
-  const input = button.form.querySelector('input');
-  button.onmousedown = event => event.preventDefault();
-  button.onclick = () => {
-    input.focus({preventScroll: true});
-    input.setRangeText(button.dataset.insert, input.selectionStart, input.selectionEnd, 'end');
-    input.dispatchEvent(new Event('input', {bubbles: true}));
-  };
-}

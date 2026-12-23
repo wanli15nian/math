@@ -66,86 +66,6 @@ function prepare(svg) {
 }
 
 
-// Canonical fractions keep recurring decimals distinct from exact answers.
-function scalar(s) {
-  if(s==='inf' || s==='+inf') return 'inf';
-  if(s==='-inf') return s;
-  const m=/^([+-]?)(\d+(?:\.\d*)?|\.\d+)(?:\/([+-]?\d+))?$/.exec(s);
-  if(!m) return null;
-  let n=BigInt(m[1]+m[2].replace('.',''));
-  let d=10n**BigInt(m[2].split('.')[1]?.length || 0)*BigInt(m[3] || 1);
-  if(!d) return null;
-  if(d<0n) {n=-n; d=-d;}
-  let a=n<0n?-n:n, b=d;
-  while(b) [a,b]=[b,a%b];
-  return (n/a)+'/'+(d/a);
-}
-function canonical(s) {
-  s=s.normalize('NFKC').toLowerCase().replace(/[−–]/g,'-').replace(/⁄/g,'/')
-    .replace(/∞|infinity/g,'inf').replace(/≤/g,'<=').replace(/≥/g,'>=');
-  if(/\d\s+\d/.test(s)) return null;
-  s=s.replace(/\s/g,'').replace(/^[xab]∈/,'').replace(/^\{x[|:](.*)\}$/,'$1');
-  if(['>','<','='].includes(s)) return s;
-  if(['r','实数集','全体实数'].includes(s)) return '(-inf,inf)';
-  if(['∅','无解','空集','{}'].includes(s)) return 'empty';
-  const except=/^(?:x(?:!=|≠)|r[\\∖-]\{([^{}]+)\}$)/.exec(s);
-  if(except) {
-    const v=scalar(except[1] || s.slice(except[0].length));
-    return v && ['(-inf,'+v+')','('+v+',inf)'].sort().join('U');
-  }
-  if(!/[()[\]<>]/.test(s)) return scalar(s);
-  const parts=[];
-  for(let part of s.split(/∪|u|或/)) {
-    // Convert a chained comparison or a single ray into interval notation.
-    const m=/^(?:([^<>]+)([<>]=?))?[xab](?:([<>]=?)([^<>]+))?$/.exec(part);
-    if(m && (m[2] || m[3])) {
-      if(m[2] && m[3] && m[2][0]!==m[3][0]) return null;
-      const lt=(m[2] || m[3])[0]==='<';
-      const [a,l,r,b]=lt?m.slice(1):m.slice(1).reverse();
-      part=(l?.endsWith('=')?'[':'(')+(a || '-inf')+','+(b || 'inf')+(r?.endsWith('=')?']':')');
-    }
-    const range=/^([[(])([^,]+),([^,]+)([\])])$/.exec(part);
-    if(!range) return null;
-    const left=scalar(range[2]),right=scalar(range[3]);
-    if(!left || !right) return null;
-    parts.push(range[1]+left+','+right+range[4]);
-  }
-  return [...new Set(parts)].sort().join('U');
-}
-function practice(form) {
-  const inputs=form.querySelectorAll('input'), status=form.querySelector('[role=status]');
-  const choice=/^[A-D]$/.test(inputs[0].dataset.answer);
-  const normalize=value=>choice?value.normalize('NFKC').trim().toUpperCase():
-    canonical(value.normalize('NFKC').replace(/[ck]/gi,'x'));
-  const options=form.querySelectorAll('[data-order]');
-  for(const option of options) option.onclick=()=>{
-    const input=inputs[0];
-    input.value=option.dataset.order;
-    input.dispatchEvent(new Event('input'));
-    input.focus({preventScroll:true});
-  };
-  for(const input of inputs) input.oninput=()=>{
-    for(const option of options) option.setAttribute('aria-pressed',String(normalize(input.value)===option.dataset.order));
-    input.parentElement.className='slot';
-    input.nextElementSibling.textContent='';
-    input.removeAttribute('aria-invalid');
-    status.textContent='回车也可检查';
-  };
-  form.onsubmit=e=>{
-    e.preventDefault();
-    let correct=true;
-    for(const input of inputs) {
-      const answer=normalize(input.dataset.answer);
-      const ok=answer!==null && normalize(input.value)===answer;
-      input.setAttribute('aria-invalid',String(!ok));
-      input.parentElement.className='slot '+(ok?'ok':'bad');
-      input.nextElementSibling.textContent=ok?'✓':'×';
-      if(!ok) correct=false;
-    }
-    status.textContent=correct?'正确':'再试一次';
-  };
-}
-
 if(new URLSearchParams(location.search).has('teacher')) {
   get('#deck').hidden=true;
   get('#teacher').hidden=false;
@@ -172,7 +92,6 @@ if(new URLSearchParams(location.search).has('teacher')) {
     if(pages[n-1]) location.hash='p'+n;
   }
   all('svg[data-plot]').forEach(prepare);
-  all('form').forEach(practice);
   get('select').onchange=e=>go(+e.target.value);
   get('#prev').onclick=()=>go(page-1);
   get('#next').onclick=()=>go(page+1);

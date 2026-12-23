@@ -14,6 +14,31 @@
       "source": "/reference/:path*",
       "destination": "https://github.com/wanli15nian/math/blob/main/reference/:path*",
       "permanent": false
+    },
+    {
+      "source": "/07-inequalities/04-solving-inequalities.html",
+      "destination": "/07-inequalities/01-solving-inequalities.html",
+      "permanent": false
+    },
+    {
+      "source": "/07-inequalities/03-inequalities.html",
+      "destination": "/07-inequalities/02-properties-of-inequalities.html",
+      "permanent": false
+    },
+    {
+      "source": "/07-inequalities/04-am-gm.html",
+      "destination": "/07-inequalities/03-am-gm.html",
+      "permanent": false
+    },
+    {
+      "source": "/07-inequalities/03-quadratic-functions.html",
+      "destination": "/07-inequalities/04-quadratic-functions.html",
+      "permanent": false
+    },
+    {
+      "source": "/07-inequalities/02-linear-inequalities.html",
+      "destination": "/07-inequalities/05-linear-inequalities.html",
+      "permanent": false
     }
   ]
 }

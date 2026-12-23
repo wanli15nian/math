@@ -237,58 +237,6 @@ function signDiagrams(){
   paint();
 }
 
-function fraction(s) {
-  const match=/^([+-]?)(\d*\.?\d+)(?:\/([+-]?\d+))?$/.exec(s);
-  if(!match || Number(match[3])===0) return null;
-  const den=BigInt(match[3]||1)*10n**BigInt((match[2].split('.')[1]||'').length);
-  return [BigInt(match[1]+match[2].replace('.','')),den];
-}
-function same(a,b) {
-  if(b==='-inf') return a==='-inf';
-  if(b==='inf') return ['+inf','inf'].includes(a);
-  const v=fraction(a),w=fraction(b);
-  return !!v && !!w && v[0]*w[1]===v[1]*w[0];
-}
-function correct(input) {
-  const key=input.dataset.solution;
-  let v=input.value.normalize('NFKC').trim().toLowerCase().replace(/[−–]/g,'-').replace(/∞|infinity/g,'inf').replace(/⁄/g,'/');
-  if(!v || v.length>90 || /\d\s+\d/.test(v)) return false;
-  v=v.replace(/\s/g,'');
-  if(key==='(-inf,inf)' && ['r','实数','全体实数','所有实数','实数集'].includes(v)) return true;
-  if(key.startsWith('(') && key.endsWith(')')){
-    const bounds=v.match(/^([^<>]+)([<>])x\2([^<>]+)$/);
-    if(bounds) v=bounds[2]==='<'?'('+bounds[1]+','+bounds[3]+')':'('+bounds[3]+','+bounds[1]+')';
-  }
-  if(key.startsWith('[') || key.startsWith('(')){
-    const parts=v.slice(1,-1).split(',');
-    return v[0]===key[0] && v.at(-1)===key.at(-1) && parts.length===2 &&
-      key.slice(1,-1).split(',').every((n,i)=>same(parts[i],n));
-  }
-  return same(v,key);
-}
-function grade(form) {
-  const status=form.querySelector('[role=status]');
-  form.oninput=e=>{
-    e.target.parentNode.className='slot';
-    e.target.nextElementSibling.textContent='';
-    e.target.removeAttribute('aria-invalid');
-    status.textContent='回车也可检查';
-  };
-  form.onsubmit=e=>{
-    e.preventDefault();
-    let right=0;
-    const fields=form.querySelectorAll('input');
-    for(const field of fields) {
-      const ok=correct(field);
-      right+=Number(ok);
-      field.parentNode.className='slot '+(ok?'ok':'bad');
-      field.nextElementSibling.textContent=ok?'✓':'×';
-      field.setAttribute('aria-invalid',String(!ok));
-    }
-    status.textContent=right===fields.length?'全部正确':'答对 '+right+' / '+fields.length+' 空，可修改后重试。';
-  };
-}
-
 const teacherMode=new URLSearchParams(location.search).has('teacher');
 if(teacherMode) {
   get('#deck').hidden=true;
@@ -319,7 +267,6 @@ if(teacherMode) {
   }
   all('main svg[data-scene]').forEach(prepare);
   signDiagrams();
-  all('form').forEach(grade);
   get('#prev').onclick=()=>go(at-1);
   get('#next').onclick=()=>go(at+1);
   get('select').onchange=e=>go(+e.target.value);

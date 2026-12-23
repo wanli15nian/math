@@ -1,11 +1,12 @@
 """第 7 章导入课，练习选自第一册第 4、8 讲、配套资料和指定真题。由 build_inequalities.py 生成离线课件。"""
 from html import escape
+from inequality_inputs import controls
 import re
 from inequality_sources import ABS, openstax
 
 lesson, printed, pdf_page = 4, 29, 27
 label = '导入课'
-title, slug = '不等式基本原理', '04-solving-inequalities.html'
+title, slug = '不等式基本原理', '01-solving-inequalities.html'
 description = '从差、商、积和数轴上的距离看不等式是怎样得到的'
 script = ('solving.js', 'fraction_comparison.js')
 styles = ('parabola.css', 'solving.css', 'fraction_comparison.css')
@@ -560,24 +561,11 @@ def task_html(q, teacher=False):
                      f'<button type="button" data-order="{letter}" aria-pressed="false">{text}</button>')
         body += '</div>'
     interval = q.get('interval_keys')
-    if interval and not teacher:
-        field += '''<span class="palette" role="group" aria-label="插入符号">
-            <button type="button" data-insert="∪" aria-label="插入并集符号">∪</button>
-            <button type="button" data-insert="∞" aria-label="插入无穷大符号">∞</button>
-        </span>'''
     body += f'<div class="field">{field}</div>'
     if teacher:
         return body
-    if options:
-        hint = '点击选项或填写字母。'
-    elif compare:
-        hint = '填写 >、< 或 =。'
-    elif interval:
-        hint = '用区间作答，分数用 /，全体实数填 R，无解填 ∅。'
-    elif answer[0] in '([':
-        hint = '用区间作答。可用 / 写分数，U 表示并集，inf 表示 ∞。'
-    else:
-        hint = '填写数值。'
+    hint = '点击选项或填写字母。' if options else ''
+    symbols = '<>=' if compare else ('∞∪∅' if interval else '')
     reveal = ''
     if q.get('student_steps'):
         result = q['field'].replace('□', answer) if compare else answer
@@ -586,8 +574,7 @@ def task_html(q, teacher=False):
                   f'<div class="key">{paragraphs(q["student_steps"])}'
                   f'<strong>{label}　{inline_math(result)}</strong></div></details>')
     return f'''<form class="{'compare' if compare or options else ''}">{body}
-        <div class="submit"><button>检查</button><span role="status">回车也可检查</span></div>
-        <small>{escape(hint)}</small></form>{reveal}'''
+        {controls([answer], hint, symbols=symbols)}</form>{reveal}'''
 
 
 def render(p):
@@ -597,7 +584,7 @@ def render(p):
         topics = [(name, n) for name,n,_ in groups]
         nav = ''.join(f'<a href="#p{n}"><small>{i:02}</small>{name}</a>'
                       for i, (name,n) in enumerate(topics,1))
-        return f'''<section id="p1" class="front" hidden><div><div class="type">导入课 · 不等式从哪里来</div>
+        return f'''<section id="p1" class="front" hidden><div><div class="type">01　/　导入课 · 不等式从哪里来</div>
         <h1>{title}<small lang="en">How inequalities arise</small></h1>
         <nav>{nav}</nav></div>
         <figure><svg viewBox="0 0 500 278" role="img" aria-label="a 在 b 的右边，a − b 大于 0">

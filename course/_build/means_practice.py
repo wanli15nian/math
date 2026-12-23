@@ -1,5 +1,6 @@
 """第一册第 4 讲。每个小节的练习按课堂顺序排列。"""
 from html import escape
+from inequality_inputs import controls
 from parabola import formula as math
 
 
@@ -35,8 +36,7 @@ def exercise_body(q, teacher=False):
             '<b aria-live="polite"></b></label>')
         body += f'<p>{q["ask"]}　{blank}{q["suffix"]}</p>'
         if not teacher:
-            return ('<form>'+body+'<div class="submit"><button>检查</button>'
-                    '<span role="status">按回车也能检查</span></div></form>')
+            return '<form>'+body+controls([q['key']])+'</form>'
     solution = f'<h3>答案</h3><p>{q["answer"]}</p><h3>解析</h3>'+lines(q['steps'])
     if teacher:
         return body+solution
