@@ -1,0 +1,187 @@
+:root{--paper:#fcfbf6;--ink:#163933;--jade:#006950;--mist:#eaf4e9;--edge:#cfdfd4;--red:#af461c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+button,input,select{font:inherit;color:inherit;accent-color:var(--jade);min-width:0}
+button,select{border:1px solid #aec7b8;border-radius:6px;background:#fffefa;cursor:pointer;padding:.38em .86em}
+button:disabled{opacity:.38;cursor:auto}
+button:hover:not(:disabled),select:hover{border-color:var(--jade);background:var(--mist)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cd8252;outline-offset:3px}
+a{color:var(--jade);cursor:pointer;text-decoration:none}
+a:hover{color:var(--red)}
+#deck{display:grid;grid-template-rows:auto minmax(0,1fr) auto 3px;height:100dvh}
+header,footer{display:flex;align-items:center;gap:1.25em;padding:.72em 4vw;font-size:15px}
+header{border-bottom:1px solid var(--edge)}
+footer{border-top:1px solid var(--edge)}
+header strong{border-left:1px solid #b9cfc2;padding-left:1.25em;font-weight:500}
+#guide,#count{margin-left:auto}
+#count{font-variant-numeric:tabular-nums;color:#547065}
+select{width:min(34vw,320px)}
+#next,form button{background:var(--jade);color:white;border-color:var(--jade)}
+#next:hover:not(:disabled),form button:hover{background:#104c40}
+#progress{background:var(--jade)}
+main{overflow:auto;display:flex;flex-flow:column;padding:2.5vh 6vw}
+section{margin:auto;width:min(100%,1120px);font-size:clamp(20px,min(1.9vw,3.22vh),29px)}
+section>div,figure{min-width:0}
+.type{color:var(--jade);font-weight:bold;font-size:.73em;letter-spacing:.12em}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:1.65em;line-height:1.3;letter-spacing:.015em;margin:.17em 0 .65em}
+h1 small{display:block;font:normal .48em/1.4 Georgia,serif;letter-spacing:0;margin-top:.2em}
+small{font-size:.73em;color:#547065}
+h1 small:empty{display:none}
+h2{font-size:1.1em;font-weight:600;color:var(--jade)}
+p{margin:.5em 0;text-wrap:pretty}
+math{font-size:1.23em;math-style:normal;font-family:"Cambria Math",math;vertical-align:middle}
+.key{padding:.6em .9em;background:var(--mist);border-left:5px solid #76b49a;margin:.85em 0}
+.key p{margin:.22em 0}
+.board{max-width:960px}
+.line{display:flex;align-items:center;padding:.38em .75em;gap:.5em}
+.line span{width:8em;flex:none;color:#547065;font-size:.82em}
+.line math{font-size:1.34em}
+.line.key{margin:.38em 0;padding-block:.58em;color:var(--jade)}
+.line.key span{color:var(--jade);font-weight:600}
+.compact .line{padding-block:.25em}
+.compact .line math{font-size:1.17em}
+.discriminant .cases{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:.42em .65em;margin:.75em 0 0;padding-left:.75em}
+.cases math{font-size:1.1em}
+.roots .line span{display:none}
+.roots .line{padding:.6em 0}
+.notation{padding:0;margin:.35em 0 0}
+.notation .line{padding-left:calc(.75em - 5px)}
+.notation .line:last-child{font-weight:bold;color:var(--jade)}
+.long .line{padding-block:.23em}
+.long h1{margin-bottom:.32em}
+.long .line math{font-size:1.08em}
+.board p{font-size:.88em;padding-left:.85em}
+.why .question{padding:1em}
+.why .question math{font-size:1.4em}
+.why .question p{padding:0;margin:.55em 0 0;font-size:1em}
+.why .question strong{color:var(--jade)}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:4%}
+.front,.paired{display:grid;grid-template-columns:1fr 1.05fr;gap:4%;align-items:center}
+.front h1{font-size:2.5em;margin-bottom:.52em}
+.front h1 small{font-size:.41em}
+.front nav{display:grid;grid-template-columns:1fr 1fr;gap:.1em .9em}
+.front nav a{padding:.55em 0;border-bottom:1px solid var(--edge);font-size:.85em}
+.front nav small{font:italic .82em Georgia,serif;color:var(--red);margin-right:.6em}
+figure svg,.twin svg{display:block;width:100%;max-height:55vh}
+.front figure svg{max-height:64vh}
+svg text{font:20px "Cambria Math",Cambria,"Microsoft YaHei",serif;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+svg .tick{font-size:15px}
+.coefficients{margin:.55em 0;padding:.55em .75em}
+.coefficients div{display:flex;align-items:center;gap:1.45em;margin-top:.55em}
+.coefficients div math{font-size:1.06em}
+.vertex p{margin:.36em 0}
+.features{display:flex;align-items:center;gap:1.3em;flex-wrap:wrap}
+.features span{white-space:nowrap}
+.vertex h1{margin-bottom:.4em}
+.vertex strong,.coefficients>math{color:var(--jade)}
+.still{position:relative;width:min(100%,70vh);margin:auto;container-type:inline-size}
+.still svg{max-height:none}
+.coordinate{position:absolute;left:46%;top:76%;font-size:4.45cqw;color:var(--red);background:var(--paper);padding:0 .24em}
+.transform figure svg{max-height:65vh}
+@media(min-width:851px){
+ .transform,.vertex{grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:3%;width:min(100%,1300px)}
+ .transform .slider+p{margin-bottom:.22em}
+}
+svg .axisname{font-style:italic}
+.slider{display:grid;align-items:center;grid-template-columns:1.4em minmax(0,1fr) 3.2em;gap:.4em;padding-top:.38em}
+.slider input{width:100%;cursor:pointer}
+.slider i{font:italic 1.2em Cambria,serif}
+.slider output{text-align:right;font-variant-numeric:tabular-nums;font-size:.9em}
+.transform .slider+p{font-size:.8em;margin:.1em 0 .55em}
+.caption{text-align:center;color:var(--jade);font-size:.85em;margin:.35em 0;min-height:1.55em}
+.twin svg{max-height:32vh}
+.twin .key{margin-bottom:0}
+.twin h2{font-size:1em}
+.signs .twin svg{max-height:28vh}
+.extreme-label{font-size:34px;font-weight:600}
+.signs .axisname,.sign-proof .axisname{font-size:29px}
+.signs .key{margin-top:.35em}
+.signs .key p{font-size:.88em}
+.sign-proof{display:grid;grid-template-columns:1fr 32%;align-items:center;gap:.8em;font-size:.88em}
+.sign-proof svg{width:100%;max-height:30vh}
+form:not(:has(.slot.ok)) .sign-proof{display:none}
+form:has(.slot.ok):has(.sign-proof) small{display:none}
+.practice{max-width:980px}
+.practice p{margin:.52em 0}
+.practice p>span,.solution p>span{display:inline-block;margin-right:.65em;white-space:nowrap}
+.slot{display:inline-flex;align-items:center;gap:.22em;vertical-align:middle}
+.slot input{border:1px solid #a5bfad;border-bottom:2px solid var(--jade);border-radius:5px;text-align:center;padding:.12em .2em;background:white}
+.short{width:4em}
+.wide{width:8em}
+.slot b{width:1em;color:var(--jade)}
+.slot.bad b{color:var(--red)}
+.slot.bad input{background:#fff1e9;border-color:var(--red)}
+.slot.ok input{background:var(--mist)}
+.submit{display:flex;gap:1em;align-items:center;font-size:.8em;margin:1.1em 0 .3em}
+article{max-width:960px;margin:auto;padding:3em 4vw}
+article h1{margin:.6em 0}
+article nav{display:flex;gap:.6em 1.2em;flex-wrap:wrap}
+article h2{font-size:1.4em;margin-top:1.8em}
+.solution{border-top:1px solid var(--edge);padding:1em 0;margin:1.6em 0;scroll-margin:.4em}
+.solution h2{margin:.1em 0 .8em}
+.solution h2 small{font-weight:400;font-size:.58em}
+h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
+.solution a{display:inline-block;margin:1em 1.5em 0 0;font-size:.85em;text-decoration:underline;text-underline-offset:.2em}
+.paperblank{display:inline-block;width:4em;border-bottom:1px solid}
+@media(max-width:850px){
+ main{padding:1.7vh 5vw}
+ header,footer{font-size:14px;gap:.65em;padding:.65em 3vw}
+ header strong{padding-left:.7em}
+ select{flex:1;width:0}
+ section{font-size:19px}
+ .front,.paired,.twin{grid-template-columns:1fr;gap:.5em}
+ .front,.paired{max-width:540px}
+ .still{width:min(100%,41vh)}
+ .transform figure svg{max-height:38vh}
+ .vertex h1{margin-bottom:.35em}
+ .features{gap:.7em;font-size:.93em}
+ .coefficients div{gap:1em}
+ .coefficients div math{font-size:1em}
+ .front h1{font-size:2em}
+ .line span{width:6.6em}
+ .twin svg{max-height:20vh}
+ .signs .twin svg{max-height:18vh}
+ .signs .key{margin-top:0}
+ .signs>div>p{font-size:.9em;margin:.3em 0}
+ .sign-proof{grid-template-columns:1fr;gap:.25em}
+ .sign-proof svg{max-height:23vh}
+ figure svg,.front figure svg{max-height:35vh}
+ .line math{font-size:1.15em}
+ .key{margin:.45em 0;padding:.45em .65em}
+ .slider{padding:0}
+ .caption{margin:0}
+}
+@media(max-width:560px){
+ section,article{font-size:clamp(16px,4.6vw,19px)}
+ .line{flex-wrap:wrap;padding:.3em .4em;gap:.2em}
+ .line span{width:100%;font-size:.82em}
+ .line span:empty{display:none}
+ .discriminant .cases{padding-left:.4em;font-size:.94em;column-gap:.35em}
+ .line math,.compact .line math,math{font-size:1.08em}
+ .long .line math{font-size:clamp(14px,4.25vw,21px)}
+ .roots .line math{font-size:clamp(14px,4.55vw,21px)}
+ .roots .key br{display:none}
+ .roots .key{text-wrap:balance}
+ .long .line{padding-block:.16em}
+ header,footer{font-size:13px;gap:.5em}
+ button,select{padding:.52em .55em}
+ h1{font-size:1.48em;margin-bottom:.45em}
+ h1 small{font-size:.57em}
+ .front nav a{font-size:.89em}
+ .practice p{line-height:1.7}
+ .slot input{font-size:16px}
+ .twin .key{padding:.25em .55em}
+ article{padding:1em 5vw}
+}
+@media(max-height:710px) and (max-width:850px){
+ figure svg,.transform figure svg{max-height:30vh}
+ .still{width:min(100%,35vh)}
+ .vertex .coefficients{padding:.35em .65em}
+ .vertex .coefficients div{margin-top:.3em}
+ .vertex h1 small{display:inline;margin-left:.7em}
+ main{padding-block:6px}
+ .paired p{margin:.28em 0}
+ .transform .slider+p{margin-bottom:.22em}
+}

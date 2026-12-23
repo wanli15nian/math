@@ -1,0 +1,223 @@
+"""A1 第一册第 3 讲。每个问号占位符对应一空，按教材原题号计数。"""
+
+GROUPS = ['不等式的基本性质']
+PAGES = []
+
+
+def topic(number, method, example, notes, trap):
+    if number > 1:
+        PAGES.append(dict(kind='休息', title='休息', group=number))
+    PAGES.append(dict(kind='组', title=GROUPS[number-1], group=number,
+                      guide=(method, example, notes, trap)))
+
+
+def learn(kind, title, english, body, diagram='', *, layout=''):
+    PAGES.append(dict(kind=kind, title=title, en=english, body=body,
+                      group=PAGES[-1]['group'], diagram=diagram, layout=layout))
+
+
+def exercise(source, page, level, target, prompt, keys, answer, proof, choices=None, *, supplement=False):
+    n = 1 + sum('num' in p for p in PAGES)
+    keys = keys.split()
+    assert prompt.count('?') == len(keys), source
+    PAGES.append(dict(kind='练习', source=source, group=PAGES[-1]['group'], num=n,
+                      pdf=page, supplement=supplement, level=level, target=target, prompt=prompt,
+                      keys=keys, answer=answer, proof=proof, choices=choices))
+
+
+topic(1, '不等式的基本性质',
+      '两边同加一个数，差不变。\n同向相加后，两边的差等于两个正差之和。\n若 a > b > 0，c > d > 0，则 ac > bc > bd。\n第 02 题中，先把减 b 改成加 (−b)，再把两组上下界分别相加。\n若 a > b 且 ab > 0，将两边同除以 ab，得 1/b > 1/a。\n将 a > b > 0 重复相乘 n 次，就得到 aⁿ > bⁿ。\n若 a 的正 n 次方根不大于 b 的正 n 次方根，两边取 n 次方就会得到 a ≤ b，与已知矛盾。',
+      '第 01 题　由符号判断不等号的方向。\n第 02 题　先把 2 < b < 5 写成 1/5 < 1/b < 1/2，再求商的范围。\n第 03 题　用两个正数检验选项 B。\n第 04 题　把 m、−n、n、−m 排成一列。\n第 05 题　同号看顺序，异号看正负。\n第 06 题　分别检验正向和反向推理。\n第 07 题　两式都非负，可以比较平方。\n第 08 题　先确定 c 的符号，再试 b = 0。\n第 09 题　试用同一组数否定两个命题。\n第 10 题　把和与差当作两个可以独立取值的量。',
+      '分别求出的 a、b 不能随意组合，直接用它们的上下界会放宽 3a + b 的范围。')
+learn('性质', '不等式的基本性质', 'Properties of inequalities', """
+<div class="box"><strong>对称性</strong>
+  <p><span><i>a</i> &gt; <i>b</i></span><span>⇔</span><span><i>b</i> &lt; <i>a</i></span></p>
+</div>
+<div class="box"><strong>传递性</strong>
+  <p><span><i>a</i> &gt; <i>b</i>，<i>b</i> &gt; <i>c</i></span><span>⇒</span><span><i>a</i> &gt; <i>c</i></span></p>
+</div>
+<div class="box"><strong>同加一个数</strong>
+  <p><span><i>a</i> &gt; <i>b</i></span><span>⇒</span><span><i>a</i> + <i>c</i> &gt; <i>b</i> + <i>c</i></span></p>
+</div>
+<div class="box"><strong>同向可加性</strong>
+  <p><span><i>a</i> &gt; <i>b</i>，<i>c</i> &gt; <i>d</i></span><span>⇒</span><span><i>a</i> + <i>c</i> &gt; <i>b</i> + <i>d</i></span></p>
+</div>
+""", layout='laws')
+learn('性质', '同时乘以一个数', 'Multiplying both sides', """
+<table>
+  <thead><tr><th>例　5 &gt; 3</th><th>已知　<i>a</i> &gt; <i>b</i></th></tr></thead>
+  <tbody>
+    <tr><td><span>× 2</span><span>10 &gt; 6</span></td>
+        <td><span><i>m</i> &gt; 0</span><span>⇒</span><span><i>am</i> &gt; <i>bm</i></span></td></tr>
+    <tr><td><span>× 0</span><span>0 = 0</span></td>
+        <td><span><i>m</i> = 0</span><span>⇒</span><span><i>am</i> = <i>bm</i> = 0</span></td></tr>
+    <tr><td><span>× (−2)</span><span>−10 &lt; −6</span></td>
+        <td><span><i>m</i> &lt; 0</span><span>⇒</span><span><i>am</i> &lt; <i>bm</i></span></td></tr>
+  </tbody>
+</table>
+""", layout='multiply')
+learn('性质', '同向可乘性', 'Multiplying inequalities', """
+<div class="box"><strong>例</strong>
+  <p><span>5 &gt; 3，4 &gt; 2</span><span>⇒</span><span>5 × 4 &gt; 3 × 2</span></p>
+</div>
+<div class="box"><strong>同向可乘性</strong>
+  <p><span><i>a</i> &gt; <i>b</i> &gt; 0，<i>c</i> &gt; <i>d</i> &gt; 0</span><span>⇒</span><span><i>ac</i> &gt; <i>bd</i></span></p>
+</div>
+""", layout='laws products')
+
+
+learn('性质', '取倒数', '', """
+<div class="box"><strong>例</strong>
+  <div>
+    <p><span>3 &gt; 2</span><span>⇒</span>
+      <math><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>&lt;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>
+    </p>
+    <p><span>−2 &gt; −3</span><span>⇒</span>
+      <math><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>&lt;</mo><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></math>
+    </p>
+  </div>
+</div>
+<div class="box"><strong><span class="condition">同号</span>取倒数</strong>
+  <p><span><i>a</i> &gt; <i>b</i>，<i>ab</i> &gt; 0</span><span>⇒</span>
+    <math><mfrac><mn>1</mn><mi>a</mi></mfrac><mo>&lt;</mo><mfrac><mn>1</mn><mi>b</mi></mfrac></math>
+  </p>
+</div>
+""", layout='laws products')
+
+learn('性质', '乘方与开方', 'Powers and roots', """
+<p>已知　<i>a</i> &gt; <i>b</i> &gt; 0，<i>n</i> = 2, 3, 4, …</p>
+<div class="box"><strong>乘方</strong>
+  <div>3 &gt; 2　⇒　3² &gt; 2²</div>
+  <math><msup><mi>a</mi><mi>n</mi></msup><mo>&gt;</mo><msup><mi>b</mi><mi>n</mi></msup></math>
+</div>
+<div class="box"><strong>开方</strong>
+  <div>9 &gt; 4　⇒　<math><msqrt><mn>9</mn></msqrt><mo>&gt;</mo><msqrt><mn>4</mn></msqrt></math></div>
+  <math><mroot><mi>a</mi><mi>n</mi></mroot><mo>&gt;</mo><mroot><mi>b</mi><mi>n</mi></mroot></math>
+</div>
+""", layout='powers')
+
+exercise('例题 1（1）', 19, '简单', '正数的大小比较', """
+若 a > b > 0，正确的是 ?
+:A. −a > −b|B. 1/a > 1/b|C. a³ < 0|D. a² > b²
+""", 'D', 'D　a² > b²', """
+由 a > b > 0，得 a² > ab > b²。
+两边同乘 −1 得 −a < −b。
+a、b 都为正，取倒数得 1/a < 1/b。
+又有 a³ > 0，故只有 D 正确。
+""")
+exercise('例题 1（2）', 19, '简单', '五个式子的取值范围（原题改为单选，选项补配）', """
+已知 0 < a < 4，2 < b < 5。
+哪一行全对？ ?
+""", 'C', """
+C
+2 < a + b < 9
+−5 < a − b < 2
+6 < 2a + 3b < 23
+0 < ab < 20
+0 < a/b < 2
+""", """
+把两组界相加，得 0 + 2 < a + b < 4 + 5。
+由 −5 < −b < −2，得 −5 < a − b < 2。
+由 0 < 2a < 8 和 6 < 3b < 15，得 6 < 2a + 3b < 23。
+两数都为正，所以 0 < ab < 4 × 5。
+由 1/5 < 1/b < 1/2，得 0 < a/b < 4 × (1/2)。
+a、b 可独立取值，各式能连续取遍两界之间的值，两端均取不到。
+""", choices=[
+    ('a + b', 'a − b', '2a + 3b', 'ab', 'a/b'),
+    ('(2, 9)', '(−2, −1)', '(6, 23)', '(0, 20)', '(0, 2)'),
+    ('(2, 9)', '(−5, 2)', '(6, 23)', '(0, 20)', '(0, 4/5)'),
+    ('(2, 9)', '(−5, 2)', '(6, 23)', '(0, 20)', '(0, 2)'),
+    ('(2, 9)', '(−5, 2)', '(4, 22)', '(0, 20)', '(0, 2)'),
+])
+exercise('变式 1（1）', 19, '简单', '同乘负数与不等号方向', """
+若 a > b，正确的是 ?
+:A. a − 3 < b − 3|B. 1/a > 1/b|C. −3a < −3b|D. am > bm
+""", 'C', 'C　−3a < −3b', """
+两边同乘 −3，不等号反向，故选 C。
+减 3 不改变方向，故 A 错。
+取 a = 2，b = 1 可否定 B。
+取 m = 0 可否定 D。
+""")
+exercise('基础题组练 3', 7, '简单', '同加一个数、对称性与传递性', """
+~m < 0，n > 0，m + n < 0
+正确的是 ?
+:A. −n < m < n < −m|B. −n < m < −m < n
+:C. m < −n < −m < n|D. m < −n < n < −m
+""", 'D', 'D　m < −n < n < −m', """
+由 m + n < 0，得 m < −n，n < −m。
+由 n > 0，得 −n < 0 < n。
+连起来得 m < −n < n < −m。
+""", supplement=True)
+exercise('基础题组练 6', 8, '简单', '同为正数、同为负数时取倒数', """
+能推出 1/a < 1/b 的有 ? 个。
+=① b > 0 > a|② 0 > a > b
+=③ a > 0 > b|④ a > b > 0
+""", '3', '3 个，①②④。', """
+②④ 中，a、b 同号，且 a > b，所以 1/a < 1/b。
+① 中，1/a < 0 < 1/b。
+③ 中，1/a > 0 > 1/b。
+""", supplement=True)
+exercise('基础题组练 5', 8, '难', '同向相加与同向相乘，检验逆命题', """
+设 a，b ∈ ℝ。
+~p：a > 2 且 b > 1
+~q：a + b > 3 且 ab > 2
+p 是 q 的 ?
+:A. 充分不必要条件|B. 必要不充分条件
+:C. 充要条件|D. 既不充分又不必要条件
+""", 'A', 'A　充分不必要条件', """
+同向相加，得 a + b > 2 + 1 = 3。
+四个数都为正，同向相乘，得 ab > 2 × 1 = 2。
+反过来，取 a = 6，b = 1/2。
+此时 a + b > 3，ab = 3 > 2，但 b < 1。
+""", supplement=True)
+exercise('考点一 第 1 题', 3, '难', '平方与开方，判断能否取等号', """
+设 a ≥ 0，b ≥ 0。
+~A = √a + √b，B = √(a + b)
+一定成立的是 ?
+:A. A ≤ B|B. A ≥ B|C. A < B|D. A > B
+""", 'B', 'B　A ≥ B', """
+A² = a + b + 2√(ab) ≥ a + b = B²。
+A、B 都非负，两边开平方，得 A ≥ B。
+a 或 b 为 0 时，A = B。
+a、b 都为正时，A > B。
+""", supplement=True)
+exercise('考点二 考法全练 2', 5, '难', '判断乘数的正负与零', """
+已知 a < b < c，a + b + c = 0。
+恒成立的是 ?
+:A. a² < b² < c²|B. a∣b∣ < c∣b∣
+:C. ba < ca|D. ca < cb
+""", 'D', 'D　ca < cb', """
+若 c ≤ 0，则 a + b + c < 0，与已知矛盾。
+所以 c > 0。由 a < b，得 ca < cb。
+取 a = −1，b = 0，c = 1。
+此时 A、C 都不成立，B 的两边都等于 0。
+""", supplement=True)
+exercise('综合题组练 2', 10, '难', '用反例检验减法、乘法和取倒数的条件', """
+正确的命题有 ? 个。
+~① a > |b| ⇒ a² > b²
+~② a > b，c > d ⇒ a − c > b − d
+~③ a > b，c > d ⇒ ac > bd
+~④ a > b > 0 ⇒ c/a > c/b
+""", '1', '1 个，只有①正确。', """
+① 由 a > |b| ≥ 0，得 a² > |b|² = b²。
+②③ 取 a = 3，b = 1，c = −2，d = −5。
+② a − c = 5 < 6 = b − d。
+③ ac = −6 < −5 = bd。
+④ 取 c = 1，则 1/a < 1/b。
+""", supplement=True)
+exercise('变式 1（2）', 19, '难', '把所求量写成和与差的组合', """
+已知 3 < a + b < 7，−1 < a − b < 5。
+分别写出下列各式的取值范围。
+=a ?|b ?|3a + b ?
+""", '(1,6) (-1,4) (5,19)', """
+1 < a < 6
+−1 < b < 4
+5 < 3a + b < 19
+""", """
+令 u = a + b，v = a − b，则 3 < u < 7，−1 < v < 5。
+相加得 2 < 2a = u + v < 12，故 1 < a < 6。
+相减得 −2 < 2b = u − v < 8，故 −1 < b < 4。
+3a + b = 2(a + b) + (a − b) = 2u + v。
+所以 2 × 3 − 1 < 3a + b < 2 × 7 + 5。
+每组 u、v 都能还原出唯一的 a、b，因此所得范围恰好。
+""")

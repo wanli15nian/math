@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不等式题源索引 · A1 数学</title><style>/* Shared classroom and handout styles, embedded by build_inequalities.py. */
+:root{--ink:#163d36;--green:#096c59;--pale:#edf5eb;--rule:#d2dfd5;--rust:#b44a26;--dim:#536e66;--paper:#fbfaf5}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:18px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+[hidden]{display:none!important}
+a{color:var(--green);text-underline-offset:4px}
+a:hover,summary:hover{color:var(--rust)}
+button,input,select{font:inherit;color:inherit;min-width:0}
+select,button{padding:7px 14px;background:#fffefa;border:1px solid #adbfaf;border-radius:7px;cursor:pointer}
+button:hover:not(:disabled),.card:hover{background:var(--pale);border-color:var(--green)}
+button:disabled{cursor:default;opacity:.4}
+:focus-visible{outline:3px solid #cb7336;outline-offset:3px}
+#deck{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto 3px}
+header,footer{display:flex;align-items:center;gap:18px;font-size:15px;padding:12px 3.5vw;border-bottom:1px solid var(--rule)}
+header a,footer a,nav a,.card{text-decoration:none}
+header a:last-child{margin-left:auto}
+footer{border-top:1px solid var(--rule);border-bottom:none}
+select{width:min(32vw,315px);text-overflow:ellipsis}
+#count{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--dim)}
+.progress{background:var(--green)}
+main{overflow:auto;display:flex;flex-direction:column;padding:3vh 6vw}
+section{margin:auto;width:100%;max-width:1120px;line-height:1.56;font-size:clamp(21px,1.85vw,29px)}
+h1,h2,h3,h4,p{margin:0;line-height:1.4}
+h1{font-size:1.64em;margin:.24em 0 .55em;letter-spacing:.02em}
+h1 span{font-size:.48em;display:inline-block}
+[lang=en],small,.note,.ref{color:var(--dim);font-weight:400;letter-spacing:0}
+.tag,small,.ref,.note{font-size:clamp(15px,1.1vw,18px)}
+.tag{font-weight:bold;color:var(--green);letter-spacing:.06em}
+p{line-height:1.55;margin:.32em 0;text-wrap:pretty}
+strong,h4{color:var(--green)}
+.box{border-left:5px solid #83bc99;background:var(--pale);padding:.45em .9em;margin:.86em 0}
+.box:last-child{margin-bottom:0}
+.box p{margin:.16em 0}
+.laws{display:grid;gap:1em}
+.laws .box{display:grid;grid-template-columns:8em minmax(0,1fr);align-items:center;margin:0;padding:1em}
+.laws p{font:1.3em/1.35 "Cambria Math",Cambria,serif}
+.laws p{display:grid;grid-template-columns:1fr 2.4em 1fr;white-space:nowrap;margin:0}
+.laws p span:first-child{text-align:right}
+.laws p span:nth-child(2){text-align:center;color:var(--green)}
+.products p{grid-template-columns:1.45fr 2.4em 1fr;align-items:center}
+.products p+p{margin-top:.55em}
+.products math{math-style:normal;justify-self:start}
+.laws .condition{color:var(--rust)}
+.powers .box{display:grid;grid-template-columns:1fr 2.2fr 1.3fr;align-items:center;padding:1em}
+.powers .box div,.powers .box>math{font:1.3em/1.6 "Cambria Math",Cambria,serif;white-space:nowrap}
+.powers .box>math{color:var(--green)}
+@media(max-width:720px){
+ .powers .box{grid-template-columns:1.8fr 1fr;gap:.5em;padding:.75em}
+ .powers strong{grid-column:1/-1}
+ .powers .box div,.powers .box>math{font-size:clamp(16px,4.9vw,22px)}
+}
+.multiply table,.choice-table{border-collapse:collapse;width:100%;margin:1em 0;text-align:center}
+.multiply th,.choice-table thead{background:var(--pale);color:var(--green)}
+.multiply th,.multiply td{padding:.62em 0}
+.multiply th:first-child{width:42%}
+.multiply th+th,.multiply td+td{border-left:4px solid #83bc99}
+.multiply td{border-bottom:1px solid var(--rule);font:1.3em/1.35 "Cambria Math",Cambria,serif;white-space:nowrap}
+.multiply td span{display:inline-block;text-align:left}
+.multiply td:first-child span{width:4.5em}
+.multiply td+td{background:#f2f7ef}
+.multiply td+td span:first-child{width:3em}
+.multiply td+td span:nth-child(2){width:2em;color:var(--green)}
+.multiply td+td span:last-child{width:6.2em}
+.multiply tr:last-child td span:last-child{color:var(--rust)}
+.choice-table th,.choice-table td{padding:.32em .18em;border-bottom:1px solid var(--rule);white-space:nowrap}
+.choice-table td,.choice-table thead th:not(:first-child){font:1.1em/1.35 "Cambria Math",Cambria,serif}
+.choice-table th:first-child{font-size:.85em}
+.choice-table button{padding:.15em .65em}
+form .choice-table tbody tr{cursor:pointer}
+form .choice-table tbody tr:hover,.choice-table tr:has([aria-pressed=true]){background:var(--pale)}
+.choice-table button[aria-pressed=true]{background:var(--green);color:white}
+@media(max-width:720px){
+ .multiply td{font-size:clamp(16px,4.8vw,23px)}
+ .multiply td:first-child span{display:block;margin:auto;text-align:center}
+ .multiply td+td span:first-child,.multiply td+td span:nth-child(2){width:auto;margin-right:.4em}
+ .multiply td+td span:last-child{width:auto}
+ .multiply th:first-child{width:36%}
+ .multiply th{font-size:.9em}
+ .choice-table{font-size:clamp(12px,3.55vw,19px)}
+ .choice-table th,.choice-table td{padding:.55em .06em}
+ .choice-table button{min-width:2em;padding:.3em .1em}
+ #teacher .choice-table{font-size:clamp(11px,3.25vw,17px)}
+}
+@media(max-width:960px){
+ .laws{gap:.75em}
+ .laws .box{display:block;padding:.6em .7em}
+ .laws p{font-size:clamp(18px,5.3vw,25px);line-height:1.35;margin:.35em 0 0;grid-template-columns:1fr 1.65em 1fr}
+ .products p{grid-template-columns:1.7fr 1.65em 1fr}
+}
+@media(max-width:370px){
+ .laws p{font-size:16px}
+}
+.eq,.case,.options,.frac,.fields{font-family:"Cambria Math",Cambria,"Microsoft YaHei",serif}
+.eq{padding-left:1em;font-size:1.1em;line-height:1.4}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.91em;line-height:1.06;margin:0 .12em}
+.frac>span{padding:.07em .18em}
+.frac>span:first-child{border-bottom:1px solid}
+.split{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:4%;align-items:center}
+.cover h1{font-size:clamp(42px,4.5vw,72px);margin:.1em 0}
+.cover p{font:1.15em Georgia,serif;margin:0;color:var(--green)}
+.cover nav{display:grid;margin-top:1.4em;font-size:.85em}
+.cover a{border-bottom:1px solid var(--rule);padding:.33em .1em;display:flex;align-items:center;gap:1em}
+.cover a:hover{background:var(--pale)}
+.cover small{font:italic .86em Georgia;color:var(--rust)}
+.tea{display:grid;place-items:center}
+figure{margin:0;width:100%}
+figure svg{width:100%;display:block;overflow:hidden}
+figure label,.marks{display:flex;gap:12px;justify-content:center;align-items:center;line-height:1.35;font-size:.85em}
+figure input{accent-color:var(--green);width:70%}
+output{font-variant-numeric:tabular-nums;min-width:3.2em}
+.marks{margin:.6em 0}
+.marks button{font-size:.83em;padding:4px 10px}
+figcaption{text-align:center;font-size:.82em;line-height:1.6}
+figcaption b{color:var(--rust)}
+form{margin-top:1em}
+.fields,.options{display:flex;align-items:center;flex-wrap:wrap;gap:.45em 1.15em;margin:.65em 0}
+.fields>span,.options>span{display:inline-flex;align-items:center;gap:.38em}
+.options{background:#f1f3eb;padding:.55em .85em;justify-content:space-between}
+.options:has(>span:nth-child(2):last-child){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr))}
+.entry{display:inline-flex;position:relative;vertical-align:middle;align-items:center;padding-right:1em}
+.entry b{font:bold .8em sans-serif;position:absolute;right:0}
+.entry input{width:4.1em;text-align:center;background:white;border:1px solid #97b7a9;border-bottom:2px solid var(--green);padding:.18em;border-radius:5px;line-height:1.36}
+.entry.range input{width:7.5em}
+.entry[data-ok="yes"]{color:#126541}
+.entry[data-ok="yes"] input{background:#e2f4e7}
+.entry[data-ok="no"]{color:#aa3616}
+.entry[data-ok="no"] input{background:#fff1e7;border-color:#b45726}
+.check{display:flex;align-items:center;gap:14px;font-size:17px;margin:1.4em 0 .25em}
+.check button,#next{color:white;background:var(--green);border-color:var(--green)}
+.check button:hover:not(:disabled),#next:hover:not(:disabled){background:#084f40}
+.note{margin:1.6em 0 1em}
+details{border-top:1px solid var(--rule);padding-top:.5em}
+summary{color:var(--green);font-size:.85em;cursor:pointer}
+.work{font-size:.82em}
+.case{display:grid;grid-template-columns:1fr 1.65fr 1.25fr;gap:.4em;margin:.25em 0}
+.case span:first-child{font-weight:bold}
+#teacher,.catalog{max-width:1040px;padding:36px 5vw 90px;margin:auto}
+article h1{margin:.65em 0;font-size:2em}
+article h2{font-size:1.55em;margin:1.75em 0 .5em}
+article h3{font-size:1.25em;margin:.5em 0}
+article h4{margin:1.05em 0 .35em}
+article nav,.ref{display:flex;flex-wrap:wrap;gap:.65em 1.25em}
+article nav a{text-decoration:underline}
+article article{margin:1.35em 0;padding:1.4em;background:#fffefa;border:1px solid var(--rule);border-radius:9px}
+article,.box,h2{scroll-margin:1em}
+.ref{border-top:1px solid var(--rule);padding-top:1em;margin-top:1.25em;justify-content:space-between}
+.blank{display:inline-block;border-bottom:1px solid;min-width:3em;margin:0 .2em}
+.blank.range{min-width:6em}
+.answer{margin-top:.45em}
+.catalog .tag{margin-top:2em}
+.catalog h1,.card h2{margin:.15em 0 .4em}
+.card{display:block;border:1px solid var(--rule);border-radius:10px;padding:1.25em;background:white;margin:1.5em 0}
+.card p{margin:0;color:var(--dim)}
+.row{display:grid;grid-template-columns:5em 1fr 1fr;gap:1em;padding:.85em 0;border-top:1px solid var(--rule);font-size:16px}
+@media(min-width:801px) and (max-height:820px){
+ main{padding-block:14px}section{font-size:clamp(20px,1.75vw,24px)}.box{margin:.65em 0}
+ .cover a{padding:.23em .1em}.cover nav{margin-top:1em}figure svg{max-height:37vh}.cover svg{max-height:55vh}
+}
+@media(max-width:800px){
+ .split{grid-template-columns:1fr;gap:1em}figure{max-width:440px;margin:auto}
+ main{padding:20px 5vw}section{font-size:19px}h1{font-size:1.5em}h1 span{display:block;font-size:16px;margin-top:.35em}
+ .box{padding:.5em .7em}.eq{font-size:1em;padding:0}
+ .cover a{font-size:18px}.cover h1{font-size:39px}.cover p{font-size:22px}
+ .cover figure{max-width:280px}.fields,.options{gap:.55em 1em}
+ .options{display:grid;grid-template-columns:1fr 1fr;padding:.55em;font-size:.94em}
+ header,footer{font-size:14px;padding:10px 12px;gap:8px}
+ footer button,select{padding:7px 8px}select{width:0;flex:1}
+ .tag,small,.note,.ref{font-size:14px}
+ .case{grid-template-columns:1fr 1fr;gap:.12em .45em;padding:.38em 0}
+ .case span:first-child{grid-column:1/-1}
+ #teacher,.catalog{font-size:17px;padding:20px 4vw 52px}article article{padding:.9em}
+ article h1{font-size:1.6em}.row{display:flex;flex-direction:column;gap:.3em}
+ .work{font-size:.92em}
+}
+@media(max-width:430px){
+ header,footer{font-size:13px;gap:6px}footer button{padding-inline:6px}
+ .case{display:flex;flex-direction:column}.entry input{font-size:18px}
+ form .eq,#teacher .eq{font-size:clamp(16px,4.8vw,19px)}
+ form p .entry.short input{width:3.1em}
+ .options{font-size:16px;gap:10px 5px}
+}
+@media print{body{background:white}#teacher{padding:0}article article,.box{break-inside:avoid}footer,header,.progress{display:none}#deck{display:block}main{overflow:visible}}
+</style></head><body><article class="catalog"><a href="index.html">← 不等式</a>
+    <h1>第 3 讲 · 题源索引</h1><p>共 19 题。主教材按印刷页码，配套讲义按 PDF 页码。</p>
+    <p>点击题号打开课件，点击出处打开本地 PDF。</p><h2>不等式的基本性质</h2><div class="row"><a href="03-inequalities.html#p7">第 01 题</a>
+            <span>正数的大小比较 · 简单题</span><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=19" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 20 页 · 例题 1（1） ↗</a></div><div class="row"><a href="03-inequalities.html#p8">第 02 题</a>
+            <span>五个式子的取值范围（原题改为单选，选项补配） · 简单题</span><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=19" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 20 页 · 例题 1（2） ↗</a></div><div class="row"><a href="03-inequalities.html#p9">第 03 题</a>
+            <span>同乘负数与不等号方向 · 简单题</span><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=19" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 20 页 · 变式 1（1） ↗</a></div><div class="row"><a href="03-inequalities.html#p10">第 04 题</a>
+            <span>同加一个数、对称性与传递性 · 简单题</span><a href="../../reference/pdf/02-不等式/第1讲　不等关系与不等式.pdf#page=7" target="_blank" rel="noopener">不等关系与不等式 · PDF 第 7 页 · 基础题组练 3 ↗</a></div><div class="row"><a href="03-inequalities.html#p11">第 05 题</a>
+            <span>同为正数、同为负数时取倒数 · 简单题</span><a href="../../reference/pdf/02-不等式/第1讲　不等关系与不等式.pdf#page=8" target="_blank" rel="noopener">不等关系与不等式 · PDF 第 8 页 · 基础题组练 6 ↗</a></div><div class="row"><a href="03-inequalities.html#p12">第 06 题</a>
+            <span>同向相加与同向相乘，检验逆命题 · 难题</span><a href="../../reference/pdf/02-不等式/第1讲　不等关系与不等式.pdf#page=8" target="_blank" rel="noopener">不等关系与不等式 · PDF 第 8 页 · 基础题组练 5 ↗</a></div><div class="row"><a href="03-inequalities.html#p13">第 07 题</a>
+            <span>平方与开方，判断能否取等号 · 难题</span><a href="../../reference/pdf/02-不等式/第1讲　不等关系与不等式.pdf#page=3" target="_blank" rel="noopener">不等关系与不等式 · PDF 第 3 页 · 考点一 第 1 题 ↗</a></div><div class="row"><a href="03-inequalities.html#p14">第 08 题</a>
+            <span>判断乘数的正负与零 · 难题</span><a href="../../reference/pdf/02-不等式/第1讲　不等关系与不等式.pdf#page=5" target="_blank" rel="noopener">不等关系与不等式 · PDF 第 5 页 · 考点二 考法全练 2 ↗</a></div><div class="row"><a href="03-inequalities.html#p15">第 09 题</a>
+            <span>用反例检验减法、乘法和取倒数的条件 · 难题</span><a href="../../reference/pdf/02-不等式/第1讲　不等关系与不等式.pdf#page=10" target="_blank" rel="noopener">不等关系与不等式 · PDF 第 10 页 · 综合题组练 2 ↗</a></div><div class="row"><a href="03-inequalities.html#p16">第 10 题</a>
+            <span>把所求量写成和与差的组合 · 难题</span><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=19" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 20 页 · 变式 1（2） ↗</a></div><h2>二次函数</h2><div class="row"><a href="03-quadratic-functions.html#p11">第 01 题</a>
+            <span>开口向上，没有零点 · 简单题</span><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=28" target="_blank" rel="noopener">第一册 · 第 4 讲 · 第 30 页 · 变式 1（1） ↗</a></div><div class="row"><a href="03-quadratic-functions.html#p12">第 02 题</a>
+            <span>区间内的最大值和最小值 · 简单题</span><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=20" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 21 页 · 例题 2 ↗</a></div><div class="row"><a href="03-quadratic-functions.html#p13">第 03 题</a>
+            <span>闭区间上的最值 · 简单题</span><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=26" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 27 页 · 课后巩固 1 ↗</a></div><div class="row"><a href="03-quadratic-functions.html#p14">第 04 题</a>
+            <span>由最小值求参数范围 · 简单题</span><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=23" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 24 页 · 例题 5（2） ↗</a></div><div class="row"><a href="03-quadratic-functions.html#p15">第 05 题</a>
+            <span>存在一个非负函数值 · 简单题</span><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=25" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 26 页 · 例题 6 ↗</a></div><div class="row"><a href="03-quadratic-functions.html#p16">第 06 题</a>
+            <span>区间上恒不大于零 · 简单题</span><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=26" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 27 页 · 课后巩固 3 ↗</a></div><div class="row"><a href="03-quadratic-functions.html#p17">第 07 题</a>
+            <span>非对称区间上恒不大于零 · 难题</span><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=23" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 24 页 · 例题 5（1） ↗</a></div><div class="row"><a href="03-quadratic-functions.html#p18">第 08 题</a>
+            <span>除以 x² 求参数范围 · 难题</span><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=25" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 26 页 · 变式 6（1） ↗</a></div><div class="row"><a href="03-quadratic-functions.html#p19">第 09 题</a>
+            <span>提取 a 后求参数范围 · 难题</span><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=25" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 26 页 · 变式 6（2） ↗</a></div></article></body></html>
