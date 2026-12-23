@@ -39,7 +39,7 @@ function stillGraph(svg,cover) {
   const r=cover?2.8:2.35;
   const marks=cover ? segment(X(-.6),Y(f(-.6)),X(2.6),Y(f(2.6)),rust,2,true)
     +point(X(-.6),Y(f(-.6)),rust)+point(X(2.6),Y(f(2.6)),rust)
-    : textAt(X(1)+43,43,'x = h',rust)+textAt(450,54,'a > 0')
+    : textAt(450,54,'a > 0')
     +segment(X(1),Y(f(1)),X(1)+36,Y(f(1))+41,rust,1.5);
   svg.innerHTML=grid+axis(1)+arc(f,1-r,1+r)+marks+point(X(1),Y(f(1)),rust);
 }
@@ -84,14 +84,174 @@ function prepare(svg) {
     const h=-.5, k=f(h);
     svg.innerHTML=grid+arc(f,h-2.2,h+2.2)+point(X(h),Y(k),rust)
       +textAt(X(h)-30,Y(k)+(sign>0?50:-28),sign>0?'最低点':'最高点',rust,'extreme-label');
-  } else if(['up','down'].includes(scene)) {
-    const sign=scene==='up'?1:-1;
-    const {X,Y,arc,grid,axis}=plane(188,215,72,47);
-    const fn=x=>sign*((x-1)**2-3);
-    svg.innerHTML=grid+axis(1)+arc(fn,-1.65,3.65)+point(X(1),Y(fn(1)),rust)
-      +textAt(325,Y(fn(1))+sign*28,'(h, k)',rust);
   } else if(scene==='title' || scene==='fixed') stillGraph(svg,scene==='title');
   else interactive(svg);
+}
+
+function readGraph(){
+  const svg=get('#read-graph svg');
+  const buttons=all('.read-options button'), notes=all('#read-graph .caption>div');
+  function select(i){
+    buttons.forEach((b,j)=>{
+      b.setAttribute('aria-pressed',String(i===j));
+      notes[j].hidden=i!==j;
+    });
+    drawSolution(svg,-4,1,buttons[i].dataset.relation,true);
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>select(i));
+  select(0);
+}
+
+// The reflected curve is −f(x). Its roots are unchanged.
+function signCase(k, direction, op) {
+  if(!op) return {closed:true,outside:false,inside:false};
+  const equals=op==='=', closed=equals || op==='≥' || op==='≤';
+  const outside=!equals && (op==='>' || op==='≥')===(direction>0);
+  const inside=!equals && !outside;
+  const left=closed?'≤':'<', right=closed?'≥':'>';
+  let result;
+  if(k<0) result=equals?'{x₁, x₂}':outside?
+    `x ${left} x₁ 或 x ${right} x₂`:`x₁ ${left} x ${left} x₂`;
+  else if(k===0) result=outside?(closed?'ℝ':'x ≠ x₀'):(closed?'{x₀}':'∅');
+  else result=outside?'ℝ':'∅';
+  return {closed,outside,inside,result};
+}
+function drawSolution(svg,k,direction,op,example=false) {
+  const {closed,outside,inside,result}=signCase(k,direction,op);
+  const [cx,cy,sx,sy,yAxis]=example?[210,178,48,34,210]:[170,95,36,17,134];
+  const X=u=>cx+sx*u, Y=u=>cy-sy*direction*(u*u+k);
+  const edge=2*cx-16, span=Math.sqrt((cy-12)/sy-k);
+  const roots=k<0?[-2,2]:k===0?[0]:[];
+  const labels=example?['−2','2']:k<0?['x₁','x₂']:['x₀'];
+  let g=segment(14,cy,edge,cy)+segment(yAxis,2*cy-8,yAxis,9)
+    +stroke(`M${edge-8} ${cy-4}l8 4 -8 4 M${yAxis-4} 17l4 -8 4 8`)
+    +textAt(edge,cy+24,'x',grey,'axisname')+textAt(yAxis+17,20,'y',grey,'axisname');
+  const cuts=[-span,...roots,span];
+  for(let i=1;i<cuts.length;i++){
+    const l=cuts[i-1],r=cuts[i],m=(l+r)/2;
+    const active=op && (m*m+k>0?outside:inside);
+    const control=2*Y(m)-(Y(l)+Y(r))/2;
+    g+=stroke(`M${X(l)} ${Y(l)}Q${X(m)} ${control} ${X(r)} ${Y(r)}`,active?rust:ink,active?5:3);
+    if(active){
+      const x1=i===1?16:X(l),x2=i===cuts.length-1?edge:X(r);
+      g+=segment(x1,cy,x2,cy,rust,5);
+      if(i===1) g+=stroke(`M26 ${cy-6}l-10 6 10 6`,rust,3);
+      if(i===cuts.length-1) g+=stroke(`M${edge-10} ${cy-6}l10 6 -10 6`,rust,3);
+    }
+  }
+  roots.forEach((r,i)=>{
+    const color=!op?ink:closed || outside || (inside && k<0)?rust:grey;
+    g+=`<circle cx="${X(r)}" cy="${cy}" r="6" fill="${!op?ink:closed?rust:'var(--paper)'}" stroke="${color}" stroke-width="2.8"/>`;
+    g+=textAt(X(r)+(r<0?-17:17),cy+(direction>0?26:-14),labels[i],ink);
+  });
+  if(example){
+    g+=textAt(330,330,'y = x² − 4');
+    if(op!=='='){
+      for(const x of (inside?[-1,1]:[-2.65,2.65])){
+        g+=segment(X(x),Y(x),X(x),cy,rust,1.6,true)+point(X(x),Y(x),rust);
+      }
+    }
+  }else if(k!==0){
+    g+=segment(yAxis,Y(0),cx,Y(0),grey,1.5,true)
+      +textAt(yAxis-14,Y(0)+6,'k',grey,'axisname')
+      +point(cx,Y(0),op?ink:rust);
+  }
+  svg.innerHTML=g;
+  if(example){
+    const desc={'=':'图像与 x 轴交于 (−2, 0) 和 (2, 0)','>':'x < −2 或 x > 2 时，图像在 x 轴上方','<':'−2 < x < 2 时，图像在 x 轴下方'};
+    svg.setAttribute('aria-label','f(x) = x² − 4，'+desc[op]);
+    return;
+  }
+  svg.setAttribute('aria-label',op?`f(x) ${op} 0 的解集为 ${result}`:
+    (direction>0?'开口向上，':'开口向下，')+(k<0?'与 x 轴有两个交点':k===0?'与 x 轴相切':'与 x 轴没有交点'));
+}
+
+function signDiagrams(){
+  readGraph();
+  const board=get('.comparison');
+  const tabs=all('.views button'), diagrams=all('.diagram');
+  const check=board.querySelector('input'),flip=board.querySelector('.flip');
+  const rows=all('.overview [data-row]');
+  let view=0, direction=1, row=0;
+  function paint(){
+    const up=direction===1, compare=view===-1;
+    const side=up?'上':'下', other=up?'下':'上', extreme=up?'最低点':'最高点';
+    const value=up?'最小值':'最大值', sign=up?'>':'<', opposite=up?'<':'>';
+    const position=['在轴'+other+'方','在轴上','在轴'+side+'方'];
+    const heights=[-4,0,2], signs=[opposite,'=',sign];
+    const condition=up?'≥':'≤';
+    const phrase=up?'大于':'小于';
+    const op=(check.checked?'=≥≤':'=><')[row];
+    const terms=up?['有正有负','恒非负','恒正']:['有正有负','恒非正','恒负'];
+    const delta=up?'异号':'同号';
+    flip.textContent=up?'翻转为开口向下':'翻转为开口向上';
+    board.querySelector('.orientation span').textContent=`a ${sign} 0，图像开口向${side}，顶点的纵坐标 k 是${value}。`;
+    tabs.forEach((b,i)=>{
+      if(i<3) b.textContent=position[i];
+      b.setAttribute('aria-pressed',String(+b.dataset.view===view));
+    });
+    board.querySelector('.overview').hidden=!compare;
+    board.querySelector('.focus').hidden=compare;
+    board.querySelector('.connection').textContent=`a ${sign} 0 时，Δ 和 k ${delta}，或同时为 0。`+
+      (compare?'':`这里 k ${signs[view]} 0，所以 Δ ${'>=<'[view]} 0。`);
+    if(!compare){
+      const narrative=[
+        [`从${extreme}向左、向右，曲线都越来越${up?'高':'低'}。`,'左右两边各穿过 x 轴一次。',
+         '把两个交点的横坐标记作 x₁、x₂（x₁ < x₂）。','它们就是方程 f(x) = 0 的两个根。'],
+        [`现在，${extreme}刚好落在 x 轴上。`,'原来的两个交点合成了一个。',
+         '方程 f(x) = 0 有一个重根 x₀ = −b/(2a)。',`除顶点外，整条曲线都在 x 轴${side}方。`],
+        [`${extreme}在 x 轴${side}方，`,`其余各点比它更${up?'高':'低'}。`,
+         'f(x) 的图像与 x 轴没有交点，','所以方程 f(x) = 0 没有实根。']
+      ][view];
+      const key=[
+        [`两根之间，图像在 x 轴${other}方，f(x) ${opposite} 0。`,
+         `两根外侧，图像在 x 轴${side}方，f(x) ${sign} 0。`],
+        [`对所有实数 x，f(x) ${condition} 0。`,'只有 x = x₀ 时，函数值才等于 0。'],
+        [`无论 x 取什么实数，f(x) 都${phrase} 0。`,`不等式 f(x) ${sign} 0 的解集是 ℝ。`]
+      ][view];
+      const lesson=board.querySelector('.lesson');
+      lesson.querySelector('h2').textContent=`${value} k ${signs[view]} 0`;
+      const explain=lesson.querySelector('.explain');
+      explain.replaceChildren();
+      for(let j=0;j<4;j+=2){
+        const p=document.createElement('p');
+        p.append(narrative[j],document.createElement('br'),narrative[j+1]);
+        explain.append(p);
+      }
+      lesson.querySelector('.key').replaceChildren(key[0],document.createElement('br'),key[1]);
+      drawSolution(board.querySelector('.focus svg'),heights[view],direction,null);
+      return;
+    }
+    diagrams.forEach((btn,i)=>{
+      btn.querySelector('span').textContent=`${value} k ${signs[i]} 0`;
+      drawSolution(btn.querySelector('svg'),heights[i],direction,op);
+    });
+    rows.forEach((btn,j)=>{
+      const rel=(check.checked?'=≥≤':'=><')[j];
+      btn.textContent='f(x) '+rel+' 0';
+      btn.setAttribute('aria-pressed',String(j===row));
+      const tr=btn.closest('tr');
+      tr.classList.toggle('selected',j===row);
+      heights.forEach((k,i)=>{
+        const parts=signCase(k,direction,rel).result.split(' 或 ');
+        const td=tr.cells[i+1];
+        td.textContent=parts[0];
+        if(parts.length>1){
+          const rest=document.createElement('span');
+          rest.textContent='或 '+parts[1];
+          td.append(' ',rest);
+        }
+      });
+    });
+    board.querySelectorAll('.verdict td').forEach((td,i)=>td.textContent=terms[i]);
+  }
+  for(const btn of [...tabs,...diagrams]) btn.onclick=()=>{view=+btn.dataset.view; paint();};
+  const derivation=board.querySelector('.derivation');
+  derivation.ontoggle=()=>{if(derivation.open) derivation.scrollIntoView({block:'nearest'});};
+  rows.forEach((btn,i)=>btn.onclick=()=>{row=i;paint();});
+  flip.onclick=()=>{direction*=-1;paint();};
+  check.onchange=paint;
+  paint();
 }
 
 function fraction(s) {
@@ -150,6 +310,7 @@ const teacherMode=new URLSearchParams(location.search).has('teacher');
 if(teacherMode) {
   get('#deck').hidden=true;
   get('#teacher').hidden=false;
+  all('#teacher svg[data-scene]').forEach(prepare);
   document.title='二次函数 · 参考答案';
   document.getElementById(location.hash.slice(1))?.scrollIntoView();
 } else {
@@ -173,7 +334,8 @@ if(teacherMode) {
     get('#guide').href='?teacher#'+(active.dataset.q?'q'+active.dataset.q:'teacher');
     get('main').scrollTop=0;
   }
-  all('svg[data-scene]').forEach(prepare);
+  all('main svg[data-scene]').forEach(prepare);
+  signDiagrams();
   all('form').forEach(grade);
   get('#prev').onclick=()=>go(at-1);
   get('#next').onclick=()=>go(at+1);

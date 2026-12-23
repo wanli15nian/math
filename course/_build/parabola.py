@@ -5,7 +5,7 @@ import re
 
 slug = '03-quadratic-functions.html'
 title = '二次函数'
-description = '配方求根、顶点式与图像、区间最值'
+description = '配方求根、从图像解二次不等式、判别式与最值'
 slides, questions, units = [], [], []
 
 
@@ -61,7 +61,7 @@ def unit(name, explain):
 
 
 page('第一册 · 第 3 讲','二次函数','', 'front', 'Quadratic functions',
-     plot('title','抛物线与一对等高点'))
+     plot('title','二次函数的图像与一对等高点'))
 
 page('复习','从平方求根',
      row('x²=9 ⇒ x=±3') +
@@ -86,25 +86,14 @@ page('复习','求解',
      row('x=h±√{-k/a}','右边非负时') +
      row('x={-b±√{b²-4ac}/2a}','代入 h、k',True), 'board compact')
 
-discriminant_page = len(slides)+1
-page('复习','判别式',
-     row('ax²+bx+c=0, a≠0','一元二次方程') +
-     row('Δ=b²-4ac','判别式',True) +
-     row('x={-b±√{Δ}/2a}','求根公式') +
-     '<div class="cases">'+
-     ''.join(formula('Δ'+sign+'0 ⇒')+'<span>'+result+'</span>' for sign,result in [
-         ('>','有两个不相等的实根'),
-         ('=','有两个相等的实根（重根）'),
-         ('<','没有实根')])+'</div>',
-     'board compact discriminant','Discriminant')
-
 motivation_page = len(slides)+1
 page('引入','为什么研究二次函数？',
-     '<div class="question">'+formula('ax²+bx+c=0')+'　<small>a ≠ 0</small>'
-     '<p>x 取什么值时，等式左边等于 0？</p></div>'
-     '<div class="question key">'+formula('y=ax²+bx+c')+
-     '<p>用 y 表示这个式子的值。</p>'
-     '<p><strong>x 变化时，y 怎样变化？</strong></p></div>',
+     '<h2>解方程</h2>'+formula('ax²+bx+c=0')+'　<small>a ≠ 0</small>'
+     '<p>我们只关心哪些 x 能使 <span>'+formula('ax²+bx+c')+' 等于 0。</span></p>'
+     '<h2>研究二次函数</h2>'+formula('y=ax²+bx+c')+
+     '<p>用 y 表示 '+formula('ax²+bx+c')+' 的值。</p>'
+     '<p>我们不仅关心 y 什么时候等于 0，<br>'
+     '还关心 x 变化时，y 怎样随之变化。</p>',
      'board why')
 
 vertex_page = len(slides)+1
@@ -114,11 +103,12 @@ page('图像','顶点式',
      formula('y=ax²+bx+c')+'　<small>a ≠ 0</small>'
      '<p>配方后</p>'+vertex_form+
      '<p>因为 '+formula('(x-h)²≥0')+'，</p>'
-     '<p>所以 x = h 时，平方项最小，y = k。</p>'
+     '<p>所以 '+formula('x=-{b/2a}')+' 时，平方项为 0，<span>y = k。</span></p>'
      '<div class="features"><span><strong>顶点</strong>　(h, k)</span>'
-     '<span><strong>对称轴</strong>　'+formula('x=h=-{b/2a}')+'</span></div>',
+     '<span><strong>对称轴</strong>　'+formula('x=-{b/2a}')+'</span></div>',
      'paired vertex','Vertex form',
-     '<div class="still">'+plot('fixed','开口向上的抛物线，虚线经过顶点，是对称轴')+
+     '<div class="still">'+plot('fixed','开口向上的二次函数图像，对称轴 x = −b/(2a) 经过顶点')+
+     '<div class="axis-label">'+formula('x=-{b/2a}')+'</div>'
      '<div class="coordinate">'+formula('(-{b/2a},{4ac-b²/4a})')+'</div></div>')
 
 def slider(name, desc, start, end, value, step):
@@ -132,27 +122,52 @@ page('动手试一试','改变 a、h、k',
      slider('a','开口方向和宽窄',0,11,7,1)+'<p>a 的正负决定开口方向，|a| 越大，开口越窄。</p>'+
      slider('h','左右移动',-5,5,1,.5)+'<p>左右移动</p>'+
      slider('k','上下移动',-6,6,-4,.5)+'<p>上下移动</p>',
-     'paired transform','',plot('move','改变 a、h、k，观察抛物线')+
+     'paired transform','',plot('move','改变 a、h、k，观察函数图像的变化')+
      '<div class="caption" aria-live="polite"></div>')
 
-page('性质','顶点与最值',
-     '<div class="twin">'+''.join(
-         '<div>'+plot(scene,desc)+'<div class="key"><h2>'+desc+'</h2><p>'+sign+
-         '　x = h 时，'+extreme+'为 k。</p></div></div>'
-         for scene,desc,sign,extreme in [('up','开口向上','a &gt; 0','最小值'),('down','开口向下','a &lt; 0','最大值')])+'</div>',
-     'extrema','Maximum and minimum')
+reading_page = len(slides)+1
+page('图像','二次函数、方程与不等式',
+     '<div class="quadratic">二次函数　'+formula('f(x)=ax²+bx+c')+'　<small>a ≠ 0</small></div>'
+     '<div class="read-options" role="group" aria-label="选择方程或不等式">'+
+     ''.join(f'<button type="button" data-relation="{escape(op)}" aria-controls="read-graph">'
+             f'<span class="statement"><strong>{name}</strong>{formula("ax²+bx+c"+op+"0")}'
+             f'<span>即 {formula("f(x)"+op+"0")}</span></span>'
+             f'<span class="meaning">{meaning}</span></button>'
+             for op,name,meaning in [
+                 ('=','解方程','就是求 f(x) 的图像与 x 轴交点的横坐标。'),
+                 ('>','解不等式','就是求 f(x) 的图像在 x 轴上方时 x 的取值范围。'),
+                 ('<','解不等式','就是求 f(x) 的图像在 x 轴下方时 x 的取值范围。')])+
+     '</div>', 'paired reading','',
+     '<div id="read-graph"><svg viewBox="0 0 420 360" role="img"></svg>'
+     '<div class="caption" aria-live="polite">'+
+     ''.join(f'<div hidden>例　{formula("x²-4"+op+"0")}<strong>{answer}</strong></div>'
+             for op,answer in [('=','x = −2 或 x = 2'),('>','x &lt; −2 或 x &gt; 2'),('<','−2 &lt; x &lt; 2')])+
+     '</div></div>')
 
-sign_page = len(slides)+1
-page('性质','恒大于 0 与恒小于 0',
-     formula('y=ax²+bx+c')+
-     '<p>'+formula('Δ=b²-4ac<0')+'，图像与 x 轴没有交点。</p>'+
-     '<div class="twin">'+''.join(
-         '<div>'+plot(scene,desc+'，'+position)+
-         '<div class="key"><h2>'+sign+'　'+desc+'</h2><p>'+position+'，所以 '+result+'。</p></div></div>'
-         for scene,sign,desc,position,result in [
-             ('positive','a &gt; 0','开口向上','最低点在 x 轴上方','y 恒大于 0'),
-             ('negative','a &lt; 0','开口向下','最高点在 x 轴下方','y 恒小于 0')])+'</div>',
-     'extrema signs')
+
+discriminant_page = len(slides)+1
+page('图像','顶点与 x 轴的位置',
+     '<button class="flip"></button><p class="orientation">'+formula('f(x)=a(x-h)²+k')+'<span></span></p>'
+     '<div class="views" role="group" aria-label="顶点的位置">'+
+     ''.join(f'<button data-view="{i}">{label}</button>' for i,label in
+             [(0,'在轴下方'),(1,'在轴上'),(2,'在轴上方'),(-1,'三图对照')])+
+     '</div><div class="focus"><svg viewBox="0 0 340 220" role="img"></svg>'
+     '<div class="lesson" aria-live="polite"><h2></h2><div class="explain"></div>'
+     '<div class="key"></div></div></div>'
+     '<div class="overview" hidden>'
+     '<table><thead><tr><th scope="col">图像</th>'+
+     ''.join(f'<th scope="col"><button class="diagram" data-view="{i}"><span></span>'
+             '<svg viewBox="0 0 340 190" role="img"></svg></button></th>' for i in range(3))+
+     '</tr></thead><tbody><tr class="delta"><th scope="row">判别式</th>'+
+     ''.join(f'<td>{formula("Δ"+op+"0")}</td>' for op in '>=<')+
+     '</tr>'+''.join('<tr><th scope="row"><button data-row="'+str(i)+'"></button></th><td></td><td></td><td></td></tr>'
+                    for i in range(3))+
+     '<tr class="verdict"><th scope="row">函数值</th><td></td><td></td><td></td></tr></tbody></table>'
+     '<label><input type="checkbox"> 不等式包含等号</label></div>'
+     '<details class="derivation"><summary>用判别式判断顶点的位置</summary>'
+     '<div class="key"><p>对于 '+formula('f(x)=ax²+bx+c')+'，判别式 <small lang="en">discriminant</small> 为 '+formula('Δ=b²-4ac')+'。</p>'
+     '<p>配方得到顶点的纵坐标　'+formula('k={4ac-b²/4a}=-{Δ/4a}')+'。</p>'
+     '<p class="connection"></p></div></details>', 'comparison')
 
 
 def problem(source, printed, difficulty, focus, body, keys, answer, proof, model='', *, lesson=3, pdf_page=None):
@@ -172,7 +187,7 @@ unit('一元二次不等式','求 y > 0，就是看哪些 x 对应的图像在�
 problem('变式 1（1）',30,'简单','开口向上，没有零点',
         '解下列不等式\nx² + x + 2 > 0\nx ∈ _',
         ['(-inf,inf)'],'x ∈ ℝ。',
-        'a = 1 > 0，抛物线开口向上。\nΔ = 1² − 4 × 1 × 2 = −7 < 0，图像与 x 轴没有交点。\n所以对任意实数 x，x² + x + 2 恒大于 0。',model='positive',lesson=4,pdf_page=28)
+        'a = 1 > 0，函数图像开口向上。\nΔ = 1² − 4 × 1 × 2 = −7 < 0，图像与 x 轴没有交点。\n所以对任意实数 x，x² + x + 2 恒大于 0。',model='positive',lesson=4,pdf_page=28)
 
 unit('区间上的最值','第 02、03 题都开口向上，顶点都在给定区间内。\n最低点给出最小值，再比较两个端点的函数值。')
 problem('例题 2',21,'简单','区间内的最大值和最小值',
@@ -194,7 +209,7 @@ problem('例题 6',26,'简单','存在一个非负函数值',
         ['[-6,inf)'],'[−6, +∞)',
         '令 f(x) = x² + x + a。开口向上，最大值在端点取得。\nf(−2) = a + 2，f(2) = a + 6。\n只需最大值 a + 6 ≥ 0，故 a ≥ −6。\na = −6 时，x = 2 满足要求。')
 
-unit('区间上恒成立','两题都要求整段图像不高于横轴。抛物线开口向上，最大值在端点取得，因此两端都要检验。\n第 06 题的两个端点是 −1 和 1。第 07 题换成 −2 和 1，注意左端点的平方和一次项都变了。')
+unit('区间上恒成立','两题都要求整段图像不高于横轴。函数图像开口向上，最大值在端点取得，因此两端都要检验。\n第 06 题的两个端点是 −1 和 1。第 07 题换成 −2 和 1，注意左端点的平方和一次项都变了。')
 problem('课后巩固 3',27,'简单','区间上恒不大于零',
         '若不等式 x² + 2ax − 3 ≤ 0 对一切 x ∈ [−1, 1] 恒成立，\n求 a 的取值范围。\na ∈ _',
         ['[-1,1]'],'[−1, 1]',
@@ -264,6 +279,7 @@ def render(p):
     body=p['body']
     if p['style']=='front':
         links=[(2,'配方解方程'),(motivation_page,'从方程到函数'),(vertex_page,'顶点式'),(explore_page,'改变 a、h、k'),
+               (reading_page,'从图像读解集'),(discriminant_page,'顶点与判别式'),
                (units[0][1],'基础练习'),(units[2][1],'含参练习')]
         body='<nav>'+''.join(f'<a href="#p{i}"><small>{idx:02}</small>{label}</a>' for idx,(i,label) in enumerate(links,1))+'</nav>'
     if 'question' in p:
@@ -277,12 +293,35 @@ def render(p):
 def teacher(book):
     links=''.join(f'<a href="#g{i}">{name}</a>' for i,(name,_,_) in enumerate(units,1))
     out=[f'<article id="teacher" hidden><a href="{slug}#p1">返回课件</a><h1>二次函数 · 参考答案</h1><nav>'+links+'</nav>',
-         '<h2>从配方到图像</h2><p>先用 h、k 简写配方结果。讲完求根公式，再说明为什么要研究二次式的值随 x 的变化。</p>',
-         f'<p>第 {discriminant_page} 页看根号里的 Δ。Δ &gt; 0 时，加、减得到两个不同的数。Δ = 0 时，加零和减零得到同一个数。Δ &lt; 0 时，负数在实数范围内不能开平方。</p>',
-         f'<p>第 {vertex_page} 页对照顶点式和静态图。平方项在 x = h 时最小。若 a &gt; 0，函数在此取最小值 k。若 a &lt; 0，函数在此取最大值 k。</p>',
+         '<h2>从配方到图像</h2><p>先用 h、k 简写配方结果，再推导求根公式。</p>',
+         f'<p>第 {motivation_page} 页　解方程只需找出使 ax² + bx + c 等于 0 的 x。<br>'
+         '把同一个式子的值记作 y。<br>研究二次函数时，除了看 y 什么时候等于 0，还要看 x 变化时这个式子的值怎样变化。</p>',
+         f'<p>第 {vertex_page} 页对照顶点式和静态图。<br>在 x = −b/(2a) 时，平方项为 0。<br>若 a &gt; 0，函数在此取最小值 k。<br>若 a &lt; 0，函数在此取最大值 k。</p>',
          f'<p>第 {explore_page} 页让学生每次只调一个参数，观察开口和顶点。</p>',
-         f'<p>第 {sign_page} 页对照两幅图。Δ &lt; 0 时，抛物线与 x 轴没有交点。开口向上时，最小值大于 0。开口向下时，最大值小于 0。</p>',
-         '<p>Δ = 0 时，顶点就在 x 轴上，函数值能取到 0。</p>']
+         '<h2>从图像读解集</h2>',
+         f'<p>第 {reading_page} 页　先写出 f(x) = ax² + bx + c（a ≠ 0）。<br>依次点击三个方块，对照图像看 f(x) 等于零、大于零和小于零时，x 可以取哪些值。<br>图中以 f(x) = x² − 4 为例。<br>当纵坐标等于 0 时，点就在 x 轴上。两个交点的横坐标 −2 和 2 就是方程的解。<br>'
+         '切换到大于零或小于零时，先看图中标出的部分，再看 x 轴上同色的范围。<br>'
+         '虚线连接图上的点和它的横坐标。<br>两个交点处的函数值都是 0，所以解严格不等式时两端都用空心点。<br>'
+         '图像在两根之间低于横轴，所以 f(x) &lt; 0 的解集是 (−2, 2)。<br>'
+         '两根外侧的图像高于横轴，所以 f(x) &gt; 0 的解集是 (−∞, −2) ∪ (2, +∞)。</p>',
+         f'<h2>第 {discriminant_page} 页　顶点与 x 轴的位置</h2>'
+         '<p>先固定 a &gt; 0。因为 (x − h)² ≥ 0，所以 f(x) ≥ k，且 x = h 时取到最小值 k。<br>'
+         '依次切换顶点在 x 轴下方、在轴上、在轴上方三种情形。<br>'
+         '随着最低点上移，两根之间的负值区间逐渐缩小，直到两根重合。<br>'
+         '选“三图对照”，点 f(x) &lt; 0，再勾选“不等式包含等号”。<br>看中间一列，解集由空集变为只含重根的集合。</p>'
+         '<p>展开“用判别式判断顶点的位置”。<br>由 k = (4ac − b²)/(4a) 得到 Δ = b² − 4ac = −4ak。<br>'
+         '再看求根公式 x = (−b ± √Δ)/(2a)。<br>'
+         'Δ &gt; 0 时，加、减得到两个不同的实根，记为 x₁ &lt; x₂。<br>'
+         'Δ = 0 时，两个根重合在 x₀ = −b/(2a)，图像与横轴相切。<br>'
+         'Δ &lt; 0 时，负数在实数范围内不能开平方，图像与横轴没有交点。</p>'
+         '<p>把 &gt; 换成 ≥，观察哪些端点由空心变为实心。<br>'
+         '再把 f(x) 换成 −f(x)，三个系数同时变号，零点不变，正负区间互换。</p>',
+         '<p>不等式在 ℝ 上恒成立，等价于解集为 ℝ。<br>严格恒正、恒负要求图像与横轴没有交点。<br>'
+         '允许取等时，还要包括相切的情形。此时只有 x = −b/(2a) 能取等。<br>'
+         '例如 (x − 1)² 的最小值是 0，在 x = 1 时取得，所以它恒非负。</p>',
+         '<p>在 ℝ 上，a &gt; 0 且 Δ ≤ 0 等价于恒非负，a &lt; 0 且 Δ ≤ 0 等价于恒非正。<br>'
+         '全体实数上，开口向上看最小值 k，开口向下看最大值 k。<br>'
+         '在 [3, 5] 上，x² − 4 的最小值是 3² − 4 = 5，两个零点都在区间外。</p>']
     for i,(name,_,guide) in enumerate(units,1):
         out.append(f'<h2 id="g{i}">{name}</h2><div class="key">{paragraphs(guide)}</div>')
         for q in questions:

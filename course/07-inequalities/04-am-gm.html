@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基本不等式 · A1 数学</title><style>:root{--paper:#fcfbf6;--ink:#163933;--jade:#006950;--mist:#eaf4e9;--edge:#cfdfd4;--red:#af461c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+button,input,select{font:inherit;color:inherit;accent-color:var(--jade);min-width:0}
+button,select{border:1px solid #aec7b8;border-radius:6px;background:#fffefa;cursor:pointer;padding:.38em .86em}
+button:disabled{opacity:.38;cursor:auto}
+button:hover:not(:disabled),select:hover{border-color:var(--jade);background:var(--mist)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cd8252;outline-offset:3px}
+a{color:var(--jade);cursor:pointer;text-decoration:none}
+a:hover{color:var(--red)}
+#deck{display:grid;grid-template-rows:auto minmax(0,1fr) auto 3px;height:100dvh}
+header,footer{display:flex;align-items:center;gap:1.25em;padding:.72em 4vw;font-size:15px}
+header{border-bottom:1px solid var(--edge)}
+footer{border-top:1px solid var(--edge)}
+header strong{border-left:1px solid #b9cfc2;padding-left:1.25em;font-weight:500}
+#guide,#count{margin-left:auto}
+#count{font-variant-numeric:tabular-nums;color:#547065}
+select{width:min(34vw,320px)}
+#next,form button{background:var(--jade);color:white;border-color:var(--jade)}
+#next:hover:not(:disabled),form button:hover{background:#104c40}
+#progress{background:var(--jade)}
+main{overflow:auto;display:flex;flex-flow:column;padding:2.5vh 6vw}
+section{margin:auto;width:min(100%,1120px);font-size:clamp(20px,min(1.9vw,3.22vh),29px)}
+section>div,figure{min-width:0}
+.type{color:var(--jade);font-weight:bold;font-size:.73em;letter-spacing:.12em}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:1.65em;line-height:1.3;letter-spacing:.015em;margin:.17em 0 .65em}
+h1 small{display:block;font:normal .48em/1.4 Georgia,serif;letter-spacing:0;margin-top:.2em}
+small{font-size:.73em;color:#547065}
+h1 small:empty{display:none}
+h2{font-size:1.1em;font-weight:600;color:var(--jade)}
+p{margin:.5em 0;text-wrap:pretty}
+math{font-size:1.23em;math-style:normal;font-family:"Cambria Math",math;vertical-align:middle}
+.key{padding:.6em .9em;background:var(--mist);border-left:5px solid #76b49a;margin:.85em 0}
+.key p{margin:.22em 0}
+.board{max-width:960px}
+.line{display:flex;align-items:center;padding:.38em .75em;gap:.5em}
+.line span{width:8em;flex:none;color:#547065;font-size:.82em}
+.line math{font-size:1.34em}
+.line.key{margin:.38em 0;padding-block:.58em;color:var(--jade)}
+.line.key span{color:var(--jade);font-weight:600}
+.compact .line{padding-block:.25em}
+.compact .line math{font-size:1.17em}
+.roots .line span{display:none}
+.roots .line{padding:.6em 0}
+.notation{padding:0;margin:.35em 0 0}
+.notation .line{padding-left:calc(.75em - 5px)}
+.notation .line:last-child{font-weight:bold;color:var(--jade)}
+.long .line{padding-block:.23em}
+.long h1{margin-bottom:.32em}
+.long .line math{font-size:1.08em}
+.board p{font-size:.88em;padding-left:.85em}
+.why h2{font-size:1em;margin:0 0 .4em}
+.why p+h2{margin-top:1.45em}
+.why>div>math{font-size:1.36em}
+.why p{padding:0;margin:.48em 0 0;font-size:.96em}
+.why p math{font-size:1.1em}
+.why p span{display:inline-block;white-space:nowrap}
+.front,.paired{display:grid;grid-template-columns:1fr 1.05fr;gap:4%;align-items:center}
+.front h1{font-size:2.5em;margin-bottom:.52em}
+.front h1 small{font-size:.41em}
+.front nav{display:grid;grid-template-columns:1fr 1fr;gap:.1em .9em}
+.front nav a{padding:.55em 0;border-bottom:1px solid var(--edge);font-size:.85em}
+.front nav small{font:italic .82em Georgia,serif;color:var(--red);margin-right:.6em}
+figure svg{display:block;width:100%;max-height:55vh}
+.front figure svg{max-height:64vh}
+svg text{font:20px "Cambria Math",Cambria,"Microsoft YaHei",serif;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+svg .tick{font-size:15px}
+.coefficients{margin:.55em 0;padding:.55em .75em}
+.coefficients div{display:flex;align-items:center;gap:1.45em;margin-top:.55em}
+.coefficients div math{font-size:1.06em}
+.vertex p{margin:.36em 0}
+.features{display:flex;align-items:center;gap:1.3em;flex-wrap:wrap}
+.features span,.vertex p span{white-space:nowrap}
+.vertex h1{margin-bottom:.4em}
+.vertex strong,.coefficients>math{color:var(--jade)}
+.still{position:relative;width:min(100%,70vh);margin:auto;container-type:inline-size}
+.still svg{max-height:none}
+.coordinate,.axis-label{position:absolute;font-size:4.45cqw;color:var(--red);background:var(--paper);padding:0 .24em}
+.coordinate{left:46%;top:76%}
+.axis-label{left:42%;top:5%;font-size:3.85cqw}
+.transform figure svg{max-height:65vh}
+@media(min-width:851px){
+ .transform,.vertex{grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:3%;width:min(100%,1300px)}
+ .transform .slider+p{margin-bottom:.22em}
+}
+svg .axisname{font-style:italic}
+.slider{display:grid;align-items:center;grid-template-columns:1.4em minmax(0,1fr) 3.2em;gap:.4em;padding-top:.38em}
+.slider input{width:100%;cursor:pointer}
+.slider i{font:italic 1.2em Cambria,serif}
+.slider output{text-align:right;font-variant-numeric:tabular-nums;font-size:.9em}
+.transform .slider+p{font-size:.8em;margin:.1em 0 .55em}
+.caption{text-align:center;color:var(--jade);font-size:.85em;margin:.35em 0;min-height:1.55em}
+.reading{grid-template-columns:1.16fr 1fr;gap:4%;max-width:1240px}
+.reading h1,.comparison h1{font-size:1.5em;margin-bottom:.45em}
+.quadratic{margin-bottom:.95em;white-space:nowrap}
+@media(min-width:851px){
+ .reading{font-size:clamp(17px,min(1.9vw,3.22vh),27px)}
+}
+.read-options{display:grid;gap:.7em;font-size:.86em}
+.read-options button{display:block;text-align:left;padding:.68em .85em;border-left:5px solid #b7d6c5}
+.statement{display:flex;align-items:center;gap:.8em;white-space:nowrap}
+.statement strong{flex:0 0 4.1em;color:var(--jade)}
+.statement span{display:inline-flex;align-items:center;gap:.4em}
+.meaning{display:block;margin-top:.38em;font-size:.94em}
+.read-options button[aria-pressed=true]{background:var(--mist);border-color:var(--jade)}
+.reading svg{max-height:49vh}
+#read-graph .caption{font-size:.85em;margin:0}
+#read-graph strong{display:inline-block;margin-left:1.3em}
+.views{display:flex;align-items:stretch;gap:.6em;font-size:.84em}
+.reading svg text{font-size:21px}
+.comparison{width:min(100%,1120px);font-size:clamp(18px,min(1.7vw,2.9vh),27px)}
+.comparison>div{position:relative}
+.flip{position:absolute;top:1.85em;right:0;font-size:.78em;color:var(--jade)}
+.orientation{margin:0 0 .72em;display:flex;gap:.18em 1.3em;align-items:center;flex-wrap:wrap;font-size:.93em}
+.views{border-bottom:1px solid var(--edge);margin-bottom:.9em;gap:1.25em}
+.views button{padding:.36em .16em;border:0;border-radius:0;border-bottom:3px solid transparent;background:transparent}
+.views button:last-child{margin-left:auto}
+.views button[aria-pressed=true]{color:var(--jade);border-bottom-color:var(--jade);font-weight:bold}
+.focus{display:grid;grid-template-columns:1.05fr 1fr;gap:5%;align-items:center}
+.focus svg{width:100%;max-height:42vh}
+.focus svg text{font-size:16px}
+.lesson p{margin:.64em 0}
+.lesson .key{margin:.65em 0 0;font-size:.95em}
+.derivation{margin-top:.86em}
+.derivation summary{cursor:pointer;color:var(--jade);font-size:.86em}
+.derivation .key{margin:.5em 0 0;font-size:.88em}
+.overview table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88em;text-align:center}
+.overview tr+tr,.overview tbody{border-top:1px solid var(--edge)}
+.overview th{font-weight:500;color:var(--jade)}
+.overview th:first-child{width:17%}
+.overview th,.overview td{padding:.25em 0}
+.overview td span{display:inline-block;white-space:nowrap}
+.overview button{border:0;background:transparent;padding:0 .4em;color:inherit;width:100%}
+.overview .selected{background:#fcf0e4;color:#983719}
+.overview .selected th{color:inherit;font-weight:bold}
+.diagram span{font-weight:bold}
+.diagram svg{display:block;width:100%;max-height:18vh;margin:.18em 0}
+.verdict{color:var(--jade);background:var(--mist)}
+.overview label{display:block;cursor:pointer;font-size:.78em;margin-top:.55em}
+.overview input{vertical-align:middle;width:1em;height:1em;margin:0 .5em 0 0}
+.comparison:has(.overview:not([hidden])) .derivation:not([open]){margin:-1.22em 0 0 auto;width:max-content}
+@media(min-width:741px){
+ .comparison{min-height:min(82vh,29em)}
+ .comparison:has(.overview:not([hidden])) .views{margin-bottom:.34em}
+}
+.extreme-label{font-size:34px;font-weight:600}
+.sign-proof .axisname{font-size:29px}
+.sign-proof{display:grid;grid-template-columns:1fr 32%;align-items:center;gap:.8em;font-size:.88em}
+.sign-proof svg{width:100%;max-height:30vh}
+form:not(:has(.slot.ok)) .sign-proof{display:none}
+form:has(.slot.ok):has(.sign-proof) small{display:none}
+.practice{max-width:980px}
+.practice p{margin:.52em 0}
+.practice p>span,.solution p>span{display:inline-block;margin-right:.65em;white-space:nowrap}
+.slot{display:inline-flex;align-items:center;gap:.22em;vertical-align:middle}
+.slot input{border:1px solid #a5bfad;border-bottom:2px solid var(--jade);border-radius:5px;text-align:center;padding:.12em .2em;background:white}
+.short{width:4em}
+.wide{width:8em}
+.slot b{width:1em;color:var(--jade)}
+.slot.bad b{color:var(--red)}
+.slot.bad input{background:#fff1e9;border-color:var(--red)}
+.slot.ok input{background:var(--mist)}
+.submit{display:flex;gap:1em;align-items:center;font-size:.8em;margin:1.1em 0 .3em}
+article{max-width:960px;margin:auto;padding:3em 4vw}
+article h1{margin:.6em 0}
+article nav{display:flex;gap:.6em 1.2em;flex-wrap:wrap}
+article h2{font-size:1.4em;margin-top:1.8em}
+.solution{border-top:1px solid var(--edge);padding:1em 0;margin:1.6em 0;scroll-margin:.4em}
+.solution h2{margin:.1em 0 .8em}
+.solution h2 small{font-weight:400;font-size:.58em}
+h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
+.solution a{display:inline-block;margin:1em 1.5em 0 0;font-size:.85em;text-decoration:underline;text-underline-offset:.2em}
+.paperblank{display:inline-block;width:4em;border-bottom:1px solid}
+@media(max-width:850px){
+ main{padding:1.7vh 5vw}
+ header,footer{font-size:14px;gap:.65em;padding:.65em 3vw}
+ header strong{padding-left:.7em}
+ select{flex:1;width:0}
+ section{font-size:19px}
+ .front,.paired{grid-template-columns:1fr;gap:.5em}
+ .front,.paired{max-width:540px}
+ .still{width:min(100%,41vh)}
+ .transform figure svg{max-height:38vh}
+ .vertex h1{margin-bottom:.35em}
+ .features{gap:.7em;font-size:.93em}
+ .coefficients div{gap:1em}
+ .coefficients div math{font-size:1em}
+ .front h1{font-size:2em}
+ .line span{width:6.6em}
+ .reading svg{max-height:32vh}
+ .focus{gap:2%}
+ .lesson{font-size:.9em}
+ .overview table{font-size:.83em}
+ .sign-proof{grid-template-columns:1fr;gap:.25em}
+ .sign-proof svg{max-height:23vh}
+ figure svg,.front figure svg{max-height:35vh}
+ .line math{font-size:1.15em}
+ .key{margin:.45em 0;padding:.45em .65em}
+ .slider{padding:0}
+ .caption{margin:0}
+}
+@media(max-width:560px){
+ section,article{font-size:clamp(16px,4.6vw,19px)}
+ .line{flex-wrap:wrap;padding:.3em .4em;gap:.2em}
+ .line span{width:100%;font-size:.82em}
+ .line span:empty{display:none}
+ .line math,.compact .line math,math{font-size:1.08em}
+ .long .line math{font-size:clamp(14px,4.25vw,21px)}
+ .roots .line math{font-size:clamp(14px,4.55vw,21px)}
+ .roots .key br{display:none}
+ .roots .key{text-wrap:balance}
+ .long .line{padding-block:.16em}
+ header,footer{font-size:13px;gap:.5em}
+ button,select{padding:.52em .55em}
+ h1{font-size:1.48em;margin-bottom:.45em}
+ h1 small{font-size:.57em}
+ .front nav a{font-size:.89em}
+ .practice p{line-height:1.7}
+ .slot input{font-size:16px}
+ article{padding:1em 5vw}
+}
+@media(max-width:740px){
+ .comparison{max-width:530px;font-size:clamp(16px,4.3vw,19px)}
+ .comparison h1,.reading h1{font-size:1.28em}
+ .orientation{font-size:.87em}
+ .flip{top:0;font-size:.75em;padding:.22em .44em}
+ .views{gap:.35em;justify-content:space-between;font-size:.81em;margin-bottom:.45em}
+ .views button:last-child{margin-left:0}
+ .focus{display:flex;flex-direction:column;gap:.45em}
+ .focus svg{max-height:25vh}
+ .lesson{width:100%;font-size:1em}
+ .lesson p{margin:.33em 0}
+ .overview table{font-size:clamp(12px,3.36vw,17px)}
+ .overview button{padding:.1em}
+ .overview th:first-child{width:20%}
+ .overview td{word-break:keep-all}
+ .overview td{padding:.45em .14em}
+ .diagram svg text{font-size:32px}
+ .comparison:has(.overview:not([hidden])) .derivation:not([open]){margin:.6em 0 0}
+ .reading svg{max-height:32vh}
+ .quadratic{margin-bottom:.64em;font-size:.94em}
+ .read-options{gap:.5em}
+ .read-options button{padding:.5em .58em}
+ .statement{gap:.5em}
+ .meaning{margin-top:.25em}
+ #read-graph strong{margin-left:.8em}
+}
+@media(max-width:385px){
+ .statement{font-size:3.7vw}
+ .meaning{font-size:3.78vw}
+ .reading svg{max-height:29vh}
+}
+main:has(.comparison:not([hidden]),.reading:not([hidden])){padding-block:6px}
+@media(max-height:710px) and (max-width:850px){
+ figure svg,.transform figure svg{max-height:30vh}
+ .still{width:min(100%,35vh)}
+ .vertex .coefficients{padding:.35em .65em}
+ .vertex .coefficients div{margin-top:.3em}
+ .vertex h1 small{display:inline;margin-left:.7em}
+ main{padding-block:6px}
+ .paired p{margin:.28em 0}
+ .transform .slider+p{margin-bottom:.22em}
+}
+
+.front{display:block;max-width:960px}
+.front nav{gap:.25em 1.6em}
+.front nav a{font-size:.87em}
+.experiment text{font:italic 25px Cambria,"Cambria Math",serif}
+.experiment{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center}
+.squares,.basic,.compare,.three,.extend{max-width:960px}
+.squares .key p{font-size:1em;margin:.28em 0}
+.example{margin-top:1.1em}
+.example math{font-size:1.4em}
+.basic h1{margin-bottom:.38em}
+.statement{margin-top:.45em}
+.statement>div{display:flex;align-items:center;gap:1em;flex-wrap:wrap;color:var(--jade)}
+.statement math:first-child{font-size:1.55em}
+.statement math:last-child{font-size:.88em;color:#4b7064}
+.derivation{margin:.95em 0 0 1.1em;font-size:.8em}
+.derivation h2{font-size:1em;margin-bottom:.22em}
+.derivation .eq{padding:.18em 0}
+.derivation .eq:first-of-type{padding-left:1.64em}
+.derivation .eq math{font-size:1.25em}
+.extend h1,.three h1{margin-bottom:.35em}
+.extend .general{margin-top:.4em;padding-block:.36em}
+.general>div{display:flex;align-items:center;gap:.8em;flex-wrap:wrap;color:var(--jade)}
+.general>div+div{margin-top:.42em}
+.general small{font-size:.83em}
+.extend .pattern{font-size:.89em;margin:.35em 0}
+.extend .derivation{margin:.35em 0 0;font-size:.77em}
+.extend .derivation p{margin:.22em 0}
+.extend .derivation .eq:first-of-type{padding:.1em 0}
+.cubes{font-size:.77em;border-top:1px solid var(--edge);margin-top:.65em;padding-top:.55em}
+.eq{display:flex;align-items:center;padding:.35em 0}
+.eq math{font-size:1.35em}
+.general math{font-size:1.23em}
+.key{margin-bottom:0}
+.key .eq,.key p{padding:0}
+.key .eq{color:var(--jade)}
+.key p{font-size:.86em;margin:.5em 0 0}
+.key .eq{padding-left:0}
+.three .derivation .eq{padding-block:.35em}
+.compare h1,.uses h1{margin-bottom:.35em}
+.uses>div>p{margin:.2em 0;font-size:.9em}
+.compare .derivation{margin-top:.6em}
+.compare .derivation .eq{padding-block:.12em}
+.compare .derivation .eq:first-of-type{padding-left:1.95em}
+.uses .key{margin-top:.3em;padding-block:.4em}
+.uses .key p{margin-top:.25em}
+.uses .key math{font-size:1.15em}
+.means>div{display:grid;grid-template-columns:26% 23% 1fr;align-items:center;padding:.2em .35em;border-top:1px solid var(--edge)}
+.means h2{font-size:1em}
+.means small{display:block;font:normal .8em Georgia,serif;margin-top:.24em}
+.means p{font-size:.84em}
+.means math{font-size:1.14em}
+.lab h1{margin-bottom:.2em}
+.lab .panel{min-width:0;align-self:start;padding-top:1em}
+.experiment figure svg{max-height:53vh}
+.condition math{font-size:1.5em}
+.adjust{display:flex;align-items:center;gap:.8em;margin:.75em 0;font-size:.93em}
+.adjust input{flex:1;cursor:pointer;height:36px;margin:0}
+.reading{font:italic 1.62em Cambria,"Cambria Math",serif;color:var(--jade)}
+.reading output{font-style:normal;margin-left:.27em;font-variant-numeric:tabular-nums}
+.experiment text{fill:var(--ink);stroke:var(--paper);stroke-width:6}
+.square .shape{fill:#f6c59c;stroke:var(--red)}
+.square .reading{color:var(--red)}
+.hints{display:flex;gap:1em;font-size:.75em;margin-top:1.15em}
+.hints .reveal{color:white;background:var(--jade)}
+.hints .reset{border-color:transparent;background:none}
+.conclusion{min-height:5.4em}
+.conclusion[hidden]{display:block!important;visibility:hidden}
+.conclusion .key{margin-top:.65em}
+.conclusion math{font-size:1.08em}
+.conclusion p{font-size:.82em}
+.solution .eq math{font-size:clamp(16px,2.05vw,21px)}
+@media(max-width:850px){
+ .front{max-width:540px}
+ .experiment{grid-template-columns:1fr;gap:.5em}
+ .basic,.lab{max-width:530px}
+ .lab .panel{padding-top:.3em}
+ .experiment figure svg{max-height:34vh}
+ .adjust,.hints{margin:.4em 0}
+ .reading{font-size:1.4em}
+ .conclusion{min-height:5em}
+ .means>div{grid-template-columns:55% 45%;padding:.35em 0}
+ .means p{grid-column:1/-1;font-size:.92em;margin-bottom:0}
+ .solution .eq{overflow:auto}
+}
+@media(max-width:560px){
+ .general>div{gap:.15em}
+ .eq math{font-size:clamp(16px,5.25vw,23px)}
+ .general math{font-size:clamp(15px,4.5vw,22px)}
+ .extend .derivation,.cubes{font-size:.87em}
+ .extend .derivation math{font-size:1.08em}
+ .extend .derivation .eq math{font-size:min(4.35vw,1.15em)}
+ .front nav{grid-template-columns:1fr;gap:0}
+ .basic h1{font-size:min(5.8vw,1.46em)}
+ .basic h1 small{font-size:.62em}
+ .statement>div{gap:.6em}
+ .statement math:first-child{font-size:1.38em}
+ .derivation{font-size:.94em;margin-left:.55em}
+ .derivation .eq math{font-size:1.12em}
+ .front nav a{font-size:.82em}
+ .three .statement math:first-child{font-size:5.2vw}
+ .three .derivation{margin-left:0}
+ .three .derivation .eq math{font-size:4vw}
+ .compare .derivation .eq math{font-size:clamp(14px,4.6vw,21px)}
+ .lab h1 small{display:none}
+ .condition math{font-size:1.23em}
+ .solution .eq math{font-size:4.5vw}
+ .conclusion .key{margin-top:.3em}
+ .conclusion .key p{font-size:.88em;margin-top:.25em}
+ .means math{font-size:1.05em}
+}
+@media(max-width:350px){
+ .statement math:first-child{font-size:1.22em}
+ .statement>div{gap:.4em}
+}
+@media(max-height:650px) and (max-width:850px){
+ .extend h1 small{display:none}
+ .extend .derivation p,.extend .pattern{line-height:1.32}
+ .extend .general small{font-size:.75em}
+ .extend .general>div+div,.extend .general p{margin-top:.18em}
+ .extend .cubes{margin-top:.3em;padding-top:.3em}
+ .means>div{padding:.1em 0}
+ .means p{margin-top:.1em}
+ .uses .key{padding-block:.25em}
+ .derivation .eq{padding:.1em 0}
+ .experiment figure svg{max-height:26vh}
+ .lab .conclusion{min-height:4.6em}
+}
+</style></head><body>
+<div id="deck">
+<header><a href="index.html">← 不等式</a><strong>第 4 讲　基本不等式</strong>
+<a id="guide" href="?teacher" target="_blank" rel="noopener">老师入口 ↗</a></header>
+<main><section id="p1" class="front" hidden><div>
+      <div class="type">A1 数学　/　第一册　第 4 讲</div><h1>基本不等式<small lang="en">The AM–GM inequality</small></h1>
+      <nav><a href="#p2"><small>01</small>平方非负</a><a href="#p3"><small>02</small>算术平均与几何平均</a><a href="#p4"><small>03</small>和与积</a><a href="#p6"><small>04</small>平方平均与算术平均</a><a href="#p7"><small>05</small>三种平均数</a><a href="#p8"><small>06</small>三个数的平方和</a><a href="#p9"><small>07</small>n 个正数</a></nav></div></section><section id="p2" class="squares" hidden><div>
+      <div class="type">知识点</div><h1>平方非负<small lang="en">Non-negative squares</small></h1>
+      <div class="key">
+      <p>任何实数的平方都大于或等于 0。</p>
+      <p>这是不等式的最重要的技巧。</p>
+    </div>
+    <div class="example">例如　<math><msup><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>0</mn></math></div></div></section><section id="p3" class="basic" hidden><div>
+      <div class="type">知识点</div><h1>算术平均数大于或等于几何平均数<small lang="en">Arithmetic mean–geometric mean inequality</small></h1>
+      <div class="key statement">
+      <div><math><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>≥</mo><msqrt><mi>a</mi><mi>b</mi></msqrt></math><math><mrow><mo>(</mo><mi>a</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mi>b</mi><mo>&gt;</mo><mn>0</mn><mo>)</mo></mrow></math></div>
+      <p>当且仅当 a = b 时，等号成立。</p>
+    </div>
+    <div class="derivation"><h2>证明</h2>
+      <div class="eq"><math><msup><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>0</mn></math></div>
+      <div class="eq"><math><mo>⇒</mo><msup><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>a</mi><mi>b</mi><mo>≥</mo><mn>4</mn><mi>a</mi><mi>b</mi></math></div>
+      <div class="eq"><math><mo>⇒</mo><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>4</mn><mi>a</mi><mi>b</mi></math></div>
+      <div class="eq"><math><mo>⇒</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>≥</mo><mn>2</mn><msqrt><mi>a</mi><mi>b</mi></msqrt></math></div>
+      <div class="eq"><math><mo>⇒</mo><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>≥</mo><msqrt><mi>a</mi><mi>b</mi></msqrt></math></div>
+    </div></div></section><section id="p4" class="lab" hidden><div>
+      <div class="type">动手试一试</div><h1>和一定，积怎样变化？<small lang="en">Fixed sum</small></h1>
+      <div class="experiment" data-fixed="sum">
+      <div class="panel">
+        <div class="condition"><math><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>10</mn></math></div>
+        <label class="adjust"><span>拖动 <i>a</i></span>
+          <input type="range" min="1" max="9" step="0.1" value="2" aria-label="改变 a，观察积的变化">
+        </label>
+        <div class="reading"><span>ab</span>
+          <output aria-live="polite"></output></div>
+        <div class="hints"><button type="button" class="reveal" aria-expanded="false">看结论</button>
+          <button type="button" class="reset">重置</button></div>
+        <div class="conclusion" hidden><div class="key"><div class="eq"><math><mi>a</mi><mi>b</mi><mo>≤</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>25</mn></math></div><p>和一定，两个正数相等时，积最大。</p></div></div>
+      </div>
+      <figure><svg viewBox="0 0 452 424" role="img" aria-label="边长为 a 和 b 的可变矩形">
+        <defs><pattern id="grid-sum" width="36" height="36" x="64" y="26" patternUnits="userSpaceOnUse">
+          <path d="M36 0H0V36" fill="none" stroke="#cfdfd4" stroke-width="1.4"/></pattern></defs>
+        <rect x="64" y="26" width="360" height="360" fill="url(#grid-sum)" stroke="#cfdfd4"/>
+        <rect class="shape" fill="#92d0b7" fill-opacity=".55" stroke="#08745b" stroke-width="2.4"/>
+        <g text-anchor="middle"><text class="width"></text><text class="height"></text></g>
+      </svg></figure>
+    </div></div></section><section id="p5" class="lab" hidden><div>
+      <div class="type">动手试一试</div><h1>积一定，和怎样变化？<small lang="en">Fixed product</small></h1>
+      <div class="experiment" data-fixed="product">
+      <div class="panel">
+        <div class="condition"><math><mi>a</mi><mi>b</mi><mo>=</mo><mn>16</mn></math></div>
+        <label class="adjust"><span>拖动 <i>a</i></span>
+          <input type="range" min="2" max="8" step="0.1" value="2" aria-label="改变 a，观察和的变化">
+        </label>
+        <div class="reading"><span>a + b</span>
+          <output aria-live="polite"></output></div>
+        <div class="hints"><button type="button" class="reveal" aria-expanded="false">看结论</button>
+          <button type="button" class="reset">重置</button></div>
+        <div class="conclusion" hidden><div class="key"><div class="eq"><math><mi>a</mi><mo>+</mo><mi>b</mi><mo>≥</mo><mn>2</mn><msqrt><mi>a</mi><mi>b</mi></msqrt><mo>=</mo><mn>8</mn></math></div><p>积一定，两个正数相等时，和最小。</p></div></div>
+      </div>
+      <figure><svg viewBox="0 0 452 424" role="img" aria-label="边长为 a 和 b 的可变矩形">
+        <defs><pattern id="grid-product" width="36" height="36" x="64" y="26" patternUnits="userSpaceOnUse">
+          <path d="M36 0H0V36" fill="none" stroke="#cfdfd4" stroke-width="1.4"/></pattern></defs>
+        <rect x="64" y="26" width="360" height="360" fill="url(#grid-product)" stroke="#cfdfd4"/>
+        <rect class="shape" fill="#92d0b7" fill-opacity=".55" stroke="#08745b" stroke-width="2.4"/>
+        <g text-anchor="middle"><text class="width"></text><text class="height"></text></g>
+      </svg></figure>
+    </div></div></section><section id="p6" class="compare" hidden><div>
+      <div class="type">知识点</div><h1>平方平均数与算术平均数<small lang="en">Root mean square and arithmetic mean</small></h1>
+      <div class="key statement">
+      <div><math><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>≤</mo><msqrt><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></msqrt></math><math><mrow><mo>(</mo><mi>a</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mi>b</mi><mo>&gt;</mo><mn>0</mn><mo>)</mo></mrow></math></div>
+      <p>当且仅当 a = b 时，等号成立。</p>
+    </div>
+    <div class="derivation"><h2>证明</h2>
+      <div class="eq"><math><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>≤</mo><msqrt><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></msqrt></math></div>
+      <div class="eq"><math><mo>⇔</mo><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>≤</mo><mn>2</mn><mrow><mo>(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>)</mo></mrow></math></div>
+      <div class="eq"><math><mo>⇔</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>≤</mo><mn>2</mn><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup></math></div>
+      <div class="eq"><math><mo>⇔</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>≥</mo><mn>0</mn></math></div>
+      <div class="eq"><math><mo>⇔</mo><msup><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>0</mn></math></div>
+    </div></div></section><section id="p7" class="uses" hidden><div>
+      <div class="type">知识点</div><h1>三种平均数<small lang="en">Three means</small></h1>
+      <p>a、b 都是正数。</p><div class="means"><div><h2>算术平均数<small lang="en">Arithmetic mean</small></h2><math><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math><p>两段时间相同，求平均速度。</p></div><div><h2>几何平均数<small lang="en">Geometric mean</small></h2><math><msqrt><mi>a</mi><mi>b</mi></msqrt></math><p>连续两次增长，求每次的平均增长倍数。</p></div><div><h2>平方平均数<small lang="en">Root mean square</small></h2><math><msqrt><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></msqrt></math><p>两个正方形的面积取平均，求对应的边长。</p></div></div><div class="key"><div class="eq"><math><msqrt><mi>a</mi><mi>b</mi></msqrt><mo>≤</mo><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>≤</mo><msqrt><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></msqrt></math></div><p>当且仅当 a = b 时，等号成立。</p></div></div></section><section id="p8" class="three" hidden><div>
+      <div class="type">知识点</div><h1>三个数的平方和<small lang="en">Sums of squares</small></h1>
+      <div class="key statement">
+      <div><math><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><msup><mi>c</mi><mn>2</mn></msup><mo>≥</mo><mi>a</mi><mi>b</mi><mo>+</mo><mi>b</mi><mi>c</mi><mo>+</mo><mi>c</mi><mi>a</mi></math><math><mrow><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>∈</mo><mi>ℝ</mi><mo>)</mo></mrow></math></div>
+      <p>当且仅当 a = b = c 时，等号成立。</p>
+    </div>
+    <div class="derivation"><h2>证明</h2>
+      <div class="eq"><math><msup><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mi>c</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>c</mi><mo>−</mo><mi>a</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>0</mn></math></div>
+      <div class="eq"><math><mo>⇒</mo><mn>2</mn><mrow><mo>(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><msup><mi>c</mi><mn>2</mn></msup><mo>)</mo></mrow><mo>−</mo><mn>2</mn><mrow><mo>(</mo><mi>a</mi><mi>b</mi><mo>+</mo><mi>b</mi><mi>c</mi><mo>+</mo><mi>c</mi><mi>a</mi><mo>)</mo></mrow><mo>≥</mo><mn>0</mn></math></div>
+      <div class="eq"><math><mo>⇒</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><msup><mi>c</mi><mn>2</mn></msup><mo>≥</mo><mi>a</mi><mi>b</mi><mo>+</mo><mi>b</mi><mi>c</mi><mo>+</mo><mi>c</mi><mi>a</mi></math></div>
+    </div></div></section><section id="p9" class="extend" hidden><div>
+      <div class="type">知识点</div><h1>从三个正数到 n 个正数<small lang="en">AM–GM for positive numbers</small></h1>
+      <div class="key general">
+    <div><math><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi></mrow><mn>3</mn></mfrac>
+      <mo>≥</mo><mroot><mrow><mi>a</mi><mi>b</mi><mi>c</mi></mrow><mn>3</mn></mroot></math><small>（三个正数）</small></div>
+    <div><math>
+      <mfrac><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub>
+        <mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><mi>n</mi></mfrac>
+      <mo>≥</mo><mroot><mrow><msub><mi>a</mi><mn>1</mn></msub><msub><mi>a</mi><mn>2</mn></msub>
+      <mo>⋯</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><mi>n</mi></mroot></math><small>（n 个正数）</small></div>
+    <p>当且仅当各数相等时，等号成立。</p></div>
+    <p class="pattern">无论有几个正数，算术平均数都大于或等于几何平均数。</p>
+    <div class="derivation"><h2>证明</h2>
+      <p>设算术平均数为 <i>m</i>。若各数不全相等，选出 <math><mi>a</mi><mo>&lt;</mo><mi>m</mi><mo>&lt;</mo><mi>b</mi></math>。</p>
+      <p>把 <math><mi>a</mi><mo>,</mo><mi>b</mi></math> 换成 <math><mi>m</mi><mo>,</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>−</mo><mi>m</mi></math>，和不变，积增大。</p>
+      <div class="eq"><math><mi>m</mi><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>−</mo><mi>m</mi><mo>)</mo></mrow><mo>−</mo><mi>a</mi><mi>b</mi><mo>=</mo><mrow><mo>(</mo><mi>m</mi><mo>−</mo><mi>a</mi><mo>)</mo></mrow><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mi>m</mi><mo>)</mo></mrow><mo>&gt;</mo><mn>0</mn></math></div>
+      <p>重复这一步，直到各数都等于 <i>m</i>，所以
+      <math><msub><mi>a</mi><mn>1</mn></msub><msub><mi>a</mi><mn>2</mn></msub>
+        <mo>⋯</mo><msub><mi>a</mi><mi>n</mi></msub><mo>≤</mo><msup><mi>m</mi><mi>n</mi></msup></math>。</p>
+    </div>
+    <div class="cubes">把 a³、b³、c³ 代入三数公式，得
+      <math><msup><mi>a</mi><mn>3</mn></msup><mo>+</mo><msup><mi>b</mi><mn>3</mn></msup>
+      <mo>+</mo><msup><mi>c</mi><mn>3</mn></msup><mo>≥</mo><mn>3</mn><mi>a</mi><mi>b</mi><mi>c</mi></math>
+    </div></div></section></main>
+<footer><a href="#p1">封面</a><select aria-label="跳转到页面"><option value="1">01　基本不等式</option><option value="2">02　平方非负</option><option value="3">03　算术平均数大于或等于几何平均数</option><option value="4">04　和一定，积怎样变化？</option><option value="5">05　积一定，和怎样变化？</option><option value="6">06　平方平均数与算术平均数</option><option value="7">07　三种平均数</option><option value="8">08　三个数的平方和</option><option value="9">09　从三个正数到 n 个正数</option></select>
+<span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></footer>
+<div id="progress"></div></div>
+<article hidden id="teacher"><a href="04-am-gm.html">← 学生课件</a><h1>基本不等式 · 讲解提示</h1>
+<a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=29" target="_blank" rel="noopener">第一册 · 第 4 讲 · 第 31 页 · 知识点二 ↗</a>
+<div class="solution" id="n2">
+        <h2>第 2 页　平方非负</h2><div>a、b 是任意实数，a − b 也是实数。只有 a = b 时，这个平方才等于 0。</div>
+        <a href="04-am-gm.html#p2">返回这一页</a></div><div class="solution" id="n3">
+        <h2>第 3 页　算术平均数大于或等于几何平均数</h2><div>从上一页的平方非负出发。两边同时加 4ab，左边就能写成 (a + b)²。a、b 都为正数，两边开平方，再同时除以 2。第一步取等号的条件是 a = b。</div>
+        <a href="04-am-gm.html#p3">返回这一页</a></div><div class="solution" id="n4">
+        <h2>第 4 页　和一定，积怎样变化？</h2><div>先让学生把矩形调成正方形，再继续往同一方向拖。积先增大再减小。当 a + b = s 且 a、b 为正数时，ab ≤ s²/4。只有 a = b = s/2 才能达到这个上界。本页 s = 10，最大值为 25。</div>
+        <a href="04-am-gm.html#p4">返回这一页</a></div><div class="solution" id="n5">
+        <h2>第 5 页　积一定，和怎样变化？</h2><div>矩形面积不变，观察两边的和。把 a 调到 4 后继续拖，和开始增大。当 ab = p 且 a、b 为正数时，a + b ≥ 2√p。只有 a = b = √p 时取到下界。本页 p = 16，最小值为 8。若另有限制，要检查两个数能否相等。</div>
+        <a href="04-am-gm.html#p5">返回这一页</a></div><div class="solution" id="n6">
+        <h2>第 6 页　平方平均数与算术平均数</h2><div>从要证的不等式倒推。两边都为正，所以平方前后等价。平方后两边同乘 4，展开、移项，最后凑成完全平方。每一步都能反过来，因此最后一行成立，原不等式也成立。只有 a = b 时取等号。</div>
+        <a href="04-am-gm.html#p6">返回这一页</a></div><div class="solution" id="n7">
+        <h2>第 7 页　三种平均数</h2><div>把两个数都换成同一个数 m。等时间行驶相同的总路程，需要 2m = a + b。保持两期总增长倍数，需要 m² = ab。保持两个正方形总面积，需要 2m² = a² + b²。这里的增长倍数是新值与原值的比。将第 3 页和第 6 页的结论连起来，三个平均数在 a = b 时相等。</div>
+        <a href="04-am-gm.html#p7">返回这一页</a></div><div class="solution" id="n8">
+        <h2>第 8 页　三个数的平方和</h2><div>每个字母的平方出现两次。三个平方同时为零，要求三个数都相等。把右边移到左边并乘 2，还可以写成下面的恒等式。<div class="eq"><math><mn>3</mn><mrow><mo>(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><msup><mi>c</mi><mn>2</mn></msup><mo>)</mo></mrow><mo>−</mo><msup><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo>)</mo></mrow><mn>2</mn></msup></math></div><div class="eq"><math><mo>=</mo><msup><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mi>c</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>c</mi><mo>−</mo><mi>a</mi><mo>)</mo></mrow><mn>2</mn></msup></math></div>左边除以 9，就是平方平均数的平方减去算术平均数的平方。2019 年第 7 题考了这一等价关系。现有真题样本中未见直接给出两数平方平均数公式要求比较的题。</div>
+        <a href="04-am-gm.html#p8">返回这一页</a></div><div class="solution" id="n9">
+        <h2>第 9 页　从三个正数到 n 个正数</h2><div>三个正数的算术平均数是三数之和除以 3，几何平均数是三数之积开立方。把 3 换成 n，比较的仍然是这两种平均数。证明沿用“和一定，积最大”的想法。例如 2、4、9 的平均数是 5。先把 2、9 换成 5、6，再把 4、6 换成 5、5。每一步的和都是 15，积从 72 增到 120，再增到 125。一般地，只要还没全相等，总有一个数低于平均数，另一个数高于平均数。替换后 a + b − m > a > 0，其他数都为正，所以总积增大。每次至少多一个数等于 m，有限步后所有数都等于 m。对最后的不等式两边开 n 次方，就得到几何平均数不超过算术平均数。三数公式中代入三个立方，右边的立方根化成 abc，两边同乘 3 即得立方和不等式。</div>
+        <a href="04-am-gm.html#p9">返回这一页</a></div></article><script>'use strict';
+function prepareLab(lab) {
+  const find = selector => lab.querySelector(selector);
+  const sumFixed = lab.dataset.fixed === 'sum';
+  const slider = find('input');
+  const reveal = find('.reveal');
+  const shape = find('.shape');
+  const caption = find('.conclusion');
+  const format = n => (Math.abs(n - +n.toFixed(3)) < 1e-9 ? '= ' : '≈ ') + +n.toFixed(3);
+
+  function showConclusion(show) {
+    caption.hidden = !show;
+    reveal.textContent = show ? '收起结论' : '看结论';
+    reveal.setAttribute('aria-expanded', String(show));
+  }
+  function draw() {
+    const a = slider.valueAsNumber;
+    const b = sumFixed ? 10-a : 16/a;
+    const square = a === b;
+    const x = 244-18*a, y = 206-18*b;
+    for (const [attr, n] of Object.entries({x, y, width:36*a, height:36*b})) {
+      shape.setAttribute(attr, n);
+    }
+    const horizontal = find('.width'), vertical = find('.height');
+    horizontal.setAttribute('x',244);
+    horizontal.setAttribute('y',206+18*b+31);
+    vertical.setAttribute('x',x-15);
+    vertical.setAttribute('y',206);
+    vertical.setAttribute('transform','rotate(-90 '+(x-15)+' 206)');
+    horizontal.textContent = 'a = '+a;
+    vertical.textContent = 'b '+format(b);
+    const value = format(sumFixed ? a*b : a+b);
+    find('output').value = value;
+    lab.classList.toggle('square',square);
+    find('svg').setAttribute('aria-label',(square?'正方形':'矩形')+'，a = '+a+'，b '+format(b));
+    slider.setAttribute('aria-valuetext','a = '+a+'，b '+format(b)+'，'+(sumFixed?'积':'和')+value);
+  }
+  slider.oninput = draw;
+  find('.reset').onclick = () => {
+    slider.value = slider.defaultValue;
+    showConclusion(false);
+    draw();
+  };
+  reveal.onclick = () => showConclusion(caption.hidden);
+  draw();
+}
+
+const get = selector => document.querySelector(selector);
+if (new URLSearchParams(location.search).has('teacher')) {
+  get('#deck').hidden = true;
+  get('#teacher').hidden = false;
+  document.title = '基本不等式 · 讲解提示';
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+} else {
+  const pages = Array.from(document.querySelectorAll('main section'));
+  let page;
+  function refresh() {
+    const target = Number(location.hash.match(/^#p(\d+)$/)?.[1]);
+    page = pages[target-1] ? target : 1;
+    pages.forEach((p, i) => p.hidden = i !== page-1);
+    get('#prev').disabled = page === 1;
+    get('#next').disabled = page === pages.length;
+    get('select').value = page;
+    get('#count').textContent = page+' / '+pages.length;
+    get('#progress').style.width = (100*page/pages.length)+'%';
+    get('#guide').href = '?teacher#'+(page === 1 ? 'teacher' : 'n'+page);
+    get('main').scrollTop = 0;
+  }
+  function go(n) {
+    if (pages[n-1]) location.hash = 'p'+n;
+  }
+  document.querySelectorAll('.experiment').forEach(prepareLab);
+  get('#prev').onclick = () => go(page-1);
+  get('#next').onclick = () => go(page+1);
+  get('select').onchange = e => go(+e.target.value);
+  window.addEventListener('hashchange',refresh);
+  window.addEventListener('keydown', e => {
+    if (e.target.matches('input,select,textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      go(page+(e.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  refresh();
+}
+</script></body></html>

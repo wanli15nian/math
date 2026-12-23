@@ -1,0 +1,127 @@
+.front{display:block;max-width:960px}
+.front nav{gap:.25em 1.6em}
+.front nav a{font-size:.87em}
+.experiment text{font:italic 25px Cambria,"Cambria Math",serif}
+.experiment{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center}
+.squares,.basic,.compare,.three,.extend{max-width:960px}
+.squares .key p{font-size:1em;margin:.28em 0}
+.example{margin-top:1.1em}
+.example math{font-size:1.4em}
+.basic h1{margin-bottom:.38em}
+.statement{margin-top:.45em}
+.statement>div{display:flex;align-items:center;gap:1em;flex-wrap:wrap;color:var(--jade)}
+.statement math:first-child{font-size:1.55em}
+.statement math:last-child{font-size:.88em;color:#4b7064}
+.derivation{margin:.95em 0 0 1.1em;font-size:.8em}
+.derivation h2{font-size:1em;margin-bottom:.22em}
+.derivation .eq{padding:.18em 0}
+.derivation .eq:first-of-type{padding-left:1.64em}
+.derivation .eq math{font-size:1.25em}
+.extend h1,.three h1{margin-bottom:.35em}
+.extend .general{margin-top:.4em;padding-block:.36em}
+.general>div{display:flex;align-items:center;gap:.8em;flex-wrap:wrap;color:var(--jade)}
+.general>div+div{margin-top:.42em}
+.general small{font-size:.83em}
+.extend .pattern{font-size:.89em;margin:.35em 0}
+.extend .derivation{margin:.35em 0 0;font-size:.77em}
+.extend .derivation p{margin:.22em 0}
+.extend .derivation .eq:first-of-type{padding:.1em 0}
+.cubes{font-size:.77em;border-top:1px solid var(--edge);margin-top:.65em;padding-top:.55em}
+.eq{display:flex;align-items:center;padding:.35em 0}
+.eq math{font-size:1.35em}
+.general math{font-size:1.23em}
+.key{margin-bottom:0}
+.key .eq,.key p{padding:0}
+.key .eq{color:var(--jade)}
+.key p{font-size:.86em;margin:.5em 0 0}
+.key .eq{padding-left:0}
+.three .derivation .eq{padding-block:.35em}
+.compare h1,.uses h1{margin-bottom:.35em}
+.uses>div>p{margin:.2em 0;font-size:.9em}
+.compare .derivation{margin-top:.6em}
+.compare .derivation .eq{padding-block:.12em}
+.compare .derivation .eq:first-of-type{padding-left:1.95em}
+.uses .key{margin-top:.3em;padding-block:.4em}
+.uses .key p{margin-top:.25em}
+.uses .key math{font-size:1.15em}
+.means>div{display:grid;grid-template-columns:26% 23% 1fr;align-items:center;padding:.2em .35em;border-top:1px solid var(--edge)}
+.means h2{font-size:1em}
+.means small{display:block;font:normal .8em Georgia,serif;margin-top:.24em}
+.means p{font-size:.84em}
+.means math{font-size:1.14em}
+.lab h1{margin-bottom:.2em}
+.lab .panel{min-width:0;align-self:start;padding-top:1em}
+.experiment figure svg{max-height:53vh}
+.condition math{font-size:1.5em}
+.adjust{display:flex;align-items:center;gap:.8em;margin:.75em 0;font-size:.93em}
+.adjust input{flex:1;cursor:pointer;height:36px;margin:0}
+.reading{font:italic 1.62em Cambria,"Cambria Math",serif;color:var(--jade)}
+.reading output{font-style:normal;margin-left:.27em;font-variant-numeric:tabular-nums}
+.experiment text{fill:var(--ink);stroke:var(--paper);stroke-width:6}
+.square .shape{fill:#f6c59c;stroke:var(--red)}
+.square .reading{color:var(--red)}
+.hints{display:flex;gap:1em;font-size:.75em;margin-top:1.15em}
+.hints .reveal{color:white;background:var(--jade)}
+.hints .reset{border-color:transparent;background:none}
+.conclusion{min-height:5.4em}
+.conclusion[hidden]{display:block!important;visibility:hidden}
+.conclusion .key{margin-top:.65em}
+.conclusion math{font-size:1.08em}
+.conclusion p{font-size:.82em}
+.solution .eq math{font-size:clamp(16px,2.05vw,21px)}
+@media(max-width:850px){
+ .front{max-width:540px}
+ .experiment{grid-template-columns:1fr;gap:.5em}
+ .basic,.lab{max-width:530px}
+ .lab .panel{padding-top:.3em}
+ .experiment figure svg{max-height:34vh}
+ .adjust,.hints{margin:.4em 0}
+ .reading{font-size:1.4em}
+ .conclusion{min-height:5em}
+ .means>div{grid-template-columns:55% 45%;padding:.35em 0}
+ .means p{grid-column:1/-1;font-size:.92em;margin-bottom:0}
+ .solution .eq{overflow:auto}
+}
+@media(max-width:560px){
+ .general>div{gap:.15em}
+ .eq math{font-size:clamp(16px,5.25vw,23px)}
+ .general math{font-size:clamp(15px,4.5vw,22px)}
+ .extend .derivation,.cubes{font-size:.87em}
+ .extend .derivation math{font-size:1.08em}
+ .extend .derivation .eq math{font-size:min(4.35vw,1.15em)}
+ .front nav{grid-template-columns:1fr;gap:0}
+ .basic h1{font-size:min(5.8vw,1.46em)}
+ .basic h1 small{font-size:.62em}
+ .statement>div{gap:.6em}
+ .statement math:first-child{font-size:1.38em}
+ .derivation{font-size:.94em;margin-left:.55em}
+ .derivation .eq math{font-size:1.12em}
+ .front nav a{font-size:.82em}
+ .three .statement math:first-child{font-size:5.2vw}
+ .three .derivation{margin-left:0}
+ .three .derivation .eq math{font-size:4vw}
+ .compare .derivation .eq math{font-size:clamp(14px,4.6vw,21px)}
+ .lab h1 small{display:none}
+ .condition math{font-size:1.23em}
+ .solution .eq math{font-size:4.5vw}
+ .conclusion .key{margin-top:.3em}
+ .conclusion .key p{font-size:.88em;margin-top:.25em}
+ .means math{font-size:1.05em}
+}
+@media(max-width:350px){
+ .statement math:first-child{font-size:1.22em}
+ .statement>div{gap:.4em}
+}
+@media(max-height:650px) and (max-width:850px){
+ .extend h1 small{display:none}
+ .extend .derivation p,.extend .pattern{line-height:1.32}
+ .extend .general small{font-size:.75em}
+ .extend .general>div+div,.extend .general p{margin-top:.18em}
+ .extend .cubes{margin-top:.3em;padding-top:.3em}
+ .means>div{padding:.1em 0}
+ .means p{margin-top:.1em}
+ .uses .key{padding-block:.25em}
+ .derivation .eq{padding:.1em 0}
+ .experiment figure svg{max-height:26vh}
+ .lab .conclusion{min-height:4.6em}
+}

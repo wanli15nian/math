@@ -5,6 +5,9 @@ import re
 
 from inequality_basics import GROUPS, PAGES
 import parabola
+import solving
+import means
+import inequality_skills
 
 HERE = Path(__file__).resolve().parent
 COURSE = HERE.parent
@@ -49,9 +52,12 @@ class Deck:
 
 
 DECKS = [
+    solving,
     Deck('03-inequalities.html', '不等式的基本性质', 'Properties of inequalities',
-         '不等式的运算、取倒数、乘方与开方', [1], 'number-line'),
+         '不等式的运算、取倒数、乘方与开方、求取值范围', [1], 'number-line'),
     parabola,
+    means,
+    inequality_skills,
 ]
 
 
@@ -114,7 +120,18 @@ def graph(name):
 
 
 def link(p):
-    if p['supplement']:
+    if 'local_source' in p:
+        return f'<span class="local-source">{escape(p["local_source"])}</span>'
+    if 'document' in p:
+        label, book = map(escape, p['document'])
+        label += f' · PDF 第 {p["pdf"]} 页'
+    elif 'reference' in p:
+        name = p['reference']
+        if name.startswith('https://'):
+            book, label = escape(name), f'国中一年级数学 1 · 第 {p["printed"]} 页'
+        else:
+            book, label = f'../../reference/pdf/02-不等式/{name}.pdf', f'{name} · PDF 第 {p["pdf"]} 页'
+    elif p['supplement']:
         book, label = SUPPLEMENT, f'不等关系与不等式 · PDF 第 {p["pdf"]} 页'
     else:
         book, label = BOOK, f'第一册 · 第 {p.get("lesson",3)} 讲 · 第 {p.get("printed",p["pdf"]+1)} 页'
@@ -148,6 +165,8 @@ def slide(deck, p):
         <g fill="none" stroke="#719586" stroke-width="3" stroke-linecap="round">
         <path d="M18 48H94V66Q94 94 66 94H46Q18 94 18 66Z M94 55C121 48 121 82 92 79 M10 102H107"/>
         <path d="M41 37C51 27 30 23 42 12 M57 37C68 24 45 20 58 5 M73 37C83 27 62 23 74 12"/></g></svg></section>"""
+    if hasattr(deck, 'render'):
+        return deck.render(p)
     if kind == '封面':
         return f"""<section {attr} class="cover split"><div>
         <div class="tag">A1 数学　/　第一册　第 3 讲</div><h1>{deck.title}</h1>
@@ -204,10 +223,11 @@ def teacher(deck):
     return ''.join(out) + '</article>'
 
 
-def write(name, title, content, script=''):
-    css = (HERE / 'inequalities.css').read_text('utf-8')
+def write(name, title, content, script='', styles=('inequalities.css',)):
+    css = '\n'.join((HERE / style).read_text('utf-8-sig') for style in styles)
     if script:
-        script = (HERE / script).read_text('utf-8')
+        files = (script,) if isinstance(script, str) else script
+        script = '\n'.join((HERE / file).read_text('utf-8') for file in files)
         script = '<script>' + script + '</script>'
     (OUT / name).write_text(f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -216,43 +236,77 @@ def write(name, title, content, script=''):
 
 
 def build_deck(deck):
-    options = ''.join(f'<option value="{p["id"]}">{p["id"]:02}　{p["title"]}</option>' for p in deck.slides)
+    options = ''.join(f'<option value="{p["id"]}">{p["id"]:02}　{p.get("menu",p["title"])}</option>' for p in deck.slides)
+    notes = deck.teacher(BOOK, link) if hasattr(deck, 'teacher') else teacher(deck)
+    label = getattr(deck, 'label', f"第 {getattr(deck,'lesson',3)} 讲")
     write(deck.slug, deck.title, f"""<div id="deck">
-    <header><a href="index.html">← 不等式</a><strong>第 3 讲　{deck.title}</strong>
+    <header><a href="index.html">← 不等式</a><strong>{label}　{deck.title}</strong>
     <a id="guide" target="_blank" rel="noopener" href="?teacher#teacher">老师入口 ↗</a></header>
     <main>{''.join(slide(deck, p) for p in deck.slides)}</main>
     <footer><a href="#p1">封面</a><select aria-label="跳转到页面">{options}</select>
     <span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></footer>
-    <div class="progress"></div></div>{teacher(deck)}""", 'inequalities.js')
+    <div class="progress"></div></div>{notes}""", getattr(deck, 'script', 'inequalities.js'),
+          getattr(deck, 'styles', ('inequalities.css',)))
 
     print(deck.title, len(deck.slides), 'pages,', len(deck.questions), 'questions')
     print([(p['id'], p['title']) for p in deck.slides])
 
 
+def build_catalog():
+    decks = [d for d in DECKS if (OUT / d.slug).is_file()]
+    cards = []
+    for deck in decks:
+        number = getattr(deck, 'label', deck.slug[:2])
+        parts = [d for d in decks if getattr(d, 'label', d.slug[:2]) == number]
+        if len(parts) == 2:
+            number += ' ' + ('上' if deck is parts[0] else '下')
+        amount = f'{len(deck.questions)} 题' if deck.questions else '知识点'
+        cards.append(f'<a class="card" href="{deck.slug}"><small>{number}　·　{amount}　·　{len(deck.slides)} 页</small>'
+                     f'<h2>{escape(deck.title)}</h2><p>{escape(deck.description.rstrip("。"))}。</p></a>')
+    total = sum(len(d.questions) for d in decks)
+    write('index.html', '第 7 章 · 不等式', f"""<main class="catalog"><a class="back" href="../index.html">← 课程目录</a>
+    <header class="chapter"><small>第 7 章　/　Inequalities</small>
+    <h1>不等式</h1><p class="lead">比较大小，找出取值范围，判断什么时候能取到最值。</p>
+    <div class="small">{len(decks)} 份课件　·　{total} 道练习</div></header>
+    <h2 class="section-title">基础过关</h2><nav class="grid">{''.join(cards)}</nav>
+    <h2 class="section-title">老师资料</h2><nav class="site-links"><a href="课件规划.md">课件规划</a>
+    <a href="sources.html">题源索引</a></nav><footer>用左右方向键翻页，或从页码菜单跳转。每课的老师入口可打开当前页的讲解与答案。</footer></main>""",
+          styles=('chapter_catalog.css',))
+
+
 def build():
     OUT.mkdir(exist_ok=True)
-    cards, sections = [], []
+    sections = []
     for deck in DECKS:
-        if deck is parabola:
-            parabola.write(OUT, BOOK)
+        if deck in (parabola, means):
+            deck.write(OUT, BOOK)
         else:
             build_deck(deck)
-        cards.append(f"""<a class="card" href="{deck.slug}"><small>第一册　第 3 讲　·　{len(deck.slides)} 页　·　{len(deck.questions)} 题</small>
-        <h2>{deck.title}　↗</h2><p>{deck.description}</p></a>""")
+        lesson = getattr(deck, 'lesson', 3)
+        if not deck.questions:
+            sections.append(f'<h2>{deck.title}</h2><p><a href="{deck.slug}#p2">知识点讲解</a> · '
+                            f'<a href="{BOOK}#page={deck.pdf_page}">第一册 · 第 {lesson} 讲 · 第 {deck.printed} 页 ↗</a></p>')
+            continue
         rows = ''.join(f"""<div class="row"><a href="{deck.slug}#p{p['id']}">{p['title']}</a>
             <span>{p['target']} · {p['level']}题</span>{link(p)}</div>""" for p in deck.questions)
-        sections.append(f'<h2>{deck.title}</h2>{rows}')
+        intro = ''
+        if hasattr(deck, 'pdf_page'):
+            intro = (f'<p><a href="{deck.slug}#p2">知识点讲解</a> · '
+                     f'<a href="{BOOK}#page={deck.pdf_page}">第一册 · 第 {lesson} 讲 · 第 {deck.printed} 页 ↗</a></p>')
+        for p in deck.slides:
+            if p.get('example') and p.get('kind') == '例题':
+                intro += (f'<p><a href="{deck.slug}#p{p["id"]}">课堂例题 · {escape(p["example"])}</a>'
+                          ' · 指定例题，未计入练习题数</p>')
+        sections.append(f'<h2>{deck.title}</h2>{intro}{rows}')
     n = sum(len(d.questions) for d in DECKS)
-    write('index.html', '不等式', f"""<article class="catalog"><a href="../index.html">← 课程目录</a>
-    <div class="tag">第 7 章　/　Inequalities</div><h1>不等式</h1>{''.join(cards)}
-    <h3>老师资料</h3><nav><a href="sources.html">题源索引</a><a href="课件规划.md">课件规划</a></nav></article>""")
+    build_catalog()
     write('sources.html', '不等式题源索引', f"""<article class="catalog"><a href="index.html">← 不等式</a>
-    <h1>第 3 讲 · 题源索引</h1><p>共 {n} 题。主教材按印刷页码，配套讲义按 PDF 页码。</p>
-    <p>点击题号打开课件，点击出处打开本地 PDF。</p>{''.join(sections)}</article>""")
+    <h1>不等式 · 题源索引</h1><p>共 {n} 题。主教材按印刷页码，配套讲义按 PDF 页码。</p>
+    <p>点击题号打开课件，点击出处打开原题 PDF。《分数的大小》和《微积分精华版》需联网查看原文。</p>{''.join(sections)}</article>""")
     index = COURSE / 'index.html'
     html = index.read_text('utf-8')
     card = ('<a class="card" href="07-inequalities/index.html"><small>第 7 章 · Inequalities</small>'
-            f'<h2>不等式</h2><p>不等式的基本性质、二次函数 · {len(DECKS)} 个课件 · {n} 题</p></a>')
+            f'<h2>不等式</h2><p>{"、".join(d.title for d in DECKS)} · {len(DECKS)} 个课件 · {n} 题</p></a>')
     other = re.sub(r'<a class="card" href="07-inequalities/index.html">.*?</a>', '', html, flags=re.S)
     anchor = '<a class="card" href="08-permutations-combinations-binomial/'
     assert anchor in other
