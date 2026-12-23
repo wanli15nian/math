@@ -2,6 +2,7 @@
 
 GROUPS = ['不等式的基本性质']
 PAGES = []
+SET1 = '第1讲　高效演练分层突破'
 
 
 def topic(number, method, example, notes, trap):
@@ -16,18 +17,20 @@ def learn(kind, title, english, body, diagram='', *, layout=''):
                       group=PAGES[-1]['group'], diagram=diagram, layout=layout))
 
 
-def exercise(source, page, level, target, prompt, keys, answer, proof, choices=None, *, supplement=False):
+def exercise(source, page, level, target, prompt, keys, answer, proof, choices=None, *, supplement=False, reference=None):
     n = 1 + sum('num' in p for p in PAGES)
     keys = keys.split()
     assert prompt.count('?') == len(keys), source
     PAGES.append(dict(kind='练习', source=source, group=PAGES[-1]['group'], num=n,
                       pdf=page, supplement=supplement, level=level, target=target, prompt=prompt,
                       keys=keys, answer=answer, proof=proof, choices=choices))
+    if reference:
+        PAGES[-1]['reference'] = reference
 
 
 topic(1, '不等式的基本性质',
       '两边同加一个数，差不变。\n同向相加后，两边的差等于两个正差之和。\n若 a > b > 0，c > d > 0，则 ac > bc > bd。\n第 02 题中，先把减 b 改成加 (−b)，再把两组上下界分别相加。\n若 a > b 且 ab > 0，将两边同除以 ab，得 1/b > 1/a。\n将 a > b > 0 重复相乘 n 次，就得到 aⁿ > bⁿ。\n若 a 的正 n 次方根不大于 b 的正 n 次方根，两边取 n 次方就会得到 a ≤ b，与已知矛盾。',
-      '第 01 题　由符号判断不等号的方向。\n第 02 题　先把 2 < b < 5 写成 1/5 < 1/b < 1/2，再求商的范围。\n第 03 题　用两个正数检验选项 B。\n第 04 题　把 m、−n、n、−m 排成一列。\n第 05 题　同号看顺序，异号看正负。\n第 06 题　分别检验正向和反向推理。\n第 07 题　两式都非负，可以比较平方。\n第 08 题　先确定 c 的符号，再试 b = 0。\n第 09 题　试用同一组数否定两个命题。\n第 10 题　把和与差当作两个可以独立取值的量。\n第 11 题　由 x < y 判断差的正负，再看两点间距。\n第 12 题　把 3x + 2y 写成 x + y 和 x − y 的组合。',
+      '第 01 题　由符号判断不等号的方向。\n第 02 题　先把 2 < b < 5 写成 1/5 < 1/b < 1/2，再求商的范围。\n第 03 题　用两个正数检验选项 B。\n第 04 题　把 m、−n、n、−m 排成一列。\n第 05 题　同号看顺序，异号看正负。\n第 06 题　分别检验正向和反向推理。\n第 07 题　两式都非负，可以比较平方。\n第 08 题　先确定 c 的符号，再试 b = 0。\n第 09 题　两边同乘正数 a²b²，检验分式的大小关系。\n第 10 题　试用同一组数否定两个命题。\n第 11 题　按 a 的正负和零分类，检验连不等式两侧的条件。\n第 12 题　由 x < y 判断差的正负，再看两点间距。\n第 13 题　把和与差当作两个可以独立取值的量。\n第 14 题　把 3x + 2y 写成 x + y 和 x − y 的组合。\n第 15 题　b 的范围随 a 变化，求出上下界后还要验证中间各值都能取到。',
       '分别求出的 a、b 不能随意组合，直接用它们的上下界会放宽 3a + b 的范围。')
 learn('性质', '不等式的基本性质', 'Properties of inequalities', """
 <div class="box"><strong>对称性</strong>
@@ -192,6 +195,20 @@ exercise('考点二 考法全练 2', 5, '难', '判断乘数的正负与零', ""
 取 a = −1，b = 0，c = 1。
 此时 A、C 都不成立，B 的两边都等于 0。
 """, supplement=True)
+exercise('基础题组练 4', 1, '难', '用正因子比较分式，检验反例', """
+已知 a、b 为非零实数，且 a < b。
+下列不等式中一定成立的是 ?
+:A. a² < b²|B. ab² > a²b
+:C. 1/(ab²) < 1/(a²b)|D. b/a < a/b
+""", 'C', 'C　1/(ab²) < 1/(a²b)', """
+a、b 都不为零，所以 a²b² > 0。
+将 C 的两边同乘 a²b²，不等号方向不变。
+~1/(ab²) < 1/(a²b)　⇔　a < b
+这恰好是已知条件。
+A　取 a = −2，b = −1，得到 4 > 1。
+B　取 a = −1，b = 1，得到 −1 < 1。
+D　取 a = 1，b = 2，得到 2 > 1/2。
+""", supplement=True, reference=SET1)
 exercise('综合题组练 2', 10, '难', '用反例检验减法、乘法和取倒数的条件', """
 正确的命题有 ? 个。
 ~① a > |b| ⇒ a² > b²
@@ -204,6 +221,35 @@ exercise('综合题组练 2', 10, '难', '用反例检验减法、乘法和取�
 ② a − c = 5 < 6 = b − d。
 ③ ac = −6 < −5 = bd。
 ④ 取 c = 1，则 1/a < 1/b。
+""", supplement=True)
+exercise('综合题组练 4', 4, '难', '同除以一个数时判断符号与方向', """
+已知存在实数 a 满足
+~ab² > a > ab
+求实数 b 的取值范围。
+=b ∈ ?
+""", '(-inf,-1)', 'b ∈ (−∞, −1)', """
+当 a = 0 时，三项相等，不符合严格不等式。
+当 a > 0 时，三边同除以 a。
+~b² > 1 > b
+由 b² > 1 得 b < −1 或 b > 1。
+再与 b < 1 取交集，得到 b < −1。
+当 a < 0 时，三边同除以 a，两个不等号都要反向。
+~b² < 1 < b
+此时 −1 < b < 1 与 b > 1 矛盾。
+反过来，只要 b < −1，取 a = 1 就满足原式。
+""", supplement=True, reference=SET1)
+
+exercise('考点三 · 迁移探究 1', 6, '简单', '有顺序约束的差', """
+已知 −1 < x < y < 3。
+求 x − y 的取值范围。
+=x − y ∈ ?
+""", '(-4,0)', 'x − y ∈ (−4, 0)', """
+x 在 y 左边，故 x − y < 0。
+两点都在 (−1, 3) 内，间距小于 4。
+~0 < y − x < 4
+~−4 < x − y < 0
+任取 0 < d < 4，可取 x = 1 − d/2，y = 1 + d/2。
+此时 x − y = −d，区间内的每个值都能取到。
 """, supplement=True)
 exercise('变式 1（2）', 19, '难', '把所求量写成和与差的组合', """
 已知 3 < a + b < 7，−1 < a − b < 5。
@@ -221,20 +267,6 @@ exercise('变式 1（2）', 19, '难', '把所求量写成和与差的组合', "
 所以 2 × 3 − 1 < 3a + b < 2 × 7 + 5。
 每组 u、v 都能还原出唯一的 a、b，因此所得范围恰好。
 """)
-
-
-exercise('考点三 · 迁移探究 1', 6, '简单', '有顺序约束的差', """
-已知 −1 < x < y < 3。
-求 x − y 的取值范围。
-=x − y ∈ ?
-""", '(-4,0)', 'x − y ∈ (−4, 0)', """
-x 在 y 左边，故 x − y < 0。
-两点都在 (−1, 3) 内，间距小于 4。
-~0 < y − x < 4
-~−4 < x − y < 0
-任取 0 < d < 4，可取 x = 1 − d/2，y = 1 + d/2。
-此时 x − y = −d，区间内的每个值都能取到。
-""", supplement=True)
 exercise('考点三 · 迁移探究 2', 6, '难', '用和与差表示所求量', """
 已知
 ~−1 < x + y < 4
@@ -255,3 +287,22 @@ exercise('考点三 · 迁移探究 2', 6, '难', '用和与差表示所求量',
 任取符合条件的和 u 与差 v，都有 x = (u + v)/2，y = (u − v)/2。
 因此和与差可以独立取值，整个开区间都能取到。
 """, supplement=True)
+exercise('综合题组练 1', 3, '难', '两个量相互制约时求和的范围', """
+已知
+~6 < a < 10
+~a/2 ≤ b ≤ 2a
+~c = a + b
+求 c 的取值范围。
+=c ∈ ?
+""", '(9,30)', 'c ∈ (9, 30)', """
+把限制 b 的三边同加 a。
+~3a/2 ≤ c ≤ 3a
+由 6 < a < 10 得
+~9 < 3a/2 ≤ c ≤ 3a < 30
+两个端点都不能取到。
+还要验证区间内每个数都能取到。
+对 9 < c < 15，取 a = 2c/3，b = a/2。
+对 15 ≤ c ≤ 18，取 a = 8，b = c − 8。
+对 18 < c < 30，取 a = c/3，b = 2a。
+三种取法都满足题设。
+""", supplement=True, reference=SET1)

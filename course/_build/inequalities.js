@@ -29,6 +29,7 @@ function rational(s) {
 }
 function equal(a,b) {
   if (b === 'inf') return a === 'inf' || a === '+inf';
+  if (b === '-inf') return a === '-inf';
   const x = rational(a), y = rational(b);
   return !!(x && y && x[0]*y[1] === x[1]*y[0]);
 }

@@ -8,7 +8,6 @@ from inequality_nav import HEADER_CSS, header
 import parabola
 import solving
 import means
-import inequality_skills
 
 HERE = Path(__file__).resolve().parent
 COURSE = HERE.parent
@@ -58,7 +57,6 @@ DECKS = [
          '不等式的运算、取倒数、乘方与开方、求取值范围', [1], 'number-line'),
     parabola,
     means,
-    inequality_skills,
 ]
 
 
@@ -67,6 +65,9 @@ def inline(s):
     # Stacked fractions in the derivation and in each group of choices.
     for part, num, denom in [('(4ac − b²)/(4a)', '4ac − b²', '4a'),
                              ('b²/(4a)', 'b²', '4a'), ('b/(2a)', 'b', '2a'),
+                             ('1/(ab²)', '1', 'ab²'), ('1/(a²b)', '1', 'a²b'),
+                             ('b/a', 'b', 'a'), ('a/b', 'a', 'b'),
+                             ('3a/2', '3a', '2'), ('a/2', 'a', '2'),
                              ('1/a', '1', 'a'), ('1/b', '1', 'b'),
                              ('1/c', '1', 'c'), ('1/d', '1', 'd'),
                              ('c/a', 'c', 'a'), ('c/b', 'c', 'b')]:
@@ -180,8 +181,10 @@ def slide(deck, p):
             helptext = '数字可填整数、分数或小数。'
             if any(k[0] in '[(' for k in p['keys']):
                 helptext = '范围用区间表示，如 (1,3]。分数用 /。'
-                if any('inf' in k for k in p['keys']):
-                    helptext += '正无穷用 inf。'
+                if any('-inf' in k for k in p['keys']):
+                    helptext += '负无穷可写 -inf。'
+                if any(',inf' in k for k in p['keys']):
+                    helptext += '正无穷可写 inf。'
                 if 'empty' in p['keys'] or 'a ∈ ?' in p['prompt']:
                     helptext += '空集可填 ∅ 或“无解”。'
             if p['choices']:
@@ -224,14 +227,14 @@ def teacher(deck):
     return ''.join(out) + '</article>'
 
 
-def write(name, title, content, script='', styles=('inequalities.css',)):
+def write(name, title, content, script='', styles=('inequalities.css',), *, out=None):
     css = '\n'.join((HERE / style).read_text('utf-8-sig') for style in styles)
     if script:
         css += HEADER_CSS
         files = (script,) if isinstance(script, str) else script
         script = '\n'.join((HERE / file).read_text('utf-8') for file in files)
         script = '<script>' + script + '</script>'
-    (OUT / name).write_text(f"""<!doctype html>
+    ((out or OUT) / name).write_text(f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · A1 数学</title><style>{css}</style></head><body>{content}{script}</body></html>
 """, encoding='utf-8')
