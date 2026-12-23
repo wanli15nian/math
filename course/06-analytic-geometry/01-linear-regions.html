@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二元一次不等式与平面区域 · A1 数学</title><style>/* Shared classroom and handout styles, embedded by build_inequalities.py. */
+:root{--ink:#163d36;--green:#096c59;--pale:#edf5eb;--rule:#d2dfd5;--rust:#b44a26;--dim:#536e66;--paper:#fbfaf5}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:18px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+[hidden]{display:none!important}
+a{color:var(--green);text-underline-offset:4px}
+a:hover,summary:hover{color:var(--rust)}
+button,input,select{font:inherit;color:inherit;min-width:0}
+select,button{padding:7px 14px;background:#fffefa;border:1px solid #adbfaf;border-radius:7px;cursor:pointer}
+button:hover:not(:disabled),.card:hover{background:var(--pale);border-color:var(--green)}
+button:disabled{cursor:default;opacity:.4}
+:focus-visible{outline:3px solid #cb7336;outline-offset:3px}
+#deck{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto 3px}
+header,footer{display:flex;align-items:center;gap:18px;font-size:15px;padding:12px 3.5vw;border-bottom:1px solid var(--rule)}
+header a,footer a,nav a,.card{text-decoration:none}
+footer{border-top:1px solid var(--rule);border-bottom:none}
+select{width:min(32vw,315px);text-overflow:ellipsis}
+#count{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--dim)}
+.progress{background:var(--green)}
+main{overflow:auto;display:flex;flex-direction:column;padding:3vh 6vw}
+section{margin:auto;width:100%;max-width:1120px;line-height:1.56;font-size:clamp(21px,1.85vw,29px)}
+h1,h2,h3,h4,p{margin:0;line-height:1.4}
+h1{font-size:1.64em;margin:.24em 0 .55em;letter-spacing:.02em}
+h1 span{font-size:.48em;display:inline-block}
+[lang=en],small,.note,.ref{color:var(--dim);font-weight:400;letter-spacing:0}
+.tag,small,.ref,.note{font-size:clamp(15px,1.1vw,18px)}
+.tag{font-weight:bold;color:var(--green);letter-spacing:.06em}
+p{line-height:1.55;margin:.32em 0;text-wrap:pretty}
+strong,h4{color:var(--green)}
+.box{border-left:5px solid #83bc99;background:var(--pale);padding:.45em .9em;margin:.86em 0}
+.box:last-child{margin-bottom:0}
+.box p{margin:.16em 0}
+.laws{display:grid;gap:1em}
+.laws .box{display:grid;grid-template-columns:8em minmax(0,1fr);align-items:center;margin:0;padding:1em}
+.laws p{font:1.3em/1.35 "Cambria Math",Cambria,serif}
+.laws p{display:grid;grid-template-columns:1fr 2.4em 1fr;white-space:nowrap;margin:0}
+.laws p span:first-child{text-align:right}
+.laws p span:nth-child(2){text-align:center;color:var(--green)}
+.products p{grid-template-columns:1.45fr 2.4em 1fr;align-items:center}
+.products p+p{margin-top:.55em}
+.products math{math-style:normal;justify-self:start}
+.laws .condition{color:var(--rust)}
+.powers .box{display:grid;grid-template-columns:1fr 2.2fr 1.3fr;align-items:center;padding:1em}
+.powers .box div,.powers .box>math{font:1.3em/1.6 "Cambria Math",Cambria,serif;white-space:nowrap}
+.powers .box>math{color:var(--green)}
+@media(max-width:720px){
+ .powers .box{grid-template-columns:1.8fr 1fr;gap:.5em;padding:.75em}
+ .powers strong{grid-column:1/-1}
+ .powers .box div,.powers .box>math{font-size:clamp(16px,4.9vw,22px)}
+}
+.multiply table,.choice-table{border-collapse:collapse;width:100%;margin:1em 0;text-align:center}
+.multiply th,.choice-table thead{background:var(--pale);color:var(--green)}
+.multiply th,.multiply td{padding:.62em 0}
+.multiply th:first-child{width:42%}
+.multiply th+th,.multiply td+td{border-left:4px solid #83bc99}
+.multiply td{border-bottom:1px solid var(--rule);font:1.3em/1.35 "Cambria Math",Cambria,serif;white-space:nowrap}
+.multiply td span{display:inline-block;text-align:left}
+.multiply td:first-child span{width:4.5em}
+.multiply td+td{background:#f2f7ef}
+.multiply td+td span:first-child{width:3em}
+.multiply td+td span:nth-child(2){width:2em;color:var(--green)}
+.multiply td+td span:last-child{width:6.2em}
+.multiply tr:last-child td span:last-child{color:var(--rust)}
+.choice-table th,.choice-table td{padding:.32em .18em;border-bottom:1px solid var(--rule);white-space:nowrap}
+.choice-table td,.choice-table thead th:not(:first-child){font:1.1em/1.35 "Cambria Math",Cambria,serif}
+.choice-table th:first-child{font-size:.85em}
+.choice-table button{padding:.15em .65em}
+form .choice-table tbody tr{cursor:pointer}
+form .choice-table tbody tr:hover,.choice-table tr:has([aria-pressed=true]){background:var(--pale)}
+.choice-table button[aria-pressed=true]{background:var(--green);color:white}
+@media(max-width:720px){
+ .multiply td{font-size:clamp(16px,4.8vw,23px)}
+ .multiply td:first-child span{display:block;margin:auto;text-align:center}
+ .multiply td+td span:first-child,.multiply td+td span:nth-child(2){width:auto;margin-right:.4em}
+ .multiply td+td span:last-child{width:auto}
+ .multiply th:first-child{width:36%}
+ .multiply th{font-size:.9em}
+ .choice-table{font-size:clamp(12px,3.55vw,19px)}
+ .choice-table th,.choice-table td{padding:.55em .06em}
+ .choice-table button{min-width:2em;padding:.3em .1em}
+ #teacher .choice-table{font-size:clamp(11px,3.25vw,17px)}
+}
+@media(max-width:960px){
+ .laws{gap:.75em}
+ .laws .box{display:block;padding:.6em .7em}
+ .laws p{font-size:clamp(18px,5.3vw,25px);line-height:1.35;margin:.35em 0 0;grid-template-columns:1fr 1.65em 1fr}
+ .products p{grid-template-columns:1.7fr 1.65em 1fr}
+}
+@media(max-width:370px){
+ .laws p{font-size:16px}
+}
+.eq,.case,.options,.frac,.fields{font-family:"Cambria Math",Cambria,"Microsoft YaHei",serif}
+.eq{padding-left:1em;font-size:1.1em;line-height:1.4}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.91em;line-height:1.06;margin:0 .12em}
+.frac>span{padding:.07em .18em}
+.frac>span:first-child{border-bottom:1px solid}
+.split{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:4%;align-items:center}
+.cover h1{font-size:clamp(42px,4.5vw,72px);margin:.1em 0}
+.cover p{font:1.15em Georgia,serif;margin:0;color:var(--green)}
+.cover nav{display:grid;margin-top:1.4em;font-size:.85em}
+.cover a{border-bottom:1px solid var(--rule);padding:.33em .1em;display:flex;align-items:center;gap:1em}
+.cover a:hover{background:var(--pale)}
+.cover small{font:italic .86em Georgia;color:var(--rust)}
+.tea{display:grid;place-items:center}
+figure{margin:0;width:100%}
+figure svg{width:100%;display:block;overflow:hidden}
+figure label,.marks{display:flex;gap:12px;justify-content:center;align-items:center;line-height:1.35;font-size:.85em}
+figure input{accent-color:var(--green);width:70%}
+output{font-variant-numeric:tabular-nums;min-width:3.2em}
+.marks{margin:.6em 0}
+.marks button{font-size:.83em;padding:4px 10px}
+figcaption{text-align:center;font-size:.82em;line-height:1.6}
+figcaption b{color:var(--rust)}
+form{margin-top:1em}
+.fields,.options{display:flex;align-items:center;flex-wrap:wrap;gap:.45em 1.15em;margin:.65em 0}
+.fields>span,.options>span{display:inline-flex;align-items:center;gap:.38em}
+.options{background:#f1f3eb;padding:.55em .85em;justify-content:space-between}
+.options:has(>span:nth-child(2):last-child){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr))}
+.entry{display:inline-flex;position:relative;vertical-align:middle;align-items:center;padding-right:1em}
+.entry b{font:bold .8em sans-serif;position:absolute;right:0}
+.entry input{width:4.1em;text-align:center;background:white;border:1px solid #97b7a9;border-bottom:2px solid var(--green);padding:.18em;border-radius:5px;line-height:1.36}
+.entry.range input{width:7.5em}
+.entry[data-ok="yes"]{color:#126541}
+.entry[data-ok="yes"] input{background:#e2f4e7}
+.entry[data-ok="no"]{color:#aa3616}
+.entry[data-ok="no"] input{background:#fff1e7;border-color:#b45726}
+.check{display:flex;align-items:center;gap:14px;font-size:17px;margin:1.4em 0 .25em}
+.check button,#next{color:white;background:var(--green);border-color:var(--green)}
+.check button:hover:not(:disabled),#next:hover:not(:disabled){background:#084f40}
+.note{margin:1.6em 0 1em}
+details{border-top:1px solid var(--rule);padding-top:.5em}
+summary{color:var(--green);font-size:.85em;cursor:pointer}
+.work{font-size:.82em}
+.case{display:grid;grid-template-columns:1fr 1.65fr 1.25fr;gap:.4em;margin:.25em 0}
+.case span:first-child{font-weight:bold}
+#teacher,.catalog{max-width:1040px;padding:36px 5vw 90px;margin:auto}
+article h1{margin:.65em 0;font-size:2em}
+article h2{font-size:1.55em;margin:1.75em 0 .5em}
+article h3{font-size:1.25em;margin:.5em 0}
+article h4{margin:1.05em 0 .35em}
+article nav,.ref{display:flex;flex-wrap:wrap;gap:.65em 1.25em}
+article nav a{text-decoration:underline}
+article article{margin:1.35em 0;padding:1.4em;background:#fffefa;border:1px solid var(--rule);border-radius:9px}
+article,.box,h2{scroll-margin:1em}
+.ref{border-top:1px solid var(--rule);padding-top:1em;margin-top:1.25em;justify-content:space-between}
+.blank{display:inline-block;border-bottom:1px solid;min-width:3em;margin:0 .2em}
+.blank.range{min-width:6em}
+.answer{margin-top:.45em}
+.catalog .tag{margin-top:2em}
+.catalog h1,.card h2{margin:.15em 0 .4em}
+.card{display:block;border:1px solid var(--rule);border-radius:10px;padding:1.25em;background:white;margin:1.5em 0}
+.card p{margin:0;color:var(--dim)}
+.row{display:grid;grid-template-columns:5em 1fr 1fr;gap:1em;padding:.85em 0;border-top:1px solid var(--rule);font-size:16px}
+@media(min-width:801px) and (max-height:820px){
+ main{padding-block:14px}section{font-size:clamp(20px,1.75vw,24px)}.box{margin:.65em 0}
+ .cover a{padding:.23em .1em}.cover nav{margin-top:1em}figure svg{max-height:37vh}.cover svg{max-height:55vh}
+}
+@media(max-width:800px){
+ .split{grid-template-columns:1fr;gap:1em}figure{max-width:440px;margin:auto}
+ main{padding:20px 5vw}section{font-size:19px}h1{font-size:1.5em}h1 span{display:block;font-size:16px;margin-top:.35em}
+ .box{padding:.5em .7em}.eq{font-size:1em;padding:0}
+ .cover a{font-size:18px}.cover h1{font-size:39px}.cover p{font-size:22px}
+ .cover figure{max-width:280px}.fields,.options{gap:.55em 1em}
+ .options{display:grid;grid-template-columns:1fr 1fr;padding:.55em;font-size:.94em}
+ header,footer{font-size:14px;padding:10px 12px;gap:8px}
+ footer button,select{padding:7px 8px}select{width:0;flex:1}
+ .tag,small,.note,.ref{font-size:14px}
+ .case{grid-template-columns:1fr 1fr;gap:.12em .45em;padding:.38em 0}
+ .case span:first-child{grid-column:1/-1}
+ #teacher,.catalog{font-size:17px;padding:20px 4vw 52px}article article{padding:.9em}
+ article h1{font-size:1.6em}.row{display:flex;flex-direction:column;gap:.3em}
+ .work{font-size:.92em}
+}
+@media(max-width:430px){
+ header,footer{font-size:13px;gap:6px}footer button{padding-inline:6px}
+ .case{display:flex;flex-direction:column}.entry input{font-size:18px}
+ form .eq,#teacher .eq{font-size:clamp(16px,4.8vw,19px)}
+ form p .entry.short input{width:3.1em}
+ .options{font-size:16px;gap:10px 5px}
+}
+@media print{body{background:white}#teacher{padding:0}article article,.box{break-inside:avoid}footer,header,.progress{display:none}#deck{display:block}main{overflow:visible}}
+.region{width:100%;max-width:410px;margin:auto;text-align:center}
+.region svg{display:block;width:100%;max-height:48vh}
+.region figcaption{font-size:.78em;color:var(--dim)}
+.work .split,#teacher .split{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1em}
+@media(max-width:800px){
+ .work .split,#teacher .split{grid-template-columns:minmax(0,1fr)}
+ .fields>span{max-width:100%;flex-wrap:wrap}
+ .region svg{max-height:none}
+}
+
+.half{text-align:center}
+.relations button{padding:.28em .52em;font:clamp(16px,1.3vw,21px)/1.35 "Cambria Math",serif}
+.relations button[aria-pressed=true]{background:var(--green);color:white}
+.half .region svg{max-height:min(42vh,380px)}
+.half p{display:block;color:var(--green);font-size:.84em;font-weight:bold;margin-top:.25em}
+.cover h1{font-size:clamp(35px,3.7vw,51px);text-wrap:balance}
+.cover nav{max-width:30em}
+section .eq math,#teacher .eq math{font-family:"Cambria Math",math;math-style:normal}
+form .eq math{font-size:1.16em;margin-block:.45em}
+#teacher .eq math{margin-block:.2em}
+#teacher .split{margin-block:.6em}
+#teacher .ref a{overflow-wrap:anywhere}
+@media(min-width:801px) and (max-height:820px){
+ .half .region svg{max-height:38vh}
+ section:has(.half){font-size:clamp(18px,1.6vw,22px)}
+ section:has(.region) h1{margin-bottom:.3em}
+ section:has(details[open]) .work{font-size:.88em}
+}
+@media(max-width:800px){
+ .half .region svg{max-height:360px}
+ .cover h1{font-size:clamp(25px,7.4vw,38px)}
+ .half{max-width:100%;min-width:0}
+ .split{grid-template-columns:minmax(0,1fr)}
+ .eq math{font-size:clamp(16px,5vw,22px)}
+ form .eq math{font-size:clamp(16px,5vw,22px)}
+ .fields>span{flex-wrap:wrap}
+}
+@media(max-width:380px){
+ .eq{overflow-wrap:anywhere}
+}
+.relations{display:grid;gap:.3em;grid-template-columns:repeat(6,1fr);max-width:24em;margin:auto}
+.relations button{grid-column:span 2;padding-inline:.18em}
+.relations button:nth-child(4){grid-column:2/span 2}
+.linear-rules{display:grid;gap:1em}
+.linear-rules>div{display:grid;grid-template-columns:8.2em 1fr 1.52fr;gap:.75em;align-items:center}
+.linear-rules .eq{padding:0;white-space:nowrap}
+.linear-rules .eq em{color:var(--rust);font-style:normal;font-weight:bold}
+.linear-rules .sign-condition{display:block;color:var(--green);font-size:.86em;margin-bottom:.35em}
+.linear-rules .box{margin:0;font-size:.9em;padding:.62em .8em}
+#teacher .linear-rules{margin:1.3em 0 2em}
+@media(max-width:1100px){
+ .linear-rules>div{grid-template-columns:8.2em 1fr;gap:.3em}
+ .linear-rules .box{grid-column:1/-1;padding:.35em .6em}
+ .linear-rules{gap:.65em;font-size:min(1em,20px)}
+}
+@media(max-width:550px){
+ .linear-rules{font-size:clamp(15px,4.4vw,19px)}
+ .linear-rules .eq{font-size:1.03em}
+ .linear-rules>div{grid-template-columns:auto 1fr;column-gap:.65em}
+ .linear-rules>div strong{white-space:nowrap}
+ .linear-rules>div .eq{justify-self:center}
+ .linear-rules .box{font-size:.96em}
+ section:has(.linear-rules) + section .box p, #teacher:has(.linear-rules) > .eq + .box p{font-size:min(1em,3.8vw)}
+}
+
+#deck header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 3vw;font-size:14px;line-height:1.5}
+#deck header nav{display:flex;align-items:center;gap:10px;white-space:nowrap}
+#deck header button{padding:8px 13px;border-radius:8px}
+@media(max-width:720px){
+ #deck header{padding:8px 12px;gap:6px}
+ #deck header nav{gap:8px;font-size:13px}
+ #deck header button{padding:6px 10px}
+}
+@media(max-width:380px){
+ #deck header{font-size:12px;padding:7px 8px}
+ #deck header nav{font-size:12px;gap:6px}
+ #deck header button{padding:5px 7px}
+}
+@media(max-height:740px){
+ #deck header{padding-block:6px}
+}
+form .note{font-size:17px;color:#536e66;line-height:1.5;margin:10px 0}
+form .palette,form .marking{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0}
+form .palette button{font:18px/1.25 "Cambria Math","Microsoft YaHei",serif;min-width:37px;padding:5px 9px;color:#163d36;background:#fffefa;border:1px solid #adbfaf}
+form .palette button:hover{background:#e1efe7;color:#096c59}
+form .marking{font-size:17px;gap:14px;margin:14px 0 0}
+form .marking button{background:#096c59;color:white;border-color:#096c59}
+form .marking button:hover{background:#10594e}
+form :is(.entry,.slot){position:relative;gap:0;padding-right:0}
+form :is(.entry,.slot) b{position:absolute;right:5px;pointer-events:none;font:14px/1.3 "Microsoft YaHei",sans-serif;width:auto}
+form [data-mark="right"] b{color:#166f61}
+form [data-mark="wrong"] b{color:#9b351d}
+form [data-mark="pending"] b{inset:50% 0 auto;transform:translateY(-50%);text-align:center;color:#536e66}
+form :is([data-mark="right"],[data-mark="wrong"]) input{padding-right:20px}
+form .field:has(.ratio) [data-mark] input{padding-right:.5em}
+form .field:has(.ratio) [data-mark] b{top:100%;bottom:auto;left:0;right:0;transform:none;width:auto;text-align:center}
+form .field:has(.ratio) + .palette{margin-top:1.2em}
+form input[data-kind="区间"],form .entry.range input{width:10em;max-width:70vw}
+form input[data-union]{width:14em}
+form input[data-kind="数值"]{width:4.5em}
+form :is(.entry,.slot) input{height:2em}
+@media(max-width:720px){
+ form .palette{gap:4px}
+ form .palette button{min-width:32px;padding-inline:6px;font-size:17px}
+ form .marking,form .note{font-size:15px}
+ form input[data-kind="区间"],form .entry.range input{width:min(10em,68vw)}
+ form input[data-union]{width:76vw}
+}
+@media(min-width:900px) and (max-height:850px){
+ .practice:has(.worked-answer[open]) form{display:flex;flex-wrap:wrap;gap:.3em 1em;align-items:center}
+ .practice:has(.worked-answer[open]) form p{width:100%}
+ .practice:has(.worked-answer[open]) form :is(.field,.palette,.marking){margin:0}
+ .practice:has(.worked-answer[open]) form .note{display:none}
+ .practice:has(.worked-answer[open]) form .field:has(.ratio){margin-bottom:.65em}
+ section:has(.choice-table) form{margin-top:.4em}
+ section:has(.choice-table) .choice-table{margin:.5em 0}
+ section:has(.work .region):has(details[open]){font-size:19px}
+ section:has(.work .region):has(details[open]) :is(.note,h1,p){margin-block:.16em}
+ .work .region svg{max-height:36vh}
+}
+</style></head><body><div id="deck">
+    <header><strong>01 · 二元一次不等式与平面区域</strong>
+<nav aria-label="课程导航"><a href="index.html">本章目录</a>
+<button type="button" id="cover" onclick="location.hash='p1'">封面</button>
+<a id="guide" href="?teacher#teacher" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>
+    <main><section id="p1" data-num="" hidden class="cover split"><div>
+        <div class="tag">A1 数学　/　第 6 章　/　基础过关　/　01</div><h1>二元一次不等式<br>与平面区域</h1>
+        <p lang="en">Linear inequalities in two variables</p><nav><a href="#p2"><small>01</small>直线的上方与下方</a><a href="#p3"><small>02</small>边界与公共区域</a><a href="#p4"><small>03</small>第 01–05 题</a></nav></div><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="两条直线之间的公共区域">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="380,290 380,20 110,20" fill="#647883" opacity=".24"/><polygon points="50,380 380,380 380,50" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="380,290 110,20" stroke="#006950" stroke-width="3.3" /><polyline points="50,380 380,50" stroke="#b34b21" stroke-width="3.3" stroke-dasharray="8 6"/><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg></figure></section><section id="p2" data-num="" hidden><div class="tag">知识点　/　直线与平面区域</div>
+    <h1>直线的上方与下方 <span lang="en">Half-planes</span></h1><div class="split"><div><p>固定 x，直线上对应的纵坐标是 2x + 1。</p><p>例如，直线经过点 (1, 3)。</p><div class="box"><p>当 x = 1 时，</p><p>y &gt; 3 的点在直线上方。</p><p>y &lt; 3 的点在直线下方。</p></div><p>对任意 x，比较 y 和 2x + 1 就能确定位置。</p><p>切换图中的关系，灰色表示排除的区域。</p></div><div class="half"><div class="relations"><button type="button" aria-pressed="true">y = 2x + 1</button><button type="button" aria-pressed="false">y &gt; 2x + 1</button><button type="button" aria-pressed="false">y &lt; 2x + 1</button><button type="button" aria-pressed="false">y ≥ 2x + 1</button><button type="button" aria-pressed="false">y ≤ 2x + 1</button></div><div><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="直线上的点">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="95,380 275,20" stroke="#006950" stroke-width="3.3" /><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg></figure><p>直线上的点</p></div><div hidden><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="直线上方，不含边界">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="95,380 380,380 380,20 275,20" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="95,380 275,20" stroke="#006950" stroke-width="3.3" stroke-dasharray="8 6"/><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg></figure><p>直线上方，不含边界</p></div><div hidden><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="直线下方，不含边界">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="20,380 95,380 275,20 20,20" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="95,380 275,20" stroke="#006950" stroke-width="3.3" stroke-dasharray="8 6"/><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg></figure><p>直线下方，不含边界</p></div><div hidden><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="直线上方，包含边界">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="95,380 380,380 380,20 275,20" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="95,380 275,20" stroke="#006950" stroke-width="3.3" /><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg></figure><p>直线上方，包含边界</p></div><div hidden><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="直线下方，包含边界">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="20,380 95,380 275,20 20,20" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="95,380 275,20" stroke="#006950" stroke-width="3.3" /><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg></figure><p>直线下方，包含边界</p></div></div></div></section><section id="p3" data-num="" hidden><div class="tag">知识点　/　直线与平面区域</div>
+    <h1>边界与公共区域 <span lang="en">Boundary and solution region</span></h1><div class="split"><div><p>例如 x + y ≤ 3 且 x − y &lt; 1。</p><div class="box"><p>等号能成立，画实线。</p><p>严格不等式，画虚线。</p></div><p>绿色实线是 y = 3 − x。</p><p>橙色虚线是 y = x − 1。</p><p>原点满足两式，保留含原点的一侧。</p><div class="box"><p>涂掉不满足任一条件的部分。</p><p>留下的白色区域以及符合条件的实线部分就是解集。</p></div></div><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="解集在实线下方和虚线上方">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="380,290 380,20 110,20" fill="#647883" opacity=".24"/><polygon points="50,380 380,380 380,50" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="380,290 110,20" stroke="#006950" stroke-width="3.3" /><polyline points="50,380 380,50" stroke="#b34b21" stroke-width="3.3" stroke-dasharray="8 6"/><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg><figcaption>每格 1 个单位，灰色部分已排除。</figcaption></figure></div></section><section id="p4" data-num="1" hidden><div class="tag">练习</div>
+    <h1>第 01 题 <span lang="en"></span></h1><p>在坐标平面上画出下列不等式组的解集。</p><p class="eq">x ≤ −1</p><p class="eq">y ≥ 3</p><p class="note">请在纸上作图，涂掉不满足条件的区域。</p><details><summary>查看答案</summary><div class="work"><div class="split"><div><div class="box answer"><p>直线 x = −1 左侧与 y = 3 上方的公共部分，含两条边界上满足条件的点。</p></div><h4>解析</h4><p>① 画竖直实线 x = −1，涂掉右侧。</p><p>② 画水平实线 y = 3，涂掉下方。</p><p>两式都含等号，交点 (−1, 3) 保留。</p></div><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="直线 x = −1 左侧与 y = 3 上方的公共部分，含两条边界上满足条件的点。">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="170,380 380,380 380,20 170,20" fill="#647883" opacity=".24"/><polygon points="20,380 380,380 380,110 20,110" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="170,380 170,20" stroke="#006950" stroke-width="3.3" /><polyline points="380,110 20,110" stroke="#b34b21" stroke-width="3.3" /><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg><figcaption>每格 1 个单位，灰色部分已排除。</figcaption></figure></div></div></details></section><section id="p5" data-num="2" hidden><div class="tag">练习</div>
+    <h1>第 02 题 <span lang="en"></span></h1><p>在坐标平面上画出下列不等式组的解集。</p><p class="eq">y &lt; −2x + 2</p><p class="eq">y ≥ −x − 1</p><p class="note">请在纸上作图，涂掉不满足条件的区域。</p><details><summary>查看答案</summary><div class="work"><div class="split"><div><div class="box answer"><p>−x − 1 ≤ y &lt; −2x + 2。</p><p>只在 x &lt; 3 时有解。</p></div><h4>解析</h4><p>① 虚线过 (0, 2)、(1, 0)，涂掉上方。</p><p>② 实线过 (0, −1)、(−1, 0)，涂掉下方。</p><p>要有公共部分，下界必须小于上界。</p><p class="eq">−x − 1 &lt; −2x + 2　⇔　x &lt; 3</p><p>两线交于 (3, −4)，虚线上任何点都不取。</p></div><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="−x − 1 ≤ y &lt; −2x + 2。
+只在 x &lt; 3 时有解。">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="320,380 380,380 380,20 140,20" fill="#647883" opacity=".24"/><polygon points="20,380 350,380 20,50" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="320,380 140,20" stroke="#006950" stroke-width="3.3" stroke-dasharray="8 6"/><polyline points="350,380 20,50" stroke="#b34b21" stroke-width="3.3" /><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg><figcaption>每格 1 个单位，灰色部分已排除。</figcaption></figure></div></div></details></section><section id="p6" data-num="3" hidden><div class="tag">练习</div>
+    <h1>第 03 题 <span lang="en"></span></h1><p>在坐标平面上画出下列不等式组的解集。</p><p class="eq">x + 2y &lt; 4</p><p class="eq">y &lt; x − 2</p><p class="note">请在纸上作图，涂掉不满足条件的区域。</p><details><summary>查看答案</summary><div class="work"><div class="split"><div><div class="box answer"><p>同时在两条虚线下方，不含边界。</p></div><h4>解析</h4><p>① 第一条整理为 y &lt; 2 − x/2，边界过 (0, 2)、(4, 0)。</p><p>② 第二条边界过 (0, −2)、(2, 0)。</p><p>两条边界均画虚线，各自上方涂灰。</p><p>例如 (0, −3) 同时满足两式，位于白色区域。</p></div><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="同时在两条虚线下方，不含边界。">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="380,230 380,20 20,20 20,50" fill="#647883" opacity=".24"/><polygon points="20,380 80,380 380,80 380,20 20,20" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="380,230 20,50" stroke="#006950" stroke-width="3.3" stroke-dasharray="8 6"/><polyline points="80,380 380,80" stroke="#b34b21" stroke-width="3.3" stroke-dasharray="8 6"/><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg><figcaption>每格 1 个单位，灰色部分已排除。</figcaption></figure></div></div></details></section><section id="p7" data-num="4" hidden><div class="tag">练习</div>
+    <h1>第 04 题 <span lang="en"></span></h1><p>在坐标平面上画出下列不等式组的解集。</p><p class="eq">x + 4y ≥ 8</p><p class="eq">y ≤ 3x/4</p><p class="note">请在纸上作图，涂掉不满足条件的区域。</p><details><summary>查看答案</summary><div class="work"><div class="split"><div><div class="box answer"><p>2 − x/4 ≤ y ≤ 3x/4。</p><p>只在 x ≥ 2 时有解。</p></div><h4>解析</h4><p>① 第一条化为 y ≥ 2 − x/4，边界过 (0, 2)、(4, 1)，涂掉下方。</p><p>② 第二条边界过 (0, 0)、(4, 3)，涂掉上方。</p><p>两条直线都画实线。</p><p class="eq">2 − x/4 ≤ 3x/4　⇔　x ≥ 2</p><p>交点 (2, 3/2) 同时满足两式，保留。</p></div><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="2 − x/4 ≤ y ≤ 3x/4。
+只在 x ≥ 2 时有解。">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="20,380 380,380 380,185 20,95" fill="#647883" opacity=".24"/><polygon points="380,65 380,20 20,20 20,335" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="380,185 20,95" stroke="#006950" stroke-width="3.3" /><polyline points="380,65 20,335" stroke="#b34b21" stroke-width="3.3" /><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg><figcaption>每格 1 个单位，灰色部分已排除。</figcaption></figure></div></div></details></section><section id="p8" data-num="5" hidden><div class="tag">练习</div>
+    <h1>第 05 题 <span lang="en"></span></h1><p>在坐标平面上画出下列不等式组的解集。</p><p class="eq">x − 3y ≥ 6</p><p class="eq">y &gt; x/3 + 1</p><p class="note">请在纸上作图，涂掉不满足条件的区域。</p><details><summary>查看答案</summary><div class="work"><div class="split"><div><div class="box answer"><p>∅，没有公共区域。</p></div><h4>解析</h4><p>① 两边减 x，再除以 −3，不等号反向。</p><p class="eq">y ≤ x/3 − 2</p><p>实线过 (0, −2)、(3, −1)，涂掉上方。</p><p>② 虚线过 (0, 1)、(3, 2)，涂掉下方。</p><p>两线平行，下界比上界大 3，不存在同时满足两式的点。</p></div><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="∅，没有公共区域。">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="380,200 380,20 20,20 20,320" fill="#647883" opacity=".24"/><polygon points="20,380 380,380 380,110 20,230" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="380,200 20,320" stroke="#006950" stroke-width="3.3" /><polyline points="380,110 20,230" stroke="#b34b21" stroke-width="3.3" stroke-dasharray="8 6"/><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg><figcaption>每格 1 个单位，灰色部分已排除。</figcaption></figure></div></div></details></section></main>
+    <footer><select aria-label="跳转到页面"><option value="1">01　二元一次不等式与平面区域</option><option value="2">02　直线的上方与下方</option><option value="3">03　边界与公共区域</option><option value="4">04　第 01 题</option><option value="5">05　第 02 题</option><option value="6">06　第 03 题</option><option value="7">07　第 04 题</option><option value="8">08　第 05 题</option></select>
+    <span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></footer>
+    <div class="progress"></div></div><article id="teacher" hidden><a href="01-linear-regions.html">← 学生课件</a><h1>二元一次不等式与平面区域 · 参考答案</h1><nav><a href="#g1">1　直线与平面区域</a></nav><h2 id="g1">1　直线与平面区域</h2>
+            <div class="box"><h3>固定横坐标，比较纵坐标和直线的高度。</h3><p>第 02 题中，y 至少为 −x − 1，同时要小于 −2x + 2。</p><p>两条直线交于 (3, −4)，此处的下界等于上界，无法满足严格限制。</p><h4>逐题安排</h4><p>01　画水平边界和竖直边界。</p><p>02　对照虚线和实线。</p><p>03　保留同时低于两条直线的部分。</p><p>04　判断两条实线的交点能否取到。</p><p>05　比较两条平行直线给出的上下界。</p>
+            <h4>易错处</h4><p>实线上只有满足其余条件的点才能保留。</p></div><h3 id="n2">第 2 页　直线的上方与下方</h3><div class="split"><div><p>固定 x，直线上对应的纵坐标是 2x + 1。</p><p>例如，直线经过点 (1, 3)。</p><div class="box"><p>当 x = 1 时，</p><p>y &gt; 3 的点在直线上方。</p><p>y &lt; 3 的点在直线下方。</p></div><p>对任意 x，比较 y 和 2x + 1 就能确定位置。</p><p>切换图中的关系，灰色表示排除的区域。</p></div><div class="half"><div class="relations"><button type="button" aria-pressed="true">y = 2x + 1</button><button type="button" aria-pressed="false">y &gt; 2x + 1</button><button type="button" aria-pressed="false">y &lt; 2x + 1</button><button type="button" aria-pressed="false">y ≥ 2x + 1</button><button type="button" aria-pressed="false">y ≤ 2x + 1</button></div><div><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="直线上的点">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="95,380 275,20" stroke="#006950" stroke-width="3.3" /><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg></figure><p>直线上的点</p></div><div hidden><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="直线上方，不含边界">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="95,380 380,380 380,20 275,20" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="95,380 275,20" stroke="#006950" stroke-width="3.3" stroke-dasharray="8 6"/><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg></figure><p>直线上方，不含边界</p></div><div hidden><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="直线下方，不含边界">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="20,380 95,380 275,20 20,20" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="95,380 275,20" stroke="#006950" stroke-width="3.3" stroke-dasharray="8 6"/><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg></figure><p>直线下方，不含边界</p></div><div hidden><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="直线上方，包含边界">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="95,380 380,380 380,20 275,20" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="95,380 275,20" stroke="#006950" stroke-width="3.3" /><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg></figure><p>直线上方，包含边界</p></div><div hidden><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="直线下方，包含边界">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="20,380 95,380 275,20 20,20" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="95,380 275,20" stroke="#006950" stroke-width="3.3" /><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg></figure><p>直线下方，包含边界</p></div></div></div><h3 id="n3">第 3 页　边界与公共区域</h3><div class="split"><div><p>例如 x + y ≤ 3 且 x − y &lt; 1。</p><div class="box"><p>等号能成立，画实线。</p><p>严格不等式，画虚线。</p></div><p>绿色实线是 y = 3 − x。</p><p>橙色虚线是 y = x − 1。</p><p>原点满足两式，保留含原点的一侧。</p><div class="box"><p>涂掉不满足任一条件的部分。</p><p>留下的白色区域以及符合条件的实线部分就是解集。</p></div></div><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="解集在实线下方和虚线上方">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="380,290 380,20 110,20" fill="#647883" opacity=".24"/><polygon points="50,380 380,380 380,50" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="380,290 110,20" stroke="#006950" stroke-width="3.3" /><polyline points="50,380 380,50" stroke="#b34b21" stroke-width="3.3" stroke-dasharray="8 6"/><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg><figcaption>每格 1 个单位，灰色部分已排除。</figcaption></figure></div><article id="q1"><small>练习　/　课件第 4 页</small>
+            <h3>第 01 题</h3><p>在坐标平面上画出下列不等式组的解集。</p><p class="eq">x ≤ −1</p><p class="eq">y ≥ 3</p>
+            <h4>答案</h4><div class="split"><div><div class="box answer"><p>直线 x = −1 左侧与 y = 3 上方的公共部分，含两条边界上满足条件的点。</p></div><h4>解析</h4><p>① 画竖直实线 x = −1，涂掉右侧。</p><p>② 画水平实线 y = 3，涂掉下方。</p><p>两式都含等号，交点 (−1, 3) 保留。</p></div><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="直线 x = −1 左侧与 y = 3 上方的公共部分，含两条边界上满足条件的点。">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="170,380 380,380 380,20 170,20" fill="#647883" opacity=".24"/><polygon points="20,380 380,380 380,110 20,110" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="170,380 170,20" stroke="#006950" stroke-width="3.3" /><polyline points="380,110 20,110" stroke="#b34b21" stroke-width="3.3" /><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg><figcaption>每格 1 个单位，灰色部分已排除。</figcaption></figure></div><div class="ref"><a href="https://math.libretexts.org/Bookshelves/Algebra/Intermediate_Algebra_1e_%28OpenStax%29/04%3A_Systems_of_Linear_Equations/4.08%3A_Graphing_Systems_of_Linear_Inequalities/4.8E%3A_Exercises" target="_blank" rel="noopener">OpenStax · Intermediate Algebra 1e §4.8 · 练习 28 ↗</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q2"><small>练习　/　课件第 5 页</small>
+            <h3>第 02 题</h3><p>在坐标平面上画出下列不等式组的解集。</p><p class="eq">y &lt; −2x + 2</p><p class="eq">y ≥ −x − 1</p>
+            <h4>答案</h4><div class="split"><div><div class="box answer"><p>−x − 1 ≤ y &lt; −2x + 2。</p><p>只在 x &lt; 3 时有解。</p></div><h4>解析</h4><p>① 虚线过 (0, 2)、(1, 0)，涂掉上方。</p><p>② 实线过 (0, −1)、(−1, 0)，涂掉下方。</p><p>要有公共部分，下界必须小于上界。</p><p class="eq">−x − 1 &lt; −2x + 2　⇔　x &lt; 3</p><p>两线交于 (3, −4)，虚线上任何点都不取。</p></div><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="−x − 1 ≤ y &lt; −2x + 2。
+只在 x &lt; 3 时有解。">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="320,380 380,380 380,20 140,20" fill="#647883" opacity=".24"/><polygon points="20,380 350,380 20,50" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="320,380 140,20" stroke="#006950" stroke-width="3.3" stroke-dasharray="8 6"/><polyline points="350,380 20,50" stroke="#b34b21" stroke-width="3.3" /><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg><figcaption>每格 1 个单位，灰色部分已排除。</figcaption></figure></div><div class="ref"><a href="https://math.libretexts.org/Bookshelves/Algebra/Intermediate_Algebra_1e_%28OpenStax%29/04%3A_Systems_of_Linear_Equations/4.08%3A_Graphing_Systems_of_Linear_Inequalities/4.8E%3A_Exercises" target="_blank" rel="noopener">OpenStax · Intermediate Algebra 1e §4.8 · 练习 8 ↗</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q3"><small>练习　/　课件第 6 页</small>
+            <h3>第 03 题</h3><p>在坐标平面上画出下列不等式组的解集。</p><p class="eq">x + 2y &lt; 4</p><p class="eq">y &lt; x − 2</p>
+            <h4>答案</h4><div class="split"><div><div class="box answer"><p>同时在两条虚线下方，不含边界。</p></div><h4>解析</h4><p>① 第一条整理为 y &lt; 2 − x/2，边界过 (0, 2)、(4, 0)。</p><p>② 第二条边界过 (0, −2)、(2, 0)。</p><p>两条边界均画虚线，各自上方涂灰。</p><p>例如 (0, −3) 同时满足两式，位于白色区域。</p></div><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="同时在两条虚线下方，不含边界。">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="380,230 380,20 20,20 20,50" fill="#647883" opacity=".24"/><polygon points="20,380 80,380 380,80 380,20 20,20" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="380,230 20,50" stroke="#006950" stroke-width="3.3" stroke-dasharray="8 6"/><polyline points="80,380 380,80" stroke="#b34b21" stroke-width="3.3" stroke-dasharray="8 6"/><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg><figcaption>每格 1 个单位，灰色部分已排除。</figcaption></figure></div><div class="ref"><a href="https://math.libretexts.org/Bookshelves/Algebra/Intermediate_Algebra_1e_%28OpenStax%29/04%3A_Systems_of_Linear_Equations/4.08%3A_Graphing_Systems_of_Linear_Inequalities/4.8E%3A_Exercises" target="_blank" rel="noopener">OpenStax · Intermediate Algebra 1e §4.8 · 练习 12 ↗</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q4"><small>练习　/　课件第 7 页</small>
+            <h3>第 04 题</h3><p>在坐标平面上画出下列不等式组的解集。</p><p class="eq">x + 4y ≥ 8</p><p class="eq">y ≤ 3x/4</p>
+            <h4>答案</h4><div class="split"><div><div class="box answer"><p>2 − x/4 ≤ y ≤ 3x/4。</p><p>只在 x ≥ 2 时有解。</p></div><h4>解析</h4><p>① 第一条化为 y ≥ 2 − x/4，边界过 (0, 2)、(4, 1)，涂掉下方。</p><p>② 第二条边界过 (0, 0)、(4, 3)，涂掉上方。</p><p>两条直线都画实线。</p><p class="eq">2 − x/4 ≤ 3x/4　⇔　x ≥ 2</p><p>交点 (2, 3/2) 同时满足两式，保留。</p></div><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="2 − x/4 ≤ y ≤ 3x/4。
+只在 x ≥ 2 时有解。">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="20,380 380,380 380,185 20,95" fill="#647883" opacity=".24"/><polygon points="380,65 380,20 20,20 20,335" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="380,185 20,95" stroke="#006950" stroke-width="3.3" /><polyline points="380,65 20,335" stroke="#b34b21" stroke-width="3.3" /><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg><figcaption>每格 1 个单位，灰色部分已排除。</figcaption></figure></div><div class="ref"><a href="https://math.libretexts.org/Bookshelves/Algebra/Intermediate_Algebra_1e_%28OpenStax%29/04%3A_Systems_of_Linear_Equations/4.08%3A_Graphing_Systems_of_Linear_Inequalities/4.8E%3A_Exercises" target="_blank" rel="noopener">OpenStax · Intermediate Algebra 1e §4.8 · 练习 14 ↗</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q5"><small>练习　/　课件第 8 页</small>
+            <h3>第 05 题</h3><p>在坐标平面上画出下列不等式组的解集。</p><p class="eq">x − 3y ≥ 6</p><p class="eq">y &gt; x/3 + 1</p>
+            <h4>答案</h4><div class="split"><div><div class="box answer"><p>∅，没有公共区域。</p></div><h4>解析</h4><p>① 两边减 x，再除以 −3，不等号反向。</p><p class="eq">y ≤ x/3 − 2</p><p>实线过 (0, −2)、(3, −1)，涂掉上方。</p><p>② 虚线过 (0, 1)、(3, 2)，涂掉下方。</p><p>两线平行，下界比上界大 3，不存在同时满足两式的点。</p></div><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="∅，没有公共区域。">
+    <rect x="20" y="20" width="360" height="360" fill="white"/>
+    <g stroke="#dee8e3"><path d="M20 20H380 M20 20V380"/><path d="M20 50H380 M50 20V380"/><path d="M20 80H380 M80 20V380"/><path d="M20 110H380 M110 20V380"/><path d="M20 140H380 M140 20V380"/><path d="M20 170H380 M170 20V380"/><path d="M20 200H380 M200 20V380"/><path d="M20 230H380 M230 20V380"/><path d="M20 260H380 M260 20V380"/><path d="M20 290H380 M290 20V380"/><path d="M20 320H380 M320 20V380"/><path d="M20 350H380 M350 20V380"/><path d="M20 380H380 M380 20V380"/></g><polygon points="380,200 380,20 20,20 20,320" fill="#647883" opacity=".24"/><polygon points="20,380 380,380 380,110 20,230" fill="#647883" opacity=".24"/>
+    <path d="M14 200H390l-8 -4m8 4-8 4M200 385V9l-4 8m4-8 4 8" stroke="#354d4b" fill="none" stroke-width="1.6"/>
+    <polyline points="380,200 20,320" stroke="#006950" stroke-width="3.3" /><polyline points="380,110 20,230" stroke="#b34b21" stroke-width="3.3" stroke-dasharray="8 6"/><g text-anchor="middle" fill="#153f3a" font-size="16" stroke="white" stroke-width="3" paint-order="stroke">
+    <text x="80" y="219">-4</text><text x="184" y="325">-4</text><text x="140" y="219">-2</text><text x="184" y="265">-2</text><text x="260" y="219">2</text><text x="184" y="145">2</text><text x="320" y="219">4</text><text x="184" y="85">4</text><text x="185" y="219">O</text><text x="389" y="219">x</text><text x="217" y="15">y</text>
+    </g></svg><figcaption>每格 1 个单位，灰色部分已排除。</figcaption></figure></div><div class="ref"><a href="https://math.libretexts.org/Bookshelves/Algebra/Intermediate_Algebra_1e_%28OpenStax%29/04%3A_Systems_of_Linear_Equations/4.08%3A_Graphing_Systems_of_Linear_Inequalities/4.8E%3A_Exercises" target="_blank" rel="noopener">OpenStax · Intermediate Algebra 1e §4.8 · 练习 30 ↗</a><a href="#teacher">回到目录 ↑</a></div></article></article><script>'use strict';
+const one = s => document.querySelector(s);
+const pages = [...document.querySelectorAll('main section')];
+let page = 1;
+function showPage() {
+  const target = Number(location.hash.match(/^#p(\d+)$/)?.[1]);
+  page = pages[target-1] ? target : 1;
+  const current = pages[page-1];
+  pages.forEach(p => p.hidden = p !== current);
+  one('select').value = page;
+  one('#prev').disabled = page === 1;
+  one('#next').disabled = page === pages.length;
+  one('#count').textContent = page + ' / ' + pages.length;
+  one('.progress').style.width = page / pages.length * 100 + '%';
+  one('main').scrollTop = 0;
+  one('#guide').href = '?teacher#' + (current.dataset.num ? 'q' + current.dataset.num : document.getElementById('n'+page) ? 'n'+page : 'teacher');
+}
+function turn(to) {
+  if (pages[to-1]) location.hash = 'p' + to;
+}
+
+const green = '#087967', grey = '#59766e', orange = '#bc4c24', ink = '#143f38';
+const fmt = v => String(Number(v.toFixed(4))).replace('-','−');
+const path = (d,c,w=2,attrs='') => '<path d="'+d+'" stroke="'+c+'" fill="none" stroke-width="'+w+'" stroke-linecap="round" '+attrs+'/>';
+const line = (x,y,u,v,c=grey,w=1.6,dash=false) =>
+  path('M'+x+' '+y+'L'+u+' '+v,c,w,dash?'stroke-dasharray="6 6"':'');
+const label = (x,y,t,c=ink,size=19) =>
+  '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-family="Cambria, Microsoft YaHei, serif" text-anchor="middle">'+t+'</text>';
+const dot = (x,y,c=orange,r=6) =>
+  '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fbfaf5" stroke-width="2"/>';
+function draw(fig) {
+  const svg = fig.querySelector('svg'), mode = fig.dataset.plot;
+  function render(desc,html) {
+    svg.setAttribute('aria-label',desc);
+    svg.innerHTML = html;
+  }
+  if (mode === 'opening') {
+    let html = '';
+    for (let i=0;i<2;i++) {
+      const x = 114+232*i, y=i?65:229, c=i?orange:green;
+      html += line(x-100,147,x+100,147)+line(x,32,x,255,grey,1.5,true)
+        +path(i?'M256 234Q346 -104 436 234':'M24 60Q114 398 204 60',c,4)
+        +dot(x,y,c)+label(x,298,i?'a < 0':'a > 0',c,25);
+    }
+    render('左图开口向上，顶点最低。右图开口向下，顶点最高。',html);
+  } else if (mode === 'cover') {
+    // Pixel coordinates X=155+64x, Y=156-32y. The quadratic Bézier is exact.
+    let html = '';
+    for(let x=27;x<=420;x+=64) html+=line(x,18,x,315,'#dfe9e0',1);
+    for(let y=28;y<=315;y+=32) html+=line(18,y,424,y,'#dfe9e0',1);
+    html += line(12,156,439,156) + path('M429 150L439 156L429 162',grey)
+      + line(155,319,155,9) + path('M149 20L155 9L161 20',grey)
+      + label(447,178,'x') + label(137,21,'y') + label(139,178,'O')
+      + line(219,17,219,321,orange,1.7,true)
+      + path('M39.8 33.12Q219 534.88 398.2 33.12',green,4)
+      + dot(91,156,green) + dot(347,156,green) + dot(219,284);
+    render('开口向上的抛物线',html);
+  } else {
+    const input = fig.querySelector('input');
+    function update() {
+      const v=Number(input.value), fixed = mode==='axis';
+      const h=fixed?v:0, l=fixed?-1:v, r=fixed?3:v+2;
+      const near=Math.max(l,Math.min(h,r));
+      const far=h===(l+r)/2 ? [l,r] : [h<(l+r)/2?r:l];
+      const f=x=>(x-h)**2, X=x=>230+55*(x-(fixed?1:0)), Y=x=>226-f(x)*(fixed?7.7:21);
+      const curve=(a,b,c,w)=>path('M'+X(a)+' '+Y(a)+'Q'+X((a+b)/2)+' '+(2*Y((a+b)/2)-(Y(a)+Y(b))/2)+' '+X(b)+' '+Y(b),c,w);
+      let html=line(14,226,446,226)+label(448,247,'x')
+        +line(X(h),34,X(h),235,grey,1.7,true)+label(X(h),22,'x = '+fmt(h),ink,18)
+        +curve(h-(fixed?5:3),h+(fixed?5:3),'#c4d4ce',3)
+        +curve(l,r,green,5)+line(X(l),268,X(r),268,green,4);
+      for (const x of [l,r]) html+=line(X(x),Y(x),X(x),232,green,1.2,true)
+        +dot(X(x),268,green,5)+label(X(x),255,fmt(x),green,18)+dot(X(x),Y(x),green,5);
+      html+=dot(X(near),Y(near),green,7);
+      for (const x of far) html+=dot(X(x),Y(x),orange,7);
+      const readout = '<b>最大值 '+fmt(f(far[0]))+'，x = '+far.map(fmt).join(' 或 ')+'</b><br>最小值 '+fmt(f(near))+'，x = '+fmt(near);
+      fig.querySelector('output').value=fmt(v);
+      fig.querySelector('figcaption').innerHTML=readout;
+      render('区间 ['+fmt(l)+', '+fmt(r)+']，对称轴 x = '+fmt(h),html);
+    }
+    input.oninput=update;
+    for(const btn of fig.querySelectorAll('button')) btn.onclick=()=>{input.value=btn.dataset.val;update()};
+    update();
+  }
+}
+if (new URLSearchParams(location.search).has('teacher')) {
+  one('#deck').hidden = true;
+  one('#teacher').hidden = false;
+  document.title = one('#teacher h1').textContent;
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+} else {
+  document.querySelectorAll('figure[data-plot]').forEach(draw);
+  one('select').onchange = e=>turn(Number(e.target.value));
+  one('#prev').onclick=()=>turn(page-1);
+  one('#next').onclick=()=>turn(page+1);
+  window.addEventListener('hashchange',showPage);
+  window.addEventListener('keydown',e=>{
+    if (e.target.matches('input,select,textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key==='ArrowLeft' || e.key==='ArrowRight') {
+      e.preventDefault();
+      turn(page+(e.key==='ArrowLeft'?-1:1));
+    }
+  });
+  showPage();
+}
+
+// Each copy works independently in the deck and the teacher's handout.
+for (const view of document.querySelectorAll('.half')) {
+  const choices = view.querySelectorAll('button');
+  const frames = view.querySelectorAll(':scope > div:not(.relations)');
+  choices.forEach((button,i) => button.onclick = () => {
+    choices.forEach((b,j) => b.setAttribute('aria-pressed',String(i === j)));
+    frames.forEach((frame,j) => frame.hidden = i !== j);
+  });
+}
+
+(() => {
+// Canonical fractions keep recurring decimals distinct from exact answers.
+function scalar(s) {
+  if(s==='inf' || s==='+inf') return 'inf';
+  if(s==='-inf') return s;
+  const m=/^([+-]?)(\d+(?:\.\d*)?|\.\d+)(?:\/([+-]?\d+))?$/.exec(s);
+  if(!m) return null;
+  let n=BigInt(m[1]+m[2].replace('.',''));
+  let d=10n**BigInt(m[2].split('.')[1]?.length || 0)*BigInt(m[3] || 1);
+  if(!d) return null;
+  if(d<0n) {n=-n; d=-d;}
+  let a=n<0n?-n:n, b=d;
+  while(b) [a,b]=[b,a%b];
+  return (n/a)+'/'+(d/a);
+}
+function canonical(s) {
+  s=s.normalize('NFKC').toLowerCase().replace(/[−–]/g,'-').replace(/⁄/g,'/')
+    .replace(/∞|infinity|oo|无穷大?/g,'inf').replace(/≤/g,'<=').replace(/≥/g,'>=');
+  if(s.length>120 || /\d\s+\d/.test(s)) return null;
+  s=s.replace(/\s/g,'').replace(/^[xab]∈/,'').replace(/^\{x[|:](.*)\}$/,'$1');
+  if (/^[a-z]∈/.test(s)) s=s.slice(2);
+  if (/[<>]/.test(s)) s=s.replace(/(?<![a-z])[ukypvm](?![a-z])/g,'x');
+  if(['r','实数集','全体实数','所有实数','实数'].includes(s)) return '(-inf,inf)';
+  if(['∅','无解','空集','{}','empty','ø','不存在'].includes(s)) return 'empty';
+  const except=/^(?:x(?:!=|≠)|r[\\∖-]\{([^{}]+)\}$)/.exec(s);
+  if(except) {
+    const v=scalar(except[1] || s.slice(except[0].length));
+    return v && ['(-inf,'+v+')','('+v+',inf)'].sort().join('U');
+  }
+  if(!/[()[\]<>]/.test(s)) return scalar(s);
+  const parts=[];
+  for(let part of s.split(/∪|u|或/)) {
+    // Convert a chained comparison or a single ray into interval notation.
+    const m=/^(?:([^<>]+)([<>]=?))?[xab](?:([<>]=?)([^<>]+))?$/.exec(part);
+    if(m && (m[2] || m[3])) {
+      if(m[2] && m[3] && m[2][0]!==m[3][0]) return null;
+      const lt=(m[2] || m[3])[0]==='<';
+      const [a,l,r,b]=lt?m.slice(1):m.slice(1).reverse();
+      part=(l?.endsWith('=')?'[':'(')+(a || '-inf')+','+(b || 'inf')+(r?.endsWith('=')?']':')');
+    }
+    const range=/^([[(])([^,]+),([^,]+)([\])])$/.exec(part);
+    if(!range) return null;
+    const left=scalar(range[2]),right=scalar(range[3]);
+    if(!left || !right) return null;
+    parts.push(range[1]+left+','+right+range[4]);
+  }
+  return [...new Set(parts)].sort().join('U');
+}
+function expected(input) {
+  return input.dataset.key ?? input.dataset.answer ?? input.dataset.solution;
+}
+function matches(value,key) {
+  const raw=value.normalize('NFKC').trim();
+  if (!raw) return false;
+  if (/^[A-D]$/.test(key)) return raw.toUpperCase()===key;
+  if (/^[是否]$/.test(key)) return raw===key;
+  if (/^[<>≤≥=]$/.test(key)) return raw.replace('>=','≥').replace('<=','≤')===key;
+  const answer=canonical(key);
+  return answer!==null && canonical(raw)===answer;
+}
+for (const form of document.forms) {
+  const fields=[...form.querySelectorAll('input')], status=form.querySelector('[role=status]');
+  const choices=form.querySelectorAll('.choice-table button,.options button,[data-order]');
+  let active=fields[0];
+  for (const i of fields) {
+    const key=expected(i);
+    const interval=/^[(\[]/.test(key)||key==='∅'||key==='empty';
+    i.dataset.kind=interval?'区间':/^[A-D是否<>≤≥=]$/.test(key)?'符号':'数值';
+    if (/[U∪]/.test(key)) i.dataset.union='';
+    i.maxLength=120;
+    i.onfocus=()=>active=i;
+    i.oninput=()=>{
+      delete i.parentElement.dataset.mark;
+      i.parentElement.classList.remove('ok','bad');
+      i.nextElementSibling.textContent='';
+      i.removeAttribute('aria-invalid');
+      for (const b of choices) b.setAttribute('aria-pressed',String(matches(i.value,b.dataset.order||b.value)));
+      status.textContent='';
+    };
+  }
+  for (const b of choices) (b.closest('tr')||b).onclick=()=>{
+    active=fields[0];
+    active.value=b.dataset.order||b.value;
+    active.focus({preventScroll:true});
+    active.dispatchEvent(new Event('input',{bubbles:true}));
+  };
+  for(const btn of form.querySelectorAll('[data-insert]')){
+    btn.onmousedown=e=>e.preventDefault();
+    btn.onclick=()=>{
+      const value=btn.dataset.insert;
+      active.focus({preventScroll:true});
+      if(active.dataset.kind==='符号')active.value=value;
+      else active.setRangeText(value,active.selectionStart,active.selectionEnd,'end');
+      active.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+  }
+  form.onsubmit=e=>{
+    e.preventDefault();
+    let correct=0;
+    for(const i of fields){
+      const ok=matches(i.value,expected(i));
+      const mark=!i.value.trim()?'pending':ok?'right':'wrong';
+      i.parentElement.dataset.mark=mark;
+      i.parentElement.classList.toggle('ok',ok);
+      i.parentElement.classList.toggle('bad',mark==='wrong');
+      i.setAttribute('aria-invalid',String(mark==='wrong'));
+      i.nextElementSibling.textContent={right:'✓',wrong:'×',pending:'未填'}[mark];
+      if(ok) correct++;
+    }
+    status.textContent=correct===fields.length?'回答正确':fields.length===1?'请再检查一下。':'答对 '+correct+' / '+fields.length+' 空';
+  };
+}
+})();
+</script></body></html>

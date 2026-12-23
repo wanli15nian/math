@@ -62,7 +62,7 @@ DECKS = [
          '不等式的运算、取倒数、乘方与开方、求取值范围', [1], 'number-line'),
     means,
     parabola,
-    linear_inequalities,
+    linear_inequalities.deck,
 ]
 
 
@@ -163,6 +163,8 @@ def illustrated(content, p):
 
 def prompt(p, teacher=False):
     body = lines(p['prompt'], p['keys'], teacher)
+    if p.get('formula'):
+        body = body.replace('{式}', p['formula'])
     if not p['choices']:
         return body
     headings, *options = p['choices']
@@ -187,8 +189,9 @@ def slide(deck, p):
     if hasattr(deck, 'render'):
         return deck.render(p)
     if kind == '封面':
+        category = f"{deck.category}　/　" if hasattr(deck, "category") else ""
         return f"""<section {attr} class="cover split"><div>
-        <div class="tag">A1 数学　/　第 7 章　/　{deck.slug[:2]}</div><h1>{deck.title}</h1>
+        <div class="tag">A1 数学　/　第 {getattr(deck, 'chapter', 7)} 章　/　{category}{deck.slug[:2]}</div><h1>{getattr(deck, 'cover_title', deck.title)}</h1>
         <p lang="en">{deck.english}</p><nav>{deck.toc()}</nav></div>{graph(deck.art)}</section>"""
     group = p['group']
     if 'num' in p:
@@ -244,7 +247,7 @@ def write(name, title, content, script='', styles=('inequalities.css',), *, out=
 """, encoding='utf-8')
 
 
-def build_deck(deck):
+def build_deck(deck, out=OUT):
     options = ''.join(f'<option value="{p["id"]}">{p["id"]:02}　{p.get("menu",p["title"])}</option>' for p in deck.slides)
     notes = deck.teacher(BOOK, link) if hasattr(deck, 'teacher') else teacher(deck)
     label = deck.slug[:2]
@@ -254,29 +257,38 @@ def build_deck(deck):
     <footer><select aria-label="跳转到页面">{options}</select>
     <span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></footer>
     <div class="progress"></div></div>{notes}""", getattr(deck, 'script', 'inequalities.js'),
-          getattr(deck, 'styles', ('inequalities.css',)))
+          getattr(deck, 'styles', ('inequalities.css',)), out=out)
 
     print(deck.title, len(deck.slides), 'pages,', len(deck.questions), 'questions')
     print([(p['id'], p['title']) for p in deck.slides])
 
 
-def build_catalog():
-    decks = [d for d in DECKS if (OUT / d.slug).is_file()]
-    cards = []
+def build_catalog(decks=DECKS, out=OUT, chapter=7, name='不等式', english='Inequalities',
+                  lead='比较大小，找出取值范围，判断什么时候能取到最值。'):
+    decks = [d for d in decks if (out / d.slug).is_file()]
+    cards = {}
     for deck in decks:
         number = deck.slug[:2]
         amount = f'{len(deck.questions)} 题' if deck.questions else '知识点'
-        cards.append(f'<a class="card" href="{deck.slug}"><small>{number}　·　{amount}　·　{len(deck.slides)} 页</small>'
+        section = cards.setdefault(getattr(deck, 'category', '基础过关'), [])
+        section.append(f'<a class="card" href="{deck.slug}"><small>{number}　·　{amount}　·　{len(deck.slides)} 页</small>'
                      f'<h2>{escape(deck.title)}</h2><p>{escape(deck.description.rstrip("。"))}。</p></a>')
     total = sum(len(d.questions) for d in decks)
-    write('index.html', '第 7 章 · 不等式', f"""<main class="catalog"><a class="back" href="../index.html">← 课程目录</a>
-    <header class="chapter"><small>第 7 章　/　Inequalities</small>
-    <h1>不等式</h1><p class="lead">比较大小，找出取值范围，判断什么时候能取到最值。</p>
+    catalog = '\n    '.join(f'<h2 class="section-title">{name}</h2><nav class="grid">{"".join(items)}</nav>'
+                            for name, items in cards.items())
+    write('index.html', f'第 {chapter} 章 · {name}', f"""<main class="catalog"><a class="back" href="../index.html">← 课程目录</a>
+    <header class="chapter"><small>第 {chapter} 章　/　{english}</small>
+    <h1>{name}</h1><p class="lead">{lead}</p>
     <div class="small">{len(decks)} 份课件　·　{total} 道练习</div></header>
-    <h2 class="section-title">基础过关</h2><nav class="grid">{''.join(cards)}</nav>
+    {catalog}
     <h2 class="section-title">老师资料</h2><nav class="site-links"><a href="课件规划.md">课件规划</a>
     <a href="sources.html">题源索引</a></nav><footer>用左右方向键翻页，或从页码菜单跳转。每课的老师入口可打开当前页的讲解与答案。</footer></main>""",
-          styles=('chapter_catalog.css',))
+          styles=('chapter_catalog.css',), out=out)
+
+
+def source_rows(deck):
+    return ''.join(f"""<div class="row"><a href="{deck.slug}#p{p['id']}">{p['title']}</a>
+            <span>{p['target']} · {p['level']}题</span>{link(p)}</div>""" for p in deck.questions)
 
 
 def build(only=None):
@@ -294,8 +306,7 @@ def build(only=None):
             sections.append(f'<h2>{deck.slug[:2]}　{deck.title}</h2><p><a href="{deck.slug}#p2">知识点讲解</a> · '
                             f'<a href="{BOOK}#page={deck.pdf_page}">第一册 · 第 {lesson} 讲 · 第 {deck.printed} 页 ↗</a></p>')
             continue
-        rows = ''.join(f"""<div class="row"><a href="{deck.slug}#p{p['id']}">{p['title']}</a>
-            <span>{p['target']} · {p['level']}题</span>{link(p)}</div>""" for p in deck.questions)
+        rows = source_rows(deck)
         intro = ''
         if hasattr(deck, 'pdf_page'):
             intro = (f'<p><a href="{deck.slug}#p2">知识点讲解</a> · '
@@ -309,7 +320,8 @@ def build(only=None):
     build_catalog()
     write('sources.html', '不等式题源索引', f"""<article class="catalog"><a href="index.html">← 不等式</a>
     <h1>不等式 · 题源索引</h1><p>共 {n} 题。主教材按印刷页码，配套讲义按 PDF 页码。</p>
-    <p>点击题号打开课件，点击出处打开原题。网页题源需联网。<br>OpenStax《Intermediate Algebra》经 LibreTexts 发布（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>），题干译为中文，按课堂要求调整作答形式，解析独立编写。</p>{''.join(sections)}</article>""")
+    <p>点击题号打开课件，点击出处打开原题。网页题源需联网。<br>OpenStax《Intermediate Algebra》和《College Algebra》经 LibreTexts 发布（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>），题干译为中文，按课堂要求调整作答形式，解析独立编写。<br>05 第 07 题选自 Cosumnes River College《Math 372》。
+    第 09 题选自 Lydia de Wolf《Preparation for College Mathematics》§6.1E（Siena College，<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>），中文题干沿用该许可。</p>{''.join(sections)}</article>""")
     build_index()
 
 
