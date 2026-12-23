@@ -23,13 +23,15 @@ def start_group(name):
     groups.append(dict(name=name, start=len(slides)+1))
 
 
-def exercises():
+def exercises(items=None):
     group = groups[-1]
-    group['first'] = len(slides)+1
-    group['begin'] = len(questions)+1
-    for data in practice[len(groups)-1]:
+    group.setdefault('first', len(slides)+1)
+    group.setdefault('begin', len(questions)+1)
+    if items is None:
+        items = practice[len(groups)-1]
+    for data in items:
         num = len(questions)+1
-        q = dict(data, num=num, id=len(slides)+1, title=f'第 {num:02} 题')
+        q = dict(data, num=num, id=len(slides)+1, title=f'第 {num:02} 题'+data['notice'])
         questions.append(q)
         add(q['title'], '', exercise_body(q), exercise_body(q, teacher=True),
             'practice', '练习')
@@ -129,21 +131,23 @@ add('平方平均数与算术平均数', 'Root mean square and arithmetic mean',
     '从要证的不等式倒推。两边都为正，所以平方前后等价。平方后两边同乘 4，展开、移项，最后凑成完全平方。'
     '每一步都能反过来，因此最后一行成立，原不等式也成立。只有 a = b 时取等号。', 'compare')
 
+exercises(practice[1][:3])
+
 averages = [
+    ('平方平均数', 'Root mean square', rms, '两个正方形的面积取平均，求对应的边长。'),
     ('算术平均数', 'Arithmetic mean', am, '两段时间相同，求平均速度。'),
     ('几何平均数', 'Geometric mean', gm, '连续两次增长，求每次的平均增长倍数。'),
-    ('平方平均数', 'Root mean square', rms, '两个正方形的面积取平均，求对应的边长。'),
 ]
 add('三种平均数', 'Three means',
     '<p>a、b 都是正数。</p><div class="means">' +
     ''.join(f'<div><h2>{label}<small lang="en">{en}</small></h2>{math(expr)}<p>{scene}</p></div>'
             for label,en,expr,scene in averages) + '</div>' +
-    key(gm+'≤'+am+'≤'+rms, '（当且仅当 a = b 时，等号成立）'),
-    '把两个数都换成同一个数 m。等时间行驶相同的总路程，需要 2m = a + b。'
-    '保持两期总增长倍数，需要 m² = ab。保持两个正方形总面积，需要 2m² = a² + b²。'
+    key(rms+'≥'+am+'≥'+gm, '（当且仅当 a = b 时，等号成立）'),
+    '把两个数都换成同一个数 m。保持两个正方形的总面积，需要 2m² = a² + b²。'
+    '等时间行驶相同的总路程，需要 2m = a + b。保持两期总增长倍数，需要 m² = ab。'
     '这里的增长倍数是新值与原值的比。将前面两条均值不等式连起来，三个平均数在 a = b 时相等。', 'uses')
 
-exercises()
+exercises(practice[1][3:])
 start_group('基本不等式的推广')
 add('算术平均数 ≥ 几何平均数', 'AM–GM for positive numbers',
     f'''<p>设 a₁、a₂、…、aₙ 为 n 个正数。</p>
@@ -178,6 +182,8 @@ add('算术平均数 ≥ 几何平均数', 'AM–GM for positive numbers',
     '<br>已经等于 m 的数不再动，每次至少多一个数等于 m。最多调整 n − 1 次，所有数就都等于 m，此时总积是 mⁿ。'
     '<br>原来的积不超过 mⁿ。两边开 n 次方，得到几何平均数不超过 m。只有一开始所有数都相等时，才取等号。', 'extend')
 
+exercises()
+start_group('三个数的平方和')
 add('三个数的平方和', 'Sums of squares',
     f'''<p>a、b、c 为任意实数。</p>
     {key('a²+b²+c²≥ab+bc+ca', '当且仅当 a = b = c 时，等号成立。')}
@@ -193,36 +199,14 @@ add('三个数的平方和', 'Sums of squares',
     '左边除以 9，就是平方平均数的平方减去算术平均数的平方。2019 年第 7 题考了这一等价关系。'
     '现有真题样本中未见直接给出两数平方平均数公式要求比较的题。', 'three')
 
-xs = [f'<msub><mi>x</mi><mn>{i}</mn></msub>' for i in (1,2,3)]
-cubes = [f'<msup><mi>{v}</mi><mn>3</mn></msup>' for v in 'abc']
-cube_sum = '<mo>+</mo>'.join(cubes)
-abc = '<mi>a</mi><mi>b</mi><mi>c</mi>'
-cube_bound = f'<math>{cube_sum}<mo>≥</mo><mn>3</mn>{abc}</math>'
-add('三个正数的立方和', 'Sums of cubes',
-    f'''<p>a、b、c 都是正数。</p>
-    <div class="key"><div class="eq">{cube_bound}</div>
-      <p>当且仅当 a = b = c 时，等号成立。</p></div>
-    <div class="derivation"><h2>证明</h2>
-      <p>对三个正数 x₁、x₂、x₃，基本不等式为</p>
-      <div class="eq"><math>
-        <mfrac><mrow>{'<mo>+</mo>'.join(xs)}</mrow><mn>3</mn></mfrac>
-        <mo>≥</mo><mroot><mrow>{''.join(xs)}</mrow><mn>3</mn></mroot></math></div>
-      <p>代入 <math>{'<mo>,</mo>'.join(x+'<mo>=</mo>'+v for x,v in zip(xs,cubes))}</math>，得</p>
-      <div class="eq"><math>
-        <mfrac><mrow>{cube_sum}</mrow><mn>3</mn></mfrac>
-        <mo>≥</mo><mroot><mrow>{''.join(cubes)}</mrow><mn>3</mn></mroot>
-        <mo>=</mo>{abc}</math></div>
-      <p>两边同乘 3，得 {cube_bound}。</p>
-    </div>''',
-    '在基本不等式中取 n = 3，令 x₁ = a³，x₂ = b³，x₃ = c³。它们的积是 (abc)³，开立方后得到 abc。'
-    '两边同乘 3，就得到立方和不等式。取等条件 a³ = b³ = c³ 等价于 a = b = c。', 'three cubes')
-
-
 exercises()
 
 
 def render(p):
     body = p['body']
+    title = p['title']
+    if notice := p.get('question', {}).get('notice'):
+        title = title.removesuffix(notice) + f'<span class="notice">{notice}</span>'
     if p['style'] == 'tea':
         return f'''<section id="p{p['id']}" class="tea" hidden>
         <svg viewBox="0 0 122 120" width="112" role="img" aria-label="休息">
@@ -235,7 +219,7 @@ def render(p):
             f'<a href="#p{g["first"]}">练习　{g["begin"]:02}–{g["end"]:02}</a>'
             for i,g in enumerate(groups,1))+'</nav>'
     return f'''<section id="p{p['id']}" class="{p['style']}" hidden><div>
-      <div class="type">{p['kind']}</div><h1>{p['title']}<small lang="en">{p['english']}</small></h1>
+      <div class="type">{p['kind']}</div><h1>{title}<small lang="en">{p['english']}</small></h1>
       {body}</div></section>'''
 
 
@@ -243,12 +227,15 @@ def note(p, book):
     if p['style'] == 'tea':
         return ''
     source = ''
-    if q := p.get('question'):
+    q = p.get('question')
+    if q and 'local_source' in q:
+        source = f'<small>{q["local_source"]}</small>'
+    elif q:
         if q['supplement']:
             book = f'../../reference/pdf/02-不等式/{q["reference"]}.pdf'
             label = f'{q["reference"]} · PDF 第 {q["pdf"]} 页'
         else:
-            label = f'第一册 · 第 4 讲 · 第 {q["printed"]} 页'
+            label = f'第一册 · 第 {q["lesson"]} 讲 · 第 {q["printed"]} 页'
         source = (f'<a href="{book}#page={q["pdf"]}" target="_blank" rel="noopener">'
                   f'{label} · {q["source"]} ↗</a>')
     return f'''<div class="solution" id="n{p['id']}">
@@ -264,7 +251,10 @@ def write(dest, book):
     js += '\n' + (here/'inequality_inputs.js').read_text('utf8')
     def option(p):
         label = p['title']
-        if q := p.get('question'):
+        q = p.get('question')
+        if q and 'local_source' in q:
+            label += f' · {q["source"]}'
+        elif q:
             ref = f'配套第 {q["pdf"]} 页' if q['supplement'] else f'教材第 {q["printed"]} 页'
             label += f' · {ref} {q["source"]}'
         return f'<option value="{p["id"]}">{p["id"]:02}　{label}</option>'

@@ -69,7 +69,9 @@ DECKS = [
 def inline(s):
     s = re.sub(r'\*\*(.*?)\*\*', r'<strong>\1</strong>', escape(s))
     # Stacked fractions in the derivation and in each group of choices.
-    for part, num, denom in [('(4ac − b²)/(4a)', '4ac − b²', '4a'),
+    for part, num, denom in [('(a + 2)/(b + 2)', 'a + 2', 'b + 2'),
+                             ('2(b − a)/[b(b + 2)]', '2(b − a)', 'b(b + 2)'),
+                             ('(4ac − b²)/(4a)', '4ac − b²', '4a'),
                              ('b²/(4a)', 'b²', '4a'), ('b/(2a)', 'b', '2a'),
                              ('1/(ab²)', '1', 'ab²'), ('1/(a²b)', '1', 'a²b'),
                              ('b/a', 'b', 'a'), ('a/b', 'a', 'b'),
@@ -321,7 +323,7 @@ def build(only=None):
     write('sources.html', '不等式题源索引', f"""<article class="catalog"><a href="index.html">← 不等式</a>
     <h1>不等式 · 题源索引</h1><p>共 {n} 题。主教材按印刷页码，配套讲义按 PDF 页码。</p>
     <p>点击题号打开课件，点击出处打开原题。网页题源需联网。<br>OpenStax《Intermediate Algebra》和《College Algebra》经 LibreTexts 发布（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>），题干译为中文，按课堂要求调整作答形式，解析独立编写。<br>05 第 04 题选自 Cosumnes River College《Math 372》。
-    第 06 题选自 Lydia de Wolf《Preparation for College Mathematics》§6.1E（Siena College，<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>），中文题干沿用该许可。</p>{''.join(sections)}</article>""")
+    01 第 18 题、04 第 19、20 题选自 Tradler 与 Carley《Precalculus》§12.3（<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>），中文题干沿用该许可。<br>05 第 06 题选自 Lydia de Wolf《Preparation for College Mathematics》§6.1E（Siena College，<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>），中文题干沿用该许可。</p>{''.join(sections)}</article>""")
     build_index()
 
 

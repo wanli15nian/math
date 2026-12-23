@@ -3,6 +3,7 @@
 .front nav a:nth-child(even){font-size:.8em;align-self:end}
 .tea{display:grid;place-items:center}
 .practice form>p>math,.practice>div>p>math{color:var(--jade)}
+.practice h1 .notice{font-size:.58em;font-weight:500;white-space:nowrap;color:var(--red)}
 .practice .slot{position:relative}
 .practice .slot b{position:absolute;left:calc(100% + .3em)}
 .practice .slot:has(+math) b{left:calc(100% + 2.3em)}
@@ -47,11 +48,7 @@
 .extend .derivation>div{min-width:0}
 .extend .derivation math{font-size:1.08em}
 .extend .derivation .eq math{font-size:1.19em}
-.cubes .derivation{margin-top:.65em}
-.cubes .derivation p{margin:.33em 0}
-.three.cubes .key{padding-block:.6em}
-.extend .derivation .eq:first-of-type,.cubes .derivation .eq:first-of-type{padding-left:0}
-.cubes .derivation .eq math{font-size:min(1.3em,4.8vw)}
+.extend .derivation .eq:first-of-type{padding-left:0}
 .eq{display:flex;align-items:center;padding:.35em 0}
 .eq math{font-size:1.35em}
 .key{margin-bottom:0}
@@ -117,7 +114,6 @@
  .eq math{font-size:clamp(16px,5.25vw,23px)}
  .extend h1{font-size:min(1.48em,6.8vw)}
  .extend .derivation{font-size:max(13px,.78em);margin-left:0}
- .cubes .derivation{font-size:.87em;margin-left:0}
  .extend .derivation math{font-size:1.08em}
  .extend .derivation .eq math{font-size:min(4.1vw,1.12em)}
  .front nav{grid-template-columns:1.6fr 1fr;gap:.4em .7em}
@@ -134,7 +130,7 @@
  .front nav a{font-size:.82em}
  .uses .key{flex-direction:column}
  .three .derivation{margin-left:0}
- .three:not(.cubes) .derivation .eq math{font-size:4vw}
+ .three .derivation .eq math{font-size:4vw}
  .compare .derivation .eq math{font-size:clamp(14px,4.6vw,21px)}
  .lab h1{font-size:min(7vw,1.48em)}
  .lab h1 small{display:none}

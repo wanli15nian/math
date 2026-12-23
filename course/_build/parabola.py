@@ -1,7 +1,7 @@
 """第一册第三讲下。运行 build_inequalities.py 生成课件和全章目录。"""
 from html import escape
 from inequality_inputs import controls
-from inequality_sources import openstax, web_link
+from inequality_sources import PRECALCULUS, openstax, web_link
 from inequality_nav import HEADER_CSS, header
 from pathlib import Path
 import re
@@ -288,17 +288,26 @@ problem('基础题组练 9',2,'难','由解集反推系数',
         '已知 ax² + 5x − 2 > 0 的解集是 (1/2, 2)。\n① a = _\n② ax² − 5x + a² − 1 > 0 的解集为 _',
         ['-2','(-3,1/2)'],'① a = −2\n② (−3, 1/2)',
         '① 正值区间两端是零点。代入 x = 2，得 4a + 10 − 2 = 0。\na = −2 时，原式左边为 −(2x − 1)(x − 2)，正值区间确为 (1/2, 2)。\n② 代入 a = −2，得 −2x² − 5x + 3 > 0。\n两边乘 −1，不等号反向。\n(2x − 1)(x + 3) < 0\n两根之间为负，故 −3 < x < 1/2。',reference=set_ref)
-unit('恒成立与退化情形','第 16、17 题先看二次项系数能否为零。\n第 18 题利用二次因子恒正，判断整个乘积的符号。')
+unit('恒成立与退化情形','第 16、17 题先看二次项系数能否为零。')
 problem('变式 5（1）',25,'难','非严格恒成立与二次项消失',
         '若 ax² + 2ax − 3 ≤ 0 对所有实数 x 恒成立，\n求 a 的取值范围。\na ∈ _',['[-3,0]'],'[−3, 0]',
         '先配方，左边为 a(x + 1)² − a − 3。\n当 a = 0 时，左边恒为 −3，符合要求。\n当 a > 0 时，取足够大的 x，左边会大于 0。\n当 a < 0 时，在 x = −1 处取得最大值 −a − 3。\n最大值不超过 0，等价于 a ≥ −3。\n合并可得 −3 ≤ a ≤ 0。')
 problem('易错纠偏 3',2,'难','严格恒负与端点取舍',
         '若 mx² + mx − 1 < 0 对所有实数 x 恒成立，\n求 m 的取值范围。\nm ∈ _',['(-4,0]'],'(−4, 0]',
         'm = 0 时，左边恒等于 −1，满足条件。\nm > 0 时，开口向上，不可能恒负。\nm < 0 时，开口向下，必须与横轴没有交点。\nΔ = m² + 4m = m(m + 4) < 0\n所以 −4 < m < 0。\nm = −4 时，左边为 −(2x + 1)²，可取 0，必须排除。\n再并入 m = 0，得到 (−4, 0]。',reference=notes_ref)
+unit('高次式的正负','第 18 题有一个恒正的二次因子。\n第 19 题中的平方因子可能等于零，不能直接约去。\n第 20 题先求 x² 的范围，再分别考虑 x 的正负。')
 problem('变式 1（3）',30,'难','利用恒正的二次因子判号',
         '解不等式。\nx³ + 2x² + 2x + 1 < 0\nx ∈ _',['(-inf,-1)'],'(−∞, −1)',
         '把左边写成 (x³ + 1) + 2x(x + 1)。\n用立方和公式分解 x³ + 1，再提取 x + 1。\n左边 = (x + 1)(x² + x + 1)。\nx² + x + 1 = (x + 1/2)² + 3/4 > 0。\n除以这个恒正的因子，方向不变。\nx + 1 < 0，即 x < −1。',lesson=4,pdf_page=28)
 
+
+
+problem('练习 2（10）',None,'难','平方因子为零时不能约去',
+        '解不等式。\n−x³ − 4x < −4x²\nx ∈ _',['(0,2)U(2,inf)'],'(0, 2) ∪ (2, +∞)',
+        '两边同时乘 −1，不等号反向。\nx³ + 4x > 4x²\n移项，提出公因式 x。\nx(x² − 4x + 4) > 0\nx(x − 2)² > 0\n当 x = 2 时，乘积为 0，不符合要求。\n当 x ≠ 2 时，平方因子为正，乘积与 x 同号。\n所以在 x > 0 的范围内去掉 2。',web=PRECALCULUS)
+problem('练习 2（11）',None,'难','用平方换元解四次不等式',
+        '解不等式。\nx⁴ − 10x² + 9 ≤ 0\nx ∈ _',['[-3,-1]U[1,3]'],'[−3, −1] ∪ [1, 3]',
+        '令 t = x²，则 t ≥ 0。\nt² − 10t + 9 ≤ 0\n(t − 1)(t − 9) ≤ 0\n所以 1 ≤ t ≤ 9，即 1 ≤ x² ≤ 9。\n开平方得到的是 1 ≤ |x| ≤ 3。\n正数部分为 1 ≤ x ≤ 3。\n负数部分为 −3 ≤ x ≤ −1。\n四个端点都使原式等于 0，全部保留。',web=PRECALCULUS)
 
 
 def paragraphs(s):
@@ -349,7 +358,7 @@ def render(p):
     if p['style']=='front':
         links=[(2,'配方解方程'),(motivation_page,'从方程到函数'),(reading_page,'从图像读解集'),
                (vertex_page,'顶点式'),(explore_page,'动手试一试'),(discriminant_page,'判别式'),
-               (units[0][1],'基础练习'),(units[2][1],'含参练习'),(21,'零点与解集'),(units[-1][1],'恒成立与退化情形')]
+               (units[0][1],'基础练习'),(units[2][1],'含参练习'),(21,'零点与解集'),(units[-2][1],'恒成立与高次式')]
         body='<nav>'+''.join(f'<a href="#p{i}"><small>{idx:02}</small>{label}</a>' for idx,(i,label) in enumerate(links,1))+'</nav>'
     if 'question' in p:
         body=task(p['question'])

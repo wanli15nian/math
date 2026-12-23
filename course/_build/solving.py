@@ -2,7 +2,7 @@
 from html import escape
 from inequality_inputs import controls
 import re
-from inequality_sources import ABS, openstax
+from inequality_sources import ABS, PRECALCULUS, openstax
 
 lesson, printed, pdf_page = 4, 29, 27
 label = '导入课'
@@ -131,6 +131,16 @@ task('作差后提公因式', '基础题组练 9', 2, '''已知 a₁ < a₂，b�
     ~= (a₁ − a₂)(b₁ − b₂)
     两个因子都为负，乘积为正。
     所以 A > B，不必假设四个数都为正。''', ref=SET1, hard=True, field='A　□　B')
+
+task('作差通分后比较两个负分数', '易错纠偏 1', 2,
+    '已知 a > b > 0，c < d < 0。\n比较下列两个数的大小。', '<',
+    '''两个分母都为负，通分后的分母 cd 为正。
+    ~{a/d} − {b/c} = {ac − bd/cd}
+    因为 a > b，乘以负数 c，得 ac < bc。
+    因为 c < d，乘以正数 b，得 bc < bd。
+    ~ac < bc < bd
+    所以分子 ac − bd 为负，差为负。''',
+    ref=NOTES, hard=True, field='{a/d}　□　{b/c}')
 
 comparison('a/b > 1', '比较两个正数的大小，也可以相除，看商是否大于 1。', 'a > 0，b > 0')
 
@@ -383,6 +393,29 @@ task('分子与分母的零点', '例题 1（2）', 30, '解不等式。\n~{x �
     x = 1 时分母为 0，不能取。
     x = 3 时分子为 0，可以取。
     ~解集为 (1, 3]。''')
+
+
+task('移项后判断商的符号', '基础题组练 2', 1,
+    '解不等式。\n~{2/x + 1} < 1', '(−∞, −1) ∪ (1, +∞)',
+    '''分母 x + 1 的符号不确定，先移项通分。
+    ~{2/x + 1} − 1 = {1 − x/x + 1} < 0
+    分子与分母必须异号。
+    ~①　1 − x > 0 且 x + 1 < 0，得 x < −1。
+    ~②　1 − x < 0 且 x + 1 > 0，得 x > 1。
+    x = −1 时分母为零，x = 1 时原式两边相等。
+    两个端点都要排除。''', ref=SET2)
+
+task('分母有两个零点时分段判号', '练习 4（2）', None,
+    '解不等式。\n~{4x − 4/x² − 4} ≥ 0', '(−2, 1] ∪ (2, +∞)',
+    '''先分解分母，找出不能取的点。
+    ~x² − 4 = (x + 2)(x − 2)，x ≠ ±2。
+    ①　当 x < −2 或 x > 2 时，分母为正。
+    此时要求 4x − 4 ≥ 0，即 x ≥ 1。
+    取交集得 x > 2。
+    ②　当 −2 < x < 2 时，分母为负。
+    此时要求 4x − 4 ≤ 0，即 x ≤ 1。
+    取交集得 −2 < x ≤ 1。
+    合并两段。只有分子的零点 1 可以取到。''', web=PRECALCULUS, hard=True)
 
 
 group('绝对值', '|a| 是 a 到 0 的距离，|a − b| 是 a 到 b 的距离。')

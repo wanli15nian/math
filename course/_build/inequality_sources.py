@@ -18,3 +18,9 @@ def openstax(section):
 def web_link(p):
     name, url = p['web']
     return (f'<a href="{url}" target="_blank" rel="noopener">{name} · {p["source"]} ↗</a>')
+
+PRECALCULUS = (
+    'Tradler 与 Carley《Precalculus》§12.3',
+    'https://math.libretexts.org/Bookshelves/Precalculus/Precalculus_%28Tradler_and_Carley%29/'
+    '12%3A_Polynomial_and_Rational_Inequalities/12.03%3A_Exercises',
+)
