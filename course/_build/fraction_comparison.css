@@ -1,5 +1,5 @@
 .front nav{grid-template-columns:1fr}
-.order-options{display:grid;grid-template-columns:repeat(2,1fr);max-width:23em;gap:.55em;margin:.7em 0;font-family:"Cambria Math",Cambria,serif}
+.order-options{display:grid;grid-template-columns:repeat(2,1fr);max-width:23em;gap:.55em;margin:.48em 0;font-family:"Cambria Math",Cambria,serif}
 .order-options button{background:#fffefa;color:var(--ink)}
 .order-options button:hover{background:var(--mist);border-color:var(--jade)}
 .order-options button[aria-pressed=true]{background:var(--jade);border-color:var(--jade);color:white}
@@ -67,7 +67,7 @@
 .practice:has(.worked-answer) form p{margin:.18em 0}
 .practice:has(.worked-answer) :is(.field,.submit,.worked-answer){margin-top:.42em}
 .practice:has(.worked-answer[open]) form small{display:none}
-main:has(.practice:not([hidden]) .worked-answer[open]){padding-block:1vh}
+main:has(.practice:not([hidden]) .worked-answer[open]){padding-block:.4vh}
 .practice:has(.worked-answer[open]) summary{padding-block:.32em}
 @media(min-width:1000px){
  .practice:has(.worked-answer[open] p>strong) form{display:grid;grid-template-columns:max-content 1fr;column-gap:1em;align-items:center}
@@ -75,7 +75,7 @@ main:has(.practice:not([hidden]) .worked-answer[open]){padding-block:1vh}
  .practice:has(.worked-answer[open] p>strong) .submit{margin-bottom:0}
 }
 @media(min-width:851px){
- .practice:has(.worked-answer[open]){font-size:clamp(18px,min(1.9vw,2.83vh),26px)}
+ .practice:has(.worked-answer[open]){font-size:clamp(18px,min(1.9vw,2.8vh),26px)}
 }
 @media(max-width:480px){
  .practice:has(.worked-answer[open] p>strong) h1{margin-bottom:.1em}

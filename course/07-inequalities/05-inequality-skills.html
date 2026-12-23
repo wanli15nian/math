@@ -15,8 +15,7 @@ a:hover{color:var(--red)}
 header,footer{display:flex;align-items:center;gap:1.25em;padding:.72em 4vw;font-size:15px}
 header{border-bottom:1px solid var(--edge)}
 footer{border-top:1px solid var(--edge)}
-header strong{border-left:1px solid #b9cfc2;padding-left:1.25em;font-weight:500}
-#guide,#count{margin-left:auto}
+#count{margin-left:auto}
 #count{font-variant-numeric:tabular-nums;color:#547065}
 select{width:min(34vw,320px)}
 #next,form button{background:var(--jade);color:white;border-color:var(--jade)}
@@ -108,8 +107,10 @@ svg .axisname{font-style:italic}
 .meaning{display:block;margin-top:.38em;font-size:.94em}
 .read-options button[aria-pressed=true]{background:var(--mist);border-color:var(--jade)}
 .reading svg{max-height:49vh}
-#read-graph .caption{font-size:.85em;margin:0}
-#read-graph strong{display:inline-block;margin-left:1.3em}
+#read-graph{font-family:"Cambria Math",Cambria,"Microsoft YaHei",serif}
+#read-graph .graph-expression{text-align:center;color:var(--jade);font-size:1.12em}
+#read-graph .caption{font-size:min(1em,4.7vw);margin:0}
+#read-graph .caption>div{display:flex;justify-content:center;align-items:baseline;gap:1.1em;white-space:nowrap}
 .views{display:flex;align-items:stretch;gap:.6em;font-size:.84em}
 .reading svg text{font-size:21px}
 .comparison{width:min(100%,1120px);font-size:clamp(18px,min(1.7vw,2.9vh),27px)}
@@ -178,7 +179,6 @@ h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
 @media(max-width:850px){
  main{padding:1.7vh 5vw}
  header,footer{font-size:14px;gap:.65em;padding:.65em 3vw}
- header strong{padding-left:.7em}
  select{flex:1;width:0}
  section{font-size:19px}
  .front,.paired{grid-template-columns:1fr;gap:.5em}
@@ -247,7 +247,6 @@ h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
  .read-options button{padding:.5em .58em}
  .statement{gap:.5em}
  .meaning{margin-top:.25em}
- #read-graph strong{margin-left:.8em}
 }
 @media(max-width:385px){
  .statement{font-size:3.7vw}
@@ -341,7 +340,6 @@ p>span.ratio{display:inline-flex;flex-direction:column;vertical-align:middle;lin
  .solution .expr{overflow-wrap:anywhere}
 }
 @media(max-width:380px){
- header strong{border:0;padding:0;font-size:12px}
  header,footer{font-size:12px}
  .board .expr,.paired .expr,.solution .expr{font-size:.98em}
 }
@@ -363,9 +361,28 @@ p>span.ratio{display:inline-flex;flex-direction:column;vertical-align:middle;lin
  .front nav a{font-size:.83em}
  .paired .expr{font-size:1.1em}
 }
+
+#deck header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 3vw;font-size:14px;line-height:1.5}
+#deck header nav{display:flex;align-items:center;gap:10px;white-space:nowrap}
+#deck header button{padding:8px 13px;border-radius:8px}
+@media(max-width:720px){
+ #deck header{padding:8px 12px;gap:6px}
+ #deck header nav{gap:8px;font-size:13px}
+ #deck header button{padding:6px 10px}
+}
+@media(max-width:380px){
+ #deck header{font-size:12px;padding:7px 8px}
+ #deck header nav{font-size:12px;gap:6px}
+ #deck header button{padding:5px 7px}
+}
+@media(max-height:740px){
+ #deck header{padding-block:6px}
+}
 </style></head><body><div id="deck">
-    <header><a href="index.html">← 不等式</a><strong>补充课　不等式的基础技巧</strong>
-    <a id="guide" target="_blank" rel="noopener" href="?teacher#teacher">老师入口 ↗</a></header>
+    <header><strong>补充课 · 不等式的基础技巧</strong>
+<nav aria-label="课程导航"><a href="index.html">本章目录</a>
+<button type="button" id="cover" onclick="location.hash='p1'">封面</button>
+<a id="guide" href="?teacher#teacher" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>
     <main><section id="p1" class="front" hidden><div><div class="type">第 7 章 · 补充课</div>
             <h1>不等式的基础技巧<small lang="en">Techniques for inequalities</small></h1>
             <nav><a href="#p2"><small>01</small>分母有理化</a><a href="#p5"><small>02</small>反例与证明</a><a href="#p8"><small>03</small>相互制约的范围</a><a href="#p11"><small>04</small>公因子的正负</a><a href="#p14"><small>05</small>平方根与绝对值</a><a href="#p17"><small>06</small>从输入范围求解</a></nav></div><figure><svg data-skill="map" viewBox="0 0 500 318" role="img"></svg></figure></section><section id="p2" data-num="" class="board" hidden><div>
@@ -426,7 +443,7 @@ p>span.ratio{display:inline-flex;flex-direction:column;vertical-align:middle;lin
         <form class=""><p>已知函数</p><p class="expr">f(x) = (ax − 1)(x + b)</p><p>不等式 f(x) &gt; 0 的解集是 (−1, 3)。</p><p>求不等式 f(−2x) &lt; 0 的解集。</p><div class="field">解集　<label class="slot"><input aria-label="第 6 题第 1 空" data-answer="(-inf,-3/2)U(1/2,inf)" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label></div>
         <div class="submit"><button>检查</button><span role="status">回车也可检查</span></div>
         <small>用区间作答。可用 / 写分数，U 表示并集，inf 表示 ∞。</small></form></div></section></main>
-    <footer><a href="#p1">封面</a><select aria-label="跳转到页面"><option value="1">01　不等式的基础技巧</option><option value="2">02　用平方差去掉根号</option><option value="3">03　第 01 题 · 第1讲 PDF 第 2 页 · 教材衍化 1</option><option value="4">04　休息</option><option value="5">05　举例、反例与证明</option><option value="6">06　第 02 题 · 第1讲 PDF 第 1 页 · 基础题组练 4</option><option value="7">07　休息</option><option value="8">08　先固定一个量</option><option value="9">09　第 03 题 · 第1讲 PDF 第 3 页 · 综合题组练 1</option><option value="10">10　休息</option><option value="11">11　连不等式中的公因子</option><option value="12">12　第 04 题 · 第1讲 PDF 第 4 页 · 综合题组练 4</option><option value="13">13　休息</option><option value="14">14　平方再开方</option><option value="15">15　第 05 题 · 第2讲 PDF 第 2 页 · 基础题组练 8</option><option value="16">16　休息</option><option value="17">17　把函数的输入看成整体</option><option value="18">18　第 06 题 · 第2讲 PDF 第 1 页 · 基础题组练 4</option></select>
+    <footer><select aria-label="跳转到页面"><option value="1">01　不等式的基础技巧</option><option value="2">02　用平方差去掉根号</option><option value="3">03　第 01 题 · 第1讲 PDF 第 2 页 · 教材衍化 1</option><option value="4">04　休息</option><option value="5">05　举例、反例与证明</option><option value="6">06　第 02 题 · 第1讲 PDF 第 1 页 · 基础题组练 4</option><option value="7">07　休息</option><option value="8">08　先固定一个量</option><option value="9">09　第 03 题 · 第1讲 PDF 第 3 页 · 综合题组练 1</option><option value="10">10　休息</option><option value="11">11　连不等式中的公因子</option><option value="12">12　第 04 题 · 第1讲 PDF 第 4 页 · 综合题组练 4</option><option value="13">13　休息</option><option value="14">14　平方再开方</option><option value="15">15　第 05 题 · 第2讲 PDF 第 2 页 · 基础题组练 8</option><option value="16">16　休息</option><option value="17">17　把函数的输入看成整体</option><option value="18">18　第 06 题 · 第2讲 PDF 第 1 页 · 基础题组练 4</option></select>
     <span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></footer>
     <div class="progress"></div></div><article id="teacher" hidden><a href="05-inequality-skills.html">← 学生课件</a>
         <h1>不等式的基础技巧 · 参考答案</h1><nav><a href="#n2">分母有理化</a><a href="#n5">反例与证明</a><a href="#n8">相互制约的范围</a><a href="#n11">公因子的正负</a><a href="#n14">平方根与绝对值</a><a href="#n17">从输入范围求解</a></nav><div class="solution" id="n2">

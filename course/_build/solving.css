@@ -73,7 +73,6 @@ p>span.ratio{display:inline-flex;flex-direction:column;vertical-align:middle;lin
  .solution .expr{overflow-wrap:anywhere}
 }
 @media(max-width:380px){
- header strong{border:0;padding:0;font-size:12px}
  header,footer{font-size:12px}
  .board .expr,.paired .expr,.solution .expr{font-size:.98em}
 }

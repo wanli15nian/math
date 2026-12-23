@@ -13,7 +13,6 @@ button:disabled{cursor:default;opacity:.4}
 #deck{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto 3px}
 header,footer{display:flex;align-items:center;gap:18px;font-size:15px;padding:12px 3.5vw;border-bottom:1px solid var(--rule)}
 header a,footer a,nav a,.card{text-decoration:none}
-header a:last-child{margin-left:auto}
 footer{border-top:1px solid var(--rule);border-bottom:none}
 select{width:min(32vw,315px);text-overflow:ellipsis}
 #count{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--dim)}

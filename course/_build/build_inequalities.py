@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 
 from inequality_basics import GROUPS, PAGES
+from inequality_nav import HEADER_CSS, header
 import parabola
 import solving
 import means
@@ -226,6 +227,7 @@ def teacher(deck):
 def write(name, title, content, script='', styles=('inequalities.css',)):
     css = '\n'.join((HERE / style).read_text('utf-8-sig') for style in styles)
     if script:
+        css += HEADER_CSS
         files = (script,) if isinstance(script, str) else script
         script = '\n'.join((HERE / file).read_text('utf-8') for file in files)
         script = '<script>' + script + '</script>'
@@ -240,10 +242,9 @@ def build_deck(deck):
     notes = deck.teacher(BOOK, link) if hasattr(deck, 'teacher') else teacher(deck)
     label = getattr(deck, 'label', f"第 {getattr(deck,'lesson',3)} 讲")
     write(deck.slug, deck.title, f"""<div id="deck">
-    <header><a href="index.html">← 不等式</a><strong>{label}　{deck.title}</strong>
-    <a id="guide" target="_blank" rel="noopener" href="?teacher#teacher">老师入口 ↗</a></header>
+    {header(label, deck.title)}
     <main>{''.join(slide(deck, p) for p in deck.slides)}</main>
-    <footer><a href="#p1">封面</a><select aria-label="跳转到页面">{options}</select>
+    <footer><select aria-label="跳转到页面">{options}</select>
     <span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></footer>
     <div class="progress"></div></div>{notes}""", getattr(deck, 'script', 'inequalities.js'),
           getattr(deck, 'styles', ('inequalities.css',)))

@@ -15,8 +15,7 @@ a:hover{color:var(--red)}
 header,footer{display:flex;align-items:center;gap:1.25em;padding:.72em 4vw;font-size:15px}
 header{border-bottom:1px solid var(--edge)}
 footer{border-top:1px solid var(--edge)}
-header strong{border-left:1px solid #b9cfc2;padding-left:1.25em;font-weight:500}
-#guide,#count{margin-left:auto}
+#count{margin-left:auto}
 #count{font-variant-numeric:tabular-nums;color:#547065}
 select{width:min(34vw,320px)}
 #next,form button{background:var(--jade);color:white;border-color:var(--jade)}
@@ -108,8 +107,10 @@ svg .axisname{font-style:italic}
 .meaning{display:block;margin-top:.38em;font-size:.94em}
 .read-options button[aria-pressed=true]{background:var(--mist);border-color:var(--jade)}
 .reading svg{max-height:49vh}
-#read-graph .caption{font-size:.85em;margin:0}
-#read-graph strong{display:inline-block;margin-left:1.3em}
+#read-graph{font-family:"Cambria Math",Cambria,"Microsoft YaHei",serif}
+#read-graph .graph-expression{text-align:center;color:var(--jade);font-size:1.12em}
+#read-graph .caption{font-size:min(1em,4.7vw);margin:0}
+#read-graph .caption>div{display:flex;justify-content:center;align-items:baseline;gap:1.1em;white-space:nowrap}
 .views{display:flex;align-items:stretch;gap:.6em;font-size:.84em}
 .reading svg text{font-size:21px}
 .comparison{width:min(100%,1120px);font-size:clamp(18px,min(1.7vw,2.9vh),27px)}
@@ -178,7 +179,6 @@ h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
 @media(max-width:850px){
  main{padding:1.7vh 5vw}
  header,footer{font-size:14px;gap:.65em;padding:.65em 3vw}
- header strong{padding-left:.7em}
  select{flex:1;width:0}
  section{font-size:19px}
  .front,.paired{grid-template-columns:1fr;gap:.5em}
@@ -247,7 +247,6 @@ h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
  .read-options button{padding:.5em .58em}
  .statement{gap:.5em}
  .meaning{margin-top:.25em}
- #read-graph strong{margin-left:.8em}
 }
 @media(max-width:385px){
  .statement{font-size:3.7vw}
@@ -341,14 +340,13 @@ p>span.ratio{display:inline-flex;flex-direction:column;vertical-align:middle;lin
  .solution .expr{overflow-wrap:anywhere}
 }
 @media(max-width:380px){
- header strong{border:0;padding:0;font-size:12px}
  header,footer{font-size:12px}
  .board .expr,.paired .expr,.solution .expr{font-size:.98em}
 }
 @media print{.solution{break-inside:avoid}.solution a{display:none}}
 
 .front nav{grid-template-columns:1fr}
-.order-options{display:grid;grid-template-columns:repeat(2,1fr);max-width:23em;gap:.55em;margin:.7em 0;font-family:"Cambria Math",Cambria,serif}
+.order-options{display:grid;grid-template-columns:repeat(2,1fr);max-width:23em;gap:.55em;margin:.48em 0;font-family:"Cambria Math",Cambria,serif}
 .order-options button{background:#fffefa;color:var(--ink)}
 .order-options button:hover{background:var(--mist);border-color:var(--jade)}
 .order-options button[aria-pressed=true]{background:var(--jade);border-color:var(--jade);color:white}
@@ -416,7 +414,7 @@ p>span.ratio{display:inline-flex;flex-direction:column;vertical-align:middle;lin
 .practice:has(.worked-answer) form p{margin:.18em 0}
 .practice:has(.worked-answer) :is(.field,.submit,.worked-answer){margin-top:.42em}
 .practice:has(.worked-answer[open]) form small{display:none}
-main:has(.practice:not([hidden]) .worked-answer[open]){padding-block:1vh}
+main:has(.practice:not([hidden]) .worked-answer[open]){padding-block:.4vh}
 .practice:has(.worked-answer[open]) summary{padding-block:.32em}
 @media(min-width:1000px){
  .practice:has(.worked-answer[open] p>strong) form{display:grid;grid-template-columns:max-content 1fr;column-gap:1em;align-items:center}
@@ -424,7 +422,7 @@ main:has(.practice:not([hidden]) .worked-answer[open]){padding-block:1vh}
  .practice:has(.worked-answer[open] p>strong) .submit{margin-bottom:0}
 }
 @media(min-width:851px){
- .practice:has(.worked-answer[open]){font-size:clamp(18px,min(1.9vw,2.83vh),26px)}
+ .practice:has(.worked-answer[open]){font-size:clamp(18px,min(1.9vw,2.8vh),26px)}
 }
 @media(max-width:480px){
  .practice:has(.worked-answer[open] p>strong) h1{margin-bottom:.1em}
@@ -499,12 +497,31 @@ main:has(.practice:not([hidden]) .worked-answer[open]){padding-block:1vh}
  .two-distances svg{max-height:none}
  .distance-sum .expr{margin:.5em 0}
 }
+
+#deck header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 3vw;font-size:14px;line-height:1.5}
+#deck header nav{display:flex;align-items:center;gap:10px;white-space:nowrap}
+#deck header button{padding:8px 13px;border-radius:8px}
+@media(max-width:720px){
+ #deck header{padding:8px 12px;gap:6px}
+ #deck header nav{gap:8px;font-size:13px}
+ #deck header button{padding:6px 10px}
+}
+@media(max-width:380px){
+ #deck header{font-size:12px;padding:7px 8px}
+ #deck header nav{font-size:12px;gap:6px}
+ #deck header button{padding:5px 7px}
+}
+@media(max-height:740px){
+ #deck header{padding-block:6px}
+}
 </style></head><body><div id="deck">
-    <header><a href="index.html">← 不等式</a><strong>导入课　不等式基本原理</strong>
-    <a id="guide" target="_blank" rel="noopener" href="?teacher#teacher">老师入口 ↗</a></header>
+    <header><strong>导入课 · 不等式基本原理</strong>
+<nav aria-label="课程导航"><a href="index.html">本章目录</a>
+<button type="button" id="cover" onclick="location.hash='p1'">封面</button>
+<a id="guide" href="?teacher#teacher" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>
     <main><section id="p1" class="front" hidden><div><div class="type">导入课 · 不等式从哪里来</div>
         <h1>不等式基本原理<small lang="en">How inequalities arise</small></h1>
-        <nav><a href="#p2"><small>01</small>a − b > 0</a><a href="#p6"><small>02</small>a/b > 1</a><a href="#p18"><small>03</small>ab > 0，a/b ≥ 0</a><a href="#p25"><small>04</small>绝对值</a></nav></div>
+        <nav><a href="#p2"><small>01</small>a − b > 0</a><a href="#p6"><small>02</small>a/b > 1</a><a href="#p18"><small>03</small>ab > 0，a/b ≥ 0</a><a href="#p27"><small>04</small>绝对值</a></nav></div>
         <figure><svg viewBox="0 0 500 278" role="img" aria-label="a 在 b 的右边，a − b 大于 0">
           <g fill="none" stroke="#657e76" stroke-width="2">
             <path d="M20 172H478l-10 -6m10 6 -10 6"/>
@@ -625,27 +642,41 @@ main:has(.practice:not([hidden]) .worked-answer[open]){padding-block:1vh}
         <div class="submit"><button>检查</button><span role="status">回车也可检查</span></div>
         <small>用区间作答。分数可以用 / 输入。</small></form><details class="worked-answer"><summary>查看答案</summary><div class="key"><p class="expr">x² − 5x + 6 = (x − 2)(x − 3) &gt; 0</p><p>则有两种情况</p><p><strong>1）都大于 0</strong></p><p class="expr">x − 2 &gt; 0 且 x − 3 &gt; 0</p><p class="expr">即 x &gt; 2 且 x &gt; 3，得到 (3, +∞)。</p><p><strong>2）都小于 0</strong></p><p class="expr">x − 2 &lt; 0 且 x − 3 &lt; 0</p><p class="expr">即 x &lt; 2 且 x &lt; 3，得到 (−∞, 2)。</p><strong>解集　(−∞, 2) ∪ (3, +∞)</strong></div></details></div></section><section id="p20" data-num="11" class="practice" hidden>
         <div><div class="type">练习</div><h1>第 11 题<small lang="en"></small></h1>
-        <form class=""><p>求下列函数的最小值。</p><p class="expr">y = <span class="ratio"><span>x²</span><span>x + 1</span></span>　（x &gt; −1）</p><div class="field">最小值　<label class="slot"><input aria-label="第 11 题第 1 空" data-answer="0" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label></div>
+        <form class=""><p>解不等式。</p><p class="expr">−x² + 2x + 3 &gt; 0</p><div class="field">解集　<label class="slot"><input aria-label="第 11 题第 1 空" data-answer="(-1,3)" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label><span class="palette" role="group" aria-label="插入符号">
+            <button type="button" data-insert="∪" aria-label="插入并集符号">∪</button>
+            <button type="button" data-insert="∞" aria-label="插入无穷大符号">∞</button>
+        </span></div>
         <div class="submit"><button>检查</button><span role="status">回车也可检查</span></div>
-        <small>填写数值。</small></form><details class="worked-answer"><summary>查看答案</summary><div class="key"><p>因为 x &gt; −1，所以分母 x + 1 &gt; 0。</p><p>分子 x² ≥ 0，所以整个分式不小于 0。</p><p>当 x = 0 时，分子为 0，分母为 1，恰好取到 0。</p><strong>答案　0</strong></div></details></div></section><section id="p21" class="product-rule" hidden>
-        <div><div class="type">知识点　/　03</div><div class="key"><h1><span class="ratio"><span>a</span><span>b</span></span> ≥ 0</h1> 只有两种可能<p class="expr">①　a ≥ 0　且　b &gt; 0</p><p class="expr">②　a ≤ 0　且　b &lt; 0</p></div><div class="key"><p>分子 a 可以为 0，分母 b 不能为 0。</p></div></div></section><section id="p22" data-num="12" class="practice" hidden>
+        <small>用区间作答。分数可以用 / 输入。</small></form></div></section><section id="p21" data-num="12" class="practice" hidden>
         <div><div class="type">练习</div><h1>第 12 题<small lang="en"></small></h1>
-        <form class=""><p>解不等式。</p><p class="expr"><span class="ratio"><span>x + 2</span><span>x − 1</span></span> &gt; 0</p><div class="field">解集　<label class="slot"><input aria-label="第 12 题第 1 空" data-answer="(−∞, −2) ∪ (1, +∞)" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label><span class="palette" role="group" aria-label="插入符号">
+        <form class=""><p>解不等式。</p><p class="expr">x² + 2x + 1 &gt; 0</p><div class="field">解集　<label class="slot"><input aria-label="第 12 题第 1 空" data-answer="(-inf,-1)U(-1,inf)" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label><span class="palette" role="group" aria-label="插入符号">
             <button type="button" data-insert="∪" aria-label="插入并集符号">∪</button>
             <button type="button" data-insert="∞" aria-label="插入无穷大符号">∞</button>
         </span></div>
         <div class="submit"><button>检查</button><span role="status">回车也可检查</span></div>
-        <small>用区间作答。分数可以用 / 输入。</small></form><details class="worked-answer"><summary>查看答案</summary><div class="key"><p>商为正，分子和分母必须同号。</p><p class="expr">同正　x + 2 &gt; 0 且 x − 1 &gt; 0</p><p class="expr">即 x &gt; −2 且 x &gt; 1，取 x &gt; 1。</p><p class="expr">同负　x + 2 &lt; 0 且 x − 1 &lt; 0</p><p class="expr">即 x &lt; −2 且 x &lt; 1，取 x &lt; −2。</p><p>x = −2 时商为 0，x = 1 时分母为 0，两点都不取。</p><strong>解集　(−∞, −2) ∪ (1, +∞)</strong></div></details></div></section><section id="p23" data-num="13" class="practice" hidden>
+        <small>用区间作答。分数可以用 / 输入。</small></form></div></section><section id="p22" data-num="13" class="practice" hidden>
         <div><div class="type">练习</div><h1>第 13 题<small lang="en"></small></h1>
-        <form class=""><p>解不等式。</p><p class="expr"><span class="ratio"><span>x − 3</span><span>1 − x</span></span> ≥ 0</p><div class="field">解集　<label class="slot"><input aria-label="第 13 题第 1 空" data-answer="(1,3]" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label><span class="palette" role="group" aria-label="插入符号">
+        <form class=""><p>求下列函数的最小值。</p><p class="expr">y = <span class="ratio"><span>x²</span><span>x + 1</span></span>　（x &gt; −1）</p><div class="field">最小值　<label class="slot"><input aria-label="第 13 题第 1 空" data-answer="0" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label></div>
+        <div class="submit"><button>检查</button><span role="status">回车也可检查</span></div>
+        <small>填写数值。</small></form><details class="worked-answer"><summary>查看答案</summary><div class="key"><p>因为 x &gt; −1，所以分母 x + 1 &gt; 0。</p><p>分子 x² ≥ 0，所以整个分式不小于 0。</p><p>当 x = 0 时，分子为 0，分母为 1，恰好取到 0。</p><strong>答案　0</strong></div></details></div></section><section id="p23" class="product-rule" hidden>
+        <div><div class="type">知识点　/　03</div><div class="key"><h1><span class="ratio"><span>a</span><span>b</span></span> ≥ 0</h1> 只有两种可能<p class="expr">①　a ≥ 0　且　b &gt; 0</p><p class="expr">②　a ≤ 0　且　b &lt; 0</p></div><div class="key"><p>分子 a 可以为 0，分母 b 不能为 0。</p></div></div></section><section id="p24" data-num="14" class="practice" hidden>
+        <div><div class="type">练习</div><h1>第 14 题<small lang="en"></small></h1>
+        <form class=""><p>解不等式。</p><p class="expr"><span class="ratio"><span>x + 2</span><span>x − 1</span></span> &gt; 0</p><div class="field">解集　<label class="slot"><input aria-label="第 14 题第 1 空" data-answer="(−∞, −2) ∪ (1, +∞)" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label><span class="palette" role="group" aria-label="插入符号">
             <button type="button" data-insert="∪" aria-label="插入并集符号">∪</button>
             <button type="button" data-insert="∞" aria-label="插入无穷大符号">∞</button>
         </span></div>
         <div class="submit"><button>检查</button><span role="status">回车也可检查</span></div>
-        <small>用区间作答。分数可以用 / 输入。</small></form></div></section><section id="p24" data-num="" hidden class="tea"><svg viewBox="0 0 122 120" width="112" role="img" aria-label="休息">
+        <small>用区间作答。分数可以用 / 输入。</small></form><details class="worked-answer"><summary>查看答案</summary><div class="key"><p>商为正，分子和分母必须同号。</p><p class="expr">同正　x + 2 &gt; 0 且 x − 1 &gt; 0</p><p class="expr">即 x &gt; −2 且 x &gt; 1，取 x &gt; 1。</p><p class="expr">同负　x + 2 &lt; 0 且 x − 1 &lt; 0</p><p class="expr">即 x &lt; −2 且 x &lt; 1，取 x &lt; −2。</p><p>x = −2 时商为 0，x = 1 时分母为 0，两点都不取。</p><strong>解集　(−∞, −2) ∪ (1, +∞)</strong></div></details></div></section><section id="p25" data-num="15" class="practice" hidden>
+        <div><div class="type">练习</div><h1>第 15 题<small lang="en"></small></h1>
+        <form class=""><p>解不等式。</p><p class="expr"><span class="ratio"><span>x − 3</span><span>1 − x</span></span> ≥ 0</p><div class="field">解集　<label class="slot"><input aria-label="第 15 题第 1 空" data-answer="(1,3]" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label><span class="palette" role="group" aria-label="插入符号">
+            <button type="button" data-insert="∪" aria-label="插入并集符号">∪</button>
+            <button type="button" data-insert="∞" aria-label="插入无穷大符号">∞</button>
+        </span></div>
+        <div class="submit"><button>检查</button><span role="status">回车也可检查</span></div>
+        <small>用区间作答。分数可以用 / 输入。</small></form></div></section><section id="p26" data-num="" hidden class="tea"><svg viewBox="0 0 122 120" width="112" role="img" aria-label="休息">
         <g fill="none" stroke="#719586" stroke-width="3" stroke-linecap="round">
         <path d="M18 48H94V66Q94 94 66 94H46Q18 94 18 66Z M94 55C121 48 121 82 92 79 M10 102H107"/>
-        <path d="M41 37C51 27 30 23 42 12 M57 37C68 24 45 20 58 5 M73 37C83 27 62 23 74 12"/></g></svg></section><section id="p25" data-num="" class="board" hidden>
+        <path d="M41 37C51 27 30 23 42 12 M57 37C68 24 45 20 58 5 M73 37C83 27 62 23 74 12"/></g></svg></section><section id="p27" data-num="" class="board" hidden>
         <div><div class="type">知识点　/　绝对值</div><h1>绝对值的基本性质<small lang="en">Absolute value</small></h1>
         <div class="absolute-basics"><div class="key"><math display="block" aria-label="a 大于等于零时，绝对值为 a。a 小于零时，绝对值为负 a。">
       <mrow><mo stretchy="false">|</mo><mi>a</mi><mo stretchy="false">|</mo></mrow>
@@ -654,34 +685,34 @@ main:has(.practice:not([hidden]) .worked-answer[open]){padding-block:1vh}
         <mtr><mtd><mi>a</mi></mtd><mtd><mi>a</mi><mo>≥</mo><mn>0</mn></mtd></mtr>
         <mtr><mtd><mo>−</mo><mi>a</mi></mtd><mtd><mi>a</mi><mo>&lt;</mo><mn>0</mn></mtd></mtr>
       </mtable>
-    </math><p class="expr">|a| ≥ 0　（a = 0 时取等号）</p></div><div class="key"><p class="expr">|a| ≥ a，　|a| ≥ −a</p></div><div class="key"><p class="expr"><strong>|a| ≥ b　⇔　a ≥ b 或 a ≤ −b</strong></p></div></div></div></section><section id="p26" data-num="14" class="practice" hidden>
-        <div><div class="type">练习</div><h1>第 14 题<small lang="en"></small></h1>
-        <form class=""><p>解不等式。</p><p class="expr">|x(x − 2)| &gt; x(x − 2)</p><div class="field">解集　<label class="slot"><input aria-label="第 14 题第 1 空" data-answer="(0,2)" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label><span class="palette" role="group" aria-label="插入符号">
-            <button type="button" data-insert="∪" aria-label="插入并集符号">∪</button>
-            <button type="button" data-insert="∞" aria-label="插入无穷大符号">∞</button>
-        </span></div>
-        <div class="submit"><button>检查</button><span role="status">回车也可检查</span></div>
-        <small>用区间作答。分数可以用 / 输入。</small></form></div></section><section id="p27" data-num="15" class="practice" hidden>
-        <div><div class="type">练习</div><h1>第 15 题<small lang="en"></small></h1>
-        <form class=""><p>解不等式。</p><p class="expr">|x − 1| ≤ 2x + 3</p><div class="field">解集　<label class="slot"><input aria-label="第 15 题第 1 空" data-answer="[-2/3,inf)" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label><span class="palette" role="group" aria-label="插入符号">
-            <button type="button" data-insert="∪" aria-label="插入并集符号">∪</button>
-            <button type="button" data-insert="∞" aria-label="插入无穷大符号">∞</button>
-        </span></div>
-        <div class="submit"><button>检查</button><span role="status">回车也可检查</span></div>
-        <small>用区间作答。分数可以用 / 输入。</small></form></div></section><section id="p28" data-num="16" class="practice" hidden>
+    </math><p class="expr">|a| ≥ 0　（a = 0 时取等号）</p></div><div class="key"><p class="expr">|a| ≥ a，　|a| ≥ −a</p></div><div class="key"><p class="expr"><strong>|a| ≥ b　⇔　a ≥ b 或 a ≤ −b</strong></p></div></div></div></section><section id="p28" data-num="16" class="practice" hidden>
         <div><div class="type">练习</div><h1>第 16 题<small lang="en"></small></h1>
-        <form class=""><p>解不等式。</p><p class="expr">|2x − 1| ≥ x</p><div class="field">解集　<label class="slot"><input aria-label="第 16 题第 1 空" data-answer="(-inf,1/3]U[1,inf)" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label><span class="palette" role="group" aria-label="插入符号">
+        <form class=""><p>解不等式。</p><p class="expr">|x(x − 2)| &gt; x(x − 2)</p><div class="field">解集　<label class="slot"><input aria-label="第 16 题第 1 空" data-answer="(0,2)" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label><span class="palette" role="group" aria-label="插入符号">
             <button type="button" data-insert="∪" aria-label="插入并集符号">∪</button>
             <button type="button" data-insert="∞" aria-label="插入无穷大符号">∞</button>
         </span></div>
         <div class="submit"><button>检查</button><span role="status">回车也可检查</span></div>
-        <small>用区间作答。分数可以用 / 输入。</small></form></div></section><section id="p29" data-num="" class="paired" hidden>
+        <small>用区间作答。分数可以用 / 输入。</small></form></div></section><section id="p29" data-num="17" class="practice" hidden>
+        <div><div class="type">练习</div><h1>第 17 题<small lang="en"></small></h1>
+        <form class=""><p>解不等式。</p><p class="expr">|x − 1| ≤ 2x + 3</p><div class="field">解集　<label class="slot"><input aria-label="第 17 题第 1 空" data-answer="[-2/3,inf)" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label><span class="palette" role="group" aria-label="插入符号">
+            <button type="button" data-insert="∪" aria-label="插入并集符号">∪</button>
+            <button type="button" data-insert="∞" aria-label="插入无穷大符号">∞</button>
+        </span></div>
+        <div class="submit"><button>检查</button><span role="status">回车也可检查</span></div>
+        <small>用区间作答。分数可以用 / 输入。</small></form></div></section><section id="p30" data-num="18" class="practice" hidden>
+        <div><div class="type">练习</div><h1>第 18 题<small lang="en"></small></h1>
+        <form class=""><p>解不等式。</p><p class="expr">|2x − 1| ≥ x</p><div class="field">解集　<label class="slot"><input aria-label="第 18 题第 1 空" data-answer="(-inf,1/3]U[1,inf)" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label><span class="palette" role="group" aria-label="插入符号">
+            <button type="button" data-insert="∪" aria-label="插入并集符号">∪</button>
+            <button type="button" data-insert="∞" aria-label="插入无穷大符号">∞</button>
+        </span></div>
+        <div class="submit"><button>检查</button><span role="status">回车也可检查</span></div>
+        <small>用区间作答。分数可以用 / 输入。</small></form></div></section><section id="p31" data-num="" class="paired" hidden>
         <div><div class="type">图解　/　绝对值</div><h1>绝对值表示距离<small lang="en">Distance on a number line</small></h1>
         <div class="key"><p>数轴上固定一点 a，x 到 a 的距离就是</p><p class="expr">|x − a| ≥ 0</p></div></div><figure class="distance-plot fixed-distance">
       <svg data-plot="distance" viewBox="0 0 500 152" role="img"></svg>
       <input type="range" min="-6" max="18" value="2" step="1" aria-label="移动点 x">
       <figcaption class="expr">|x − a| = ？</figcaption>
-    </figure></section><section id="p30" data-num="" class="paired" hidden>
+    </figure></section><section id="p32" data-num="" class="paired" hidden>
         <div><div class="type">图解　/　绝对值</div><h1>到两点的距离和<small lang="en">Sum of distances</small></h1>
         <div class="key distance-sum">
       <p>数轴上固定两点 a 和 b。</p>
@@ -692,22 +723,22 @@ main:has(.practice:not([hidden]) .worked-answer[open]){padding-block:1vh}
       <svg data-plot="sum" viewBox="0 0 500 314" role="img"></svg>
       <input type="range" min="-4" max="10" value="8" step="1" aria-label="移动点 x">
       <figcaption class="expr" aria-live="polite"></figcaption>
-    </figure></section><section id="p31" data-num="17" class="practice" hidden>
-        <div><div class="type">练习</div><h1>第 17 题<small lang="en"></small></h1>
-        <form class=""><p>数轴上，点 x 到 6 的距离不超过 4。</p><p>求 x 的取值范围。</p><div class="field">解集　<label class="slot"><input aria-label="第 17 题第 1 空" data-answer="[2,10]" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label><span class="palette" role="group" aria-label="插入符号">
+    </figure></section><section id="p33" data-num="19" class="practice" hidden>
+        <div><div class="type">练习</div><h1>第 19 题<small lang="en"></small></h1>
+        <form class=""><p>数轴上，点 x 到 6 的距离不超过 4。</p><p>求 x 的取值范围。</p><div class="field">解集　<label class="slot"><input aria-label="第 19 题第 1 空" data-answer="[2,10]" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label><span class="palette" role="group" aria-label="插入符号">
             <button type="button" data-insert="∪" aria-label="插入并集符号">∪</button>
             <button type="button" data-insert="∞" aria-label="插入无穷大符号">∞</button>
         </span></div>
         <div class="submit"><button>检查</button><span role="status">回车也可检查</span></div>
-        <small>用区间作答。分数可以用 / 输入。</small></form></div></section><section id="p32" data-num="18" class="practice" hidden>
-        <div><div class="type">深国交真题 · A1 · 2021.04.11 第 8 题</div><h1>第 18 题<small lang="en"></small></h1>
-        <form class=""><p>已知</p><p class="expr">|x − 3| + |x + 1| ≥ 4</p><p>求 x 的取值范围。</p><div class="field">解集　<label class="slot"><input aria-label="第 18 题第 1 空" data-answer="(-inf,inf)" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label><span class="palette" role="group" aria-label="插入符号">
+        <small>用区间作答。分数可以用 / 输入。</small></form></div></section><section id="p34" data-num="20" class="practice" hidden>
+        <div><div class="type">深国交真题 · A1 · 2021.04.11 第 8 题</div><h1>第 20 题<small lang="en"></small></h1>
+        <form class=""><p>已知</p><p class="expr">|x − 3| + |x + 1| ≥ 4</p><p>求 x 的取值范围。</p><div class="field">解集　<label class="slot"><input aria-label="第 20 题第 1 空" data-answer="(-inf,inf)" autocomplete="off" spellcheck="false" maxlength="120"><b></b></label><span class="palette" role="group" aria-label="插入符号">
             <button type="button" data-insert="∪" aria-label="插入并集符号">∪</button>
             <button type="button" data-insert="∞" aria-label="插入无穷大符号">∞</button>
         </span></div>
         <div class="submit"><button>检查</button><span role="status">回车也可检查</span></div>
         <small>用区间作答。分数可以用 / 输入。</small></form></div></section></main>
-    <footer><a href="#p1">封面</a><select aria-label="跳转到页面"><option value="1">01　不等式基本原理</option><option value="2">02　a − b > 0</option><option value="3">03　第 01 题 · 配套 第 1 页 基础题组练 1</option><option value="4">04　第 02 题 · 配套 第 2 页 基础题组练 9</option><option value="5">05　休息</option><option value="6">06　a/b > 1</option><option value="7">07　第 03 题 · 教材 第 71 页 例题 3（1）右上</option><option value="8">08　第 04 题 · 教材 第 71 页 例题 3（2）</option><option value="9">09　第 05 题 · 配套 第 3 页 考点一 第 2 题</option><option value="10">10　第 06 题 · 配套 第 3 页 考点一 第 3 题</option><option value="11">11　第 07 题 · 教材 第 30 页 变式 1（2）</option><option value="12">12　分数的性质</option><option value="13">13　①　m 为负数时会怎样？</option><option value="14">14　②　m 为负数时会怎样？</option><option value="15">15　第 08 题 · 配套 第 69 页 《分数的大小》例（1）</option><option value="16">16　第 09 题 · 配套 第 69 页 《分数的大小》例（2）</option><option value="17">17　休息</option><option value="18">18　ab > 0</option><option value="19">19　第 10 题 · 本课指定练习</option><option value="20">20　第 11 题 · 配套 第 2 页 基础题组练 7</option><option value="21">21　a/b ≥ 0</option><option value="22">22　第 12 题 · 本课分式例题</option><option value="23">23　第 13 题 · 教材 第 30 页 例题 1（2）</option><option value="24">24　休息</option><option value="25">25　绝对值的基本性质</option><option value="26">26　第 14 题 · 配套 第 2 页 基础题组练 6</option><option value="27">27　第 15 题 · 教材 第 35 页 课后巩固 1（2）</option><option value="28">28　第 16 题 · 教材 第 30 页 变式 1（4）</option><option value="29">29　绝对值表示距离</option><option value="30">30　到两点的距离和</option><option value="31">31　第 17 题 · 《微积分精华版》1.2 · 检查站 2</option><option value="32">32　第 18 题 · 深国交真题 · A1 · 2021.04.11 第 8 题</option></select>
+    <footer><select aria-label="跳转到页面"><option value="1">01　不等式基本原理</option><option value="2">02　a − b > 0</option><option value="3">03　第 01 题 · 配套 第 1 页 基础题组练 1</option><option value="4">04　第 02 题 · 配套 第 2 页 基础题组练 9</option><option value="5">05　休息</option><option value="6">06　a/b > 1</option><option value="7">07　第 03 题 · 教材 第 71 页 例题 3（1）右上</option><option value="8">08　第 04 题 · 教材 第 71 页 例题 3（2）</option><option value="9">09　第 05 题 · 配套 第 3 页 考点一 第 2 题</option><option value="10">10　第 06 题 · 配套 第 3 页 考点一 第 3 题</option><option value="11">11　第 07 题 · 教材 第 30 页 变式 1（2）</option><option value="12">12　分数的性质</option><option value="13">13　①　m 为负数时会怎样？</option><option value="14">14　②　m 为负数时会怎样？</option><option value="15">15　第 08 题 · 配套 第 69 页 《分数的大小》例（1）</option><option value="16">16　第 09 题 · 配套 第 69 页 《分数的大小》例（2）</option><option value="17">17　休息</option><option value="18">18　ab > 0</option><option value="19">19　第 10 题 · 本课指定练习</option><option value="20">20　第 11 题 · 教材 第 30 页 例题 1（1）</option><option value="21">21　第 12 题 · 教材 第 35 页 课后巩固 1（1）</option><option value="22">22　第 13 题 · 配套 第 2 页 基础题组练 7</option><option value="23">23　a/b ≥ 0</option><option value="24">24　第 14 题 · 本课分式例题</option><option value="25">25　第 15 题 · 教材 第 30 页 例题 1（2）</option><option value="26">26　休息</option><option value="27">27　绝对值的基本性质</option><option value="28">28　第 16 题 · 配套 第 2 页 基础题组练 6</option><option value="29">29　第 17 题 · 教材 第 35 页 课后巩固 1（2）</option><option value="30">30　第 18 题 · 教材 第 30 页 变式 1（4）</option><option value="31">31　绝对值表示距离</option><option value="32">32　到两点的距离和</option><option value="33">33　第 19 题 · 《微积分精华版》1.2 · 检查站 2</option><option value="34">34　第 20 题 · 深国交真题 · A1 · 2021.04.11 第 8 题</option></select>
     <span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></footer>
     <div class="progress"></div></div><article id="teacher" hidden><a href="04-solving-inequalities.html">← 学生课件</a>
         <h1>不等式基本原理 · 参考答案</h1><nav><a href="#g1">a − b > 0</a><a href="#g2">a/b > 1</a><a href="#g3">ab > 0，a/b ≥ 0</a><a href="#g4">绝对值</a></nav>
@@ -720,7 +751,7 @@ main:has(.practice:not([hidden]) .worked-answer[open]){padding-block:1vh}
                 <p>已知</p><p class="expr">a = 0.3<sup>0.3</sup>，b = 0.3<sup>1.3</sup>，c = 1.3<sup>0.3</sup></p><p>用相除的方法比较 a、b、c 的大小。</p><div class="order-options"><span>A　c &gt; a &gt; b</span><span>B　c &gt; b &gt; a</span><span>C　b &gt; c &gt; a</span><span>D　a &gt; b &gt; c</span></div><div class="field">选项　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">A</p></div><h3>解析</h3><p>三个数都为正。</p><p>先比较同底数的 a 和 b。</p><p class="expr"><span class="ratio"><span>a</span><span>b</span></span> = 0.3<sup>0.3</sup> ÷ 0.3<sup>1.3</sup></p><p class="expr">= 0.3<sup>−1</sup> = <span class="ratio"><span>10</span><span>3</span></span> &gt; 1</p><p>因此 a &gt; b。</p><p>再比较同指数的 a 和 c。</p><p class="expr"><span class="ratio"><span>a</span><span>c</span></span> = (<span class="ratio"><span>0.3</span><span>1.3</span></span>)<sup>0.3</sup> = (<span class="ratio"><span>3</span><span>13</span></span>)<sup>0.3</sup> &lt; 1</p><p>因此 a &lt; c。</p><p class="expr">c &gt; a &gt; b，选 A。</p><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=65" target="_blank" rel="noopener">第一册 · 第 8 讲 · 第 71 页 · 例题 3（2） ↗</a><a href="04-solving-inequalities.html#p8">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q5"><h2>第 05 题 <small>课件第 9 页</small></h2>
                 <p>已知 a &gt; b &gt; 0，m &gt; 0。</p><p class="expr">A = <span class="ratio"><span>b</span><span>a</span></span>，　B = <span class="ratio"><span>b + m</span><span>a + m</span></span></p><p>用相除的方法比较 A 和 B 的大小。</p><div class="field"><span>A　</span><span class="paperblank"></span><span>　B</span></div><h3>答案</h3><div class="key"><p class="expr">A　&lt;　B</p></div><h3>解析</h3><p>A 和 B 都是正数。</p><p class="expr"><span class="ratio"><span>A</span><span>B</span></span> = <span class="ratio"><span>b</span><span>a</span></span> ÷ <span class="ratio"><span>b + m</span><span>a + m</span></span></p><p class="expr">= <span class="ratio"><span>b</span><span>a</span></span> × <span class="ratio"><span>a + m</span><span>b + m</span></span></p><p class="expr">= <span class="ratio"><span>ab + bm</span><span>ab + am</span></span></p><p>因为 a &gt; b，m &gt; 0，所以 bm &lt; am。</p><p>分子小于分母，且分母为正。</p><p class="expr"><span class="ratio"><span>A</span><span>B</span></span> &lt; 1</p><p>因此 A &lt; B，填 &lt;。</p><a href="../../reference/pdf/02-不等式/第1讲　不等关系与不等式.pdf#page=3" target="_blank" rel="noopener">第1讲　不等关系与不等式 · PDF 第 3 页 · 考点一 第 2 题 ↗</a><a href="04-solving-inequalities.html#p9">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q6"><h2>第 06 题 <small>课件第 10 页</small></h2>
                 <p>已知</p><p class="expr">a = <span class="ratio"><span>ln 3</span><span>3</span></span>，　b = <span class="ratio"><span>ln 2</span><span>2</span></span></p><p>比较 a 和 b 的大小。</p><div class="field"><span>a　</span><span class="paperblank"></span><span>　b</span></div><h3>答案</h3><div class="key"><p class="expr">a　&gt;　b</p></div><h3>解析</h3><p>ln 3 和 ln 2 都是正数。</p><p>所以 a &gt; 0，b &gt; 0。</p><p class="expr"><span class="ratio"><span>a</span><span>b</span></span> = <span class="ratio"><span>ln 3</span><span>3</span></span> × <span class="ratio"><span>2</span><span>ln 2</span></span></p><p class="expr">= <span class="ratio"><span>2 ln 3</span><span>3 ln 2</span></span></p><p class="expr">= <span class="ratio"><span>ln 9</span><span>ln 8</span></span></p><p>因为 ln 9 &gt; ln 8 &gt; 0，所以</p><p class="expr"><span class="ratio"><span>a</span><span>b</span></span> &gt; 1</p><p>因此 a &gt; b。</p><a href="../../reference/pdf/02-不等式/第1讲　不等关系与不等式.pdf#page=3" target="_blank" rel="noopener">第1讲　不等关系与不等式 · PDF 第 3 页 · 考点一 第 3 题 ↗</a><a href="04-solving-inequalities.html#p10">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q7"><h2>第 07 题 <small>课件第 11 页</small></h2>
-                <p>解不等式。</p><p class="expr"><span class="ratio"><span>x + 1</span><span>2x − 1</span></span> ≤ 1</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">(−∞,1/2) ∪ [2,+∞)</p></div><h3>解析</h3><p>原分母要求 x ≠ 1/2。</p><p class="expr"><span class="ratio"><span>x + 1</span><span>2x − 1</span></span> − 1 ≤ 0</p><p class="expr"><span class="ratio"><span>2 − x</span><span>2x − 1</span></span> ≤ 0</p><p>商为负时，分子、分母异号。</p><p class="expr">2 − x &gt; 0 且 2x − 1 &lt; 0</p><p class="expr">即 x &lt; 1/2</p><p>或者</p><p class="expr">2 − x &lt; 0 且 2x − 1 &gt; 0</p><p class="expr">即 x &gt; 2</p><p>当 x = 2 时，商为 0。</p><p class="expr">x &lt; 1/2 或 x ≥ 2</p><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=28" target="_blank" rel="noopener">第一册 · 第 4 讲 · 第 30 页 · 变式 1（2） ↗</a><a href="04-solving-inequalities.html#p11">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="n12"><h2>分数的性质 <small>课件第 12 页</small></h2>
+                <p>解不等式。</p><p class="expr"><span class="ratio"><span>x + 1</span><span>2x − 1</span></span> ≤ 1</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">(−∞,1/2) ∪ [2,+∞)</p></div><h3>解析</h3><p>分母 2x − 1 的正负还不确定，不能直接把它乘到两边并保留原不等号。</p><p>原分母要求 x ≠ 1/2。先将右边的 1 移到左边，再通分。</p><p class="expr"><span class="ratio"><span>x + 1</span><span>2x − 1</span></span> − 1 ≤ 0</p><p class="expr"><span class="ratio"><span>2 − x</span><span>2x − 1</span></span> ≤ 0</p><p>商为负时，分子、分母异号。</p><p class="expr">2 − x &gt; 0 且 2x − 1 &lt; 0</p><p class="expr">即 x &lt; 1/2</p><p>或者</p><p class="expr">2 − x &lt; 0 且 2x − 1 &gt; 0</p><p class="expr">即 x &gt; 2</p><p>当 x = 2 时，商为 0。</p><p class="expr">x &lt; 1/2 或 x ≥ 2</p><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=28" target="_blank" rel="noopener">第一册 · 第 4 讲 · 第 30 页 · 变式 1（2） ↗</a><a href="04-solving-inequalities.html#p11">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="n12"><h2>分数的性质 <small>课件第 12 页</small></h2>
                 <p>若 a &gt; b &gt; 0，m &gt; 0，则</p><p class="expr">①　<span class="ratio"><span>b</span><span>a</span></span> &lt; <span class="ratio"><span>b + m</span><span>a + m</span></span></p><p class="expr">②　<span class="ratio"><span>a</span><span>b</span></span> &gt; <span class="ratio"><span>a + m</span><span>b + m</span></span></p><p>证明 ①</p><p>由 a &gt; b，m &gt; 0，得 bm &lt; am。</p><p class="expr"><span class="ratio"><span>b</span><span>a</span></span> ÷ <span class="ratio"><span>b + m</span><span>a + m</span></span> = <span class="ratio"><span>ab + bm</span><span>ab + am</span></span> &lt; 1</p><p class="expr">所以　<span class="ratio"><span>b</span><span>a</span></span> &lt; <span class="ratio"><span>b + m</span><span>a + m</span></span></p><p>证明 ②　同理。</p><a href="../../reference/pdf/02-不等式/第1讲　不等关系与不等式（课件）.pdf#page=6" target="_blank" rel="noopener">第1讲　不等关系与不等式（课件） · PDF 第 6 页 · 讲解依据 ↗</a><a href="04-solving-inequalities.html#p12">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="n13"><h2>①　m 为负数时会怎样？ <small>课件第 13 页</small></h2>
                 <p>取 a = 9，b = 5。把 m 从 2 拖到 0，再拖到 −2。</p><p class="expr">m = 2　　<span class="ratio"><span>5</span><span>9</span></span> &lt; <span class="ratio"><span>7</span><span>11</span></span></p><p class="expr">m = 0　　<span class="ratio"><span>5</span><span>9</span></span> = <span class="ratio"><span>5</span><span>9</span></span></p><p class="expr">m = −2　 <span class="ratio"><span>5</span><span>9</span></span> &gt; <span class="ratio"><span>3</span><span>7</span></span></p><p>在 a &gt; b &gt; 0，m &gt; −b 的条件下，两个分数都为正。</p><p class="expr"><span class="ratio"><span>b</span><span>a</span></span> ÷ <span class="ratio"><span>b + m</span><span>a + m</span></span> = <span class="ratio"><span>ab + bm</span><span>ab + am</span></span></p><p>m &lt; 0 时，bm &gt; am，商大于 1。</p><p class="expr"><span class="ratio"><span>b</span><span>a</span></span> &gt; <span class="ratio"><span>b + m</span><span>a + m</span></span></p><p>m 越大，分数越接近 1，m 越小，分数越远离 1。</p><a href="../../reference/pdf/02-不等式/第1讲　不等关系与不等式（课件）.pdf#page=6" target="_blank" rel="noopener">第1讲　不等关系与不等式（课件） · PDF 第 6 页 · 讲解依据 ↗</a><a href="04-solving-inequalities.html#p13">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="n14"><h2>②　m 为负数时会怎样？ <small>课件第 14 页</small></h2>
                 <p>取 a = 9，b = 5。把 m 从 2 拖到 0，再拖到 −2。</p><p class="expr">m = 2　　<span class="ratio"><span>9</span><span>5</span></span> &gt; <span class="ratio"><span>11</span><span>7</span></span></p><p class="expr">m = 0　　<span class="ratio"><span>9</span><span>5</span></span> = <span class="ratio"><span>9</span><span>5</span></span></p><p class="expr">m = −2　 <span class="ratio"><span>9</span><span>5</span></span> &lt; <span class="ratio"><span>7</span><span>3</span></span></p><p>在 a &gt; b &gt; 0，m &gt; −b 的条件下，两个分数都为正。</p><p class="expr"><span class="ratio"><span>a</span><span>b</span></span> ÷ <span class="ratio"><span>a + m</span><span>b + m</span></span> = <span class="ratio"><span>ab + am</span><span>ab + bm</span></span></p><p>m &lt; 0 时，am &lt; bm，商小于 1。</p><p class="expr"><span class="ratio"><span>a</span><span>b</span></span> &lt; <span class="ratio"><span>a + m</span><span>b + m</span></span></p><p>m 越大，分数越接近 1，m 越小，分数越远离 1。</p><a href="../../reference/pdf/02-不等式/第1讲　不等关系与不等式（课件）.pdf#page=6" target="_blank" rel="noopener">第1讲　不等关系与不等式（课件） · PDF 第 6 页 · 讲解依据 ↗</a><a href="04-solving-inequalities.html#p14">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q8"><h2>第 08 题 <small>课件第 15 页</small></h2>
@@ -728,18 +759,20 @@ main:has(.practice:not([hidden]) .worked-answer[open]){padding-block:1vh}
                 <p>比较下列分数的大小。</p><div class="field"><span><span class="ratio"><span>111</span><span>98</span></span></span><span class="paperblank"></span><span><span class="ratio"><span>211</span><span>198</span></span></span><span class="paperblank"></span><span><span class="ratio"><span>311</span><span>298</span></span></span></div><h3>答案</h3><div class="key"><p class="expr"><span class="ratio"><span>111</span><span>98</span></span>&gt;<span class="ratio"><span>211</span><span>198</span></span>&gt;<span class="ratio"><span>311</span><span>298</span></span></p></div><h3>解析</h3><p>从右往左，分子和分母每次都减 100。</p><p>三个分数都大于 1，越远离 1，分数越大。</p><p class="expr"><span class="ratio"><span>111</span><span>98</span></span> &gt; <span class="ratio"><span>211</span><span>198</span></span> &gt; <span class="ratio"><span>311</span><span>298</span></span></p><a href="https://www.kut.com.tw/Upload/ProductProbation/File/數學國一上第二單元主題2觀念1範例2.pdf#page=2" target="_blank" rel="noopener">国中一年级数学 1 · 第 69 页 · 《分数的大小》例（2） ↗</a><a href="04-solving-inequalities.html#p16">返回本页</a><a href="#teacher">回到目录 ↑</a></div><h2 id="g3">ab > 0，a/b ≥ 0</h2><div class="key"><p>两个因数同号，积就大于 0。分子和分母同号，商就大于 0。</p></div><div class="solution" id="n18"><h2>ab > 0 <small>课件第 18 页</small></h2>
                 <p>ab &gt; 0 只有两种可能</p><p class="expr">①　a &gt; 0　且　b &gt; 0</p><p class="expr">②　a &lt; 0　且　b &lt; 0</p><p><strong>特例</strong></p><p>如果把 b 换成 a，a 为正数时自然满足①，a 为负数时自然满足②，所以</p><p class="expr">a² ≥ 0　（a = 0 时取等号）</p><a href="04-solving-inequalities.html#p18">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q10"><h2>第 10 题 <small>课件第 19 页</small></h2>
                 <p>解不等式。</p><p class="expr">x² − 5x + 6 &gt; 0</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">(−∞, 2) ∪ (3, +∞)</p></div><h3>解析</h3><p class="expr">x² − 5x + 6 = (x − 2)(x − 3) &gt; 0</p><p>则有两种情况</p><p><strong>1）都大于 0</strong></p><p class="expr">x − 2 &gt; 0 且 x − 3 &gt; 0</p><p class="expr">即 x &gt; 2 且 x &gt; 3，得到 (3, +∞)。</p><p><strong>2）都小于 0</strong></p><p class="expr">x − 2 &lt; 0 且 x − 3 &lt; 0</p><p class="expr">即 x &lt; 2 且 x &lt; 3，得到 (−∞, 2)。</p><span class="local-source">本课指定练习</span><a href="04-solving-inequalities.html#p19">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q11"><h2>第 11 题 <small>课件第 20 页</small></h2>
-                <p>求下列函数的最小值。</p><p class="expr">y = <span class="ratio"><span>x²</span><span>x + 1</span></span>　（x &gt; −1）</p><div class="field">最小值　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">0</p></div><h3>解析</h3><p>因为 x &gt; −1，所以分母 x + 1 &gt; 0。</p><p>分子 x² ≥ 0，所以整个分式不小于 0。</p><p>当 x = 0 时，分子为 0，分母为 1，恰好取到 0。</p><a href="../../reference/pdf/02-不等式/第3讲　高效演练分层突破.pdf#page=2" target="_blank" rel="noopener">第3讲　高效演练分层突破 · PDF 第 2 页 · 基础题组练 7 ↗</a><a href="04-solving-inequalities.html#p20">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="n21"><h2>a/b ≥ 0 <small>课件第 21 页</small></h2>
-                <p class="expr"><span class="ratio"><span>a</span><span>b</span></span> ≥ 0 只有两种可能</p><p class="expr">①　a ≥ 0　且　b &gt; 0</p><p class="expr">②　a ≤ 0　且　b &lt; 0</p><p>分子 a 可以为 0，分母 b 不能为 0。</p><a href="../../reference/pdf/02-不等式/第2讲　一元二次不等式及其解法.pdf#page=1" target="_blank" rel="noopener">第2讲　一元二次不等式及其解法 · PDF 第 1 页 · 讲解依据 ↗</a><a href="04-solving-inequalities.html#p21">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q12"><h2>第 12 题 <small>课件第 22 页</small></h2>
-                <p>解不等式。</p><p class="expr"><span class="ratio"><span>x + 2</span><span>x − 1</span></span> &gt; 0</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">(−∞, −2) ∪ (1, +∞)</p></div><h3>解析</h3><p>商为正，分子与分母必须同号。</p><p class="expr">同正　x + 2 &gt; 0 且 x − 1 &gt; 0，得 x &gt; 1。</p><p class="expr">同负　x + 2 &lt; 0 且 x − 1 &lt; 0，得 x &lt; −2。</p><p>x = −2 时商为 0，x = 1 时分式无意义。</p><p class="expr">所以 x &lt; −2 或 x &gt; 1。</p><span class="local-source">本课分式例题</span><a href="04-solving-inequalities.html#p22">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q13"><h2>第 13 题 <small>课件第 23 页</small></h2>
-                <p>解不等式。</p><p class="expr"><span class="ratio"><span>x − 3</span><span>1 − x</span></span> ≥ 0</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">(1,3]</p></div><h3>解析</h3><p>①　分母为正，分子非负。</p><p class="expr">1 − x &gt; 0 且 x − 3 ≥ 0</p><p>x &lt; 1 与 x ≥ 3 不能同时成立。</p><p>②　分母为负，分子非正。</p><p class="expr">1 − x &lt; 0 且 x − 3 ≤ 0</p><p class="expr">即 x &gt; 1 且 x ≤ 3。</p><p>x = 1 时分母为 0，不能取。x = 3 时分子为 0，可以取。</p><p class="expr">解集为 (1, 3]。</p><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=28" target="_blank" rel="noopener">第一册 · 第 4 讲 · 第 30 页 · 例题 1（2） ↗</a><a href="04-solving-inequalities.html#p23">返回本页</a><a href="#teacher">回到目录 ↑</a></div><h2 id="g4">绝对值</h2><div class="key"><p>|a| 是 a 到 0 的距离，|a − b| 是 a 到 b 的距离。</p></div><div class="solution" id="n25"><h2>绝对值的基本性质 <small>课件第 25 页</small></h2>
-                <p>a ≥ 0 时，|a| = a。a &lt; 0 时，|a| = −a。</p><p class="expr">|a| ≥ 0　（a = 0 时取等号）</p><p class="expr">|a| ≥ a，　|a| ≥ −a</p><p>若 a ≥ b 或 −a ≥ b，由上面两个不等式可知 |a| ≥ b。</p><p>反过来，若 |a| ≥ b，由定义可知 a 和 −a 中至少有一个不小于 b。</p><p>把 −a ≥ b 写成 a ≤ −b，得到</p><p class="expr"><strong>|a| ≥ b　⇔　a ≥ b 或 a ≤ −b</strong></p><p>对任意实数 a、b 都成立。</p><a href="04-solving-inequalities.html#p25">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q14"><h2>第 14 题 <small>课件第 26 页</small></h2>
-                <p>解不等式。</p><p class="expr">|x(x − 2)| &gt; x(x − 2)</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">(0,2)</p></div><h3>解析</h3><p>记 u = x(x − 2)。</p><p>u ≥ 0 时，|u| = u，不满足严格大于。</p><p>u &lt; 0 时，|u| = −u &gt; u。</p><p class="expr">x(x − 2) &lt; 0</p><p>两个因式异号，且 x &gt; x − 2。</p><p>所以 x &gt; 0 且 x − 2 &lt; 0。</p><p class="expr">0 &lt; x &lt; 2</p><a href="../../reference/pdf/02-不等式/第2讲　高效演练分层突破.pdf#page=2" target="_blank" rel="noopener">第2讲　高效演练分层突破 · PDF 第 2 页 · 基础题组练 6 ↗</a><a href="04-solving-inequalities.html#p26">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q15"><h2>第 15 题 <small>课件第 27 页</small></h2>
-                <p>解不等式。</p><p class="expr">|x − 1| ≤ 2x + 3</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">[−2/3,+∞)</p></div><h3>解析</h3><p>|x − 1| 是 x − 1 和 1 − x 中较大的数。</p><p>较大的数不超过 2x + 3，两个数都要不超过它。</p><p class="expr">x − 1 ≤ 2x + 3　⇒　x ≥ −4</p><p class="expr">1 − x ≤ 2x + 3　⇒　3x ≥ −2</p><p class="expr">x ≥ −2/3</p><p>取交集，得 x ≥ −2/3。</p><p>端点处两边同为 5/3。</p><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=33" target="_blank" rel="noopener">第一册 · 第 4 讲 · 第 35 页 · 课后巩固 1（2） ↗</a><a href="04-solving-inequalities.html#p27">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q16"><h2>第 16 题 <small>课件第 28 页</small></h2>
-                <p>解不等式。</p><p class="expr">|2x − 1| ≥ x</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">(−∞,1/3] ∪ [1,+∞)</p></div><h3>解析</h3><p>取 a = 2x − 1，b = x。</p><p class="expr">|a| ≥ b　⇔　a ≥ b 或 a ≤ −b</p><p class="expr">2x − 1 ≥ x　⇒　x ≥ 1</p><p class="expr">2x − 1 ≤ −x　⇒　3x ≤ 1</p><p class="expr">x ≤ 1/3</p><p>取并集，得 x ≤ 1/3 或 x ≥ 1。</p><p>x &lt; 0 时原式总成立，这些解都包含在 x ≤ 1/3 中。</p><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=28" target="_blank" rel="noopener">第一册 · 第 4 讲 · 第 30 页 · 变式 1（4） ↗</a><a href="04-solving-inequalities.html#p28">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="n29"><h2>绝对值表示距离 <small>课件第 29 页</small></h2>
-                <p>数轴上固定一点 a，x 到 a 的距离是 |x − a|。</p><p class="expr">|x − a| ≥ 0</p><p>固定 a = 6，拖动 x，口答 |x − a| 的值。</p><p>x 与 a 重合时，距离为 0。</p><a href="04-solving-inequalities.html#p29">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="n30"><h2>到两点的距离和 <small>课件第 30 页</small></h2>
-                <p>数轴上固定两点 a 和 b。x 到这两点的距离分别为 |x − a| 和 |x − b|。</p><p class="expr">|x − a| + |x − b| ≥ |a − b|</p><p>两点之间，线段最短。x 在线段 ab 上时取等号，包括两个端点。</p><p>图中 a = 0，b = 6。将 x 从两点之间拖到线段外，比较三条线段的长度。</p><p>这也是三角不等式。取 u = x − a，v = b − x，得到</p><p class="expr">|u| + |v| ≥ |u + v|</p><a href="04-solving-inequalities.html#p30">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q17"><h2>第 17 题 <small>课件第 31 页</small></h2>
-                <p>数轴上，点 x 到 6 的距离不超过 4。</p><p>求 x 的取值范围。</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">[2,10]</p></div><h3>解析</h3><p>点 x 到 6 的距离是 |x − 6|。</p><p class="expr">|x − 6| ≤ 4</p><p>从 6 向左、向右各数 4 个单位，得到两个端点。</p><p class="expr">6 − 4 = 2，　6 + 4 = 10</p><p>“不超过”包括距离等于 4 的情况，两个端点都取。</p><p class="expr">2 ≤ x ≤ 10</p><a href="https://mail.knu.edu.tw/syokou/Calculus/CH1.2.pdf#page=15" target="_blank" rel="noopener">《微积分精华版》1.2 · PDF 第 15 页 · 检查站 2 ↗</a><a href="04-solving-inequalities.html#p31">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q18"><h2>第 18 题 <small>课件第 32 页</small></h2>
-                <p>已知</p><p class="expr">|x − 3| + |x + 1| ≥ 4</p><p>求 x 的取值范围。</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">(−∞,+∞)</p></div><h3>解析</h3><p>|x − 3| 和 |x + 1| 分别是 x 到 3 和 −1 的距离。</p><p>两个定点之间的距离是</p><p class="expr">|3 − (−1)| = 4</p><p>无论 x 在哪里，两段距离的和都不小于 4。</p><p>x 在 [−1, 3] 内时，距离和等于 4。在这个区间外，距离和大于 4。</p><p>两种情况都符合题意，解集为全体实数。</p><a href="../../reference/深国交A1入学数学/真题/21年4年11日深国交A1入学数学真题.pdf#page=2" target="_blank" rel="noopener">深国交真题 · A1 · PDF 第 2 页 · 2021.04.11 第 8 题 ↗</a><a href="04-solving-inequalities.html#p32">返回本页</a><a href="#teacher">回到目录 ↑</a></div></article><script>'use strict';
+                <p>解不等式。</p><p class="expr">−x² + 2x + 3 &gt; 0</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">(−1,3)</p></div><h3>解析</h3><p class="expr">−x² + 2x + 3 = (3 − x)(x + 1)</p><p>两个因式都大于 0 时</p><p class="expr">3 − x &gt; 0 且 x + 1 &gt; 0</p><p class="expr">即 x &lt; 3 且 x &gt; −1，得到 −1 &lt; x &lt; 3。</p><p>两个因式都小于 0 时，要求 x &gt; 3 且 x &lt; −1，不能同时成立。</p><p class="expr">解集为 (−1, 3)。</p><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=28" target="_blank" rel="noopener">第一册 · 第 4 讲 · 第 30 页 · 例题 1（1） ↗</a><a href="04-solving-inequalities.html#p20">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q12"><h2>第 12 题 <small>课件第 21 页</small></h2>
+                <p>解不等式。</p><p class="expr">x² + 2x + 1 &gt; 0</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">(−∞,−1) ∪ (−1,+∞)</p></div><h3>解析</h3><p class="expr">x² + 2x + 1 = (x + 1)²</p><p>平方不小于 0，只有 x + 1 = 0 时才等于 0。</p><p>原题要求严格大于 0，所以要排除 x = −1。</p><p class="expr">解集为 (−∞, −1) ∪ (−1, +∞)。</p><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=33" target="_blank" rel="noopener">第一册 · 第 4 讲 · 第 35 页 · 课后巩固 1（1） ↗</a><a href="04-solving-inequalities.html#p21">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q13"><h2>第 13 题 <small>课件第 22 页</small></h2>
+                <p>求下列函数的最小值。</p><p class="expr">y = <span class="ratio"><span>x²</span><span>x + 1</span></span>　（x &gt; −1）</p><div class="field">最小值　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">0</p></div><h3>解析</h3><p>因为 x &gt; −1，所以分母 x + 1 &gt; 0。</p><p>分子 x² ≥ 0，所以整个分式不小于 0。</p><p>当 x = 0 时，分子为 0，分母为 1，恰好取到 0。</p><a href="../../reference/pdf/02-不等式/第3讲　高效演练分层突破.pdf#page=2" target="_blank" rel="noopener">第3讲　高效演练分层突破 · PDF 第 2 页 · 基础题组练 7 ↗</a><a href="04-solving-inequalities.html#p22">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="n23"><h2>a/b ≥ 0 <small>课件第 23 页</small></h2>
+                <p class="expr"><span class="ratio"><span>a</span><span>b</span></span> ≥ 0 只有两种可能</p><p class="expr">①　a ≥ 0　且　b &gt; 0</p><p class="expr">②　a ≤ 0　且　b &lt; 0</p><p>分子 a 可以为 0，分母 b 不能为 0。</p><a href="../../reference/pdf/02-不等式/第2讲　一元二次不等式及其解法.pdf#page=1" target="_blank" rel="noopener">第2讲　一元二次不等式及其解法 · PDF 第 1 页 · 讲解依据 ↗</a><a href="04-solving-inequalities.html#p23">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q14"><h2>第 14 题 <small>课件第 24 页</small></h2>
+                <p>解不等式。</p><p class="expr"><span class="ratio"><span>x + 2</span><span>x − 1</span></span> &gt; 0</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">(−∞, −2) ∪ (1, +∞)</p></div><h3>解析</h3><p>商为正，分子与分母必须同号。</p><p class="expr">同正　x + 2 &gt; 0 且 x − 1 &gt; 0，得 x &gt; 1。</p><p class="expr">同负　x + 2 &lt; 0 且 x − 1 &lt; 0，得 x &lt; −2。</p><p>x = −2 时商为 0，x = 1 时分式无意义。</p><p class="expr">所以 x &lt; −2 或 x &gt; 1。</p><span class="local-source">本课分式例题</span><a href="04-solving-inequalities.html#p24">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q15"><h2>第 15 题 <small>课件第 25 页</small></h2>
+                <p>解不等式。</p><p class="expr"><span class="ratio"><span>x − 3</span><span>1 − x</span></span> ≥ 0</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">(1,3]</p></div><h3>解析</h3><p>①　分母为正，分子非负。</p><p class="expr">1 − x &gt; 0 且 x − 3 ≥ 0</p><p>x &lt; 1 与 x ≥ 3 不能同时成立。</p><p>②　分母为负，分子非正。</p><p class="expr">1 − x &lt; 0 且 x − 3 ≤ 0</p><p class="expr">即 x &gt; 1 且 x ≤ 3。</p><p>x = 1 时分母为 0，不能取。x = 3 时分子为 0，可以取。</p><p class="expr">解集为 (1, 3]。</p><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=28" target="_blank" rel="noopener">第一册 · 第 4 讲 · 第 30 页 · 例题 1（2） ↗</a><a href="04-solving-inequalities.html#p25">返回本页</a><a href="#teacher">回到目录 ↑</a></div><h2 id="g4">绝对值</h2><div class="key"><p>|a| 是 a 到 0 的距离，|a − b| 是 a 到 b 的距离。</p></div><div class="solution" id="n27"><h2>绝对值的基本性质 <small>课件第 27 页</small></h2>
+                <p>a ≥ 0 时，|a| = a。a &lt; 0 时，|a| = −a。</p><p class="expr">|a| ≥ 0　（a = 0 时取等号）</p><p class="expr">|a| ≥ a，　|a| ≥ −a</p><p>若 a ≥ b 或 −a ≥ b，由上面两个不等式可知 |a| ≥ b。</p><p>反过来，若 |a| ≥ b，由定义可知 a 和 −a 中至少有一个不小于 b。</p><p>把 −a ≥ b 写成 a ≤ −b，得到</p><p class="expr"><strong>|a| ≥ b　⇔　a ≥ b 或 a ≤ −b</strong></p><p>对任意实数 a、b 都成立。</p><a href="04-solving-inequalities.html#p27">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q16"><h2>第 16 题 <small>课件第 28 页</small></h2>
+                <p>解不等式。</p><p class="expr">|x(x − 2)| &gt; x(x − 2)</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">(0,2)</p></div><h3>解析</h3><p>记 u = x(x − 2)。</p><p>u ≥ 0 时，|u| = u，不满足严格大于。</p><p>u &lt; 0 时，|u| = −u &gt; u。</p><p class="expr">x(x − 2) &lt; 0</p><p>两个因式异号，且 x &gt; x − 2。</p><p>所以 x &gt; 0 且 x − 2 &lt; 0。</p><p class="expr">0 &lt; x &lt; 2</p><a href="../../reference/pdf/02-不等式/第2讲　高效演练分层突破.pdf#page=2" target="_blank" rel="noopener">第2讲　高效演练分层突破 · PDF 第 2 页 · 基础题组练 6 ↗</a><a href="04-solving-inequalities.html#p28">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q17"><h2>第 17 题 <small>课件第 29 页</small></h2>
+                <p>解不等式。</p><p class="expr">|x − 1| ≤ 2x + 3</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">[−2/3,+∞)</p></div><h3>解析</h3><p>|a| ≤ b 要求 a 和 −a 同时不超过 b。</p><p class="expr">|a| ≤ b　⇔　a ≤ b 且 −a ≤ b</p><p>取 a = x − 1，b = 2x + 3。</p><p class="expr">x − 1 ≤ 2x + 3　⇒　x ≥ −4</p><p class="expr">1 − x ≤ 2x + 3　⇒　3x ≥ −2</p><p class="expr">x ≥ −2/3</p><p>取交集，得 x ≥ −2/3。</p><p>端点处两边同为 5/3。</p><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=33" target="_blank" rel="noopener">第一册 · 第 4 讲 · 第 35 页 · 课后巩固 1（2） ↗</a><a href="04-solving-inequalities.html#p29">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q18"><h2>第 18 题 <small>课件第 30 页</small></h2>
+                <p>解不等式。</p><p class="expr">|2x − 1| ≥ x</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">(−∞,1/3] ∪ [1,+∞)</p></div><h3>解析</h3><p>取 a = 2x − 1，b = x。</p><p class="expr">|a| ≥ b　⇔　a ≥ b 或 a ≤ −b</p><p class="expr">2x − 1 ≥ x　⇒　x ≥ 1</p><p class="expr">2x − 1 ≤ −x　⇒　3x ≤ 1</p><p class="expr">x ≤ 1/3</p><p>取并集，得 x ≤ 1/3 或 x ≥ 1。</p><p>x &lt; 0 时原式总成立，这些解都包含在 x ≤ 1/3 中。</p><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=28" target="_blank" rel="noopener">第一册 · 第 4 讲 · 第 30 页 · 变式 1（4） ↗</a><a href="04-solving-inequalities.html#p30">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="n31"><h2>绝对值表示距离 <small>课件第 31 页</small></h2>
+                <p>数轴上固定一点 a，x 到 a 的距离是 |x − a|。</p><p class="expr">|x − a| ≥ 0</p><p>固定 a = 6，拖动 x，口答 |x − a| 的值。</p><p>x 与 a 重合时，距离为 0。</p><a href="04-solving-inequalities.html#p31">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="n32"><h2>到两点的距离和 <small>课件第 32 页</small></h2>
+                <p>数轴上固定两点 a 和 b。x 到这两点的距离分别为 |x − a| 和 |x − b|。</p><p class="expr">|x − a| + |x − b| ≥ |a − b|</p><p>两点之间，线段最短。x 在线段 ab 上时取等号，包括两个端点。</p><p>图中 a = 0，b = 6。将 x 从两点之间拖到线段外，比较三条线段的长度。</p><p>这也是三角不等式。取 u = x − a，v = b − x，得到</p><p class="expr">|u| + |v| ≥ |u + v|</p><a href="04-solving-inequalities.html#p32">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q19"><h2>第 19 题 <small>课件第 33 页</small></h2>
+                <p>数轴上，点 x 到 6 的距离不超过 4。</p><p>求 x 的取值范围。</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">[2,10]</p></div><h3>解析</h3><p>点 x 到 6 的距离是 |x − 6|。</p><p class="expr">|x − 6| ≤ 4</p><p>从 6 向左、向右各数 4 个单位，得到两个端点。</p><p class="expr">6 − 4 = 2，　6 + 4 = 10</p><p>“不超过”包括距离等于 4 的情况，两个端点都取。</p><p class="expr">2 ≤ x ≤ 10</p><a href="https://mail.knu.edu.tw/syokou/Calculus/CH1.2.pdf#page=15" target="_blank" rel="noopener">《微积分精华版》1.2 · PDF 第 15 页 · 检查站 2 ↗</a><a href="04-solving-inequalities.html#p33">返回本页</a><a href="#teacher">回到目录 ↑</a></div><div class="solution" id="q20"><h2>第 20 题 <small>课件第 34 页</small></h2>
+                <p>已知</p><p class="expr">|x − 3| + |x + 1| ≥ 4</p><p>求 x 的取值范围。</p><div class="field">解集　<span class="paperblank"></span></div><h3>答案</h3><div class="key"><p class="expr">(−∞,+∞)</p></div><h3>解析</h3><p>|x − 3| 和 |x + 1| 分别是 x 到 3 和 −1 的距离。</p><p>两个定点之间的距离是</p><p class="expr">|3 − (−1)| = 4</p><p>无论 x 在哪里，两段距离的和都不小于 4。</p><p>x 在 [−1, 3] 内时，距离和等于 4。在这个区间外，距离和大于 4。</p><p>两种情况都符合题意，解集为全体实数。</p><a href="../../reference/深国交A1入学数学/真题/21年4年11日深国交A1入学数学真题.pdf#page=2" target="_blank" rel="noopener">深国交真题 · A1 · PDF 第 2 页 · 2021.04.11 第 8 题 ↗</a><a href="04-solving-inequalities.html#p34">返回本页</a><a href="#teacher">回到目录 ↑</a></div></article><script>'use strict';
 const get = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 const jade = '#006950', rust = '#b34b21', ink = '#183c34', grey = '#657e76', pale = '#dbe7df';

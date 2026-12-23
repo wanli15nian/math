@@ -1,6 +1,7 @@
 """第一册第 4 讲，知识点二。用 build_inequalities.py 生成。"""
 from pathlib import Path
 from parabola import formula as math
+from inequality_nav import HEADER_CSS, header
 
 lesson, printed, pdf_page = 4, 31, 29
 slug = '04-am-gm.html'
@@ -185,12 +186,11 @@ def write(dest, book):
         <a href="{slug}#p{p['id']}">返回这一页</a></div>''' for p in slides[1:])
     html = f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · A1 数学</title><style>{css}</style></head><body>
+<title>{title} · A1 数学</title><style>{css}{HEADER_CSS}</style></head><body>
 <div id="deck">
-<header><a href="index.html">← 不等式</a><strong>第 4 讲　{title}</strong>
-<a id="guide" href="?teacher" target="_blank" rel="noopener">老师入口 ↗</a></header>
+{header('第 4 讲', title)}
 <main>{''.join(map(render,slides))}</main>
-<footer><a href="#p1">封面</a><select aria-label="跳转到页面">{options}</select>
+<footer><select aria-label="跳转到页面">{options}</select>
 <span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></footer>
 <div id="progress"></div></div>
 <article hidden id="teacher"><a href="{slug}">← 学生课件</a><h1>{title} · 讲解提示</h1>

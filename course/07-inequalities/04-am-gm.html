@@ -15,8 +15,7 @@ a:hover{color:var(--red)}
 header,footer{display:flex;align-items:center;gap:1.25em;padding:.72em 4vw;font-size:15px}
 header{border-bottom:1px solid var(--edge)}
 footer{border-top:1px solid var(--edge)}
-header strong{border-left:1px solid #b9cfc2;padding-left:1.25em;font-weight:500}
-#guide,#count{margin-left:auto}
+#count{margin-left:auto}
 #count{font-variant-numeric:tabular-nums;color:#547065}
 select{width:min(34vw,320px)}
 #next,form button{background:var(--jade);color:white;border-color:var(--jade)}
@@ -108,8 +107,10 @@ svg .axisname{font-style:italic}
 .meaning{display:block;margin-top:.38em;font-size:.94em}
 .read-options button[aria-pressed=true]{background:var(--mist);border-color:var(--jade)}
 .reading svg{max-height:49vh}
-#read-graph .caption{font-size:.85em;margin:0}
-#read-graph strong{display:inline-block;margin-left:1.3em}
+#read-graph{font-family:"Cambria Math",Cambria,"Microsoft YaHei",serif}
+#read-graph .graph-expression{text-align:center;color:var(--jade);font-size:1.12em}
+#read-graph .caption{font-size:min(1em,4.7vw);margin:0}
+#read-graph .caption>div{display:flex;justify-content:center;align-items:baseline;gap:1.1em;white-space:nowrap}
 .views{display:flex;align-items:stretch;gap:.6em;font-size:.84em}
 .reading svg text{font-size:21px}
 .comparison{width:min(100%,1120px);font-size:clamp(18px,min(1.7vw,2.9vh),27px)}
@@ -178,7 +179,6 @@ h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
 @media(max-width:850px){
  main{padding:1.7vh 5vw}
  header,footer{font-size:14px;gap:.65em;padding:.65em 3vw}
- header strong{padding-left:.7em}
  select{flex:1;width:0}
  section{font-size:19px}
  .front,.paired{grid-template-columns:1fr;gap:.5em}
@@ -247,7 +247,6 @@ h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
  .read-options button{padding:.5em .58em}
  .statement{gap:.5em}
  .meaning{margin-top:.25em}
- #read-graph strong{margin-left:.8em}
 }
 @media(max-width:385px){
  .statement{font-size:3.7vw}
@@ -393,10 +392,29 @@ main:has(.comparison:not([hidden]),.reading:not([hidden])){padding-block:6px}
  .experiment figure svg{max-height:26vh}
  .lab .conclusion{min-height:4.6em}
 }
+
+#deck header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 3vw;font-size:14px;line-height:1.5}
+#deck header nav{display:flex;align-items:center;gap:10px;white-space:nowrap}
+#deck header button{padding:8px 13px;border-radius:8px}
+@media(max-width:720px){
+ #deck header{padding:8px 12px;gap:6px}
+ #deck header nav{gap:8px;font-size:13px}
+ #deck header button{padding:6px 10px}
+}
+@media(max-width:380px){
+ #deck header{font-size:12px;padding:7px 8px}
+ #deck header nav{font-size:12px;gap:6px}
+ #deck header button{padding:5px 7px}
+}
+@media(max-height:740px){
+ #deck header{padding-block:6px}
+}
 </style></head><body>
 <div id="deck">
-<header><a href="index.html">← 不等式</a><strong>第 4 讲　基本不等式</strong>
-<a id="guide" href="?teacher" target="_blank" rel="noopener">老师入口 ↗</a></header>
+<header><strong>第 4 讲 · 基本不等式</strong>
+<nav aria-label="课程导航"><a href="index.html">本章目录</a>
+<button type="button" id="cover" onclick="location.hash='p1'">封面</button>
+<a id="guide" href="?teacher#teacher" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>
 <main><section id="p1" class="front" hidden><div>
       <div class="type">A1 数学　/　第一册　第 4 讲</div><h1>基本不等式<small lang="en">The AM–GM inequality</small></h1>
       <nav><a href="#p2"><small>01</small>平方非负</a><a href="#p3"><small>02</small>算术平均与几何平均</a><a href="#p4"><small>03</small>和与积</a><a href="#p6"><small>04</small>平方平均与算术平均</a><a href="#p7"><small>05</small>三种平均数</a><a href="#p8"><small>06</small>三个数的平方和</a><a href="#p9"><small>07</small>n 个正数</a></nav></div></section><section id="p2" class="squares" hidden><div>
@@ -507,7 +525,7 @@ main:has(.comparison:not([hidden]),.reading:not([hidden])){padding-block:6px}
       <math><msup><mi>a</mi><mn>3</mn></msup><mo>+</mo><msup><mi>b</mi><mn>3</mn></msup>
       <mo>+</mo><msup><mi>c</mi><mn>3</mn></msup><mo>≥</mo><mn>3</mn><mi>a</mi><mi>b</mi><mi>c</mi></math>
     </div></div></section></main>
-<footer><a href="#p1">封面</a><select aria-label="跳转到页面"><option value="1">01　基本不等式</option><option value="2">02　平方非负</option><option value="3">03　算术平均数大于或等于几何平均数</option><option value="4">04　和一定，积怎样变化？</option><option value="5">05　积一定，和怎样变化？</option><option value="6">06　平方平均数与算术平均数</option><option value="7">07　三种平均数</option><option value="8">08　三个数的平方和</option><option value="9">09　从三个正数到 n 个正数</option></select>
+<footer><select aria-label="跳转到页面"><option value="1">01　基本不等式</option><option value="2">02　平方非负</option><option value="3">03　算术平均数大于或等于几何平均数</option><option value="4">04　和一定，积怎样变化？</option><option value="5">05　积一定，和怎样变化？</option><option value="6">06　平方平均数与算术平均数</option><option value="7">07　三种平均数</option><option value="8">08　三个数的平方和</option><option value="9">09　从三个正数到 n 个正数</option></select>
 <span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></footer>
 <div id="progress"></div></div>
 <article hidden id="teacher"><a href="04-am-gm.html">← 学生课件</a><h1>基本不等式 · 讲解提示</h1>

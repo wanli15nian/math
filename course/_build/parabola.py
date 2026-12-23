@@ -1,5 +1,6 @@
 """第一册第三讲下。运行 build_inequalities.py 生成课件和全章目录。"""
 from html import escape
+from inequality_nav import HEADER_CSS, header
 from pathlib import Path
 import re
 
@@ -138,10 +139,11 @@ page('图像','二次函数、方程与不等式',
                  ('>','解不等式','就是求 f(x) 的图像在 x 轴上方时 x 的取值范围。'),
                  ('<','解不等式','就是求 f(x) 的图像在 x 轴下方时 x 的取值范围。')])+
      '</div>', 'paired reading','',
-     '<div id="read-graph"><svg viewBox="0 0 420 360" role="img"></svg>'
+     '<div id="read-graph"><div class="graph-expression">y = x² − x − 6</div>'
+     '<svg viewBox="0 0 420 360" role="img"></svg>'
      '<div class="caption" aria-live="polite">'+
-     ''.join(f'<div hidden>例　{formula("x²-4"+op+"0")}<strong>{answer}</strong></div>'
-             for op,answer in [('=','x = −2 或 x = 2'),('>','x &lt; −2 或 x &gt; 2'),('<','−2 &lt; x &lt; 2')])+
+     ''.join(f'<div hidden><span>例　x² − x − 6 {escape(op)} 0</span><span>{escape(answer)}</span></div>'
+             for op,answer in [('=','x = −2 或 x = 3'),('>','x < −2 或 x > 3'),('<','−2 < x < 3')])+
      '</div></div>')
 
 
@@ -299,11 +301,11 @@ def teacher(book):
          f'<p>第 {vertex_page} 页对照顶点式和静态图。<br>在 x = −b/(2a) 时，平方项为 0。<br>若 a &gt; 0，函数在此取最小值 k。<br>若 a &lt; 0，函数在此取最大值 k。</p>',
          f'<p>第 {explore_page} 页让学生每次只调一个参数，观察开口和顶点。</p>',
          '<h2>从图像读解集</h2>',
-         f'<p>第 {reading_page} 页　先写出 f(x) = ax² + bx + c（a ≠ 0）。<br>依次点击三个方块，对照图像看 f(x) 等于零、大于零和小于零时，x 可以取哪些值。<br>图中以 f(x) = x² − 4 为例。<br>当纵坐标等于 0 时，点就在 x 轴上。两个交点的横坐标 −2 和 2 就是方程的解。<br>'
+         f'<p>第 {reading_page} 页　先写出 f(x) = ax² + bx + c（a ≠ 0）。<br>依次点击三个方块，对照图像看 f(x) 等于零、大于零和小于零时，x 可以取哪些值。<br>图中以 f(x) = x² − x − 6 = (x + 2)(x − 3) 为例。<br>当纵坐标等于 0 时，点就在 x 轴上。两个交点的横坐标 −2 和 3 就是方程的解。<br>'
          '切换到大于零或小于零时，先看图中标出的部分，再看 x 轴上同色的范围。<br>'
          '虚线连接图上的点和它的横坐标。<br>两个交点处的函数值都是 0，所以解严格不等式时两端都用空心点。<br>'
-         '图像在两根之间低于横轴，所以 f(x) &lt; 0 的解集是 (−2, 2)。<br>'
-         '两根外侧的图像高于横轴，所以 f(x) &gt; 0 的解集是 (−∞, −2) ∪ (2, +∞)。</p>',
+         '图像在两根之间低于横轴，所以 f(x) &lt; 0 的解集是 (−2, 3)。<br>'
+         '两根外侧的图像高于横轴，所以 f(x) &gt; 0 的解集是 (−∞, −2) ∪ (3, +∞)。</p>',
          f'<h2>第 {discriminant_page} 页　顶点与 x 轴的位置</h2>'
          '<p>先固定 a &gt; 0。因为 (x − h)² ≥ 0，所以 f(x) ≥ k，且 x = h 时取到最小值 k。<br>'
          '依次切换顶点在 x 轴下方、在轴上、在轴上方三种情形。<br>'
@@ -347,11 +349,11 @@ def write(dest,book):
     choices=''.join(map(option,slides))
     html=f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>二次函数 · A1 数学</title><style>{css}</style></head><body>
+<title>二次函数 · A1 数学</title><style>{css}{HEADER_CSS}</style></head><body>
 <div id="deck">
-<header><a href="index.html">← 不等式</a><strong>第 3 讲　 二次函数</strong><a id="guide" href="?teacher" target="_blank" rel="noopener">老师入口 ↗</a></header>
+{header('第 3 讲', title)}
 <main>{''.join(render(p) for p in slides)}</main>
-<footer><a href="#p1">封面</a><select aria-label="跳转到页面">{choices}</select>
+<footer><select aria-label="跳转到页面">{choices}</select>
 <span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></footer><div id="progress"></div>
 </div>{teacher(book)}<script>{js}</script></body></html>"""
     (dest/slug).write_text(html,encoding='utf8')

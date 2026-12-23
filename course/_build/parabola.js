@@ -96,7 +96,8 @@ function readGraph(){
       b.setAttribute('aria-pressed',String(i===j));
       notes[j].hidden=i!==j;
     });
-    drawSolution(svg,-4,1,buttons[i].dataset.relation,true);
+    // x² − x − 6 = (x − 1/2)² − 25/4
+    drawSolution(svg,-25/4,1,buttons[i].dataset.relation,true);
   }
   buttons.forEach((b,i)=>b.onclick=()=>select(i));
   select(0);
@@ -118,11 +119,12 @@ function signCase(k, direction, op) {
 }
 function drawSolution(svg,k,direction,op,example=false) {
   const {closed,outside,inside,result}=signCase(k,direction,op);
-  const [cx,cy,sx,sy,yAxis]=example?[210,178,48,34,210]:[170,95,36,17,134];
+  const [cx,cy,sx,sy]=example?[210,178,42,23]:[170,95,36,17];
+  const h=example ? 0.5 : 1, yAxis=cx-sx*h;
   const X=u=>cx+sx*u, Y=u=>cy-sy*direction*(u*u+k);
   const edge=2*cx-16, span=Math.sqrt((cy-12)/sy-k);
-  const roots=k<0?[-2,2]:k===0?[0]:[];
-  const labels=example?['−2','2']:k<0?['x₁','x₂']:['x₀'];
+  const roots=k<0?[-Math.sqrt(-k),Math.sqrt(-k)]:k===0?[0]:[];
+  const labels=example?roots.map(u=>number(u+h)):k<0?['x₁','x₂']:['x₀'];
   let g=segment(14,cy,edge,cy)+segment(yAxis,2*cy-8,yAxis,9)
     +stroke(`M${edge-8} ${cy-4}l8 4 -8 4 M${yAxis-4} 17l4 -8 4 8`)
     +textAt(edge,cy+24,'x',grey,'axisname')+textAt(yAxis+17,20,'y',grey,'axisname');
@@ -145,9 +147,8 @@ function drawSolution(svg,k,direction,op,example=false) {
     g+=textAt(X(r)+(r<0?-17:17),cy+(direction>0?26:-14),labels[i],ink);
   });
   if(example){
-    g+=textAt(330,330,'y = x² − 4');
     if(op!=='='){
-      for(const x of (inside?[-1,1]:[-2.65,2.65])){
+      for(const x of (inside?[-1.3,1.3]:[-3.1,3.1])){
         g+=segment(X(x),Y(x),X(x),cy,rust,1.6,true)+point(X(x),Y(x),rust);
       }
     }
@@ -158,8 +159,8 @@ function drawSolution(svg,k,direction,op,example=false) {
   }
   svg.innerHTML=g;
   if(example){
-    const desc={'=':'图像与 x 轴交于 (−2, 0) 和 (2, 0)','>':'x < −2 或 x > 2 时，图像在 x 轴上方','<':'−2 < x < 2 时，图像在 x 轴下方'};
-    svg.setAttribute('aria-label','f(x) = x² − 4，'+desc[op]);
+    const desc={'=':'图像与 x 轴交于 (−2, 0) 和 (3, 0)','>':'x < −2 或 x > 3 时，图像在 x 轴上方','<':'−2 < x < 3 时，图像在 x 轴下方'};
+    svg.setAttribute('aria-label','y = x² − x − 6，'+desc[op]);
     return;
   }
   svg.setAttribute('aria-label',op?`f(x) ${op} 0 的解集为 ${result}`:
