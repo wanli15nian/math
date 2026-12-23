@@ -1,6 +1,7 @@
 """第 7 章导入课，练习选自第一册第 4、8 讲、配套资料和指定真题。由 build_inequalities.py 生成离线课件。"""
 from html import escape
 import re
+from inequality_sources import ABS, openstax
 
 lesson, printed, pdf_page = 4, 29, 27
 label = '导入课'
@@ -64,7 +65,7 @@ def explain(name, english, body, notes, art='', ref=None, *, example=None, rule_
 
 
 def task(target, source, page, prompt, solution, proof, *, ref=None, hard=False, field='解集',
-         student_steps='', book_lesson=lesson, pdf_index=None, options=(), document=None, exam=False):
+         student_steps='', book_lesson=lesson, pdf_index=None, options=(), document=None, exam=False, web=None):
     num = len(questions)+1
     q = dict(id=len(slides)+1, num=num, kind='练习', title=f'第 {num:02} 题', group=len(groups),
              target=target, source=source, prompt=prompt, solution=solution, proof=proof, field=field,
@@ -73,7 +74,10 @@ def task(target, source, page, prompt, solution, proof, *, ref=None, hard=False,
              student_steps=student_steps, options=options, interval_keys=field == '解集')
     if ref:
         q['reference'] = ref
-    if document:
+    if web:
+        q['web'] = web
+        q['menu'] = f'{q["title"]} · {web[0]} · {source}'
+    elif document:
         q['document'] = document
         q['pdf'] = page
         q['menu'] = f'{q["title"]} · {document[0]} · {source}'
@@ -163,9 +167,11 @@ task('相除比较两个正分数', '考点一 第 2 题', 3, '''已知 a > b > 
     ~{A/B} < 1
     因此 A < B，填 <。''', ref=NOTES, field='A　□　B',
     student_steps='''A、B 都是正数，用 A 除以 B。
-    ~{A/B} = {b/a} ÷ {b + m/a + m} = {b/a} × {a + m/b + m} = {ab + bm/ab + am}
+    ~{A/B} = {b/a} ÷ {b + m/a + m}
+    ~= {b/a} × {a + m/b + m}
+    ~= {ab + bm/ab + am}
     因为 a > b，m > 0，所以 bm < am。
-    分子比分母小，所以商小于 1。''')
+    分子比分母小，分母为正，所以商小于 1。''')
 
 task('相除后用对数法则化简', '考点一 第 3 题', 3, '''已知
     ~a = {ln 3/3}，　b = {ln 2/2}
@@ -175,21 +181,24 @@ task('相除后用对数法则化简', '考点一 第 3 题', 3, '''已知
     ~{a/b} = {ln 3/3} × {2/ln 2}
     ~= {2 ln 3/3 ln 2}
     ~= {ln 9/ln 8}
-    因为 ln 9 > ln 8 > 0，所以
+    这里用到 2 ln 3 = ln 9，3 ln 2 = ln 8。
+    ln 在正数上递增，故 ln 9 > ln 8 > 0。
     ~{a/b} > 1
     因此 a > b。''', ref=NOTES, hard=True, field='a　□　b')
 
 task('移项通分', '变式 1（2）', 30, '解不等式。\n~{x + 1/2x − 1} ≤ 1', '(-inf,1/2)U[2,inf)',
     '''分母 2x − 1 的正负还不确定，不能直接把它乘到两边并保留原不等号。
-    原分母要求 x ≠ 1/2。先将右边的 1 移到左边，再通分。
+    原分母要求 x ≠ 1/2。
+    先将右边的 1 移到左边，再通分。
     ~{x + 1/2x − 1} − 1 ≤ 0
+    ~{(x + 1) − (2x − 1)/2x − 1} ≤ 0
     ~{2 − x/2x − 1} ≤ 0
     商为负时，分子、分母异号。
     ~2 − x > 0 且 2x − 1 < 0
-    ~即 x < 1/2
+    ~即 x < 2 且 x < 1/2，取 x < 1/2。
     或者
     ~2 − x < 0 且 2x − 1 > 0
-    ~即 x > 2
+    ~即 x > 2 且 x > 1/2，取 x > 2。
     当 x = 2 时，商为 0。
     ~x < 1/2 或 x ≥ 2''', hard=True)
 
@@ -211,7 +220,9 @@ explain('分数的性质', 'Adding the same number to numerator and denominator'
     {fraction_rule_2}
     证明 ①
     {fraction_proof}
-    证明 ②　同理。''', ref=(PPT, 6))
+    证明 ②
+    ① 中的两个分数都大于 0。
+    两边取倒数，不等号反向，就得到②。''', ref=(PPT, 6))
 
 
 def fraction_shift(number, numerator, denominator, notes):
@@ -221,7 +232,7 @@ def fraction_shift(number, numerator, denominator, notes):
     original = inline_math(f'{{{numerator}/{denominator}}}')
     shifted = inline_math(f'{{{numerator} + m/{denominator} + m}}')
     sign = '&lt;' if n < d else '&gt;'
-    takeaway = ('m 越大，分数越接近 1，', 'm 越小，分数越远离 1。')
+    takeaway = ('在 m > −b 时，', 'm 越大，分数越接近 1，', 'm 越小，分数越远离 1。')
     body = f'''<div class="fraction-shift" data-numerator="{n}" data-denominator="{d}">
       <div class="shift-rows" aria-live="polite" aria-atomic="true">
         <div class="shift-row">
@@ -279,7 +290,8 @@ task('比较三个小于 1 的分数', '《分数的大小》例（1）', 69, '�
 
 task('比较三个大于 1 的分数', '《分数的大小》例（2）', 69, '比较下列分数的大小。', '>',
     '''从右往左，分子和分母每次都减 100。
-    三个分数都大于 1，越远离 1，分数越大。
+    每次减完，分子都比分母大 13，分母仍为正。
+    分母越小，13 除以分母的商越大，所以从右往左分数越来越大。
     ~{111/98} > {211/198} > {311/298}''',
     field='{111/98}□{211/198}□{311/298}', ref=FRACTION_BOOK, pdf_index=2)
 
@@ -288,7 +300,8 @@ group('ab > 0，a/b ≥ 0', '两个因数同号，积就大于 0。分子和分�
 product_cases = '''~①　a > 0　且　b > 0
     ~②　a < 0　且　b < 0'''
 square_case = '''**特例**
-    如果把 b 换成 a，a 为正数时自然满足①，a 为负数时自然满足②，所以
+    当 b = a 且 a ≠ 0 时，两个因数同号，积为正。
+    当 a = 0 时，积为 0。
     ~a² ≥ 0　（a = 0 时取等号）'''
 explain('ab > 0', '',
     '<div class="key"><h1>ab &gt; 0</h1> 只有两种可能' + paragraphs(product_cases) + '</div>' +
@@ -304,7 +317,8 @@ factor_steps = '''~x² − 5x + 6 = (x − 2)(x − 3) > 0
     ~即 x > 2 且 x > 3，得到 (3, +∞)。
     **2）都小于 0**
     ~x − 2 < 0 且 x − 3 < 0
-    ~即 x < 2 且 x < 3，得到 (−∞, 2)。'''
+    ~即 x < 2 且 x < 3，得到 (−∞, 2)。
+    两种情况取并集。等于 2 或 3 时积为 0，都要排除。'''
 task('两个因式同号', '本课指定练习', None, '解不等式。\n~x² − 5x + 6 > 0',
     '(−∞, 2) ∪ (3, +∞)', factor_steps, student_steps=factor_steps)
 
@@ -365,7 +379,8 @@ task('分子与分母的零点', '例题 1（2）', 30, '解不等式。\n~{x �
     ②　分母为负，分子非正。
     ~1 − x < 0 且 x − 3 ≤ 0
     ~即 x > 1 且 x ≤ 3。
-    x = 1 时分母为 0，不能取。x = 3 时分子为 0，可以取。
+    x = 1 时分母为 0，不能取。
+    x = 3 时分子为 0，可以取。
     ~解集为 (1, 3]。''')
 
 
@@ -382,19 +397,23 @@ explain('绝对值的基本性质', 'Absolute value',
         <mtr><mtd><mo>−</mo><mi>a</mi></mtd><mtd><mi>a</mi><mo>&lt;</mo><mn>0</mn></mtd></mtr>
       </mtable>
     </math>''' + paragraphs(absolute_nonnegative) + '</div>' +
-    key(absolute_rule) + '</div>',
+    key(absolute_rule) + key('~**|a| ≤ b　⇔　−b ≤ a ≤ b**') + '</div>',
     f'''a ≥ 0 时，|a| = a。a < 0 时，|a| = −a。
     {absolute_nonnegative}
     由分段定义，|a| ≥ b 等价于 a 和 −a 中至少有一个不小于 b。
     把 −a ≥ b 写成 a ≤ −b，得到
     {absolute_rule}
-    对任意实数 a、b 都成立。''')
+    反过来看，|a| ≤ b 要求 a 和 −a 都不超过 b。
+    ~|a| ≤ b　⇔　−b ≤ a ≤ b
+    这两条等价关系对任意实数 a、b 都成立。
+    当 b < 0 时，|a| ≥ b 一定成立，|a| ≤ b 无解。''')
 
 absolute_steps = '''~|a| ≥ b　⇔　a ≥ b 或 a ≤ −b
     这里 a = 2x − 1，b = x。
     ~①　2x − 1 ≥ x　⇒　x ≥ 1
     ~②　2x − 1 ≤ −x　⇒　3x ≤ 1　⇒　x ≤ 1/3
-    两种情况满足一种即可，取并集。'''
+    两种情况满足一种即可，取并集。
+    x < 0 时右边为负，必定满足原式，已包含在②中。'''
 task('绝对值与并集', '变式 1（4）', 30, '解不等式。\n~|2x − 1| ≥ x',
     '(−∞, 1/3] ∪ [1, +∞)', absolute_steps, student_steps=absolute_steps)
 task('绝对值与交集', '课后巩固 1（2）', 35, '解不等式。\n~|x − 1| ≤ 2x + 3', '[-2/3,inf)',
@@ -404,7 +423,8 @@ task('绝对值与交集', '课后巩固 1（2）', 35, '解不等式。\n~|x �
     ~x − 1 ≤ 2x + 3　⇒　x ≥ −4
     ~1 − x ≤ 2x + 3　⇒　3x ≥ −2
     ~x ≥ −2/3
-    取交集，得 x ≥ −2/3。
+    两条下界必须同时满足，取较大的 −2/3。
+    此时 2x + 3 ≥ 5/3 > 0。
     端点处两边同为 5/3。''')
 task('绝对值与原式', '基础题组练 6', 2, '解不等式。\n~|x(x − 2)| > x(x − 2)', '(0,2)',
     '''记 u = x(x − 2)。
@@ -434,7 +454,7 @@ explain('到两点的距离和', 'Sum of distances',
       <p>数轴上固定两点 a 和 b。</p>
       <p>x 到这两点的距离之和为</p>
       <p class="expr"><span>|x − a|</span> + <span>|x − b|</span> ≥ |a − b|</p>
-      <p>（几何解释：两点之间，线段最短。）</p>
+      <p>x 在两点之间或端点上时取等号。</p>
     </div>''',
     '''数轴上固定两点 a 和 b。x 到这两点的距离分别为 |x − a| 和 |x − b|。
     ~|x − a| + |x − b| ≥ |a − b|
@@ -470,6 +490,51 @@ task('到两个定点的距离和', '2021.04.11 第 8 题', 2,
     求 x 的取值范围。''', '(−∞, +∞)', distance_sum_steps, student_steps=distance_sum_steps,
     document=('深国交真题 · A1', '../../reference/深国交A1入学数学/真题/21年4年11日深国交A1入学数学真题.pdf'),
     exam=True)
+
+
+explain('绝对值与不等号', 'Strict inequalities',
+    key('''~|u| < t　⇔　−t < u < t
+    两个条件要同时满足。
+    当 t ≤ 0 时，无解。''') +
+    key('''~|u| > t　⇔　u < −t 或 u > t
+    满足任意一个条件即可。
+    当 t < 0 时，所有实数都满足。'''),
+    '''|u| 是 u 和 −u 中较大的数。
+    要使较大的数小于 t，两个数都必须小于 t。
+    要使较大的数大于 t，只需一个数大于 t。
+    t = 0 时，|u| > 0 恰好排除 u = 0。''')
+
+task('绝对值的上界为负', '练习 30', None, '解不等式。\n~|3x − 7| + 3 < 1', '∅',
+     '''两边减 3，得 |3x − 7| < −2。
+     绝对值至少为 0，不可能小于 −2，所以无解。''', web=openstax('2.8'))
+task('绝对值的下界为负', '练习 40', None, '解不等式。\n~|x − 5| > −2', '(−∞, +∞)',
+     '''对每个实数 x，都有 |x − 5| ≥ 0 > −2。
+     即使 x = 5，左边达到最小值 0，原式仍成立。''', web=openstax('2.8'))
+task('严格不等式取并集', '练习 42', None, '解不等式。\n~|2x − 1| > 5', '(−∞, −2) ∪ (3, +∞)',
+     '''2x − 1 到 0 的距离超过 5。
+     ~①　2x − 1 < −5，得 x < −2。
+     ~②　2x − 1 > 5，得 x > 3。
+     取两支的并集。两个端点都使左边等于 5，均不取。''', web=openstax('2.8'))
+task('比较到两个定点的距离', '例 2', None, '解不等式。\n~|x + 1| > |x − 2|', '(1/2, +∞)',
+     '''左边是 x 到 −1 的距离，右边是 x 到 2 的距离。
+     两点的中点为 (−1 + 2)/2 = 1/2。
+     在中点右侧，x 到 −1 更远。中点处两段距离相等，应排除。
+     也可以将两边同时平方，因为两边都非负。
+     ~(x + 1)² − (x − 2)² > 0
+     ~3(2x − 1) > 0
+     ~x > 1/2''', web=ABS, hard=True)
+task('距离和超过两点间距', '例 3', None, '解不等式。\n~|x − 1| + |x + 2| > 5', '(−∞, −3) ∪ (2, +∞)',
+     '''两定点是 −2 和 1，相距 3。
+     在 [−2, 1] 内，距离和恰为 3，不满足要求。
+     在区间外，每离开最近的端点 d 个单位，两段距离各增加 d。
+     ~3 + 2d > 5　⇔　d > 1
+     左侧要求 x < −2 − 1，右侧要求 x > 1 + 1。
+     所以 x < −3 或 x > 2，两个端点都不取。
+     分段核对
+     ~x < −2 时，左边为 1 − x − x − 2 = −2x − 1。
+     ~−2x − 1 > 5　⇔　x < −3
+     ~x > 1 时，左边为 x − 1 + x + 2 = 2x + 1。
+     ~2x + 1 > 5　⇔　x > 2''', web=ABS, hard=True)
 
 
 def task_html(q, teacher=False):
@@ -508,7 +573,7 @@ def task_html(q, teacher=False):
     elif compare:
         hint = '填写 >、< 或 =。'
     elif interval:
-        hint = '用区间作答。分数可以用 / 输入。'
+        hint = '用区间作答，分数用 /，全体实数填 R，无解填 ∅。'
     elif answer[0] in '([':
         hint = '用区间作答。可用 / 写分数，U 表示并集，inf 表示 ∞。'
     else:

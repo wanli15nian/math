@@ -6,6 +6,7 @@ import re
 from inequality_basics import GROUPS, PAGES
 from inequality_nav import HEADER_CSS, header
 import parabola
+from inequality_sources import web_link
 import solving
 import means
 
@@ -122,6 +123,8 @@ def graph(name):
 
 
 def link(p):
+    if 'web' in p:
+        return web_link(p)
     if 'local_source' in p:
         return f'<span class="local-source">{escape(p["local_source"])}</span>'
     if 'document' in p:
@@ -306,7 +309,7 @@ def build():
     build_catalog()
     write('sources.html', '不等式题源索引', f"""<article class="catalog"><a href="index.html">← 不等式</a>
     <h1>不等式 · 题源索引</h1><p>共 {n} 题。主教材按印刷页码，配套讲义按 PDF 页码。</p>
-    <p>点击题号打开课件，点击出处打开原题 PDF。《分数的大小》和《微积分精华版》需联网查看原文。</p>{''.join(sections)}</article>""")
+    <p>点击题号打开课件，点击出处打开原题。网页题源需联网。<br>OpenStax《Intermediate Algebra》经 LibreTexts 发布（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>），题干译为中文，按课堂要求调整作答形式，解析独立编写。</p>{''.join(sections)}</article>""")
     index = COURSE / 'index.html'
     html = index.read_text('utf-8')
     card = ('<a class="card" href="07-inequalities/index.html"><small>第 7 章 · Inequalities</small>'
