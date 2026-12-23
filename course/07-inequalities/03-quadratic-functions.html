@@ -71,17 +71,20 @@ svg .tick{font-size:15px}
 .coefficients{margin:.55em 0;padding:.55em .75em}
 .coefficients div{display:flex;align-items:center;gap:1.45em;margin-top:.55em}
 .coefficients div math{font-size:1.06em}
-.vertex p{margin:.36em 0}
-.features{display:flex;align-items:center;gap:1.3em;flex-wrap:wrap}
-.features span,.vertex p span{white-space:nowrap}
+.vertex>div{font-size:.92em}
+.vertex p{margin:.4em 0}
+.vertex strong{white-space:nowrap}
 .vertex h1{margin-bottom:.4em}
 .vertex strong,.coefficients>math{color:var(--jade)}
 .still{position:relative;width:min(100%,70vh);margin:auto;container-type:inline-size}
 .still svg{max-height:none}
-.coordinate,.axis-label{position:absolute;font-size:4.45cqw;color:var(--red);background:var(--paper);padding:0 .24em}
+.still svg text{font-size:18.5px}
+.coordinate,.axis-label{position:absolute;font-size:4.1cqw;color:var(--red);background:var(--paper);padding:0 .24em}
 .coordinate{left:46%;top:76%}
-.axis-label{left:42%;top:5%;font-size:3.85cqw}
-.transform figure svg{max-height:65vh}
+.axis-label{left:42%;top:5%;font-size:3.55cqw}
+.transform figure svg{max-height:62vh}
+.transform .graph-expression{font-family:"Cambria Math",Cambria,serif}
+.transform .coefficients span{font-size:.8em}
 @media(min-width:851px){
  .transform,.vertex{grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:3%;width:min(100%,1300px)}
  .transform .slider+p{margin-bottom:.22em}
@@ -108,46 +111,41 @@ svg .axisname{font-style:italic}
 .read-options button[aria-pressed=true]{background:var(--mist);border-color:var(--jade)}
 .reading svg{max-height:49vh}
 #read-graph{font-family:"Cambria Math",Cambria,"Microsoft YaHei",serif}
-#read-graph .graph-expression{text-align:center;color:var(--jade);font-size:1.12em}
+.graph-expression{text-align:center;color:var(--jade);font-size:1.12em}
 #read-graph .caption{font-size:min(1em,4.7vw);margin:0}
 #read-graph .caption>div{display:flex;justify-content:center;align-items:baseline;gap:1.1em;white-space:nowrap}
-.views{display:flex;align-items:stretch;gap:.6em;font-size:.84em}
 .reading svg text{font-size:21px}
-.comparison{width:min(100%,1120px);font-size:clamp(18px,min(1.7vw,2.9vh),27px)}
-.comparison>div{position:relative}
-.flip{position:absolute;top:1.85em;right:0;font-size:.78em;color:var(--jade)}
-.orientation{margin:0 0 .72em;display:flex;gap:.18em 1.3em;align-items:center;flex-wrap:wrap;font-size:.93em}
-.views{border-bottom:1px solid var(--edge);margin-bottom:.9em;gap:1.25em}
-.views button{padding:.36em .16em;border:0;border-radius:0;border-bottom:3px solid transparent;background:transparent}
-.views button:last-child{margin-left:auto}
-.views button[aria-pressed=true]{color:var(--jade);border-bottom-color:var(--jade);font-weight:bold}
-.focus{display:grid;grid-template-columns:1.05fr 1fr;gap:5%;align-items:center}
-.focus svg{width:100%;max-height:42vh}
-.focus svg text{font-size:16px}
-.lesson p{margin:.64em 0}
-.lesson .key{margin:.65em 0 0;font-size:.95em}
-.derivation{margin-top:.86em}
-.derivation summary{cursor:pointer;color:var(--jade);font-size:.86em}
-.derivation .key{margin:.5em 0 0;font-size:.88em}
-.overview table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88em;text-align:center}
-.overview tr+tr,.overview tbody{border-top:1px solid var(--edge)}
-.overview th{font-weight:500;color:var(--jade)}
-.overview th:first-child{width:17%}
-.overview th,.overview td{padding:.25em 0}
-.overview td span{display:inline-block;white-space:nowrap}
-.overview button{border:0;background:transparent;padding:0 .4em;color:inherit;width:100%}
-.overview .selected{background:#fcf0e4;color:#983719}
-.overview .selected th{color:inherit;font-weight:bold}
-.diagram span{font-weight:bold}
-.diagram svg{display:block;width:100%;max-height:18vh;margin:.18em 0}
-.verdict{color:var(--jade);background:var(--mist)}
-.overview label{display:block;cursor:pointer;font-size:.78em;margin-top:.55em}
-.overview input{vertical-align:middle;width:1em;height:1em;margin:0 .5em 0 0}
-.comparison:has(.overview:not([hidden])) .derivation:not([open]){margin:-1.22em 0 0 auto;width:max-content}
-@media(min-width:741px){
- .comparison{min-height:min(82vh,29em)}
- .comparison:has(.overview:not([hidden])) .views{margin-bottom:.34em}
-}
+.comparison{width:min(100%,1260px);font-size:clamp(17px,min(1.8vw,3vh),28px)}
+.comparison h1{display:inline-block;vertical-align:middle;margin:0 .8em 0 0}
+.delta-formula math{font-size:1.42em;color:var(--jade)}
+.identities,.analysis-area{display:grid;grid-template-columns:54% 43%;gap:3%;align-items:center}
+.identities{margin:.52em 0 .85em}
+.identities>div{display:grid;grid-template-columns:max-content auto;grid-auto-rows:2.35em;align-items:center;column-gap:1.45em;margin:0;padding:.3em 1em;border-radius:0 6px 6px 0}
+.identities span{font-size:.8em;color:var(--jade);font-weight:600}
+.identities math{justify-self:start;font-size:1.11em;math-style:compact}
+.root-formula{white-space:nowrap}
+.analysis-area{margin-top:.6em}
+.cases{font-size:.76em;min-width:0}
+.cases table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:center}
+.cases col:nth-child(1){width:22%}
+.cases th,.cases td{padding:.22em .08em;line-height:1.38;white-space:nowrap}
+.cases th{font-weight:500}
+.cases th:first-child{text-align:left;color:var(--jade);white-space:nowrap}
+.cases th button{font-size:1em}
+.cases thead button{width:90%;padding:.26em .05em}
+.cases thead th,.cases thead td{padding:0 0 .45em}
+.cases button[aria-pressed=true]:not([data-row]){color:white;background:var(--jade);border-color:var(--jade)}
+.cases tbody tr{border-top:1px solid var(--edge)}
+.cases tbody td{height:2.48em}
+.cases .verdict{border-bottom:1px solid var(--edge)}
+.include-equality{display:flex;align-items:center;gap:.5em;width:fit-content;margin-top:.7em;font-size:.95em;color:var(--jade);cursor:pointer}
+.include-equality input{width:1.05em;height:1.05em;margin:0;cursor:pointer}
+.cases td.current{background:var(--mist);color:#064b3c;font-weight:600}
+.cases [data-row]{padding:.18em 0;text-align:left;border:none;background:none;white-space:nowrap}
+.cases [data-row]:hover{text-decoration:underline;text-underline-offset:.22em}
+.cases [data-row][aria-pressed=true],.cases tr:has([aria-pressed=true]) td.current{color:var(--red)}
+.analysis-area svg{max-height:49vh}
+.analysis-area svg text{font-size:19px}
 .extreme-label{font-size:34px;font-weight:600}
 .sign-proof .axisname{font-size:29px}
 .sign-proof{display:grid;grid-template-columns:1fr 32%;align-items:center;gap:.8em;font-size:.88em}
@@ -186,15 +184,15 @@ h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
  .still{width:min(100%,41vh)}
  .transform figure svg{max-height:38vh}
  .vertex h1{margin-bottom:.35em}
- .features{gap:.7em;font-size:.93em}
  .coefficients div{gap:1em}
  .coefficients div math{font-size:1em}
  .front h1{font-size:2em}
  .line span{width:6.6em}
  .reading svg{max-height:32vh}
- .focus{gap:2%}
- .lesson{font-size:.9em}
- .overview table{font-size:.83em}
+ .comparison{font-size:clamp(15px,2vw,17px)}
+ .identities,.analysis-area{grid-template-columns:57% 41%;gap:2%}
+ .analysis-area svg{max-height:none}
+ .cases{font-size:.82em}
  .sign-proof{grid-template-columns:1fr;gap:.25em}
  .sign-proof svg{max-height:23vh}
  figure svg,.front figure svg{max-height:35vh}
@@ -224,23 +222,21 @@ h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
  article{padding:1em 5vw}
 }
 @media(max-width:740px){
- .comparison{max-width:530px;font-size:clamp(16px,4.3vw,19px)}
+ .comparison{font-size:clamp(16px,4.45vw,19px);max-width:540px}
  .comparison h1,.reading h1{font-size:1.28em}
- .orientation{font-size:.87em}
- .flip{top:0;font-size:.75em;padding:.22em .44em}
- .views{gap:.35em;justify-content:space-between;font-size:.81em;margin-bottom:.45em}
- .views button:last-child{margin-left:0}
- .focus{display:flex;flex-direction:column;gap:.45em}
- .focus svg{max-height:25vh}
- .lesson{width:100%;font-size:1em}
- .lesson p{margin:.33em 0}
- .overview table{font-size:clamp(12px,3.36vw,17px)}
- .overview button{padding:.1em}
- .overview th:first-child{width:20%}
- .overview td{word-break:keep-all}
- .overview td{padding:.45em .14em}
- .diagram svg text{font-size:32px}
- .comparison:has(.overview:not([hidden])) .derivation:not([open]){margin:.6em 0 0}
+ .identities{grid-template-columns:59% 39%;gap:2%;font-size:clamp(12px,3.55vw,18px);margin:.52em 0}
+ .identities>div{column-gap:.35em;grid-auto-rows:2.45em;border-left-width:3px;padding:.2em .38em}
+ .identities math{font-size:1em}
+ .delta-formula math{font-size:1.2em}
+ .analysis-area{display:flex;flex-direction:column;gap:.58em;margin-top:.6em}
+ .cases,.analysis-area figure{width:100%}
+ .cases{font-size:clamp(11px,3.25vw,16px)}
+ .cases col:nth-child(1){width:23%}
+ .cases col:nth-child(2){width:36%}
+ .cases th,.cases td{padding:.19em 0}
+ .cases tbody td{height:2.36em}
+ .include-equality{font-size:1em}
+ .analysis-area svg{max-height:27vh}
  .reading svg{max-height:32vh}
  .quadratic{margin-bottom:.64em;font-size:.94em}
  .read-options{gap:.5em}
@@ -249,16 +245,25 @@ h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
  .meaning{margin-top:.25em}
 }
 @media(max-width:385px){
+ .identities math{font-size:.94em}
  .statement{font-size:3.7vw}
  .meaning{font-size:3.78vw}
  .reading svg{max-height:29vh}
 }
 main:has(.comparison:not([hidden]),.reading:not([hidden])){padding-block:6px}
+@media(max-height:700px) and (max-width:740px){
+ .comparison h1{margin-right:.55em;font-size:1.18em}
+ .comparison .type{float:left;margin:.32em .8em 0 0}
+ .identities{margin:.25em 0}
+ .analysis-area{margin-top:.36em;gap:.25em}
+ .analysis-area svg{max-height:25vh}
+}
 @media(max-height:710px) and (max-width:850px){
  figure svg,.transform figure svg{max-height:30vh}
  .still{width:min(100%,35vh)}
- .vertex .coefficients{padding:.35em .65em}
- .vertex .coefficients div{margin-top:.3em}
+ .coefficients{padding:.35em .65em}
+ .coefficients div{margin-top:.3em}
+ .transform h1{margin-bottom:.25em}
  .vertex h1 small{display:inline;margin-left:.7em}
  main{padding-block:6px}
  .paired p{margin:.28em 0}
@@ -287,49 +292,55 @@ main:has(.comparison:not([hidden]),.reading:not([hidden])){padding-block:6px}
 <nav aria-label="课程导航"><a href="index.html">本章目录</a>
 <button type="button" id="cover" onclick="location.hash='p1'">封面</button>
 <a id="guide" href="?teacher#teacher" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>
-<main><section id="p1" class="front" data-q="" hidden><div><div class="type">第一册 · 第 3 讲</div><h1>二次函数<small lang="en">Quadratic functions</small></h1><nav><a href="#p2"><small>01</small>配方解方程</a><a href="#p5"><small>02</small>从方程到函数</a><a href="#p6"><small>03</small>顶点式</a><a href="#p7"><small>04</small>改变 a、h、k</a><a href="#p8"><small>05</small>从图像读解集</a><a href="#p9"><small>06</small>顶点与判别式</a><a href="#p10"><small>07</small>基础练习</a><a href="#p13"><small>08</small>含参练习</a></nav></div><figure><svg viewBox="0 0 520 430" data-scene="title" role="img" aria-label="二次函数的图像与一对等高点"></svg></figure></section><section id="p2" class="board roots" data-q="" hidden><div><div class="type">复习</div><h1>从平方求根<small lang="en">Square roots</small></h1><div class="line"><span></span><math><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>9</mn><mo>⇒</mo><mi>x</mi><mo>=</mo><mo>±</mo><mn>3</mn></math></div><div class="line"><span></span><math><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>9</mn><mo>⇒</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>=</mo><mo>±</mo><mn>3</mn><mo>⇒</mo><mi>x</mi><mo>=</mo><mn>2</mn><mo>±</mo><mn>3</mn></math></div><div class="key">解一元二次方程的方法就是把方程整理成“一个平方等于一个常数”来求解，<br>这个方法叫“<strong>配方法</strong>”。</div></div></section><section id="p3" class="board long compact" data-q="" hidden><div><div class="type">复习</div><h1>配方法<small lang="en">Completing the square</small></h1><div class="line"><span></span><math><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn></math></div><div class="line"><span>提出 a</span><math><mi>a</mi><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mi>a</mi></mrow></mfrac><mi>x</mi><mo>)</mo></mrow><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn></math></div><div class="line"><span>补成平方</span><math><mi>a</mi><mo>[</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mi>a</mi></mrow></mfrac><mi>x</mi><mo>+</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>]</mo><mo>−</mo><mfrac><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>a</mi></mrow></mfrac><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn></math></div><div class="key notation"><div class="line"><span>合并</span><math><mi>a</mi><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mfrac><mrow><mn>4</mn><mi>a</mi><mi>c</mi><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>a</mi></mrow></mfrac><mo>=</mo><mn>0</mn></math></div><div class="line"><span>记</span><math><mi>h</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo>,</mo><mi>k</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mi>a</mi><mi>c</mi><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>a</mi></mrow></mfrac></math></div><div class="line"><span>简写为</span><math><mi>a</mi><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>k</mi><mo>=</mo><mn>0</mn></math></div></div></div></section><section id="p4" class="board compact" data-q="" hidden><div><div class="type">复习</div><h1>求解<small lang="en"></small></h1><div class="line"><span></span><math><mi>a</mi><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>k</mi><mo>=</mo><mn>0</mn></math></div><div class="line"><span>移项，再除以 a</span><math><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mo>−</mo><mi>k</mi></mrow><mrow><mi>a</mi></mrow></mfrac></math></div><div class="line"><span>右边非负时</span><math><mi>x</mi><mo>=</mo><mi>h</mi><mo>±</mo><msqrt><mfrac><mrow><mo>−</mo><mi>k</mi></mrow><mrow><mi>a</mi></mrow></mfrac></msqrt></math></div><div class="line key"><span>代入 h、k</span><math><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math></div></div></section><section id="p5" class="board why" data-q="" hidden><div><div class="type">引入</div><h1>为什么研究二次函数？<small lang="en"></small></h1><h2>解方程</h2><math><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn></math>　<small>a ≠ 0</small><p>我们只关心哪些 x 能使 <span><math><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></math> 等于 0。</span></p><h2>研究二次函数</h2><math><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></math><p>用 y 表示 <math><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></math> 的值。</p><p>我们不仅关心 y 什么时候等于 0，<br>还关心 x 变化时，y 怎样随之变化。</p></div></section><section id="p6" class="paired vertex" data-q="" hidden><div><div class="type">图像</div><h1>顶点式<small lang="en">Vertex form</small></h1><math><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></math>　<small>a ≠ 0</small><p>配方后</p><div class="key coefficients"><math><mi>y</mi><mo>=</mo><mi>a</mi><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>k</mi></math><div><math><mi>h</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math><math><mi>k</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mi>a</mi><mi>c</mi><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>a</mi></mrow></mfrac></math></div></div><p>因为 <math><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>0</mn></math>，</p><p>所以 <math><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math> 时，平方项为 0，<span>y = k。</span></p><div class="features"><span><strong>顶点</strong>　(h, k)</span><span><strong>对称轴</strong>　<math><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math></span></div></div><figure><div class="still"><svg viewBox="0 0 520 430" data-scene="fixed" role="img" aria-label="开口向上的二次函数图像，对称轴 x = −b/(2a) 经过顶点"></svg><div class="axis-label"><math><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math></div><div class="coordinate"><math><mrow><mo>(</mo><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>4</mn><mi>a</mi><mi>c</mi><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>a</mi></mrow></mfrac><mo>)</mo></mrow></math></div></div></figure></section><section id="p7" class="paired transform" data-q="" hidden><div><div class="type">动手试一试</div><h1>改变 a、h、k<small lang="en"></small></h1><div class="key coefficients"><math><mi>y</mi><mo>=</mo><mi>a</mi><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>k</mi></math><div><math><mi>h</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math><math><mi>k</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mi>a</mi><mi>c</mi><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>a</mi></mrow></mfrac></math></div></div><label class="slider"><i>a</i>
+<main><section id="p1" class="front" data-q="" hidden><div><div class="type">第一册 · 第 3 讲</div><h1>二次函数<small lang="en">Quadratic functions</small></h1><nav><a href="#p2"><small>01</small>配方解方程</a><a href="#p5"><small>02</small>从方程到函数</a><a href="#p6"><small>03</small>从图像读解集</a><a href="#p7"><small>04</small>顶点式</a><a href="#p8"><small>05</small>动手试一试</a><a href="#p10"><small>06</small>判别式</a><a href="#p11"><small>07</small>基础练习</a><a href="#p14"><small>08</small>含参练习</a></nav></div><figure><svg viewBox="0 0 520 430" data-scene="title" role="img" aria-label="二次函数的图像与一对等高点"></svg></figure></section><section id="p2" class="board roots" data-q="" hidden><div><div class="type">复习</div><h1>从平方求根<small lang="en">Square roots</small></h1><div class="line"><span></span><math><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>9</mn><mo>⇒</mo><mi>x</mi><mo>=</mo><mo>±</mo><mn>3</mn></math></div><div class="line"><span></span><math><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>9</mn><mo>⇒</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>=</mo><mo>±</mo><mn>3</mn><mo>⇒</mo><mi>x</mi><mo>=</mo><mn>2</mn><mo>±</mo><mn>3</mn></math></div><div class="key">解一元二次方程的方法就是把方程整理成“一个平方等于一个常数”来求解，<br>这个方法叫“<strong>配方法</strong>”。</div></div></section><section id="p3" class="board long compact" data-q="" hidden><div><div class="type">复习</div><h1>配方法<small lang="en">Completing the square</small></h1><div class="line"><span></span><math><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn></math></div><div class="line"><span>提出 a</span><math><mi>a</mi><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mi>a</mi></mrow></mfrac><mi>x</mi><mo>)</mo></mrow><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn></math></div><div class="line"><span>补成平方</span><math><mi>a</mi><mo>[</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mi>a</mi></mrow></mfrac><mi>x</mi><mo>+</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>]</mo><mo>−</mo><mfrac><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>a</mi></mrow></mfrac><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn></math></div><div class="key notation"><div class="line"><span>合并</span><math><mi>a</mi><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mfrac><mrow><mn>4</mn><mi>a</mi><mi>c</mi><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>a</mi></mrow></mfrac><mo>=</mo><mn>0</mn></math></div><div class="line"><span>记</span><math><mi>h</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo>,</mo><mi>k</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mi>a</mi><mi>c</mi><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>a</mi></mrow></mfrac></math></div><div class="line"><span>简写为</span><math><mi>a</mi><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>k</mi><mo>=</mo><mn>0</mn></math></div></div></div></section><section id="p4" class="board compact" data-q="" hidden><div><div class="type">复习</div><h1>求解<small lang="en"></small></h1><div class="line"><span></span><math><mi>a</mi><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>k</mi><mo>=</mo><mn>0</mn></math></div><div class="line"><span>移项，再除以 a</span><math><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mo>−</mo><mi>k</mi></mrow><mrow><mi>a</mi></mrow></mfrac></math></div><div class="line"><span>右边非负时</span><math><mi>x</mi><mo>=</mo><mi>h</mi><mo>±</mo><msqrt><mfrac><mrow><mo>−</mo><mi>k</mi></mrow><mrow><mi>a</mi></mrow></mfrac></msqrt></math></div><div class="line key"><span>代入 h、k</span><math><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math></div></div></section><section id="p5" class="board why" data-q="" hidden><div><div class="type">引入</div><h1>为什么研究二次函数？<small lang="en"></small></h1><h2>解方程</h2><math><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn></math>　<small>a ≠ 0</small><p>我们只关心哪些 x 能使 <span><math><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></math> 等于 0。</span></p><h2>研究二次函数</h2><math><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></math><p>用 y 表示 <math><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></math> 的值。</p><p>我们不仅关心 y 什么时候等于 0，<br>还关心 x 变化时，y 怎样随之变化。</p></div></section><section id="p6" class="paired reading" data-q="" hidden><div><div class="type">图像</div><h1>二次函数、方程与不等式<small lang="en"></small></h1><div class="quadratic">二次函数　<math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></math>　<small>a ≠ 0</small></div><div class="read-options" role="group" aria-label="选择方程或不等式"><button type="button" data-relation="=" aria-controls="read-graph"><span class="statement"><strong>解方程</strong><math><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn></math><span>即 <math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></math></span></span><span class="meaning">就是求 f(x) 的图像与 x 轴交点的横坐标。</span></button><button type="button" data-relation="&gt;" aria-controls="read-graph"><span class="statement"><strong>解不等式</strong><math><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></math><span>即 <math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>&gt;</mo><mn>0</mn></math></span></span><span class="meaning">就是求 f(x) 的图像在 x 轴上方时 x 的取值范围。</span></button><button type="button" data-relation="&lt;" aria-controls="read-graph"><span class="statement"><strong>解不等式</strong><math><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>&lt;</mo><mn>0</mn></math><span>即 <math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>&lt;</mo><mn>0</mn></math></span></span><span class="meaning">就是求 f(x) 的图像在 x 轴下方时 x 的取值范围。</span></button></div></div><figure><div id="read-graph"><div class="graph-expression">y = x² − x − 6</div><svg viewBox="0 0 420 360" role="img"></svg><div class="caption" aria-live="polite"><div hidden><span>例　x² − x − 6 = 0</span><span>x = −2 或 x = 3</span></div><div hidden><span>例　x² − x − 6 &gt; 0</span><span>x &lt; −2 或 x &gt; 3</span></div><div hidden><span>例　x² − x − 6 &lt; 0</span><span>−2 &lt; x &lt; 3</span></div></div></div></figure></section><section id="p7" class="paired vertex" data-q="" hidden><div><div class="type">图像</div><h1>顶点式<small lang="en">Vertex form</small></h1><math><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></math>　<small>a ≠ 0</small><p>配方后</p><div class="key coefficients"><math><mi>y</mi><mo>=</mo><mi>a</mi><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>k</mi></math><div><math><mi>h</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math><math><mi>k</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mi>a</mi><mi>c</mi><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>a</mi></mrow></mfrac></math></div></div><p>平方项 <math><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>0</mn></math>。</p><p>当平方项为 0 时，得到<strong>顶点 <math><mrow><mo>(</mo><mi>h</mi><mo>,</mo><mi>k</mi><mo>)</mo></mrow></math></strong>。</p><p><strong>对称轴</strong>　<math><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math></p></div><figure><div class="still"><svg viewBox="0 0 520 430" data-scene="fixed" role="img" aria-label="开口向上的二次函数图像，对称轴 x = −b/(2a) 经过顶点"></svg><div class="axis-label"><math><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math></div><div class="coordinate"><math><mrow><mo>(</mo><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>4</mn><mi>a</mi><mi>c</mi><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>a</mi></mrow></mfrac><mo>)</mo></mrow></math></div></div></figure></section><section id="p8" class="paired transform" data-q="" hidden><div><div class="type">动手试一试</div><h1>改变 a、h、k<small lang="en"></small></h1><div class="key coefficients"><math><mi>y</mi><mo>=</mo><mi>a</mi><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>k</mi></math><div><math><mi>h</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math><math><mi>k</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mi>a</mi><mi>c</mi><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>a</mi></mrow></mfrac></math></div></div><label class="slider"><i>a</i>
       <input type="range" name="a" min="0" max="11" step="1" value="7" aria-label="开口方向和宽窄">
       <output>7</output></label><p>a 的正负决定开口方向，|a| 越大，开口越窄。</p><label class="slider"><i>h</i>
       <input type="range" name="h" min="-5" max="5" step="0.5" value="1" aria-label="左右移动">
       <output>1</output></label><p>左右移动</p><label class="slider"><i>k</i>
       <input type="range" name="k" min="-6" max="6" step="0.5" value="-4" aria-label="上下移动">
-      <output>-4</output></label><p>上下移动</p></div><figure><svg viewBox="0 0 520 430" data-scene="move" role="img" aria-label="改变 a、h、k，观察函数图像的变化"></svg><div class="caption" aria-live="polite"></div></figure></section><section id="p8" class="paired reading" data-q="" hidden><div><div class="type">图像</div><h1>二次函数、方程与不等式<small lang="en"></small></h1><div class="quadratic">二次函数　<math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></math>　<small>a ≠ 0</small></div><div class="read-options" role="group" aria-label="选择方程或不等式"><button type="button" data-relation="=" aria-controls="read-graph"><span class="statement"><strong>解方程</strong><math><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn></math><span>即 <math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></math></span></span><span class="meaning">就是求 f(x) 的图像与 x 轴交点的横坐标。</span></button><button type="button" data-relation="&gt;" aria-controls="read-graph"><span class="statement"><strong>解不等式</strong><math><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></math><span>即 <math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>&gt;</mo><mn>0</mn></math></span></span><span class="meaning">就是求 f(x) 的图像在 x 轴上方时 x 的取值范围。</span></button><button type="button" data-relation="&lt;" aria-controls="read-graph"><span class="statement"><strong>解不等式</strong><math><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo>&lt;</mo><mn>0</mn></math><span>即 <math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>&lt;</mo><mn>0</mn></math></span></span><span class="meaning">就是求 f(x) 的图像在 x 轴下方时 x 的取值范围。</span></button></div></div><figure><div id="read-graph"><div class="graph-expression">y = x² − x − 6</div><svg viewBox="0 0 420 360" role="img"></svg><div class="caption" aria-live="polite"><div hidden><span>例　x² − x − 6 = 0</span><span>x = −2 或 x = 3</span></div><div hidden><span>例　x² − x − 6 &gt; 0</span><span>x &lt; −2 或 x &gt; 3</span></div><div hidden><span>例　x² − x − 6 &lt; 0</span><span>−2 &lt; x &lt; 3</span></div></div></div></figure></section><section id="p9" class="comparison" data-q="" hidden><div><div class="type">图像</div><h1>顶点与 x 轴的位置<small lang="en"></small></h1><button class="flip"></button><p class="orientation"><math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>a</mi><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>k</mi></math><span></span></p><div class="views" role="group" aria-label="顶点的位置"><button data-view="0">在轴下方</button><button data-view="1">在轴上</button><button data-view="2">在轴上方</button><button data-view="-1">三图对照</button></div><div class="focus"><svg viewBox="0 0 340 220" role="img"></svg><div class="lesson" aria-live="polite"><h2></h2><div class="explain"></div><div class="key"></div></div></div><div class="overview" hidden><table><thead><tr><th scope="col">图像</th><th scope="col"><button class="diagram" data-view="0"><span></span><svg viewBox="0 0 340 190" role="img"></svg></button></th><th scope="col"><button class="diagram" data-view="1"><span></span><svg viewBox="0 0 340 190" role="img"></svg></button></th><th scope="col"><button class="diagram" data-view="2"><span></span><svg viewBox="0 0 340 190" role="img"></svg></button></th></tr></thead><tbody><tr class="delta"><th scope="row">判别式</th><td><math><mi>Δ</mi><mo>&gt;</mo><mn>0</mn></math></td><td><math><mi>Δ</mi><mo>=</mo><mn>0</mn></math></td><td><math><mi>Δ</mi><mo>&lt;</mo><mn>0</mn></math></td></tr><tr><th scope="row"><button data-row="0"></button></th><td></td><td></td><td></td></tr><tr><th scope="row"><button data-row="1"></button></th><td></td><td></td><td></td></tr><tr><th scope="row"><button data-row="2"></button></th><td></td><td></td><td></td></tr><tr class="verdict"><th scope="row">函数值</th><td></td><td></td><td></td></tr></tbody></table><label><input type="checkbox"> 不等式包含等号</label></div><details class="derivation"><summary>用判别式判断顶点的位置</summary><div class="key"><p>对于 <math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></math>，判别式 <small lang="en">discriminant</small> 为 <math><mi>Δ</mi><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></math>。</p><p>配方得到顶点的纵坐标　<math><mi>k</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mi>a</mi><mi>c</mi><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>a</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mi>Δ</mi></mrow><mrow><mn>4</mn><mi>a</mi></mrow></mfrac></math>。</p><p class="connection"></p></div></details></div></section><section id="p10" class="practice" data-q="1" hidden><div><div class="type">练习</div><h1>第 01 题<small lang="en"></small></h1><form><p>解下列不等式</p><p>x² + x + 2 &gt; 0</p><p>x ∈ <label class="slot"><input class="wide" data-solution="(-inf,inf)" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>用区间表示，无穷大可写 inf，全体实数可写 R。</small><div class="sign-proof"><div><p>a = 1 &gt; 0，函数图像开口向上。</p><p>Δ = 1² − 4 × 1 × 2 = −7 &lt; 0，图像与 x 轴没有交点。</p><p>所以对任意实数 x，x² + x + 2 恒大于 0。</p></div><svg viewBox="0 0 520 430" data-scene="positive" role="img" aria-label="y = x² + x + 2 的最低点在 x 轴上方"></svg></div></form></div></section><section id="p11" class="practice" data-q="2" hidden><div><div class="type">练习</div><h1>第 02 题<small lang="en"></small></h1><form><p>函数 y = x² − 2x + 5（0 ≤ x ≤ 4）的</p><p><span>最大值为 <label class="slot"><input class="short" data-solution="13" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label>，</span><span>最小值为 <label class="slot"><input class="short" data-solution="4" aria-label="第 2 空" autocomplete="off" spellcheck="false"><b></b></label>。</span></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>填写数值，可用分数或小数。</small></form></div></section><section id="p12" class="practice" data-q="3" hidden><div><div class="type">练习</div><h1>第 03 题<small lang="en"></small></h1><form><p>函数 y = x² + x + 2（−1 ≤ x ≤ 3）的</p><p><span>最大值为 <label class="slot"><input class="short" data-solution="14" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label>，</span><span>最小值为 <label class="slot"><input class="short" data-solution="7/4" aria-label="第 2 空" autocomplete="off" spellcheck="false"><b></b></label>。</span></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>填写数值，可用分数或小数。</small></form></div></section><section id="p13" class="practice" data-q="4" hidden><div><div class="type">练习</div><h1>第 04 题<small lang="en"></small></h1><form><p>若不等式 x² + x + a ≥ 0 对一切实数 x 恒成立，</p><p>求 a 的取值范围。</p><p>a ∈ <label class="slot"><input class="wide" data-solution="[1/4,inf)" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>用区间表示，例如 (1,3]。正无穷可写 inf。</small></form></div></section><section id="p14" class="practice" data-q="5" hidden><div><div class="type">练习</div><h1>第 05 题<small lang="en"></small></h1><form><p>若存在 x ∈ [−2, 2]，使得不等式 x² + x + a ≥ 0 成立，</p><p>求 a 的取值范围。</p><p>a ∈ <label class="slot"><input class="wide" data-solution="[-6,inf)" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>用区间表示，例如 (1,3]。正无穷可写 inf。</small></form></div></section><section id="p15" class="practice" data-q="6" hidden><div><div class="type">练习</div><h1>第 06 题<small lang="en"></small></h1><form><p>若不等式 x² + 2ax − 3 ≤ 0 对一切 x ∈ [−1, 1] 恒成立，</p><p>求 a 的取值范围。</p><p>a ∈ <label class="slot"><input class="wide" data-solution="[-1,1]" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>用区间表示，例如 (1,3]。</small></form></div></section><section id="p16" class="practice" data-q="7" hidden><div><div class="type">练习</div><h1>第 07 题<small lang="en"></small></h1><form><p>若 −2 ≤ x ≤ 1 时，不等式 x² + 2ax − 3 ≤ 0 恒成立，</p><p>求 a 的取值范围。</p><p>a ∈ <label class="slot"><input class="wide" data-solution="[1/4,1]" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>用区间表示，例如 (1,3]。</small></form></div></section><section id="p17" class="practice" data-q="8" hidden><div><div class="type">练习</div><h1>第 08 题<small lang="en"></small></h1><form><p>若存在 x ∈ [1, 2]，使得不等式 ax² + x + 1 ≥ 0 成立，</p><p>求 a 的取值范围。</p><p>a ∈ <label class="slot"><input class="wide" data-solution="[-2,inf)" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>用区间表示，例如 (1,3]。正无穷可写 inf。</small></form></div></section><section id="p18" class="practice" data-q="9" hidden><div><div class="type">练习</div><h1>第 09 题<small lang="en"></small></h1><form><p>若存在 x ∈ [1, 2]，使得不等式 ax² + 2ax + 1 ≥ 0 成立，</p><p>求 a 的取值范围。</p><p>a ∈ <label class="slot"><input class="wide" data-solution="[-1/3,inf)" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>用区间表示，例如 (1,3]。正无穷可写 inf。</small></form></div></section></main>
-<footer><select aria-label="跳转到页面"><option value="1">01　二次函数</option><option value="2">02　从平方求根</option><option value="3">03　配方法</option><option value="4">04　求解</option><option value="5">05　为什么研究二次函数？</option><option value="6">06　顶点式</option><option value="7">07　改变 a、h、k</option><option value="8">08　二次函数、方程与不等式</option><option value="9">09　顶点与 x 轴的位置</option><option value="10">10　第 01 题 · 教材第 30 页 变式 1（1）</option><option value="11">11　第 02 题 · 教材第 21 页 例题 2</option><option value="12">12　第 03 题 · 教材第 27 页 课后巩固 1</option><option value="13">13　第 04 题 · 教材第 24 页 例题 5（2）</option><option value="14">14　第 05 题 · 教材第 26 页 例题 6</option><option value="15">15　第 06 题 · 教材第 27 页 课后巩固 3</option><option value="16">16　第 07 题 · 教材第 24 页 例题 5（1）</option><option value="17">17　第 08 题 · 教材第 26 页 变式 6（1）</option><option value="18">18　第 09 题 · 教材第 26 页 变式 6（2）</option></select>
+      <output>-4</output></label><p>上下移动</p></div><figure><div class="graph-expression"></div><svg viewBox="0 0 520 430" data-scene="move" role="img" aria-label="改变 a、h、k，观察函数图像的变化"></svg><div class="caption" aria-live="polite"></div></figure></section><section id="p9" class="paired transform" data-q="" hidden><div><div class="type">动手试一试</div><h1>改变 a、b、c<small lang="en"></small></h1><div class="key coefficients"><math><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></math><div><span>对称轴</span><math><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math></div></div><label class="slider"><i>a</i>
+      <input type="range" name="a" min="0" max="11" step="1" value="7" aria-label="开口方向和宽窄">
+      <output>7</output></label><p>a 的正负决定开口方向，|a| 越大，开口越窄。</p><label class="slider"><i>b</i>
+      <input type="range" name="b" min="-4" max="4" step="0.5" value="-2" aria-label="改变 b，观察对称轴">
+      <output>-2</output></label><p>改变 b，对称轴左右移动，图像仍经过 (0, c)。</p><label class="slider"><i>c</i>
+      <input type="range" name="c" min="-4" max="4" step="0.5" value="-3" aria-label="改变 c，观察图像与 y 轴的交点">
+      <output>-3</output></label><p>c 增大，图像上移。c 减小，图像下移。</p></div><figure><div class="graph-expression"></div><svg viewBox="0 0 520 430" data-scene="general" role="img" aria-label="改变 a、b、c，观察函数图像的变化"></svg><div class="caption" aria-live="polite"></div></figure></section><section id="p10" class="comparison" data-q="" hidden><div><div class="type">图像</div><h1>判别式<small lang="en"></small></h1><span class="delta-formula"><math><mi>Δ</mi><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></math></span><div class="identities"><div class="key"><span>顶点式</span><math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>a</mi><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>k</mi></math><span>求根公式</span><div class="root-formula"><math><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mi>Δ</mi></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math> <small>（Δ ≥ 0）</small></div></div><div class="key"><span>顶点横坐标</span><math><mi>h</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math><span>顶点纵坐标</span><math><mi>k</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>Δ</mi></mrow><mrow><mn>4</mn><mi>a</mi></mrow></mfrac></math></div></div><div class="analysis-area"><div class="cases"><table aria-label="按判别式比较三种情况"><colgroup><col><col><col><col></colgroup><thead><tr><th scope="row">开口方向</th><td><button type="button" data-a="1"><math><mi>a</mi><mo>&gt;</mo><mn>0</mn></math></button></td><td><button type="button" data-a="-1"><math><mi>a</mi><mo>&lt;</mo><mn>0</mn></math></button></td><td></td></tr><tr><th scope="row">判别式</th><th scope="col"><button data-delta="1"><math><mi>Δ</mi><mo>&gt;</mo><mn>0</mn></math></button></th><th scope="col"><button data-delta="0"><math><mi>Δ</mi><mo>=</mo><mn>0</mn></math></button></th><th scope="col"><button data-delta="-1"><math><mi>Δ</mi><mo>&lt;</mo><mn>0</mn></math></button></th></tr></thead><tbody><tr class="height-row"><th scope="row"><math><mi>k</mi></math></th><td></td><td></td><td></td></tr><tr class="vertex-row"><th scope="row">顶点位置</th><td></td><td></td><td></td></tr><tr class="roots-row"><th scope="row"><button data-row="0">方程的根</button></th><td>两个</td><td>一个</td><td>无</td></tr><tr><th scope="row"><button data-row="1"></button></th><td></td><td></td><td></td></tr><tr><th scope="row"><button data-row="2"></button></th><td></td><td></td><td></td></tr><tr class="verdict"><th scope="row">函数值</th><td></td><td></td><td></td></tr></tbody></table><label class="include-equality"><input type="checkbox" checked>不等式包含等号</label></div><figure aria-live="polite"><svg viewBox="0 0 420 340" role="img"></svg></figure></div></div></section><section id="p11" class="practice" data-q="1" hidden><div><div class="type">练习</div><h1>第 01 题<small lang="en"></small></h1><form><p>解下列不等式</p><p>x² + x + 2 &gt; 0</p><p>x ∈ <label class="slot"><input class="wide" data-solution="(-inf,inf)" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>用区间表示，无穷大可写 inf，全体实数可写 R。</small><div class="sign-proof"><div><p>a = 1 &gt; 0，函数图像开口向上。</p><p>Δ = 1² − 4 × 1 × 2 = −7 &lt; 0，图像与 x 轴没有交点。</p><p>所以对任意实数 x，x² + x + 2 恒大于 0。</p></div><svg viewBox="0 0 520 430" data-scene="positive" role="img" aria-label="y = x² + x + 2 的最低点在 x 轴上方"></svg></div></form></div></section><section id="p12" class="practice" data-q="2" hidden><div><div class="type">练习</div><h1>第 02 题<small lang="en"></small></h1><form><p>函数 y = x² − 2x + 5（0 ≤ x ≤ 4）的</p><p><span>最大值为 <label class="slot"><input class="short" data-solution="13" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label>，</span><span>最小值为 <label class="slot"><input class="short" data-solution="4" aria-label="第 2 空" autocomplete="off" spellcheck="false"><b></b></label>。</span></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>填写数值，可用分数或小数。</small></form></div></section><section id="p13" class="practice" data-q="3" hidden><div><div class="type">练习</div><h1>第 03 题<small lang="en"></small></h1><form><p>函数 y = x² + x + 2（−1 ≤ x ≤ 3）的</p><p><span>最大值为 <label class="slot"><input class="short" data-solution="14" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label>，</span><span>最小值为 <label class="slot"><input class="short" data-solution="7/4" aria-label="第 2 空" autocomplete="off" spellcheck="false"><b></b></label>。</span></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>填写数值，可用分数或小数。</small></form></div></section><section id="p14" class="practice" data-q="4" hidden><div><div class="type">练习</div><h1>第 04 题<small lang="en"></small></h1><form><p>若不等式 x² + x + a ≥ 0 对一切实数 x 恒成立，</p><p>求 a 的取值范围。</p><p>a ∈ <label class="slot"><input class="wide" data-solution="[1/4,inf)" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>用区间表示，例如 (1,3]。正无穷可写 inf。</small></form></div></section><section id="p15" class="practice" data-q="5" hidden><div><div class="type">练习</div><h1>第 05 题<small lang="en"></small></h1><form><p>若存在 x ∈ [−2, 2]，使得不等式 x² + x + a ≥ 0 成立，</p><p>求 a 的取值范围。</p><p>a ∈ <label class="slot"><input class="wide" data-solution="[-6,inf)" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>用区间表示，例如 (1,3]。正无穷可写 inf。</small></form></div></section><section id="p16" class="practice" data-q="6" hidden><div><div class="type">练习</div><h1>第 06 题<small lang="en"></small></h1><form><p>若不等式 x² + 2ax − 3 ≤ 0 对一切 x ∈ [−1, 1] 恒成立，</p><p>求 a 的取值范围。</p><p>a ∈ <label class="slot"><input class="wide" data-solution="[-1,1]" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>用区间表示，例如 (1,3]。</small></form></div></section><section id="p17" class="practice" data-q="7" hidden><div><div class="type">练习</div><h1>第 07 题<small lang="en"></small></h1><form><p>若 −2 ≤ x ≤ 1 时，不等式 x² + 2ax − 3 ≤ 0 恒成立，</p><p>求 a 的取值范围。</p><p>a ∈ <label class="slot"><input class="wide" data-solution="[1/4,1]" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>用区间表示，例如 (1,3]。</small></form></div></section><section id="p18" class="practice" data-q="8" hidden><div><div class="type">练习</div><h1>第 08 题<small lang="en"></small></h1><form><p>若存在 x ∈ [1, 2]，使得不等式 ax² + x + 1 ≥ 0 成立，</p><p>求 a 的取值范围。</p><p>a ∈ <label class="slot"><input class="wide" data-solution="[-2,inf)" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>用区间表示，例如 (1,3]。正无穷可写 inf。</small></form></div></section><section id="p19" class="practice" data-q="9" hidden><div><div class="type">练习</div><h1>第 09 题<small lang="en"></small></h1><form><p>若存在 x ∈ [1, 2]，使得不等式 ax² + 2ax + 1 ≥ 0 成立，</p><p>求 a 的取值范围。</p><p>a ∈ <label class="slot"><input class="wide" data-solution="[-1/3,inf)" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b></b></label></p><div class="submit"><button>检查</button><span role="status">回车也可检查</span></div><small>用区间表示，例如 (1,3]。正无穷可写 inf。</small></form></div></section></main>
+<footer><select aria-label="跳转到页面"><option value="1">01　二次函数</option><option value="2">02　从平方求根</option><option value="3">03　配方法</option><option value="4">04　求解</option><option value="5">05　为什么研究二次函数？</option><option value="6">06　二次函数、方程与不等式</option><option value="7">07　顶点式</option><option value="8">08　改变 a、h、k</option><option value="9">09　改变 a、b、c</option><option value="10">10　判别式</option><option value="11">11　第 01 题 · 教材第 30 页 变式 1（1）</option><option value="12">12　第 02 题 · 教材第 21 页 例题 2</option><option value="13">13　第 03 题 · 教材第 27 页 课后巩固 1</option><option value="14">14　第 04 题 · 教材第 24 页 例题 5（2）</option><option value="15">15　第 05 题 · 教材第 26 页 例题 6</option><option value="16">16　第 06 题 · 教材第 27 页 课后巩固 3</option><option value="17">17　第 07 题 · 教材第 24 页 例题 5（1）</option><option value="18">18　第 08 题 · 教材第 26 页 变式 6（1）</option><option value="19">19　第 09 题 · 教材第 26 页 变式 6（2）</option></select>
 <span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></footer><div id="progress"></div>
-</div><article id="teacher" hidden><a href="03-quadratic-functions.html#p1">返回课件</a><h1>二次函数 · 参考答案</h1><nav><a href="#g1">一元二次不等式</a><a href="#g2">区间上的最值</a><a href="#g3">恒成立与存在性</a><a href="#g4">区间上恒成立</a><a href="#g5">分离参数</a></nav><h2>从配方到图像</h2><p>先用 h、k 简写配方结果，再推导求根公式。</p><p>第 5 页　解方程只需找出使 ax² + bx + c 等于 0 的 x。<br>把同一个式子的值记作 y。<br>研究二次函数时，除了看 y 什么时候等于 0，还要看 x 变化时这个式子的值怎样变化。</p><p>第 6 页对照顶点式和静态图。<br>在 x = −b/(2a) 时，平方项为 0。<br>若 a &gt; 0，函数在此取最小值 k。<br>若 a &lt; 0，函数在此取最大值 k。</p><p>第 7 页让学生每次只调一个参数，观察开口和顶点。</p><h2>从图像读解集</h2><p>第 8 页　先写出 f(x) = ax² + bx + c（a ≠ 0）。<br>依次点击三个方块，对照图像看 f(x) 等于零、大于零和小于零时，x 可以取哪些值。<br>图中以 f(x) = x² − x − 6 = (x + 2)(x − 3) 为例。<br>当纵坐标等于 0 时，点就在 x 轴上。两个交点的横坐标 −2 和 3 就是方程的解。<br>切换到大于零或小于零时，先看图中标出的部分，再看 x 轴上同色的范围。<br>虚线连接图上的点和它的横坐标。<br>两个交点处的函数值都是 0，所以解严格不等式时两端都用空心点。<br>图像在两根之间低于横轴，所以 f(x) &lt; 0 的解集是 (−2, 3)。<br>两根外侧的图像高于横轴，所以 f(x) &gt; 0 的解集是 (−∞, −2) ∪ (3, +∞)。</p><h2>第 9 页　顶点与 x 轴的位置</h2><p>先固定 a &gt; 0。因为 (x − h)² ≥ 0，所以 f(x) ≥ k，且 x = h 时取到最小值 k。<br>依次切换顶点在 x 轴下方、在轴上、在轴上方三种情形。<br>随着最低点上移，两根之间的负值区间逐渐缩小，直到两根重合。<br>选“三图对照”，点 f(x) &lt; 0，再勾选“不等式包含等号”。<br>看中间一列，解集由空集变为只含重根的集合。</p><p>展开“用判别式判断顶点的位置”。<br>由 k = (4ac − b²)/(4a) 得到 Δ = b² − 4ac = −4ak。<br>再看求根公式 x = (−b ± √Δ)/(2a)。<br>Δ &gt; 0 时，加、减得到两个不同的实根，记为 x₁ &lt; x₂。<br>Δ = 0 时，两个根重合在 x₀ = −b/(2a)，图像与横轴相切。<br>Δ &lt; 0 时，负数在实数范围内不能开平方，图像与横轴没有交点。</p><p>把 &gt; 换成 ≥，观察哪些端点由空心变为实心。<br>再把 f(x) 换成 −f(x)，三个系数同时变号，零点不变，正负区间互换。</p><p>不等式在 ℝ 上恒成立，等价于解集为 ℝ。<br>严格恒正、恒负要求图像与横轴没有交点。<br>允许取等时，还要包括相切的情形。此时只有 x = −b/(2a) 能取等。<br>例如 (x − 1)² 的最小值是 0，在 x = 1 时取得，所以它恒非负。</p><p>在 ℝ 上，a &gt; 0 且 Δ ≤ 0 等价于恒非负，a &lt; 0 且 Δ ≤ 0 等价于恒非正。<br>全体实数上，开口向上看最小值 k，开口向下看最大值 k。<br>在 [3, 5] 上，x² − 4 的最小值是 3² − 4 = 5，两个零点都在区间外。</p><h2 id="g1">一元二次不等式</h2><div class="key"><p>求 y &gt; 0，就是看哪些 x 对应的图像在横轴上方。</p><p>第 01 题要同时看开口方向和判别式。</p></div><div id="q1" class="solution">
-            <h2>第 01 题 <small>课件第 10 页</small></h2>
+</div><article id="teacher" hidden><a href="03-quadratic-functions.html#p1">返回课件</a><h1>二次函数 · 参考答案</h1><nav><a href="#g1">一元二次不等式</a><a href="#g2">区间上的最值</a><a href="#g3">恒成立与存在性</a><a href="#g4">区间上恒成立</a><a href="#g5">分离参数</a></nav><h2>从配方到图像</h2><p>先用 h、k 简写配方结果，再推导求根公式。</p><p>第 5 页　解方程只需找出使 ax² + bx + c 等于 0 的 x。<br>把同一个式子的值记作 y。<br>研究二次函数时，除了看 y 什么时候等于 0，还要看 x 变化时这个式子的值怎样变化。</p><h2>从图像读解集</h2><p>第 6 页　先写出 f(x) = ax² + bx + c（a ≠ 0）。<br>依次点击三个方块，对照图像看 f(x) 等于零、大于零和小于零时，x 可以取哪些值。<br>图中以 f(x) = x² − x − 6 = (x + 2)(x − 3) 为例。<br>当纵坐标等于 0 时，点就在 x 轴上。两个交点的横坐标 −2 和 3 就是方程的解。<br>切换到大于零或小于零时，先看图中标出的部分，再看 x 轴上同色的范围。<br>虚线连接图上的点和它的横坐标。<br>两个交点处的函数值都是 0，所以解严格不等式时两端都用空心点。<br>图像在两根之间低于横轴，所以 f(x) &lt; 0 的解集是 (−2, 3)。<br>两根外侧的图像高于横轴，所以 f(x) &gt; 0 的解集是 (−∞, −2) ∪ (3, +∞)。</p><h2>顶点式与参数</h2><p>第 7 页对照顶点式和图像。<br>当 (x − h)² = 0 时，对应的点就是顶点 (h, k)。<br>对称轴 x = −b/(2a) 经过顶点。<br>若 a &gt; 0，函数在此取最小值 k。<br>若 a &lt; 0，函数在此取最大值 k。</p><p>第 8 页让学生每次只调一个参数，观察开口和顶点。</p><p>第 9 页的初始图像与上一页相同，(x − 1)² − 4 = x² − 2x − 3。<br>固定 a、c，改变 b，观察对称轴怎样移动。令 x = 0，可知图像始终经过 (0, c)。<br>固定 a、b，改变 c，图像上下移动，对称轴不变。</p><h2>第 10 页　判别式</h2><p>判别式（discriminant）Δ = b² − 4ac 是求根公式中根号内的式子。<br>当 Δ ≥ 0 时，方程 f(x) = 0 的实根为 <math><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mi>Δ</mi></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math>。<br>由顶点式可知，h = −b/(2a)，k = (4ac − b²)/(4a) = −Δ/(4a)。<br>先选 a &gt; 0，再按顺序点击判别式的三列。</p><p>Δ &gt; 0 时，k &lt; 0，顶点在 x 轴下方。<br>方程有两个不同实根 x₁ &lt; x₂。<br>f(x) ≥ 0 的解为 x ≤ x₁ 或 x ≥ x₂。<br>f(x) ≤ 0 的解为 x₁ ≤ x ≤ x₂。</p><p>Δ = 0 时，k = 0，顶点在 x 轴上。<br>两个根重合在 x₀ = h。<br>f(x) ≥ 0 的解集为 ℝ，f(x) ≤ 0 的解集为 {x₀}。</p><p>Δ &lt; 0 时，k &gt; 0，顶点在 x 轴上方。<br>方程没有实根，函数恒正。</p><p>改选 a &lt; 0，按同样的顺序看三列。<br>Δ &gt; 0 时，f(x) ≥ 0 的解为 x₁ ≤ x ≤ x₂。<br>f(x) ≤ 0 的解为 x ≤ x₁ 或 x ≥ x₂。<br>Δ = 0 时，函数恒非正。<br>Δ &lt; 0 时，函数恒负。</p><p>点击两个不等式的行标题，在右图中读出解集。<br>勾选“不等式包含等号”时，零点同时满足 f(x) ≥ 0 和 f(x) ≤ 0，用实心点表示。<br>取消勾选后，零点不满足严格不等式，用空心点表示。<br>例如 a &gt; 0 且 Δ = 0 时，f(x) ≤ 0 的解集是 {x₀}，f(x) &lt; 0 的解集是 ∅。</p><p>不等式在 ℝ 上恒成立，等价于解集为 ℝ。<br>严格恒正、恒负要求图像与横轴没有交点。<br>允许取等时，还要包括相切的情形。此时只有 x = −b/(2a) 能取等。<br>例如 (x − 1)² 的最小值是 0，在 x = 1 时取得，所以它恒非负。</p><p>在 ℝ 上，a &gt; 0 且 Δ ≤ 0 等价于恒非负，a &lt; 0 且 Δ ≤ 0 等价于恒非正。<br>全体实数上，开口向上看最小值 k，开口向下看最大值 k。<br>在 [3, 5] 上，x² − 4 的最小值是 3² − 4 = 5，两个零点都在区间外。</p><h2 id="g1">一元二次不等式</h2><div class="key"><p>求 y &gt; 0，就是看哪些 x 对应的图像在横轴上方。</p><p>第 01 题要同时看开口方向和判别式。</p></div><div id="q1" class="solution">
+            <h2>第 01 题 <small>课件第 11 页</small></h2>
             <p>解下列不等式</p><p>x² + x + 2 &gt; 0</p><p>x ∈ <span class="paperblank"></span></p><h3>答案</h3><div class="key"><p>x ∈ ℝ。</p></div><h3>解析</h3><div class="sign-proof"><div><p>a = 1 &gt; 0，函数图像开口向上。</p><p>Δ = 1² − 4 × 1 × 2 = −7 &lt; 0，图像与 x 轴没有交点。</p><p>所以对任意实数 x，x² + x + 2 恒大于 0。</p></div><svg viewBox="0 0 520 430" data-scene="positive" role="img" aria-label="y = x² + x + 2 的最低点在 x 轴上方"></svg></div>
             <a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=28" target="_blank" rel="noopener">第一册 · 第 4 讲 · 第 30 页 · 变式 1（1） ↗</a>
             <a href="#teacher">回到目录</a></div><h2 id="g2">区间上的最值</h2><div class="key"><p>第 02、03 题都开口向上，顶点都在给定区间内。</p><p>最低点给出最小值，再比较两个端点的函数值。</p></div><div id="q2" class="solution">
-            <h2>第 02 题 <small>课件第 11 页</small></h2>
+            <h2>第 02 题 <small>课件第 12 页</small></h2>
             <p>函数 y = x² − 2x + 5（0 ≤ x ≤ 4）的</p><p><span>最大值为 <span class="paperblank"></span>，</span><span>最小值为 <span class="paperblank"></span>。</span></p><h3>答案</h3><div class="key"><p>最大值 13，最小值 4。</p></div><h3>解析</h3><p>y = (x − 1)² + 4。</p><p>x = 1 在区间内，最小值是 4。</p><p>左右端点的函数值是 5 和 13，最大值是 13。</p>
             <a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=20" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 21 页 · 例题 2 ↗</a>
             <a href="#teacher">回到目录</a></div><div id="q3" class="solution">
-            <h2>第 03 题 <small>课件第 12 页</small></h2>
+            <h2>第 03 题 <small>课件第 13 页</small></h2>
             <p>函数 y = x² + x + 2（−1 ≤ x ≤ 3）的</p><p><span>最大值为 <span class="paperblank"></span>，</span><span>最小值为 <span class="paperblank"></span>。</span></p><h3>答案</h3><div class="key"><p>最大值 14，最小值 7/4。</p></div><h3>解析</h3><p>y = (x + 1/2)² + 7/4。</p><p>x = −1/2 在区间内，此时取最小值 7/4。</p><p>f(−1) = 2，f(3) = 14，故最大值是 14。</p>
             <a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=26" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 27 页 · 课后巩固 1 ↗</a>
             <a href="#teacher">回到目录</a></div><h2 id="g3">恒成立与存在性</h2><div class="key"><p>两题的左边都是 x² + x + a。</p><p>第 04 题要求每个实数 x 都满足，看最低点。</p><p>第 05 题只需区间内有一个 x 满足，看区间内的最高点。</p></div><div id="q4" class="solution">
-            <h2>第 04 题 <small>课件第 13 页</small></h2>
+            <h2>第 04 题 <small>课件第 14 页</small></h2>
             <p>若不等式 x² + x + a ≥ 0 对一切实数 x 恒成立，</p><p>求 a 的取值范围。</p><p>a ∈ <span class="paperblank"></span></p><h3>答案</h3><div class="key"><p>a ≥ 1/4。</p></div><h3>解析</h3><p>x² + x + a = (x + 1/2)² + a − 1/4。</p><p>x = −1/2 时，最小值为 a − 1/4。</p><p>要使不等式恒成立，只需 a − 1/4 ≥ 0。</p><p>所以 a ≥ 1/4。</p>
             <a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=23" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 24 页 · 例题 5（2） ↗</a>
             <a href="#teacher">回到目录</a></div><div id="q5" class="solution">
-            <h2>第 05 题 <small>课件第 14 页</small></h2>
+            <h2>第 05 题 <small>课件第 15 页</small></h2>
             <p>若存在 x ∈ [−2, 2]，使得不等式 x² + x + a ≥ 0 成立，</p><p>求 a 的取值范围。</p><p>a ∈ <span class="paperblank"></span></p><h3>答案</h3><div class="key"><p>[−6, +∞)</p></div><h3>解析</h3><p>令 f(x) = x² + x + a。开口向上，最大值在端点取得。</p><p>f(−2) = a + 2，f(2) = a + 6。</p><p>只需最大值 a + 6 ≥ 0，故 a ≥ −6。</p><p>a = −6 时，x = 2 满足要求。</p>
             <a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=25" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 26 页 · 例题 6 ↗</a>
             <a href="#teacher">回到目录</a></div><h2 id="g4">区间上恒成立</h2><div class="key"><p>两题都要求整段图像不高于横轴。函数图像开口向上，最大值在端点取得，因此两端都要检验。</p><p>第 06 题的两个端点是 −1 和 1。第 07 题换成 −2 和 1，注意左端点的平方和一次项都变了。</p></div><div id="q6" class="solution">
-            <h2>第 06 题 <small>课件第 15 页</small></h2>
+            <h2>第 06 题 <small>课件第 16 页</small></h2>
             <p>若不等式 x² + 2ax − 3 ≤ 0 对一切 x ∈ [−1, 1] 恒成立，</p><p>求 a 的取值范围。</p><p>a ∈ <span class="paperblank"></span></p><h3>答案</h3><div class="key"><p>[−1, 1]</p></div><h3>解析</h3><p>令 f(x) = x² + 2ax − 3。开口向上，检验两个端点即可。</p><p>f(−1) = −2 − 2a ≤ 0，得 a ≥ −1。</p><p>f(1) = −2 + 2a ≤ 0，得 a ≤ 1。</p><p>所以 −1 ≤ a ≤ 1。</p>
             <a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=26" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 27 页 · 课后巩固 3 ↗</a>
             <a href="#teacher">回到目录</a></div><div id="q7" class="solution">
-            <h2>第 07 题 <small>课件第 16 页</small></h2>
+            <h2>第 07 题 <small>课件第 17 页</small></h2>
             <p>若 −2 ≤ x ≤ 1 时，不等式 x² + 2ax − 3 ≤ 0 恒成立，</p><p>求 a 的取值范围。</p><p>a ∈ <span class="paperblank"></span></p><h3>答案</h3><div class="key"><p>1/4 ≤ a ≤ 1。</p></div><h3>解析</h3><p>令 f(x) = x² + 2ax − 3。开口向上，区间最大值在端点取得。</p><p>f(−2) = 1 − 4a ≤ 0，得到 a ≥ 1/4。</p><p>f(1) = 2a − 2 ≤ 0，得到 a ≤ 1。</p><p>所以 1/4 ≤ a ≤ 1。</p>
             <a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=23" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 24 页 · 例题 5（1） ↗</a>
             <a href="#teacher">回到目录</a></div><h2 id="g5">分离参数</h2><div class="key"><p>第 08 题中 a 的系数是 x²，第 09 题中是 x² + 2x。在 [1, 2] 上，这两个系数都为正。</p><p>把不等式化成 a ≥ g(x)。只要有一个 x 满足，就看 g(x) 能取到的最小值。</p></div><div id="q8" class="solution">
-            <h2>第 08 题 <small>课件第 17 页</small></h2>
+            <h2>第 08 题 <small>课件第 18 页</small></h2>
             <p>若存在 x ∈ [1, 2]，使得不等式 ax² + x + 1 ≥ 0 成立，</p><p>求 a 的取值范围。</p><p>a ∈ <span class="paperblank"></span></p><h3>答案</h3><div class="key"><p>a ≥ −2。</p></div><h3>解析</h3><p>因为 x² &gt; 0，所以 a ≥ −1/x − 1/x²。</p><p>x 从 1 增至 2 时，右边递增。</p><p>x = 1 时，右边取最小值 −1 − 1 = −2。</p><p>所以 a ≥ −2。</p>
             <a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=25" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 26 页 · 变式 6（1） ↗</a>
             <a href="#teacher">回到目录</a></div><div id="q9" class="solution">
-            <h2>第 09 题 <small>课件第 18 页</small></h2>
+            <h2>第 09 题 <small>课件第 19 页</small></h2>
             <p>若存在 x ∈ [1, 2]，使得不等式 ax² + 2ax + 1 ≥ 0 成立，</p><p>求 a 的取值范围。</p><p>a ∈ <span class="paperblank"></span></p><h3>答案</h3><div class="key"><p>a ≥ −1/3。</p></div><h3>解析</h3><p>原不等式可写成 a(x² + 2x) ≥ −1。</p><p>因为 x² + 2x &gt; 0，所以 a ≥ −1/(x² + 2x)。</p><p>x 从 1 增至 2 时，右边递增。</p><p>x = 1 时，右边取最小值 −1/3。</p><p>所以 a ≥ −1/3。</p>
             <a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=25" target="_blank" rel="noopener">第一册 · 第 3 讲 · 第 26 页 · 变式 6（2） ↗</a>
             <a href="#teacher">回到目录</a></div></article><script>'use strict';
@@ -377,10 +388,26 @@ function stillGraph(svg,cover) {
     +segment(X(1),Y(f(1)),X(1)+36,Y(f(1))+41,rust,1.5);
   svg.innerHTML=grid+axis(1)+arc(f,1-r,1+r)+marks+point(X(1),Y(f(1)),rust);
 }
+function signedTerm(value,variable='') {
+  if(!value) return '';
+  const magnitude=variable && Math.abs(value)===1?'':number(Math.abs(value));
+  return (value<0?' − ':' + ')+magnitude+variable;
+}
+function axisValue(a,b) {
+  // Both sliders use half-unit steps. Keep recurring values exact.
+  const n=-2*b*Math.sign(a), d=4*Math.abs(a);
+  if(Number.isInteger(10000*n/d)) return number(n/d);
+  const gcd=(x,y)=>y?gcd(y,x%y):x;
+  const divisor=gcd(Math.abs(n),d);
+  return number(n/divisor)+'/'+(d/divisor);
+}
 function interactive(svg) {
   const host=svg.closest('section');
+  const general=svg.dataset.scene==='general';
   const controls=Array.from(host.querySelectorAll('input[type=range]'));
+  const expression=host.querySelector('.graph-expression');
   const caption=host.querySelector('.caption');
+  const {X,Y,grid,axis,arc}=plane(260,215,21,15);
   function paint() {
     const values={};
     controls.forEach(el=>{
@@ -390,20 +417,26 @@ function interactive(svg) {
       el.nextElementSibling.value=number(v);
       el.setAttribute('aria-valuetext',number(v));
     });
-    const {a,h,k}=values,{X,Y,grid,axis,arc}=plane(260,215,21,16);
+    const {a,b,c}=values;
+    const h=general?-b/(2*a):values.h;
+    const k=general?c-b*b/(4*a):values.k;
     const f=x=>a*(x-h)**2+k;
-    const span=Math.sqrt((Math.sign(a)*12-k)/a);
-    const term=h===0?'x':'(x '+(h<0?'+ ':'− ')+number(Math.abs(h))+')';
-    const formula='y = '+(a===1?'':a===-1?'−':number(a))+term+'²'+(k===0?'':(k<0?' − ':' + ')+number(Math.abs(k)));
+    const span=Math.sqrt((Math.sign(a)*12.8-k)/a);
+    const leading=a===1?'':a===-1?'−':number(a);
+    const term=h===0?'x':'(x'+signedTerm(-h)+')';
+    const formula='y = '+leading+(general?'x²'+signedTerm(b,'x')+signedTerm(c):term+'²'+signedTerm(k));
+    expression.textContent=formula;
     let image=grid+axis(h)+arc(f,h-span,h+span);
     for(const tick of [-10,-5,5,10]) {
       image+=textAt(X(tick),Y(0)+21,number(tick),grey,'tick')
         +textAt(X(0)-20,Y(tick)+6,number(tick),grey,'tick');
     }
-    image+=point(X(h),Y(k),rust)+textAt(260,a>0?399:40,formula);
-    const readout='顶点 '+eq(h,k)+'　对称轴 x = '+number(h);
+    if(!general || b!==0) image+=point(X(h),Y(k),rust);
+    if(general) image+=point(X(0),Y(c));
+    const readout=general?'对称轴 x = '+axisValue(a,b)+'　与 y 轴交于 '+eq(0,c)
+                         :'顶点 '+eq(h,k)+'　对称轴 x = '+number(h);
     caption.textContent=readout;
-    svg.setAttribute('aria-label',readout);
+    svg.setAttribute('aria-label',formula+'，'+readout);
     svg.innerHTML=image;
   }
   controls.forEach(e=>e.addEventListener('input',paint));
@@ -437,7 +470,7 @@ function readGraph(){
   select(0);
 }
 
-// The reflected curve is −f(x). Its roots are unchanged.
+// k is the vertex height for a = 1. The displayed height is direction * k.
 function signCase(k, direction, op) {
   if(!op) return {closed:true,outside:false,inside:false};
   const equals=op==='=', closed=equals || op==='≥' || op==='≤';
@@ -453,7 +486,7 @@ function signCase(k, direction, op) {
 }
 function drawSolution(svg,k,direction,op,example=false) {
   const {closed,outside,inside,result}=signCase(k,direction,op);
-  const [cx,cy,sx,sy]=example?[210,178,42,23]:[170,95,36,17];
+  const [cx,cy,sx,sy]=example?[210,178,42,23]:[210,170,48,30];
   const h=example ? 0.5 : 1, yAxis=cx-sx*h;
   const X=u=>cx+sx*u, Y=u=>cy-sy*direction*(u*u+k);
   const edge=2*cx-16, span=Math.sqrt((cy-12)/sy-k);
@@ -461,7 +494,7 @@ function drawSolution(svg,k,direction,op,example=false) {
   const labels=example?roots.map(u=>number(u+h)):k<0?['x₁','x₂']:['x₀'];
   let g=segment(14,cy,edge,cy)+segment(yAxis,2*cy-8,yAxis,9)
     +stroke(`M${edge-8} ${cy-4}l8 4 -8 4 M${yAxis-4} 17l4 -8 4 8`)
-    +textAt(edge,cy+24,'x',grey,'axisname')+textAt(yAxis+17,20,'y',grey,'axisname');
+    +textAt(edge,cy+24,'x',grey,'axisname')+textAt(yAxis+(example?17:-17),20,'y',grey,'axisname');
   const cuts=[-span,...roots,span];
   for(let i=1;i<cuts.length;i++){
     const l=cuts[i-1],r=cuts[i],m=(l+r)/2;
@@ -478,7 +511,11 @@ function drawSolution(svg,k,direction,op,example=false) {
   roots.forEach((r,i)=>{
     const color=!op?ink:closed || outside || (inside && k<0)?rust:grey;
     g+=`<circle cx="${X(r)}" cy="${cy}" r="6" fill="${!op?ink:closed?rust:'var(--paper)'}" stroke="${color}" stroke-width="2.8"/>`;
-    g+=textAt(X(r)+(r<0?-17:17),cy+(direction>0?26:-14),labels[i],ink);
+    if(!example && k===0){
+      g+=textAt(cx+30,cy+(direction>0?31:-19),'x₀ = h',ink);
+    }else{
+      g+=textAt(X(r)+(r<0?-17:17),cy+(direction>0?26:-14),labels[i],ink);
+    }
   });
   if(example){
     if(op!=='='){
@@ -488,7 +525,9 @@ function drawSolution(svg,k,direction,op,example=false) {
     }
   }else if(k!==0){
     g+=segment(yAxis,Y(0),cx,Y(0),grey,1.5,true)
-      +textAt(yAxis-14,Y(0)+6,'k',grey,'axisname')
+      +segment(cx,Y(0),cx,cy,grey,1.5,true)
+      +textAt(cx,cy+(direction*k>0?27:-12),'h',grey,'axisname')
+      +textAt(yAxis-15,Y(0)+7,'k',grey,'axisname')
       +point(cx,Y(0),op?ink:rust);
   }
   svg.innerHTML=g;
@@ -504,88 +543,42 @@ function drawSolution(svg,k,direction,op,example=false) {
 function signDiagrams(){
   readGraph();
   const board=get('.comparison');
-  const tabs=all('.views button'), diagrams=all('.diagram');
-  const check=board.querySelector('input'),flip=board.querySelector('.flip');
-  const rows=all('.overview [data-row]');
-  let view=0, direction=1, row=0;
+  const aButtons=all('.comparison [data-a]');
+  const deltaButtons=all('.comparison [data-delta]');
+  const rowButtons=all('.comparison [data-row]');
+  const includeEquality=board.querySelector('.include-equality input');
+  const graph=board.querySelector('svg');
+  // The coefficient magnitudes are illustrative. Only the signs appear in the table.
+  const heights=[-4,0,2];
+  let direction=1, column=0, row=0;
   function paint(){
-    const up=direction===1, compare=view===-1;
-    const side=up?'上':'下', other=up?'下':'上', extreme=up?'最低点':'最高点';
-    const value=up?'最小值':'最大值', sign=up?'>':'<', opposite=up?'<':'>';
-    const position=['在轴'+other+'方','在轴上','在轴'+side+'方'];
-    const heights=[-4,0,2], signs=[opposite,'=',sign];
-    const condition=up?'≥':'≤';
-    const phrase=up?'大于':'小于';
-    const op=(check.checked?'=≥≤':'=><')[row];
-    const terms=up?['有正有负','恒非负','恒正']:['有正有负','恒非正','恒负'];
-    const delta=up?'异号':'同号';
-    flip.textContent=up?'翻转为开口向下':'翻转为开口向上';
-    board.querySelector('.orientation span').textContent=`a ${sign} 0，图像开口向${side}，顶点的纵坐标 k 是${value}。`;
-    tabs.forEach((b,i)=>{
-      if(i<3) b.textContent=position[i];
-      b.setAttribute('aria-pressed',String(+b.dataset.view===view));
+    const relations=includeEquality.checked?'=≥≤':'=><';
+    aButtons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.a===direction)));
+    deltaButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===column)));
+    rowButtons.forEach((b,i)=>{
+      if(i) b.textContent='f(x) '+relations[i]+' 0 的解';
+      b.setAttribute('aria-pressed',String(i===row));
     });
-    board.querySelector('.overview').hidden=!compare;
-    board.querySelector('.focus').hidden=compare;
-    board.querySelector('.connection').textContent=`a ${sign} 0 时，Δ 和 k ${delta}，或同时为 0。`+
-      (compare?'':`这里 k ${signs[view]} 0，所以 Δ ${'>=<'[view]} 0。`);
-    if(!compare){
-      const narrative=[
-        [`从${extreme}向左、向右，曲线都越来越${up?'高':'低'}。`,'左右两边各穿过 x 轴一次。',
-         '把两个交点的横坐标记作 x₁、x₂（x₁ < x₂）。','它们就是方程 f(x) = 0 的两个根。'],
-        [`现在，${extreme}刚好落在 x 轴上。`,'原来的两个交点合成了一个。',
-         '方程 f(x) = 0 有一个重根 x₀ = −b/(2a)。',`除顶点外，整条曲线都在 x 轴${side}方。`],
-        [`${extreme}在 x 轴${side}方，`,`其余各点比它更${up?'高':'低'}。`,
-         'f(x) 的图像与 x 轴没有交点，','所以方程 f(x) = 0 没有实根。']
-      ][view];
-      const key=[
-        [`两根之间，图像在 x 轴${other}方，f(x) ${opposite} 0。`,
-         `两根外侧，图像在 x 轴${side}方，f(x) ${sign} 0。`],
-        [`对所有实数 x，f(x) ${condition} 0。`,'只有 x = x₀ 时，函数值才等于 0。'],
-        [`无论 x 取什么实数，f(x) 都${phrase} 0。`,`不等式 f(x) ${sign} 0 的解集是 ℝ。`]
-      ][view];
-      const lesson=board.querySelector('.lesson');
-      lesson.querySelector('h2').textContent=`${value} k ${signs[view]} 0`;
-      const explain=lesson.querySelector('.explain');
-      explain.replaceChildren();
-      for(let j=0;j<4;j+=2){
-        const p=document.createElement('p');
-        p.append(narrative[j],document.createElement('br'),narrative[j+1]);
-        explain.append(p);
-      }
-      lesson.querySelector('.key').replaceChildren(key[0],document.createElement('br'),key[1]);
-      drawSolution(board.querySelector('.focus svg'),heights[view],direction,null);
-      return;
+    const table=board.querySelector('table');
+    for(const tr of table.tBodies[0].rows){
+      Array.from(tr.cells).forEach((cell,i)=>cell.classList.toggle('current',i===column+1));
     }
-    diagrams.forEach((btn,i)=>{
-      btn.querySelector('span').textContent=`${value} k ${signs[i]} 0`;
-      drawSolution(btn.querySelector('svg'),heights[i],direction,op);
+    heights.forEach((k,j)=>{
+      const height=direction*k;
+      board.querySelector('.height-row').cells[j+1].textContent='k '+(height<0?'<':height>0?'>':'=')+' 0';
+      board.querySelector('.vertex-row').cells[j+1].textContent=height<0?'x 轴下方':height>0?'x 轴上方':'x 轴上';
+      for(const i of [1,2]){
+        rowButtons[i].closest('tr').cells[j+1].textContent=signCase(k,direction,relations[i]).result;
+      }
+      const values=direction>0?['有正有负','恒非负','恒正']:['有正有负','恒非正','恒负'];
+      board.querySelector('.verdict').cells[j+1].textContent=values[j];
     });
-    rows.forEach((btn,j)=>{
-      const rel=(check.checked?'=≥≤':'=><')[j];
-      btn.textContent='f(x) '+rel+' 0';
-      btn.setAttribute('aria-pressed',String(j===row));
-      const tr=btn.closest('tr');
-      tr.classList.toggle('selected',j===row);
-      heights.forEach((k,i)=>{
-        const parts=signCase(k,direction,rel).result.split(' 或 ');
-        const td=tr.cells[i+1];
-        td.textContent=parts[0];
-        if(parts.length>1){
-          const rest=document.createElement('span');
-          rest.textContent='或 '+parts[1];
-          td.append(' ',rest);
-        }
-      });
-    });
-    board.querySelectorAll('.verdict td').forEach((td,i)=>td.textContent=terms[i]);
+    drawSolution(graph,heights[column],direction,relations[row]);
   }
-  for(const btn of [...tabs,...diagrams]) btn.onclick=()=>{view=+btn.dataset.view; paint();};
-  const derivation=board.querySelector('.derivation');
-  derivation.ontoggle=()=>{if(derivation.open) derivation.scrollIntoView({block:'nearest'});};
-  rows.forEach((btn,i)=>btn.onclick=()=>{row=i;paint();});
-  flip.onclick=()=>{direction*=-1;paint();};
-  check.onchange=paint;
+  aButtons.forEach(b=>b.onclick=()=>{direction=Number(b.dataset.a);paint();});
+  deltaButtons.forEach((b,j)=>b.onclick=()=>{column=j;paint();});
+  rowButtons.forEach((b,i)=>b.onclick=()=>{row=i;paint();});
+  includeEquality.onchange=paint;
   paint();
 }
 

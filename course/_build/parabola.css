@@ -69,17 +69,20 @@ svg .tick{font-size:15px}
 .coefficients{margin:.55em 0;padding:.55em .75em}
 .coefficients div{display:flex;align-items:center;gap:1.45em;margin-top:.55em}
 .coefficients div math{font-size:1.06em}
-.vertex p{margin:.36em 0}
-.features{display:flex;align-items:center;gap:1.3em;flex-wrap:wrap}
-.features span,.vertex p span{white-space:nowrap}
+.vertex>div{font-size:.92em}
+.vertex p{margin:.4em 0}
+.vertex strong{white-space:nowrap}
 .vertex h1{margin-bottom:.4em}
 .vertex strong,.coefficients>math{color:var(--jade)}
 .still{position:relative;width:min(100%,70vh);margin:auto;container-type:inline-size}
 .still svg{max-height:none}
-.coordinate,.axis-label{position:absolute;font-size:4.45cqw;color:var(--red);background:var(--paper);padding:0 .24em}
+.still svg text{font-size:18.5px}
+.coordinate,.axis-label{position:absolute;font-size:4.1cqw;color:var(--red);background:var(--paper);padding:0 .24em}
 .coordinate{left:46%;top:76%}
-.axis-label{left:42%;top:5%;font-size:3.85cqw}
-.transform figure svg{max-height:65vh}
+.axis-label{left:42%;top:5%;font-size:3.55cqw}
+.transform figure svg{max-height:62vh}
+.transform .graph-expression{font-family:"Cambria Math",Cambria,serif}
+.transform .coefficients span{font-size:.8em}
 @media(min-width:851px){
  .transform,.vertex{grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:3%;width:min(100%,1300px)}
  .transform .slider+p{margin-bottom:.22em}
@@ -106,46 +109,41 @@ svg .axisname{font-style:italic}
 .read-options button[aria-pressed=true]{background:var(--mist);border-color:var(--jade)}
 .reading svg{max-height:49vh}
 #read-graph{font-family:"Cambria Math",Cambria,"Microsoft YaHei",serif}
-#read-graph .graph-expression{text-align:center;color:var(--jade);font-size:1.12em}
+.graph-expression{text-align:center;color:var(--jade);font-size:1.12em}
 #read-graph .caption{font-size:min(1em,4.7vw);margin:0}
 #read-graph .caption>div{display:flex;justify-content:center;align-items:baseline;gap:1.1em;white-space:nowrap}
-.views{display:flex;align-items:stretch;gap:.6em;font-size:.84em}
 .reading svg text{font-size:21px}
-.comparison{width:min(100%,1120px);font-size:clamp(18px,min(1.7vw,2.9vh),27px)}
-.comparison>div{position:relative}
-.flip{position:absolute;top:1.85em;right:0;font-size:.78em;color:var(--jade)}
-.orientation{margin:0 0 .72em;display:flex;gap:.18em 1.3em;align-items:center;flex-wrap:wrap;font-size:.93em}
-.views{border-bottom:1px solid var(--edge);margin-bottom:.9em;gap:1.25em}
-.views button{padding:.36em .16em;border:0;border-radius:0;border-bottom:3px solid transparent;background:transparent}
-.views button:last-child{margin-left:auto}
-.views button[aria-pressed=true]{color:var(--jade);border-bottom-color:var(--jade);font-weight:bold}
-.focus{display:grid;grid-template-columns:1.05fr 1fr;gap:5%;align-items:center}
-.focus svg{width:100%;max-height:42vh}
-.focus svg text{font-size:16px}
-.lesson p{margin:.64em 0}
-.lesson .key{margin:.65em 0 0;font-size:.95em}
-.derivation{margin-top:.86em}
-.derivation summary{cursor:pointer;color:var(--jade);font-size:.86em}
-.derivation .key{margin:.5em 0 0;font-size:.88em}
-.overview table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88em;text-align:center}
-.overview tr+tr,.overview tbody{border-top:1px solid var(--edge)}
-.overview th{font-weight:500;color:var(--jade)}
-.overview th:first-child{width:17%}
-.overview th,.overview td{padding:.25em 0}
-.overview td span{display:inline-block;white-space:nowrap}
-.overview button{border:0;background:transparent;padding:0 .4em;color:inherit;width:100%}
-.overview .selected{background:#fcf0e4;color:#983719}
-.overview .selected th{color:inherit;font-weight:bold}
-.diagram span{font-weight:bold}
-.diagram svg{display:block;width:100%;max-height:18vh;margin:.18em 0}
-.verdict{color:var(--jade);background:var(--mist)}
-.overview label{display:block;cursor:pointer;font-size:.78em;margin-top:.55em}
-.overview input{vertical-align:middle;width:1em;height:1em;margin:0 .5em 0 0}
-.comparison:has(.overview:not([hidden])) .derivation:not([open]){margin:-1.22em 0 0 auto;width:max-content}
-@media(min-width:741px){
- .comparison{min-height:min(82vh,29em)}
- .comparison:has(.overview:not([hidden])) .views{margin-bottom:.34em}
-}
+.comparison{width:min(100%,1260px);font-size:clamp(17px,min(1.8vw,3vh),28px)}
+.comparison h1{display:inline-block;vertical-align:middle;margin:0 .8em 0 0}
+.delta-formula math{font-size:1.42em;color:var(--jade)}
+.identities,.analysis-area{display:grid;grid-template-columns:54% 43%;gap:3%;align-items:center}
+.identities{margin:.52em 0 .85em}
+.identities>div{display:grid;grid-template-columns:max-content auto;grid-auto-rows:2.35em;align-items:center;column-gap:1.45em;margin:0;padding:.3em 1em;border-radius:0 6px 6px 0}
+.identities span{font-size:.8em;color:var(--jade);font-weight:600}
+.identities math{justify-self:start;font-size:1.11em;math-style:compact}
+.root-formula{white-space:nowrap}
+.analysis-area{margin-top:.6em}
+.cases{font-size:.76em;min-width:0}
+.cases table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:center}
+.cases col:nth-child(1){width:22%}
+.cases th,.cases td{padding:.22em .08em;line-height:1.38;white-space:nowrap}
+.cases th{font-weight:500}
+.cases th:first-child{text-align:left;color:var(--jade);white-space:nowrap}
+.cases th button{font-size:1em}
+.cases thead button{width:90%;padding:.26em .05em}
+.cases thead th,.cases thead td{padding:0 0 .45em}
+.cases button[aria-pressed=true]:not([data-row]){color:white;background:var(--jade);border-color:var(--jade)}
+.cases tbody tr{border-top:1px solid var(--edge)}
+.cases tbody td{height:2.48em}
+.cases .verdict{border-bottom:1px solid var(--edge)}
+.include-equality{display:flex;align-items:center;gap:.5em;width:fit-content;margin-top:.7em;font-size:.95em;color:var(--jade);cursor:pointer}
+.include-equality input{width:1.05em;height:1.05em;margin:0;cursor:pointer}
+.cases td.current{background:var(--mist);color:#064b3c;font-weight:600}
+.cases [data-row]{padding:.18em 0;text-align:left;border:none;background:none;white-space:nowrap}
+.cases [data-row]:hover{text-decoration:underline;text-underline-offset:.22em}
+.cases [data-row][aria-pressed=true],.cases tr:has([aria-pressed=true]) td.current{color:var(--red)}
+.analysis-area svg{max-height:49vh}
+.analysis-area svg text{font-size:19px}
 .extreme-label{font-size:34px;font-weight:600}
 .sign-proof .axisname{font-size:29px}
 .sign-proof{display:grid;grid-template-columns:1fr 32%;align-items:center;gap:.8em;font-size:.88em}
@@ -184,15 +182,15 @@ h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
  .still{width:min(100%,41vh)}
  .transform figure svg{max-height:38vh}
  .vertex h1{margin-bottom:.35em}
- .features{gap:.7em;font-size:.93em}
  .coefficients div{gap:1em}
  .coefficients div math{font-size:1em}
  .front h1{font-size:2em}
  .line span{width:6.6em}
  .reading svg{max-height:32vh}
- .focus{gap:2%}
- .lesson{font-size:.9em}
- .overview table{font-size:.83em}
+ .comparison{font-size:clamp(15px,2vw,17px)}
+ .identities,.analysis-area{grid-template-columns:57% 41%;gap:2%}
+ .analysis-area svg{max-height:none}
+ .cases{font-size:.82em}
  .sign-proof{grid-template-columns:1fr;gap:.25em}
  .sign-proof svg{max-height:23vh}
  figure svg,.front figure svg{max-height:35vh}
@@ -222,23 +220,21 @@ h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
  article{padding:1em 5vw}
 }
 @media(max-width:740px){
- .comparison{max-width:530px;font-size:clamp(16px,4.3vw,19px)}
+ .comparison{font-size:clamp(16px,4.45vw,19px);max-width:540px}
  .comparison h1,.reading h1{font-size:1.28em}
- .orientation{font-size:.87em}
- .flip{top:0;font-size:.75em;padding:.22em .44em}
- .views{gap:.35em;justify-content:space-between;font-size:.81em;margin-bottom:.45em}
- .views button:last-child{margin-left:0}
- .focus{display:flex;flex-direction:column;gap:.45em}
- .focus svg{max-height:25vh}
- .lesson{width:100%;font-size:1em}
- .lesson p{margin:.33em 0}
- .overview table{font-size:clamp(12px,3.36vw,17px)}
- .overview button{padding:.1em}
- .overview th:first-child{width:20%}
- .overview td{word-break:keep-all}
- .overview td{padding:.45em .14em}
- .diagram svg text{font-size:32px}
- .comparison:has(.overview:not([hidden])) .derivation:not([open]){margin:.6em 0 0}
+ .identities{grid-template-columns:59% 39%;gap:2%;font-size:clamp(12px,3.55vw,18px);margin:.52em 0}
+ .identities>div{column-gap:.35em;grid-auto-rows:2.45em;border-left-width:3px;padding:.2em .38em}
+ .identities math{font-size:1em}
+ .delta-formula math{font-size:1.2em}
+ .analysis-area{display:flex;flex-direction:column;gap:.58em;margin-top:.6em}
+ .cases,.analysis-area figure{width:100%}
+ .cases{font-size:clamp(11px,3.25vw,16px)}
+ .cases col:nth-child(1){width:23%}
+ .cases col:nth-child(2){width:36%}
+ .cases th,.cases td{padding:.19em 0}
+ .cases tbody td{height:2.36em}
+ .include-equality{font-size:1em}
+ .analysis-area svg{max-height:27vh}
  .reading svg{max-height:32vh}
  .quadratic{margin-bottom:.64em;font-size:.94em}
  .read-options{gap:.5em}
@@ -247,16 +243,25 @@ h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
  .meaning{margin-top:.25em}
 }
 @media(max-width:385px){
+ .identities math{font-size:.94em}
  .statement{font-size:3.7vw}
  .meaning{font-size:3.78vw}
  .reading svg{max-height:29vh}
 }
 main:has(.comparison:not([hidden]),.reading:not([hidden])){padding-block:6px}
+@media(max-height:700px) and (max-width:740px){
+ .comparison h1{margin-right:.55em;font-size:1.18em}
+ .comparison .type{float:left;margin:.32em .8em 0 0}
+ .identities{margin:.25em 0}
+ .analysis-area{margin-top:.36em;gap:.25em}
+ .analysis-area svg{max-height:25vh}
+}
 @media(max-height:710px) and (max-width:850px){
  figure svg,.transform figure svg{max-height:30vh}
  .still{width:min(100%,35vh)}
- .vertex .coefficients{padding:.35em .65em}
- .vertex .coefficients div{margin-top:.3em}
+ .coefficients{padding:.35em .65em}
+ .coefficients div{margin-top:.3em}
+ .transform h1{margin-bottom:.25em}
  .vertex h1 small{display:inline;margin-left:.7em}
  main{padding-block:6px}
  .paired p{margin:.28em 0}
