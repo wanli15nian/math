@@ -202,7 +202,11 @@ def slide(deck, p):
         if p['keys']:
             hint = '点击选项或填入字母。' if p['choices'] else (
                 '选择题填字母。' if p['keys'][0] in 'ABCD' else '')
-            body = f'<form>{body}{controls(p["keys"], hint)}</form>'
+            buttons = controls(p['keys'], p.get('hint', hint), symbols=p.get('symbols', ''))
+            body = f'<form>{body}{buttons}</form>'
+            if p.get('worked'):
+                body += (f'<details><summary>查看答案</summary><div class="work">{lines(p["proof"])}'
+                         f'<div class="box">{lines(p["answer"])}</div></div></details>')
         else:
             body += (f'<p class="note">{p.get("note", "请在纸上写出分类过程。")}</p><details><summary>查看答案</summary>'
                      f'<div class="work">{solution(p)}</div></details>')

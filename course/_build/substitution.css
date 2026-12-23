@@ -1,0 +1,40 @@
+form .fields>span{flex-wrap:wrap}
+form .fields input[data-key^="{"]{width:min(13em,78vw);font-family:"Cambria Math",Cambria,serif}
+form .eq math{font-size:1.12em}
+form+details{margin-top:1em}
+.roots figcaption{color:var(--green);font-weight:bold}
+.roots svg{max-height:34vh}
+.roots label{margin:.6em 0}
+#teacher .roots{max-width:390px;margin:1em auto}
+#teacher .ref a{overflow-wrap:anywhere}
+@media(min-width:801px){
+ section:has(details[open]){font-size:clamp(18px,1.45vw,23px)}
+ section:has(details[open]) h1{margin-block:.1em;font-size:1.25em}
+ section:has(details[open]) form{margin-top:.25em;display:flex;flex-wrap:wrap;align-items:center;gap:.3em 1em}
+ section:has(details[open]) form p{width:100%}
+ section:has(details[open]) :is(.fields,.note,.palette,.marking,p){margin-block:.1em}
+ section:has(details[open]) .work{font-size:.95em}
+ section:has(details[open]) .box{margin-top:.4em}
+ section:has(details[open]) .note{display:none}
+}
+@media(min-width:1000px){
+ section:has(form math):has(details[open]){
+   display:grid;grid-template-columns:36% minmax(0,1fr);column-gap:4%;
+   grid-template-rows:auto auto 1fr;align-items:start
+ }
+ section:has(form math):has(details[open]) form{margin-top:1em;gap:.75em}
+ section:has(form math):has(details[open]) .note{display:block}
+ section:has(form math) details[open]{
+   grid-column:2;grid-row:1/4;border-top:0;margin:0;border-left:1px solid var(--rule);padding:0 0 0 1.5em
+ }
+ section:has(form math) .work{margin-top:.6em}
+}
+@media(max-width:800px){
+ .roots svg{max-height:190px}
+ section:has(.roots){font-size:17px}
+ section:has(.roots) .split{gap:.25em}
+ section:has(.roots) .box{margin:.5em 0}
+ section:has(.roots) h1{font-size:1.45em}
+ form .fields input[data-key^="{"]{width:min(11em,76vw)}
+ section .eq{overflow-wrap:anywhere}
+}

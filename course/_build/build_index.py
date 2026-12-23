@@ -105,6 +105,24 @@ def build_index():
   {original_text(section)}
 </section>''')
 
+    syllabus_count = len(cards)
+    extra = ''
+    techniques = published_chapter(11)
+    if techniques:
+        available += 1
+        href, summary, lessons, questions = techniques
+        extra = ' · <a href="#ch11">第 11 章 数学技巧</a>'
+        cards.append(f'''<section aria-labelledby="ch11">
+  <a class="card" href="{href}">
+    <small>第 11 章 · 补充专题<span>{lessons} 个课件 · {questions} 题 <b>进入本章 →</b></span></small>
+    <h2 id="ch11">数学技巧 <span lang="en">Mathematical techniques</span></h2>
+    <p>{summary}</p></a>
+  <ol class="points" aria-label="数学技巧">
+    <li><span class="code">11.1</span><a href="11-math-techniques/01-substitution.html">换元法</a><span lang="en">Substitution</span></li>
+  </ol>
+  <div class="original"><p>本章归纳跨章节的解题方法。换元法可用于解方程、求函数值域和最值。</p></div>
+</section>''')
+
     css = Path(__file__).with_name('chapter_catalog.css').read_text(encoding='utf-8')
     css += Path(__file__).with_name('course_index.css').read_text(encoding='utf-8')
     content = '\n'.join(cards)
@@ -119,7 +137,8 @@ def build_index():
 <body><main class="catalog">
 <header class="chapter">
   <div><small>深国交 A1 · 数学课程</small><h1>课程目录</h1>
-    <div class="small">考纲共 {len(cards)} 章 · {points} 个知识点 · {available} 章已有课件</div>
+    <div class="small">课程共 {len(cards)} 章 · {available} 章已有课件{extra}</div>
+    <div class="small">考纲共 {syllabus_count} 章 · {points} 个知识点</div>
   </div>
   <div class="views" role="radiogroup" aria-label="章节说明">
     <label><input type="radio" name="view" id="points" checked>知识点对照</label>
