@@ -30,7 +30,7 @@ class Deck:
         self.slides = [dict(kind='封面', title=title, id=1)]
         for original in PAGES:
             group = original['group']
-            if group not in groups or (group == groups[0] and original['kind'] == '休息'):
+            if group not in groups or (not self.pages and original['kind'] == '休息'):
                 continue
             p = dict(original, group=groups.index(group)+1)
             self.pages.append(p)
@@ -278,15 +278,16 @@ def build_catalog():
           styles=('chapter_catalog.css',))
 
 
-def build():
+def build(only=None):
     OUT.mkdir(exist_ok=True)
     sections = []
     for number, deck in enumerate(DECKS, 1):
         assert deck.slug.startswith(f'{number:02}-'), deck.slug
-        if deck in (parabola, means):
-            deck.write(OUT, BOOK)
-        else:
-            build_deck(deck)
+        if only is None or number in only:
+            if deck in (parabola, means):
+                deck.write(OUT, BOOK)
+            else:
+                build_deck(deck)
         lesson = getattr(deck, 'lesson', 3)
         if not deck.questions:
             sections.append(f'<h2>{deck.slug[:2]}　{deck.title}</h2><p><a href="{deck.slug}#p2">知识点讲解</a> · '

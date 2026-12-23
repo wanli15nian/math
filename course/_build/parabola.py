@@ -1,6 +1,7 @@
 """第一册第三讲下。运行 build_inequalities.py 生成课件和全章目录。"""
 from html import escape
 from inequality_inputs import controls
+from inequality_sources import openstax, web_link
 from inequality_nav import HEADER_CSS, header
 from pathlib import Path
 import re
@@ -73,7 +74,7 @@ page('复习','从平方求根',
      'board roots','Square roots')
 
 page('复习','配方法',
-     row('ax²+bx+c=0') +
+     row('ax²+bx+c=0','a ≠ 0') +
      row('a(x²+{b/a}x)+c=0', '提出 a') +
      row('a[x²+{b/a}x+({b/2a})²]-{b²/4a}+c=0','补成平方') +
      '<div class="key notation">' +
@@ -86,7 +87,7 @@ page('复习','求解',
      row('a(x-h)²+k=0') +
      row('(x-h)²={-k/a}','移项，再除以 a') +
      row('x=h±√{-k/a}','右边非负时') +
-     row('x={-b±√{b²-4ac}/2a}','代入 h、k',True), 'board compact')
+     row('x={-b±√{b²-4ac}/2a}','b² − 4ac ≥ 0',True), 'board compact')
 
 motivation_page = len(slides)+1
 page('引入','为什么研究二次函数？',
@@ -192,14 +193,18 @@ page('图像','判别式',
      '</div>', 'comparison')
 
 
-def problem(source, printed, difficulty, focus, body, keys, answer, proof, model='', *, lesson=3, pdf_page=None):
+def problem(source, printed, difficulty, focus, body, keys, answer, proof, model='', *, lesson=3, pdf_page=None, reference=None, web=None):
     number = len(questions)+1
     label = f'第 {number:02} 题'
     assert keys and body.count('_') == len(keys)
     q = dict(id=len(slides)+1,num=number,title=label,source=source,lesson=lesson,
-             printed=printed,pdf=pdf_page if pdf_page is not None else printed-1,
+             printed=printed,pdf=pdf_page if pdf_page is not None else (printed if reference or web else printed-1),
              level=difficulty,target=focus,prompt=body,keys=keys,answer=answer,
              proof=proof,group=len(units),supplement=False,model=model)
+    if reference:
+        q.update(reference=reference, supplement=True)
+    if web:
+        q['web']=web
     questions.append(q)
     page('练习',label,'','practice')
     slides[-1]['question']=q
@@ -211,7 +216,7 @@ problem('变式 1（1）',30,'简单','开口向上，没有零点',
         ['(-inf,inf)'],'x ∈ ℝ。',
         'a = 1 > 0，函数图像开口向上。\nΔ = 1² − 4 × 1 × 2 = −7 < 0，图像与 x 轴没有交点。\n所以对任意实数 x，x² + x + 2 恒大于 0。',model='positive',lesson=4,pdf_page=28)
 
-unit('区间上的最值','第 02、03 题都开口向上，顶点都在给定区间内。\n最低点给出最小值，再比较两个端点的函数值。')
+unit('区间上的最值','第 02、03 题都开口向上，顶点都在给定区间内。\n顶点给出最小值。\n顶点式中 (x − h)² 随离轴距离增大而增大。\n离轴最远的点在端点，所以比较两个端点就能得到最大值。')
 problem('例题 2',21,'简单','区间内的最大值和最小值',
         '函数 y = x² − 2x + 5（0 ≤ x ≤ 4）的\n最大值为 _，　最小值为 _。',
         ['13','4'],'最大值 13，最小值 4。',
@@ -225,11 +230,11 @@ unit('恒成立与存在性','两题的左边都是 x² + x + a。\n第 04 题�
 problem('例题 5（2）',24,'简单','由最小值求参数范围',
         '若不等式 x² + x + a ≥ 0 对一切实数 x 恒成立，\n求 a 的取值范围。\na ∈ _',
         ['[1/4,inf)'],'a ≥ 1/4。',
-        'x² + x + a = (x + 1/2)² + a − 1/4。\nx = −1/2 时，最小值为 a − 1/4。\n要使不等式恒成立，只需 a − 1/4 ≥ 0。\n所以 a ≥ 1/4。')
+        'x² + x + a = (x + 1/2)² + a − 1/4。\nx = −1/2 时，最小值为 a − 1/4。\n要使不等式恒成立，最低点也必须在横轴上或上方。\n反过来，最低点符合条件，其余各点就都符合。\n因此 a − 1/4 ≥ 0。\n所以 a ≥ 1/4。')
 problem('例题 6',26,'简单','存在一个非负函数值',
         '若存在 x ∈ [−2, 2]，使得不等式 x² + x + a ≥ 0 成立，\n求 a 的取值范围。\na ∈ _',
         ['[-6,inf)'],'[−6, +∞)',
-        '令 f(x) = x² + x + a。开口向上，最大值在端点取得。\nf(−2) = a + 2，f(2) = a + 6。\n只需最大值 a + 6 ≥ 0，故 a ≥ −6。\na = −6 时，x = 2 满足要求。')
+        '令 f(x) = x² + x + a。开口向上，最大值在端点取得。\nf(−2) = a + 2，f(2) = a + 6。\n若最大值为负，所有函数值都为负。\n若最大值非负，取 x = 2 就满足题意。\n因此 a + 6 ≥ 0，得 a ≥ −6。\na = −6 时，x = 2 满足要求。')
 
 unit('区间上恒成立','两题都要求整段图像不高于横轴。函数图像开口向上，最大值在端点取得，因此两端都要检验。\n第 06 题的两个端点是 −1 和 1。第 07 题换成 −2 和 1，注意左端点的平方和一次项都变了。')
 problem('课后巩固 3',27,'简单','区间上恒不大于零',
@@ -245,11 +250,55 @@ unit('分离参数','第 08 题中 a 的系数是 x²，第 09 题中是 x² + 2
 problem('变式 6（1）',26,'难','除以 x² 求参数范围',
         '若存在 x ∈ [1, 2]，使得不等式 ax² + x + 1 ≥ 0 成立，\n求 a 的取值范围。\na ∈ _',
         ['[-2,inf)'],'a ≥ −2。',
-        '因为 x² > 0，所以 a ≥ −1/x − 1/x²。\nx 从 1 增至 2 时，右边递增。\nx = 1 时，右边取最小值 −1 − 1 = −2。\n所以 a ≥ −2。')
+        '因为 x² > 0，所以 a ≥ −1/x − 1/x²。\nx 从 1 增至 2 时，1/x 和 1/x² 都减小，取相反数后两项都增大。\nx = 1 时，右边取最小值 −1 − 1 = −2。\n若 a < −2，区间内没有满足条件的 x。\n若 a ≥ −2，取 x = 1 即可。')
 problem('变式 6（2）',26,'难','提取 a 后求参数范围',
         '若存在 x ∈ [1, 2]，使得不等式 ax² + 2ax + 1 ≥ 0 成立，\n求 a 的取值范围。\na ∈ _',
         ['[-1/3,inf)'],'a ≥ −1/3。',
-        '原不等式可写成 a(x² + 2x) ≥ −1。\n因为 x² + 2x > 0，所以 a ≥ −1/(x² + 2x)。\nx 从 1 增至 2 时，右边递增。\nx = 1 时，右边取最小值 −1/3。\n所以 a ≥ −1/3。')
+        '原不等式可写成 a(x² + 2x) ≥ −1。\n因为 x² + 2x > 0，所以 a ≥ −1/(x² + 2x)。\nx 从 1 增至 2 时，正分母增大，倒数减小，取相反数后右边增大。\nx = 1 时，右边取最小值 −1/3。\n若 a < −1/3，区间内没有满足条件的 x。\n若 a ≥ −1/3，取 x = 1 即可。')
+
+
+
+# Keep the original exercises at pages 11–19, including bookmarked parameter problems.
+notes_ref = '第2讲　一元二次不等式及其解法'
+set_ref = '第2讲　高效演练分层突破'
+page('休息', '休息', '', 'tea')
+page('知识点','从零点到解集',
+     '<div class="key">有两个不同实根时，先看开口方向。<br>开口向上，两根之间为负，两侧为正。<br>开口向下，正负相反。</div>'
+     '<div class="key">只有一个重根时，图像在这点接触横轴，不穿过横轴。<br>没有实根时，函数值始终与二次项系数同号。</div>'
+     '<p>零点能否保留，取决于不等号是否包含等号。</p>', 'board', 'Zeros and signs')
+unit('零点与解集','第 10、11 题对照两个零点之间和外侧。第 12 题没有实根，第 13 题是重根。\n第 14 题把两条限制取交集，第 15 题从端点反推系数。')
+problem('易错纠偏 1',2,'简单','开口向下，含两个零点',
+        '解不等式。\n−x² − 2x + 3 ≥ 0\nx ∈ _',['[-3,1]'],'[−3, 1]',
+        '−x² − 2x + 3 = −(x + 3)(x − 1)。\n零点是 −3 和 1，开口向下，两根之间的图像在横轴上方。\n题目允许等于 0，所以保留两个端点。',reference=notes_ref)
+problem('易错纠偏 2',2,'简单','公因式不能直接约去',
+        '解不等式。\n2x(x − 7) > 3(x − 7)\nx ∈ _',['(-inf,3/2)U(7,inf)'],'(−∞, 3/2) ∪ (7, +∞)',
+        'x − 7 的符号未知，不能直接约去。\n把右边移到左边，再提取公因式。\n(x − 7)(2x − 3) > 0\n两个零点是 3/2 和 7。开口向上，在两根外侧取正值。\n严格大于 0，两个零点都不取。',reference=notes_ref)
+problem('练习 9',None,'简单','开口向下，没有零点',
+        '分别解下列不等式。\n① −x² + 2x − 4 ≤ 0，解集为 _\n② −x² + 2x − 4 ≥ 0，解集为 _',
+        ['(-inf,inf)','empty'],'① ℝ\n② ∅',
+        '−x² + 2x − 4 = −(x − 1)² − 3。\n最大的函数值只有 −3，在 x = 1 时取得。\n① 图像始终低于横轴，所有实数都符合。\n② 图像上没有一点达到横轴，所以无解。',web=openstax('9.9'))
+problem('练习 3B 第 2 题 a、b',None,'难','由解的个数反推不等号',
+        '在方框中填入 >、≥、< 或 ≤，使下式满足各小问的要求。\n3x² + 12　□　12x\n① 无解　_\n② 恰有一个解　_',
+        ['<','≤'],'① <\n② ≤',
+        '两边同时减去 12x，左边变为 3(x − 2)²，右边为 0。\n① 平方不可能小于 0，填 < 时无解。\n② 平方不大于 0 只能是 0，填 ≤ 时只有 x = 2 这一个解。\n若填 >，除 2 以外的所有实数都满足。\n若填 ≥，每个实数都满足。',web=('Haese 等《Cambridge Additional Mathematics》· 第 72 页（外链可能受限）','https://www.learnedguys.com/uploads/files/151/%28IGCSE%20_%20GCE%20O%29%20Michael%20Haese%2C%20Sandra%20Haese%2C%20Mark%20Humphries%2C%20Chris%20Sangwin.pdf#page=72'))
+problem('考点一 · 考法全练 1',4,'难','两个二次不等式取交集',
+        '解不等式。\n0 < x² − x − 2 ≤ 4\nx ∈ _',['[-2,-1)U(2,3]'],'[−2, −1) ∪ (2, 3]',
+        '① 大于 0，要求 (x + 1)(x − 2) > 0。\n得到 x < −1 或 x > 2。\n② 不超过 4，要求 x² − x − 6 ≤ 0。\n即 (x + 2)(x − 3) ≤ 0，得到 −2 ≤ x ≤ 3。\n只保留①在 [−2, 3] 中的部分。\n−1 和 2 使原式中间一项为 0，必须排除。',reference=notes_ref)
+problem('基础题组练 9',2,'难','由解集反推系数',
+        '已知 ax² + 5x − 2 > 0 的解集是 (1/2, 2)。\n① a = _\n② ax² − 5x + a² − 1 > 0 的解集为 _',
+        ['-2','(-3,1/2)'],'① a = −2\n② (−3, 1/2)',
+        '① 正值区间两端是零点。代入 x = 2，得 4a + 10 − 2 = 0。\na = −2 时，原式左边为 −(2x − 1)(x − 2)，正值区间确为 (1/2, 2)。\n② 代入 a = −2，得 −2x² − 5x + 3 > 0。\n两边乘 −1，不等号反向。\n(2x − 1)(x + 3) < 0\n两根之间为负，故 −3 < x < 1/2。',reference=set_ref)
+unit('恒成立与退化情形','第 16、17 题先看二次项系数能否为零。\n第 18 题利用二次因子恒正，判断整个乘积的符号。')
+problem('变式 5（1）',25,'难','非严格恒成立与二次项消失',
+        '若 ax² + 2ax − 3 ≤ 0 对所有实数 x 恒成立，\n求 a 的取值范围。\na ∈ _',['[-3,0]'],'[−3, 0]',
+        '先配方，左边为 a(x + 1)² − a − 3。\n当 a = 0 时，左边恒为 −3，符合要求。\n当 a > 0 时，取足够大的 x，左边会大于 0。\n当 a < 0 时，在 x = −1 处取得最大值 −a − 3。\n最大值不超过 0，等价于 a ≥ −3。\n合并可得 −3 ≤ a ≤ 0。')
+problem('易错纠偏 3',2,'难','严格恒负与端点取舍',
+        '若 mx² + mx − 1 < 0 对所有实数 x 恒成立，\n求 m 的取值范围。\nm ∈ _',['(-4,0]'],'(−4, 0]',
+        'm = 0 时，左边恒等于 −1，满足条件。\nm > 0 时，开口向上，不可能恒负。\nm < 0 时，开口向下，必须与横轴没有交点。\nΔ = m² + 4m = m(m + 4) < 0\n所以 −4 < m < 0。\nm = −4 时，左边为 −(2x + 1)²，可取 0，必须排除。\n再并入 m = 0，得到 (−4, 0]。',reference=notes_ref)
+problem('变式 1（3）',30,'难','利用恒正的二次因子判号',
+        '解不等式。\nx³ + 2x² + 2x + 1 < 0\nx ∈ _',['(-inf,-1)'],'(−∞, −1)',
+        '把左边写成 (x³ + 1) + 2x(x + 1)。\n用立方和公式分解 x³ + 1，再提取 x + 1。\n左边 = (x + 1)(x² + x + 1)。\nx² + x + 1 = (x + 1/2)² + 3/4 > 0。\n除以这个恒正的因子，方向不变。\nx + 1 < 0，即 x < −1。',lesson=4,pdf_page=28)
+
 
 
 def paragraphs(s):
@@ -277,7 +326,7 @@ def task(q, printing=False):
     it=iter(enumerate(keys,1))
     def field(_):
         order,key=next(it)
-        wide=key[0] in '(['
+        wide=key[0] in '([' or key=='empty'
         if printing:
             return '<span class="paperblank"></span>'
         return (f'<label class="slot"><input class="{"wide" if wide else "short"}" data-solution="{escape(key)}" '
@@ -290,12 +339,17 @@ def task(q, printing=False):
 
 
 def render(p):
+    if p['kind']=='休息':
+        return f'''<section class="tea" id="p{p['id']}" hidden><svg viewBox="0 0 122 120" width="112" role="img" aria-label="休息">
+        <g fill="none" stroke="#719586" stroke-width="3" stroke-linecap="round">
+        <path d="M18 48H94V66Q94 94 66 94H46Q18 94 18 66Z M94 55C121 48 121 82 92 79 M10 102H107"/>
+        <path d="M41 37C51 27 30 23 42 12 M57 37C68 24 45 20 58 5 M73 37C83 27 62 23 74 12"/></g></svg></section>'''
     art=p['art']
     body=p['body']
     if p['style']=='front':
         links=[(2,'配方解方程'),(motivation_page,'从方程到函数'),(reading_page,'从图像读解集'),
                (vertex_page,'顶点式'),(explore_page,'动手试一试'),(discriminant_page,'判别式'),
-               (units[0][1],'基础练习'),(units[2][1],'含参练习')]
+               (units[0][1],'基础练习'),(units[2][1],'含参练习'),(21,'零点与解集'),(units[-1][1],'恒成立与退化情形')]
         body='<nav>'+''.join(f'<a href="#p{i}"><small>{idx:02}</small>{label}</a>' for idx,(i,label) in enumerate(links,1))+'</nav>'
     if 'question' in p:
         body=task(p['question'])
@@ -305,10 +359,22 @@ def render(p):
             ('<figure>'+art+'</figure>' if art else '')+'</section>')
 
 
+def reference_link(q, book):
+    if 'web' in q:
+        return web_link(q)
+    if 'reference' in q:
+        book = f'../../reference/pdf/02-不等式/{q["reference"]}.pdf'
+        ref = f'{q["reference"]} · PDF 第 {q["pdf"]} 页'
+    else:
+        ref = f'第一册 · 第 {q["lesson"]} 讲 · 第 {q["printed"]} 页'
+    return f'<a href="{book}#page={q["pdf"]}" target="_blank" rel="noopener">{ref} · {q["source"]} ↗</a>'
+
+
 def teacher(book):
     links=''.join(f'<a href="#g{i}">{name}</a>' for i,(name,_,_) in enumerate(units,1))
     out=[f'<article id="teacher" hidden><a href="{slug}#p1">返回课件</a><h1>二次函数 · 参考答案</h1><nav>'+links+'</nav>',
-         '<h2>从配方到图像</h2><p>先用 h、k 简写配方结果，再推导求根公式。</p>',
+         '<h2>从配方到图像</h2><p>第 2 页　x² = 9 时，x = ±3。<br>(x − 2)² = 9 时，x = 2 ± 3，即 −1 或 5。</p>',
+         '<p>第 3–4 页　a ≠ 0 时，先提出 a，再在括号内加上 (b/2a)²。<br>外面要同时减去 a(b/2a)²，保持总值不变。<br>得到 (x − h)² = −k/a = Δ/(4a²)。<br>Δ &lt; 0 时没有实根。<br>Δ ≥ 0 时，右边的平方根为 √Δ/(2|a|)。<br>因为前面有 ±，分母换成 2a 仍给出同一组根。</p>',
          f'<p>第 {motivation_page} 页　解方程只需找出使 ax² + bx + c 等于 0 的 x。<br>'
          '把同一个式子的值记作 y。<br>研究二次函数时，除了看 y 什么时候等于 0，还要看 x 变化时这个式子的值怎样变化。</p>',
          '<h2>从图像读解集</h2>',
@@ -351,6 +417,8 @@ def teacher(book):
          '全体实数上，开口向上看最小值 k，开口向下看最大值 k。<br>'
          '在 [3, 5] 上，x² − 4 的最小值是 3² − 4 = 5，两个零点都在区间外。</p>']
     for i,(name,_,guide) in enumerate(units,1):
+        if name=='零点与解集':
+            out.append('<h2>第 21 页　从零点到解集</h2>'+slides[20]['body'])
         out.append(f'<h2 id="g{i}">{name}</h2><div class="key">{paragraphs(guide)}</div>')
         for q in questions:
             if q['group']!=i:
@@ -358,7 +426,7 @@ def teacher(book):
             out.append(f"""<div id="q{q['num']}" class="solution">
             <h2>{q['title']} <small>课件第 {q['id']} 页</small></h2>
             {task(q,True)}{answer(q)}
-            <a href="{book}#page={q['pdf']}" target="_blank" rel="noopener">第一册 · 第 {q['lesson']} 讲 · 第 {q['printed']} 页 · {q['source']} ↗</a>
+            {reference_link(q,book)}
             <a href="#teacher">回到目录</a></div>""")
     return ''.join(out)+'</article>'
 
@@ -372,7 +440,8 @@ def write(dest,book):
     def option(p):
         label=f'{p["id"]:02}　{p["title"]}'
         if q := p.get('question'):
-            label+=f' · 教材第 {q["printed"]} 页 {q["source"]}'
+            ref = q['web'][0] if 'web' in q else f'配套第 {q["pdf"]} 页' if q['supplement'] else f'教材第 {q["printed"]} 页'
+            label+=f' · {ref} {q["source"]}'
         return f'<option value="{p["id"]}">{label}</option>'
     choices=''.join(map(option,slides))
     html=f"""<!doctype html>
