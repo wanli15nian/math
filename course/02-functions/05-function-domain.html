@@ -198,6 +198,14 @@ article,.box,h2{scroll-margin:1em}
 .half p{display:block;color:var(--green);font-size:.84em;font-weight:bold;margin-top:.25em}
 .cover h1{font-size:clamp(35px,3.7vw,51px);text-wrap:balance}
 .cover nav{max-width:30em}
+.cover .topic{justify-content:space-between;gap:.5em}
+.cover .topic small{font-family:inherit;font-style:normal;font-size:.8em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cover .topic:not(.practice)+.practice{margin-top:.55em}
+@media(max-width:380px){
+ .cover .topic{font-size:16px}
+ .cover:has(.topic) .tag{font-size:13px;letter-spacing:0}
+ .cover:has(.topic) p[lang=en]{font-size:5.6vw}
+}
 section .eq math,#teacher .eq math{font-family:"Cambria Math",math;math-style:normal}
 form .eq math{font-size:1.16em;margin-block:.45em}
 #teacher .eq math{margin-block:.2em}
@@ -466,6 +474,11 @@ function canonical(s) {
   if (/[<>]/.test(s)) s=s.replace(/(?<![a-z])[ukypvm](?![a-z])/g,'x');
   if(['r','实数集','全体实数','所有实数','实数'].includes(s)) return '(-inf,inf)';
   if(['∅','无解','空集','{}','empty','ø','不存在'].includes(s)) return 'empty';
+  if (/^\{[^{}]+\}$/.test(s)) {
+    const values=s.slice(1,-1).split(/[,、]/).map(scalar);
+    if (values.some(v=>v===null || v.endsWith('inf'))) return null;
+    return '{'+[...new Set(values)].sort().join(',')+'}';
+  }
   const except=/^(?:x(?:!=|≠)|r[\\∖-]\{([^{}]+)\}$)/.exec(s);
   if(except) {
     const v=scalar(except[1] || s.slice(except[0].length));

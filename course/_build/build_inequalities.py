@@ -276,12 +276,14 @@ def build_catalog(decks=DECKS, out=OUT, chapter=7, name='不等式', english='In
         section.append(f'<a class="card" href="{deck.slug}"><small>{number}　·　{amount}　·　{len(deck.slides)} 页</small>'
                      f'<h2>{escape(deck.title)}</h2><p>{escape(deck.description.rstrip("。"))}。</p></a>')
     total = sum(len(d.questions) for d in decks)
+    examples = sum(q.get('kind') == '例题' for d in decks for q in d.questions)
+    counts = f'{examples} 道例题　·　{total-examples} 道练习' if examples else f'{total} 道练习'
     catalog = '\n    '.join(f'<h2 class="section-title">{name}</h2><nav class="grid">{"".join(items)}</nav>'
                             for name, items in cards.items())
     write('index.html', f'第 {chapter} 章 · {name}', f"""<main class="catalog"><a class="back" href="../index.html">← 课程目录</a>
     <header class="chapter"><small>第 {chapter} 章　/　{english}</small>
     <h1>{name}</h1><p class="lead">{lead}</p>
-    <div class="small">{len(decks)} 份课件　·　{total} 道练习</div></header>
+    <div class="small">{len(decks)} 份课件　·　{counts}</div></header>
     {catalog}
     <h2 class="section-title">老师资料</h2><nav class="site-links"><a href="课件规划.md">课件规划</a>
     <a href="sources.html">题源索引</a></nav><footer>用左右方向键翻页，或从页码菜单跳转。每课的老师入口可打开当前页的讲解与答案。</footer></main>""",

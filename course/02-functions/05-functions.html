@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>函数 · A1 数学</title><style>/* Shared classroom and handout styles, embedded by build_inequalities.py. */
+:root{--ink:#163d36;--green:#096c59;--pale:#edf5eb;--rule:#d2dfd5;--rust:#b44a26;--dim:#536e66;--paper:#fbfaf5}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:18px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+[hidden]{display:none!important}
+a{color:var(--green);text-underline-offset:4px}
+a:hover,summary:hover{color:var(--rust)}
+button,input,select{font:inherit;color:inherit;min-width:0}
+select,button{padding:7px 14px;background:#fffefa;border:1px solid #adbfaf;border-radius:7px;cursor:pointer}
+button:hover:not(:disabled),.card:hover{background:var(--pale);border-color:var(--green)}
+button:disabled{cursor:default;opacity:.4}
+:focus-visible{outline:3px solid #cb7336;outline-offset:3px}
+#deck{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto 3px}
+header,footer{display:flex;align-items:center;gap:18px;font-size:15px;padding:12px 3.5vw;border-bottom:1px solid var(--rule)}
+header a,footer a,nav a,.card{text-decoration:none}
+footer{border-top:1px solid var(--rule);border-bottom:none}
+select{width:min(32vw,315px);text-overflow:ellipsis}
+#count{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--dim)}
+.progress{background:var(--green)}
+main{overflow:auto;display:flex;flex-direction:column;padding:3vh 6vw}
+section{margin:auto;width:100%;max-width:1120px;line-height:1.56;font-size:clamp(21px,1.85vw,29px)}
+h1,h2,h3,h4,p{margin:0;line-height:1.4}
+h1{font-size:1.64em;margin:.24em 0 .55em;letter-spacing:.02em}
+h1 span{font-size:.48em;display:inline-block}
+[lang=en],small,.note,.ref{color:var(--dim);font-weight:400;letter-spacing:0}
+.tag,small,.ref,.note{font-size:clamp(15px,1.1vw,18px)}
+.tag{font-weight:bold;color:var(--green);letter-spacing:.06em}
+p{line-height:1.55;margin:.32em 0;text-wrap:pretty}
+strong,h4{color:var(--green)}
+.box{border-left:5px solid #83bc99;background:var(--pale);padding:.45em .9em;margin:.86em 0}
+.box:last-child{margin-bottom:0}
+.box p{margin:.16em 0}
+.laws{display:grid;gap:1em}
+.laws .box{display:grid;grid-template-columns:8em minmax(0,1fr);align-items:center;margin:0;padding:1em}
+.laws p{font:1.3em/1.35 "Cambria Math",Cambria,serif}
+.laws p{display:grid;grid-template-columns:1fr 2.4em 1fr;white-space:nowrap;margin:0}
+.laws p span:first-child{text-align:right}
+.laws p span:nth-child(2){text-align:center;color:var(--green)}
+.products p{grid-template-columns:1.45fr 2.4em 1fr;align-items:center}
+.products p+p{margin-top:.55em}
+.products math{math-style:normal;justify-self:start}
+.laws .condition{color:var(--rust)}
+.powers .box{display:grid;grid-template-columns:1fr 2.2fr 1.3fr;align-items:center;padding:1em}
+.powers .box div,.powers .box>math{font:1.3em/1.6 "Cambria Math",Cambria,serif;white-space:nowrap}
+.powers .box>math{color:var(--green)}
+@media(max-width:720px){
+ .powers .box{grid-template-columns:1.8fr 1fr;gap:.5em;padding:.75em}
+ .powers strong{grid-column:1/-1}
+ .powers .box div,.powers .box>math{font-size:clamp(16px,4.9vw,22px)}
+}
+.multiply table,.choice-table{border-collapse:collapse;width:100%;margin:1em 0;text-align:center}
+.multiply th,.choice-table thead{background:var(--pale);color:var(--green)}
+.multiply th,.multiply td{padding:.62em 0}
+.multiply th:first-child{width:42%}
+.multiply th+th,.multiply td+td{border-left:4px solid #83bc99}
+.multiply td{border-bottom:1px solid var(--rule);font:1.3em/1.35 "Cambria Math",Cambria,serif;white-space:nowrap}
+.multiply td span{display:inline-block;text-align:left}
+.multiply td:first-child span{width:4.5em}
+.multiply td+td{background:#f2f7ef}
+.multiply td+td span:first-child{width:3em}
+.multiply td+td span:nth-child(2){width:2em;color:var(--green)}
+.multiply td+td span:last-child{width:6.2em}
+.multiply tr:last-child td span:last-child{color:var(--rust)}
+.choice-table th,.choice-table td{padding:.32em .18em;border-bottom:1px solid var(--rule);white-space:nowrap}
+.choice-table td,.choice-table thead th:not(:first-child){font:1.1em/1.35 "Cambria Math",Cambria,serif}
+.choice-table th:first-child{font-size:.85em}
+.choice-table button{padding:.15em .65em}
+form .choice-table tbody tr{cursor:pointer}
+form .choice-table tbody tr:hover,.choice-table tr:has([aria-pressed=true]){background:var(--pale)}
+.choice-table button[aria-pressed=true]{background:var(--green);color:white}
+@media(max-width:720px){
+ .multiply td{font-size:clamp(16px,4.8vw,23px)}
+ .multiply td:first-child span{display:block;margin:auto;text-align:center}
+ .multiply td+td span:first-child,.multiply td+td span:nth-child(2){width:auto;margin-right:.4em}
+ .multiply td+td span:last-child{width:auto}
+ .multiply th:first-child{width:36%}
+ .multiply th{font-size:.9em}
+ .choice-table{font-size:clamp(12px,3.55vw,19px)}
+ .choice-table th,.choice-table td{padding:.55em .06em}
+ .choice-table button{min-width:2em;padding:.3em .1em}
+ #teacher .choice-table{font-size:clamp(11px,3.25vw,17px)}
+}
+@media(max-width:960px){
+ .laws{gap:.75em}
+ .laws .box{display:block;padding:.6em .7em}
+ .laws p{font-size:clamp(18px,5.3vw,25px);line-height:1.35;margin:.35em 0 0;grid-template-columns:1fr 1.65em 1fr}
+ .products p{grid-template-columns:1.7fr 1.65em 1fr}
+}
+@media(max-width:370px){
+ .laws p{font-size:16px}
+}
+.eq,.case,.options,.frac,.fields{font-family:"Cambria Math",Cambria,"Microsoft YaHei",serif}
+.eq{padding-left:1em;font-size:1.1em;line-height:1.4}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.91em;line-height:1.06;margin:0 .12em}
+.frac>span{padding:.07em .18em}
+.frac>span:first-child{border-bottom:1px solid}
+.split{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:4%;align-items:center}
+.cover h1{font-size:clamp(42px,4.5vw,72px);margin:.1em 0}
+.cover p{font:1.15em Georgia,serif;margin:0;color:var(--green)}
+.cover nav{display:grid;margin-top:1.4em;font-size:.85em}
+.cover a{border-bottom:1px solid var(--rule);padding:.33em .1em;display:flex;align-items:center;gap:1em}
+.cover a:hover{background:var(--pale)}
+.cover small{font:italic .86em Georgia;color:var(--rust)}
+.tea{display:grid;place-items:center}
+figure{margin:0;width:100%}
+figure svg{width:100%;display:block;overflow:hidden}
+figure label,.marks{display:flex;gap:12px;justify-content:center;align-items:center;line-height:1.35;font-size:.85em}
+figure input{accent-color:var(--green);width:70%}
+output{font-variant-numeric:tabular-nums;min-width:3.2em}
+.marks{margin:.6em 0}
+.marks button{font-size:.83em;padding:4px 10px}
+figcaption{text-align:center;font-size:.82em;line-height:1.6}
+figcaption b{color:var(--rust)}
+form{margin-top:1em}
+.fields,.options{display:flex;align-items:center;flex-wrap:wrap;gap:.45em 1.15em;margin:.65em 0}
+.fields>span,.options>span{display:inline-flex;align-items:center;gap:.38em}
+.options{background:#f1f3eb;padding:.55em .85em;justify-content:space-between}
+.options:has(>span:nth-child(2):last-child){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr))}
+.entry{display:inline-flex;position:relative;vertical-align:middle;align-items:center;padding-right:1em}
+.entry b{font:bold .8em sans-serif;position:absolute;right:0}
+.entry input{width:4.1em;text-align:center;background:white;border:1px solid #97b7a9;border-bottom:2px solid var(--green);padding:.18em;border-radius:5px;line-height:1.36}
+.entry.range input{width:7.5em}
+.entry[data-ok="yes"]{color:#126541}
+.entry[data-ok="yes"] input{background:#e2f4e7}
+.entry[data-ok="no"]{color:#aa3616}
+.entry[data-ok="no"] input{background:#fff1e7;border-color:#b45726}
+.check{display:flex;align-items:center;gap:14px;font-size:17px;margin:1.4em 0 .25em}
+.check button,#next{color:white;background:var(--green);border-color:var(--green)}
+.check button:hover:not(:disabled),#next:hover:not(:disabled){background:#084f40}
+.note{margin:1.6em 0 1em}
+details{border-top:1px solid var(--rule);padding-top:.5em}
+summary{color:var(--green);font-size:.85em;cursor:pointer}
+.work{font-size:.82em}
+.case{display:grid;grid-template-columns:1fr 1.65fr 1.25fr;gap:.4em;margin:.25em 0}
+.case span:first-child{font-weight:bold}
+#teacher,.catalog{max-width:1040px;padding:36px 5vw 90px;margin:auto}
+article h1{margin:.65em 0;font-size:2em}
+article h2{font-size:1.55em;margin:1.75em 0 .5em}
+article h3{font-size:1.25em;margin:.5em 0}
+article h4{margin:1.05em 0 .35em}
+article nav,.ref{display:flex;flex-wrap:wrap;gap:.65em 1.25em}
+article nav a{text-decoration:underline}
+article article{margin:1.35em 0;padding:1.4em;background:#fffefa;border:1px solid var(--rule);border-radius:9px}
+article,.box,h2{scroll-margin:1em}
+.ref{border-top:1px solid var(--rule);padding-top:1em;margin-top:1.25em;justify-content:space-between}
+.blank{display:inline-block;border-bottom:1px solid;min-width:3em;margin:0 .2em}
+.blank.range{min-width:6em}
+.answer{margin-top:.45em}
+.catalog .tag{margin-top:2em}
+.catalog h1,.card h2{margin:.15em 0 .4em}
+.card{display:block;border:1px solid var(--rule);border-radius:10px;padding:1.25em;background:white;margin:1.5em 0}
+.card p{margin:0;color:var(--dim)}
+.row{display:grid;grid-template-columns:5em 1fr 1fr;gap:1em;padding:.85em 0;border-top:1px solid var(--rule);font-size:16px}
+@media(min-width:801px) and (max-height:820px){
+ main{padding-block:14px}section{font-size:clamp(20px,1.75vw,24px)}.box{margin:.65em 0}
+ .cover a{padding:.23em .1em}.cover nav{margin-top:1em}figure svg{max-height:37vh}.cover svg{max-height:55vh}
+}
+@media(max-width:800px){
+ .split{grid-template-columns:1fr;gap:1em}figure{max-width:440px;margin:auto}
+ main{padding:20px 5vw}section{font-size:19px}h1{font-size:1.5em}h1 span{display:block;font-size:16px;margin-top:.35em}
+ .box{padding:.5em .7em}.eq{font-size:1em;padding:0}
+ .cover a{font-size:18px}.cover h1{font-size:39px}.cover p{font-size:22px}
+ .cover figure{max-width:280px}.fields,.options{gap:.55em 1em}
+ .options{display:grid;grid-template-columns:1fr 1fr;padding:.55em;font-size:.94em}
+ header,footer{font-size:14px;padding:10px 12px;gap:8px}
+ footer button,select{padding:7px 8px}select{width:0;flex:1}
+ .tag,small,.note,.ref{font-size:14px}
+ .case{grid-template-columns:1fr 1fr;gap:.12em .45em;padding:.38em 0}
+ .case span:first-child{grid-column:1/-1}
+ #teacher,.catalog{font-size:17px;padding:20px 4vw 52px}article article{padding:.9em}
+ article h1{font-size:1.6em}.row{display:flex;flex-direction:column;gap:.3em}
+ .work{font-size:.92em}
+}
+@media(max-width:430px){
+ header,footer{font-size:13px;gap:6px}footer button{padding-inline:6px}
+ .case{display:flex;flex-direction:column}.entry input{font-size:18px}
+ form .eq,#teacher .eq{font-size:clamp(16px,4.8vw,19px)}
+ form p .entry.short input{width:3.1em}
+ .options{font-size:16px;gap:10px 5px}
+}
+@media print{body{background:white}#teacher{padding:0}article article,.box{break-inside:avoid}footer,header,.progress{display:none}#deck{display:block}main{overflow:visible}}
+.region{width:100%;max-width:410px;margin:auto;text-align:center}
+.region svg{display:block;width:100%;max-height:48vh}
+.region figcaption{font-size:.78em;color:var(--dim)}
+.work .split,#teacher .split{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1em}
+@media(max-width:800px){
+ .work .split,#teacher .split{grid-template-columns:minmax(0,1fr)}
+ .fields>span{max-width:100%;flex-wrap:wrap}
+ .region svg{max-height:none}
+}
+
+.function-examples{border-collapse:collapse;width:100%;text-align:center;margin-bottom:1em}
+.function-examples th{background:var(--pale);color:var(--green);padding:.4em}
+.function-examples td{width:33.33%;border-bottom:1px solid var(--rule);padding:.5em 0;font:1.1em/1.35 "Cambria Math",Cambria,serif}
+.function-examples span{display:block;font:.72em/1.55 "Microsoft YaHei",sans-serif;color:var(--dim)}
+.function-values{display:flex;justify-content:space-between;flex-wrap:wrap;font:1.05em/1.7 "Cambria Math",Cambria,serif}
+@media(max-width:800px){
+ .function-values{flex-direction:column}
+ .function-examples{font-size:clamp(15px,4vw,20px)}
+ .function-examples span{font-size:14px}
+}
+.limits table{border-collapse:collapse;width:100%;line-height:1.35}
+.limits th,.limits td{padding:.44em .85em;border-bottom:1px solid var(--rule);text-align:left}
+.limits th{background:var(--pale);color:var(--green);font-size:.9em}
+.limits td:first-child,.limits>table td:nth-child(2){font:1.05em "Cambria Math",Cambria,"Microsoft YaHei",serif}
+.limits>table td:nth-child(2){color:var(--green);font-weight:bold}
+.limits math{math-style:normal}
+.limits details{border:0;margin-top:.45em}
+.limits details table{margin:.65em 0;font-size:.9em}
+.limits details p{font-size:.86em}
+@media(max-width:800px){
+ .limits{font-size:clamp(15px,4.5vw,19px)}
+ .limits th,.limits td{padding:.6em .32em}
+ .limits>table tr>:first-child{width:33%;white-space:nowrap}
+ .limits>table tr>:nth-child(2){white-space:nowrap;width:29%}
+ .limits details td:first-child{width:37%}
+ .limits summary{line-height:1.55}
+}
+.compare-maps{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin-top:.85em;font-size:clamp(17px,1.45vw,22px)}
+.compare-maps h2{color:var(--green);font-size:1.18em;border-bottom:2px solid #83bc99;padding-bottom:.24em}
+.compare-maps .invalid h2{color:var(--rust);border-color:#dfac98}
+.correspondence{display:grid;grid-template-columns:42% 1fr;gap:3%;align-items:center;padding:.45em 0}
+.correspondence+.correspondence{border-top:1px solid var(--rule)}
+.correspondence svg{max-height:21vh}
+.correspondence text{font-size:31px}
+.correspondence p{color:var(--dim);margin-bottom:0}
+@media(max-width:920px){
+ .compare-maps{grid-template-columns:1fr;gap:1em}
+ .correspondence{grid-template-columns:min(42%,220px) 1fr}
+}
+@media(max-width:500px){
+ .compare-maps{font-size:16px}
+ .correspondence text{font-size:36px}
+}
+.pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.5em;text-align:center;margin:.6em 0}
+.pair>div+div{border-left:1px solid var(--rule)}
+.pair svg{max-height:32vh}
+.pair b{color:var(--green);font-weight:500}
+figure svg{fill:var(--ink);font-size:17px}
+.grid{stroke:#b0c5bc;stroke-dasharray:4 4;fill:none}
+.example .tag{font-size:.72em}
+.example h1{font-size:1.32em}
+.example form{margin:.5em 0 .9em}
+.example .eq:has(math){margin-block:.7em}
+.example math, #teacher math{math-style:normal;font-size:1.15em}
+.piece{display:inline-flex;align-items:center;font-family:"Cambria Math",serif;line-height:1.55}
+.brace{font-size:3.2em;line-height:1;margin:0 .1em}
+.example .split svg,#teacher svg{max-height:32vh}
+.example form .entry input[data-key^="{"]{width:10em}
+.example .fields>span{max-width:100%;flex-wrap:wrap}
+.example form:has(input[data-union]) .entry input[data-union]{width:min(13em,76vw)}
+.example .work{font-size:.92em}
+.example details[open] summary{margin-bottom:.55em}
+.example .options{gap:.6em 1em}
+.example:has(details[open]) form .note{display:none}
+@media(min-width:801px){
+ .example:has(details[open]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 4%;align-items:start;font-size:clamp(19px,1.58vw,25px)}
+ .example:has(details[open]) :is(h1,.tag){grid-column:1/-1}
+ .example details[open]{border-top:none;border-left:1px solid var(--rule);padding:0 0 0 7%}
+ .example:has(details[open]) .split{grid-template-columns:1fr;gap:0}
+ .example:has(details[open]) .split svg{max-height:25vh}
+ .example:has(details[open]) .options{display:grid;grid-template-columns:repeat(2,1fr)}
+ .example:has(details[open]) .palette{display:inline-flex;margin:0 .8em 0 0}
+ .example:has(details[open]) .marking{display:inline-flex;margin:0}
+}
+@media(max-width:800px){
+ section h1{text-wrap:balance;font-size:clamp(23px,7vw,28px)}
+ .pair:not(:has(b)) svg text{font-size:32px}
+ .pair{gap:.6em;font-size:16px}
+ .pair svg{font-size:22px}
+ .pair:has(b){grid-template-columns:1fr;gap:1em}
+ .pair>div+div{border:0}
+ .pair:has(b) svg{max-height:22vh}
+ .example .split svg{max-height:28vh}
+ .example .options{grid-template-columns:1fr 1fr}
+ .example form .entry input[data-key^="{"]{max-width:67vw}
+ .example .work .eq{overflow-wrap:anywhere}
+}
+
+#deck header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 3vw;font-size:14px;line-height:1.5}
+#deck header nav{display:flex;align-items:center;gap:10px;white-space:nowrap}
+#deck header button{padding:8px 13px;border-radius:8px}
+@media(max-width:720px){
+ #deck header{padding:8px 12px;gap:6px}
+ #deck header nav{gap:8px;font-size:13px}
+ #deck header button{padding:6px 10px}
+}
+@media(max-width:380px){
+ #deck header{font-size:12px;padding:7px 8px}
+ #deck header nav{font-size:12px;gap:6px}
+ #deck header button{padding:5px 7px}
+}
+@media(max-height:740px){
+ #deck header{padding-block:6px}
+}
+form .note{font-size:17px;color:#536e66;line-height:1.5;margin:10px 0}
+form .palette,form .marking{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0}
+form .palette button{font:18px/1.25 "Cambria Math","Microsoft YaHei",serif;min-width:37px;padding:5px 9px;color:#163d36;background:#fffefa;border:1px solid #adbfaf}
+form .palette button:hover{background:#e1efe7;color:#096c59}
+form .marking{font-size:17px;gap:14px;margin:14px 0 0}
+form .marking button{background:#096c59;color:white;border-color:#096c59}
+form .marking button:hover{background:#10594e}
+form :is(.entry,.slot){position:relative;gap:0;padding-right:0}
+form :is(.entry,.slot) b{position:absolute;right:5px;pointer-events:none;font:14px/1.3 "Microsoft YaHei",sans-serif;width:auto}
+form [data-mark="right"] b{color:#166f61}
+form [data-mark="wrong"] b{color:#9b351d}
+form [data-mark="pending"] b{inset:50% 0 auto;transform:translateY(-50%);text-align:center;color:#536e66}
+form :is([data-mark="right"],[data-mark="wrong"]) input{padding-right:20px}
+form .field:has(.ratio) [data-mark] input{padding-right:.5em}
+form .field:has(.ratio) [data-mark] b{top:100%;bottom:auto;left:0;right:0;transform:none;width:auto;text-align:center}
+form .field:has(.ratio) + .palette{margin-top:1.2em}
+form input[data-kind="区间"],form .entry.range input{width:10em;max-width:70vw}
+form input[data-union]{width:14em}
+form input[data-kind="数值"]{width:4.5em}
+form :is(.entry,.slot) input{height:2em}
+@media(max-width:720px){
+ form .palette{gap:4px}
+ form .palette button{min-width:32px;padding-inline:6px;font-size:17px}
+ form .marking,form .note{font-size:15px}
+ form input[data-kind="区间"],form .entry.range input{width:min(10em,68vw)}
+ form input[data-union]{width:76vw}
+}
+@media(min-width:900px) and (max-height:850px){
+ .practice:has(.worked-answer[open]) form{display:flex;flex-wrap:wrap;gap:.3em 1em;align-items:center}
+ .practice:has(.worked-answer[open]) form p{width:100%}
+ .practice:has(.worked-answer[open]) form :is(.field,.palette,.marking){margin:0}
+ .practice:has(.worked-answer[open]) form .note{display:none}
+ .practice:has(.worked-answer[open]) form .field:has(.ratio){margin-bottom:.65em}
+ section:has(.choice-table) form{margin-top:.4em}
+ section:has(.choice-table) .choice-table{margin:.5em 0}
+ section:has(.work .region):has(details[open]){font-size:19px}
+ section:has(.work .region):has(details[open]) :is(.note,h1,p){margin-block:.16em}
+ .work .region svg{max-height:36vh}
+}
+</style></head><body><div id="deck">
+    <header><strong>05 · 函数</strong>
+<nav aria-label="课程导航"><a href="index.html">本章目录</a>
+<button type="button" id="cover" onclick="location.hash='p1'">封面</button>
+<a id="guide" href="?teacher#teacher" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>
+    <main><section id="p1" data-num="" hidden class="cover split"><div><div class="tag">A1 数学　/　第 2 章　/　基础过关　/　05</div>
+        <h1>函数</h1><p lang="en">Functions</p><nav><a href="#p2"><small>01</small>函数的定义</a><a href="#p13"><small>02</small>函数三要素</a><a href="#p19"><small>03</small>具体函数的定义域</a><a href="#p23"><small>04</small>抽象函数的定义域</a><a href="#p28"><small>05</small>求函数解析式</a><a href="#p34"><small>06</small>求函数值域</a></nav></div><figure><svg viewBox="0 0 360 250" role="img" aria-label="−1 对应 1，0 对应 0，1 对应 1" font-family="Cambria Math,Microsoft YaHei,serif" text-anchor="middle"><ellipse cx="71" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="71" y="24" font-size="24" fill="#096c59">A</text><text x="71" y="85" font-size="24" fill="#163d36">−1</text><text x="71" y="145" font-size="24" fill="#163d36">0</text><text x="71" y="205" font-size="24" fill="#163d36">1</text><ellipse cx="289" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="289" y="24" font-size="24" fill="#096c59">B</text><text x="289" y="85" font-size="24" fill="#163d36">0</text><text x="289" y="145" font-size="24" fill="#163d36">1</text><text x="289" y="205" font-size="24" fill="#163d36">2</text><g transform="translate(94 77) rotate(19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 137) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 197) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><text x="180" y="58" fill="#096c59" font-size="22">x ↦ x²</text></svg></figure></section><section id="p2" data-num="" hidden><div class="tag">讲解　/　01　映射</div><h1>映射 <span lang="en">Mapping</span></h1><div class="split"><div><div class="box"><p>A、B 是两个非空集合。</p><p>按法则 f，A 中的<strong>每一个</strong>元素在 B 中都有<strong>唯一确定</strong>的元素与之对应，就称 f：A → B 为<strong>映射</strong>。</p></div><p>图中这两种情况都允许：</p><p>1）a 和 c 都指向 v。</p><p>2）w 没有箭头指向它。</p></div><figure><svg viewBox="0 0 360 250" role="img" aria-label="a 对应 v，b 对应 u，c 对应 v" font-family="Cambria Math,Microsoft YaHei,serif" text-anchor="middle"><ellipse cx="71" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="71" y="24" font-size="24" fill="#096c59">A</text><text x="71" y="85" font-size="24" fill="#163d36">a</text><text x="71" y="145" font-size="24" fill="#163d36">b</text><text x="71" y="205" font-size="24" fill="#163d36">c</text><ellipse cx="289" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="289" y="24" font-size="24" fill="#096c59">B</text><text x="289" y="85" font-size="24" fill="#163d36">u</text><text x="289" y="145" font-size="24" fill="#163d36">v</text><text x="289" y="205" font-size="24" fill="#163d36">w</text><g transform="translate(94 77) rotate(19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 137) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 197) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><text x="180" y="58" fill="#096c59" font-size="22">f</text></svg></figure></div></section><section id="p3" data-num="" hidden><div class="tag">讲解　/　01　函数的定义</div><h1>函数 <span lang="en">Function</span></h1><div class="split"><div><div class="box"><p>当 A、B 都是<strong>数集</strong>时，这样的映射称为<strong>函数</strong>。</p><p>函数记作 y = f(x)，x ∈ A。</p><p>A 中的<strong>每一个</strong>数 x，都有<strong>唯一的</strong> y 与之对应。</p></div><p>图中，A = {−1, 0, 1}，B = {0, 1, 2}。</p><p class="eq">y = f(x) = x²</p></div><figure><svg viewBox="0 0 360 250" role="img" aria-label="−1 对应 1，0 对应 0，1 对应 1" font-family="Cambria Math,Microsoft YaHei,serif" text-anchor="middle"><ellipse cx="71" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="71" y="24" font-size="24" fill="#096c59">A</text><text x="71" y="85" font-size="24" fill="#163d36">−1</text><text x="71" y="145" font-size="24" fill="#163d36">0</text><text x="71" y="205" font-size="24" fill="#163d36">1</text><ellipse cx="289" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="289" y="24" font-size="24" fill="#096c59">B</text><text x="289" y="85" font-size="24" fill="#163d36">0</text><text x="289" y="145" font-size="24" fill="#163d36">1</text><text x="289" y="205" font-size="24" fill="#163d36">2</text><g transform="translate(94 77) rotate(19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 137) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 197) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><text x="180" y="58" fill="#096c59" font-size="22">x ↦ x²</text></svg></figure></div></section><section id="p4" data-num="" hidden><div class="tag">讲解　/　01　函数的定义</div><h1>每个 x 恰好对应一个 y</h1><p>A = {−1, 0, 1}，B = {0, 1, 2}。从 A 中的每个数出发，都应恰有一条箭头。</p><div class="compare-maps"><div><h2>允许</h2><div class="correspondence"><figure><svg viewBox="0 0 360 250" role="img" aria-label="−1 对应 1，0 对应 0，1 对应 1" font-family="Cambria Math,Microsoft YaHei,serif" text-anchor="middle"><ellipse cx="71" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="71" y="24" font-size="24" fill="#096c59">A</text><text x="71" y="85" font-size="24" fill="#163d36">−1</text><text x="71" y="145" font-size="24" fill="#163d36">0</text><text x="71" y="205" font-size="24" fill="#163d36">1</text><ellipse cx="289" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="289" y="24" font-size="24" fill="#096c59">B</text><text x="289" y="85" font-size="24" fill="#163d36">0</text><text x="289" y="145" font-size="24" fill="#163d36">1</text><text x="289" y="205" font-size="24" fill="#163d36">2</text><g transform="translate(94 77) rotate(19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 137) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 197) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><circle cx="289" cy="137" r="22" stroke="#096c59" stroke-width="3" fill="none"/></svg></figure><div><b>多个 x 对应同一个 y</b><p>y = x² 时，−1 和 1 都对应 1。</p></div></div><div class="correspondence"><figure><svg viewBox="0 0 360 250" role="img" aria-label="−1 对应 1，0 对应 0，1 对应 1" font-family="Cambria Math,Microsoft YaHei,serif" text-anchor="middle"><ellipse cx="71" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="71" y="24" font-size="24" fill="#096c59">A</text><text x="71" y="85" font-size="24" fill="#163d36">−1</text><text x="71" y="145" font-size="24" fill="#163d36">0</text><text x="71" y="205" font-size="24" fill="#163d36">1</text><ellipse cx="289" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="289" y="24" font-size="24" fill="#096c59">B</text><text x="289" y="85" font-size="24" fill="#163d36">0</text><text x="289" y="145" font-size="24" fill="#163d36">1</text><text x="289" y="205" font-size="24" fill="#163d36">2</text><g transform="translate(94 77) rotate(19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 137) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 197) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><circle cx="289" cy="197" r="22" stroke="#096c59" stroke-width="3" fill="none"/></svg></figure><div><b>B 中有的数取不到</b><p>y = x² 时，x 取遍 A 中的数，y 只能取到 0 和 1，取不到 2。</p></div></div></div><div class="invalid"><h2>不允许</h2><div class="correspondence"><figure><svg viewBox="0 0 360 250" role="img" aria-label="−1 对应 1，0 对应 0，1 没有对应的数" font-family="Cambria Math,Microsoft YaHei,serif" text-anchor="middle"><ellipse cx="71" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="71" y="24" font-size="24" fill="#096c59">A</text><text x="71" y="85" font-size="24" fill="#163d36">−1</text><text x="71" y="145" font-size="24" fill="#163d36">0</text><text x="71" y="205" font-size="24" fill="#163d36">1</text><ellipse cx="289" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="289" y="24" font-size="24" fill="#096c59">B</text><text x="289" y="85" font-size="24" fill="#163d36">0</text><text x="289" y="145" font-size="24" fill="#163d36">1</text><text x="289" y="205" font-size="24" fill="#163d36">2</text><g transform="translate(94 77) rotate(19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 137) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><circle cx="71" cy="197" r="22" stroke="#b44a26" stroke-width="3" fill="none"/></svg></figure><div><b>有的 x 没有对应的 y</b><p>没有从 1 出发的箭头。</p></div></div><div class="correspondence"><figure><svg viewBox="0 0 360 250" role="img" aria-label="−1 对应 1，0 对应 0，1 对应 1，1 对应 2" font-family="Cambria Math,Microsoft YaHei,serif" text-anchor="middle"><ellipse cx="71" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="71" y="24" font-size="24" fill="#096c59">A</text><text x="71" y="85" font-size="24" fill="#163d36">−1</text><text x="71" y="145" font-size="24" fill="#163d36">0</text><text x="71" y="205" font-size="24" fill="#163d36">1</text><ellipse cx="289" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="289" y="24" font-size="24" fill="#096c59">B</text><text x="289" y="85" font-size="24" fill="#163d36">0</text><text x="289" y="145" font-size="24" fill="#163d36">1</text><text x="289" y="205" font-size="24" fill="#163d36">2</text><g transform="translate(94 77) rotate(19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 137) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 197) rotate(-19.23)" stroke="#b44a26" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 197) rotate(0.0)" stroke="#b44a26" stroke-width="2.4" fill="none"><path d="M0 0H172l-10 -5m10 5l-10 5"/></g><circle cx="71" cy="197" r="22" stroke="#b44a26" stroke-width="3" fill="none"/></svg></figure><div><b>一个 x 对应多个 y</b><p>从 1 出发的两条箭头分别指向 1 和 2。</p></div></div></div></div></section><section id="p5" data-num="" hidden><div class="tag">讲解　/　01　函数的定义</div><h1>f(−1) 表示什么？ <span lang="en">Function value</span></h1><div class="split"><div><p>图中的函数是 f(x) = x²。它把每个数平方。</p><p>f(−1) 表示 x = −1 时的函数值。</p><p>把 x² 中的 x 换成 −1，就得到</p><p class="eq">f(−1) = (−1)² = 1。</p><p>这就是图中从 −1 指向 1 的那条箭头。</p><div class="box"><p>在 y = f(x) 中，x 叫作<strong>自变量</strong>。</p><p>当 x 取一个确定的数时，对应的 y 叫作<strong>函数值</strong>。</p></div></div><figure><svg viewBox="0 0 360 250" role="img" aria-label="−1 对应 1，0 对应 0，1 对应 1" font-family="Cambria Math,Microsoft YaHei,serif" text-anchor="middle"><ellipse cx="71" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="71" y="24" font-size="24" fill="#096c59">A</text><text x="71" y="85" font-size="24" fill="#163d36">−1</text><text x="71" y="145" font-size="24" fill="#163d36">0</text><text x="71" y="205" font-size="24" fill="#163d36">1</text><ellipse cx="289" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="289" y="24" font-size="24" fill="#096c59">B</text><text x="289" y="85" font-size="24" fill="#163d36">0</text><text x="289" y="145" font-size="24" fill="#163d36">1</text><text x="289" y="205" font-size="24" fill="#163d36">2</text><g transform="translate(94 77) rotate(19.23)" stroke="#b44a26" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 137) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 197) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g fill="none" stroke="#b44a26" stroke-width="3"><circle cx="71" cy="77" r="22"/><circle cx="289" cy="137" r="22"/></g><text x="180" y="58" fill="#096c59" font-size="22">x ↦ x²</text></svg></figure></div></section><section id="p6" data-num="1" hidden class="example"><div class="tag">例题　/　01　函数的定义</div><h1>例题 01</h1><form><p>已知 f(x) = 2x − 5。</p><div class="fields"><span>（1）f(−3) = <label class="entry short"><input data-key="-11" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="fields"><span>（2）f(2) = <label class="entry short"><input data-key="-1" aria-label="第 2 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form><details><summary>查看答案</summary><div class="work"><p>（1）求 f(−3)，就是把 2x − 5 中的 x 换成 −3。</p><p class="eq">f(−3) = 2 × (−3) − 5</p><p class="eq">　　　 = −6 − 5 = −11。</p><p>（2）求 f(2)，把同一个式子中的 x 换成 2。</p><p class="eq">f(2) = 2 × 2 − 5 = −1。</p><div class="box"><p>（1）f(−3) = −11</p><p>（2）f(2) = −1</p></div></div></details></section><section id="p7" data-num="2" hidden class="example"><div class="tag">例题　/　01　函数的定义</div><h1>例题 02</h1><form><p>已知 P = {x | 0 ≤ x ≤ 4}，Q = {y | 0 ≤ y ≤ 2}。</p><p>下列从 P 到 Q 的对应关系中，哪一个不能构成函数？</p><div class="options"><span>①　x ↦ x/2</span><span>②　x ↦ x/3</span><span>③　x ↦ 2x/3</span><span>④　x ↦ √x</span></div><div class="fields"><span>填写序号　<label class="entry short"><input data-key="3" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form><details><summary>查看答案</summary><div class="work"><p>每个式子对 P 中的每个 x 都给出唯一的数，还要检查这个数是否在 Q 中。</p><p>③ 取 x = 4，得到 y = 8/3 &gt; 2。这个 y 不在 Q 中，所以③不符合要求。</p><p>① 0 ≤ x/2 ≤ 2</p><p>② 0 ≤ x/3 ≤ 4/3</p><p>④ 0 ≤ √x ≤ 2</p><p>其余三个式子得到的 y 都在 Q 中。</p><div class="box"><p>③</p></div></div></details></section><section id="p8" data-num="" hidden><div class="tag">讲解　/　01　函数的定义</div><h1>求 f(3) 和解 f(x) = 3 有什么区别？</h1><p>设 f(x) = 2x + 1，x 可以取任意实数。</p><div class="box"><p><strong>求 f(3)</strong>，已知 x = 3，求对应的 y。</p></div><p>把 3 代入 2x + 1。</p><p class="eq">f(3) = 2 × 3 + 1 = 7。</p><div class="box"><p><strong>解 f(x) = 3</strong>，已知 y = 3，求对应的 x。</p></div><p>把 f(x) 换成 2x + 1，得到方程</p><p class="eq">2x + 1 = 3，所以 x = 1。</p></section><section id="p9" data-num="3" hidden class="example"><div class="tag">练习　/　01　函数的定义</div><h1>练习 03</h1><form><p>已知 f(x) = 8 − 3x。</p><div class="fields"><span>（1）f(−2) = <label class="entry short"><input data-key="14" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="fields"><span>（2）若 f(x) = −1，则 x = <label class="entry short"><input data-key="3" aria-label="第 2 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form></section><section id="p10" data-num="4" hidden class="example"><div class="tag">练习　/　01　函数的定义</div><h1>练习 04</h1><form><p>已知 <math><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mi>x</mi><mo>+</mo><mn>2</mn></msqrt></math>。</p><div class="fields"><span>（1）f(7) = <label class="entry short"><input data-key="3" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="fields"><span>（2）若 f(x) = 4，则 x = <label class="entry short"><input data-key="14" aria-label="第 2 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form></section><section id="p11" data-num="5" hidden class="example"><div class="tag">练习　/　01　函数的定义</div><h1>练习 05</h1><form><p>已知 f(x) = x² − 3x。</p><div class="fields"><span>（1）f(5) = <label class="entry short"><input data-key="10" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="fields"><span>（2）若 f(x) = 4，则 x 的解集为 <label class="entry short"><input data-key="{-1,4}" aria-label="第 2 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="{">{</button><button type="button" data-insert="}">}</button><button type="button" data-insert=",">,</button></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form></section><section id="p12" data-num="" hidden class="tea"><svg viewBox="0 0 122 120" width="112" role="img" aria-label="休息">
+        <g fill="none" stroke="#719586" stroke-width="3" stroke-linecap="round">
+        <path d="M18 48H94V66Q94 94 66 94H46Q18 94 18 66Z M94 55C121 48 121 82 92 79 M10 102H107"/>
+        <path d="M41 37C51 27 30 23 42 12 M57 37C68 24 45 20 58 5 M73 37C83 27 62 23 74 12"/></g></svg></section><section id="p13" data-num="" hidden><div class="tag">讲解　/　02　函数三要素</div><h1>函数的三个要素</h1><p>以 f：A → B，f(x) = x² 为例。</p><div class="box"><p><strong>定义域</strong>（Domain）是 x 可以取的所有数的集合。</p><p>这里的定义域是 A = {−1, 0, 1}。</p></div><div class="box"><p><strong>对应法则</strong>（Rule）规定了每个 x 对应哪个 y。</p><p>这里的计算方法是把 x 平方。(−1)² = 1，0² = 0，1² = 1。</p></div><div class="box"><p><strong>值域</strong>（Range）是 y 实际能取到的所有数的集合。</p><p>这里 B = {0, 1, 2}，但 y 取不到 2，所以值域是 {0, 1}。</p></div><p>定义域和对应法则一旦确定，值域也就确定了。</p></section><section id="p14" data-num="" hidden><div class="tag">讲解　/　02　函数三要素</div><h1>三个具体的函数</h1>
+<table class="function-examples">
+<thead><tr><th>定义域</th><th>对应法则</th><th>值域</th></tr></thead>
+<tbody>
+<tr><td>{−1, 0, 1}</td><td>f(x) = x²<span>把 x 平方</span></td><td>{0, 1}</td></tr>
+<tr><td>{−1, 0, 1}</td><td>g(x) = 2x + 1<span>先乘 2，再加 1</span></td><td>{−1, 1, 3}</td></tr>
+<tr><td>{0, 1, 2}</td><td>h(x) = x²<span>把 x 平方</span></td><td>{0, 1, 4}</td></tr>
+</tbody></table>
+<p>第二个函数的值域是怎样算出来的？</p>
+<div class="function-values">
+  <span>g(−1) = 2 × (−1) + 1 = −1</span>
+  <span>g(0) = 2 × 0 + 1 = 1</span>
+  <span>g(1) = 2 × 1 + 1 = 3</span>
+</div></section><section id="p15" data-num="6" hidden class="example"><div class="tag">例题　/　02　函数三要素</div><h1>例题 06</h1><form><p>对于函数 f：A → B，它的值域就是集合 B。</p><div class="fields"><span>是否一定成立？　<label class="entry short"><input data-key="否" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="是">是</button><button type="button" data-insert="否">否</button></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form><details><summary>查看答案</summary><div class="work"><p>定义只要求每个函数值都属于 B。</p><p>取 A = {0, 1}，B = {0, 1, 2}，令 f(x) = x。</p><p>f(0) = 0，f(1) = 1，取不到 2。</p><div class="box"><p>否。值域是 B 的子集，可以比 B 小。</p></div></div></details></section><section id="p16" data-num="" hidden><div class="tag">讲解　/　02　函数三要素</div><h1>怎样从图像读出定义域和值域？</h1><div class="split"><div><p>函数图像上的每个点都可以写成 (x, f(x))。</p><div class="box"><p>看所有点的<strong>横坐标</strong>，得到定义域。</p><p>看所有点的<strong>纵坐标</strong>，得到值域。</p></div><p>图中，y = x²，−1 ≤ x ≤ 1。</p><p>横坐标从 −1 到 1，定义域是 [−1, 1]。</p><p>纵坐标从 0 到 1，值域是 [0, 1]。</p><p>两个端点和最低点都在图像上。</p></div><figure><svg viewBox="0 0 336 182" role="img" aria-label="平方函数，定义域为闭区间" font-family="Cambria Math,Microsoft YaHei,serif" text-anchor="middle"><path d="M18 142H320l-8 -4m8 4l-8 4 M168 156V8l-4 8m4 -8l4 8" stroke="#59766e" fill="none"/>
+        <path d="M48 142V38H288V142" class="grid"/><text x="48" y="166">−1</text>
+        <text x="168" y="166">0</text><text x="288" y="166">1</text>
+        <text x="150" y="44">1</text><text x="320" y="163">x</text><text x="185" y="18">y</text><path d="M48 38 Q168 246 288 38" fill="none" stroke="#096c59" stroke-width="4"/><circle cx="48" cy="38" r="5" fill="#096c59"/><circle cx="168" cy="142" r="5" fill="#096c59"/><circle cx="288" cy="38" r="5" fill="#096c59"/></svg></figure></div></section><section id="p17" data-num="7" hidden class="example"><div class="tag">例题　/　02　函数三要素</div><h1>例题 07</h1><form><div class="split"><div><p>函数 y = f(x) 的图像如图所示。</p><div class="fields"><span>定义域　<label class="entry range"><input data-key="[-3,0]U[2,3]" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="fields"><span>值域　<label class="entry range"><input data-key="[1,5]" aria-label="第 2 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div></div><figure><svg viewBox="0 0 370 296" role="img" aria-label="两段上升曲线，端点分别为 (−3,2)、(0,4) 和 (2,1)、(3,5)，均为实心点" font-family="Cambria Math,Microsoft YaHei,serif" text-anchor="middle"><path d="M46 34V264" class="grid"/><text x="46" y="286">-3</text><path d="M92 34V264" class="grid"/><text x="92" y="286">-2</text><path d="M138 34V264" class="grid"/><text x="138" y="286">-1</text><path d="M184 34V264" class="grid"/><text x="184" y="286">0</text><path d="M230 34V264" class="grid"/><text x="230" y="286">1</text><path d="M276 34V264" class="grid"/><text x="276" y="286">2</text><path d="M322 34V264" class="grid"/><text x="322" y="286">3</text><path d="M46 218H322" class="grid"/><text x="168" y="223">1</text><path d="M46 172H322" class="grid"/><text x="168" y="177">2</text><path d="M46 126H322" class="grid"/><text x="168" y="131">3</text><path d="M46 80H322" class="grid"/><text x="168" y="85">4</text><path d="M46 34H322" class="grid"/><text x="168" y="39">5</text><path d="M17 264H352l-8 -4m8 4l-8 4 M184 269V10l-4 8m4 -8l4 8" fill="none" stroke="#526e66" stroke-width="1.6"/>
+    <text x="353" y="286">x</text><text x="168" y="17">y</text>
+    <path d="M46 172C86 154 135 80 184 80 M276 218Q310 170 322 34" fill="none" stroke="#096c59" stroke-width="4"/><circle cx="46" cy="172" r="4.6" fill="#096c59"/><circle cx="184" cy="80" r="4.6" fill="#096c59"/><circle cx="276" cy="218" r="4.6" fill="#096c59"/><circle cx="322" cy="34" r="4.6" fill="#096c59"/></svg></figure></div><div class="note">区间请写出两端的括号。</div><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="∪">∪</button></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form><details><summary>查看答案</summary><div class="work"><p>沿横轴读 x 的取值范围。左段从 −3 到 0，右段从 2 到 3，中间有空缺。</p><p>沿纵轴读 y 的取值范围。左段覆盖 [2, 4]，右段覆盖 [1, 5]。</p><p>两段的纵坐标范围有重叠，合并后没有空缺。实心端点可以取到。</p><div class="box"><p>定义域　[−3, 0] ∪ [2, 3]</p><p>值域　[1, 5]</p></div></div></details></section><section id="p18" data-num="" hidden class="tea"><svg viewBox="0 0 122 120" width="112" role="img" aria-label="休息">
+        <g fill="none" stroke="#719586" stroke-width="3" stroke-linecap="round">
+        <path d="M18 48H94V66Q94 94 66 94H46Q18 94 18 66Z M94 55C121 48 121 82 92 79 M10 102H107"/>
+        <path d="M41 37C51 27 30 23 42 12 M57 37C68 24 45 20 58 5 M73 37C83 27 62 23 74 12"/></g></svg></section><section id="p19" data-num="" hidden><div class="tag">讲解　/　03　具体函数的定义域</div><h1>常见函数的定义域限制 <span lang="en">Domain restrictions</span></h1>
+<div class="limits">
+<table aria-label="实数范围内的常见限制">
+<thead><tr><th>函数</th><th>x 的取值范围</th><th>原因</th></tr></thead>
+<tbody>
+<tr><td><math><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac></math></td><td>x ≠ 0</td><td>分母不能为零。</td></tr>
+<tr><td><math><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mi>x</mi></msqrt></math></td><td>x ≥ 0</td><td>偶次根号内的数不能为负。</td></tr>
+<tr><td><math><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mi>x</mi></msqrt></mfrac></math></td><td>x &gt; 0</td><td>平方根在分母上，不能等于零。</td></tr>
+<tr><td>f(x) = x<sup>0</sup></td><td>x ≠ 0</td><td>零次幂的底数不能为零。</td></tr>
+<tr><td>f(x) = x<sup>−2</sup></td><td>x ≠ 0</td><td>负整数次幂要取倒数。</td></tr>
+</tbody></table>
+<details><summary>查阅幂、对数、三角函数和反三角函数的限制</summary>
+<table aria-label="后续课程的常见限制"><thead><tr><th>函数</th><th>x 的取值范围</th></tr></thead><tbody>
+<tr><td>f(x) = x<sup>1/2</sup></td><td>x ≥ 0</td></tr>
+<tr><td>f(x) = x<sup>−1/2</sup></td><td>x &gt; 0</td></tr>
+<tr><td>f(x) = log₂ x</td><td>x &gt; 0</td></tr>
+<tr><td>f(x) = log<sub>x</sub> 2</td><td>x &gt; 0 且 x ≠ 1</td></tr>
+<tr><td>f(x) = tan x 或 sec x</td><td>x 不能取 90° 的奇数倍，如 −90°、90°、270°。<br>用弧度表示为 x ≠ π/2 + kπ，k 为整数。</td></tr>
+<tr><td>f(x) = cot x 或 csc x</td><td>x 不能取 180° 的整数倍，如 −180°、0°、180°。<br>用弧度表示为 x ≠ kπ，k 为整数。</td></tr>
+<tr><td>f(x) = arcsin x 或 arccos x</td><td>−1 ≤ x ≤ 1</td></tr>
+<tr><td>f(x) = arcsec x 或 arccsc x</td><td>|x| ≥ 1</td></tr>
+</tbody></table>
+<p>tan x 和 sec x 的分母是 cos x，cot x 和 csc x 的分母是 sin x。上面排除的角会使相应的分母为零。</p>
+<p>指数函数 f(x) = aˣ 要求常数 a &gt; 0 且 a ≠ 1。此时 x 可取任意实数。</p>
+</details></div></section><section id="p20" data-num="8" hidden class="example"><div class="tag">例题　/　03　具体函数的定义域</div><h1>例题 08</h1><form><p>求下列函数的定义域，用区间表示。</p><p class="eq"><math><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msqrt><mn>4</mn><mo>−</mo><mi>x</mi></msqrt><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math></p><div class="fields"><span>定义域　<label class="entry range"><input data-key="(-inf,-1)U(-1,4]" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="note">区间请写出两端的括号。</div><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="∞">∞</button><button type="button" data-insert="∪">∪</button></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form><details><summary>查看答案</summary><div class="work"><p>根号内可以为零，分母不能为零。</p><p class="eq">4 − x ≥ 0，得 x ≤ 4。</p><p class="eq">x + 1 ≠ 0，得 x ≠ −1。</p><p>从不超过 4 的实数中去掉 −1。取 x = 4 时，分母为 5，允许取到。</p><div class="box"><p class="eq">(−∞, −1) ∪ (−1, 4]</p></div></div></details></section><section id="p21" data-num="9" hidden class="example"><div class="tag">例题　/　03　具体函数的定义域</div><h1>例题 09</h1><form><p>求下列函数的定义域，用区间表示。</p><p class="eq"><math><mi>y</mi><mo>=</mo><mfrac><msup><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>−</mo><msqrt><mn>1</mn><mo>−</mo><mi>x</mi></msqrt></math></p><div class="fields"><span>定义域　<label class="entry range"><input data-key="(-inf,-1)U(-1,1]" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="note">区间请写出两端的括号。</div><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="∞">∞</button><button type="button" data-insert="∪">∪</button></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form><details><summary>查看答案</summary><div class="work"><p>原式的分母是 x + 1。分子中也有这个因式，只有它不等于零时才能约掉。</p><p class="eq">x + 1 ≠ 0，得 x ≠ −1。</p><p>根式还要求 1 − x ≥ 0，即 x ≤ 1。</p><p>把两个条件取交集。</p><div class="box"><p class="eq">(−∞, −1) ∪ (−1, 1]</p></div></div></details></section><section id="p22" data-num="" hidden class="tea"><svg viewBox="0 0 122 120" width="112" role="img" aria-label="休息">
+        <g fill="none" stroke="#719586" stroke-width="3" stroke-linecap="round">
+        <path d="M18 48H94V66Q94 94 66 94H46Q18 94 18 66Z M94 55C121 48 121 82 92 79 M10 102H107"/>
+        <path d="M41 37C51 27 30 23 42 12 M57 37C68 24 45 20 58 5 M73 37C83 27 62 23 74 12"/></g></svg></section><section id="p23" data-num="" hidden><div class="tag">讲解　/　04　抽象函数的定义域</div><h1>f(g(x)) 先算哪一步？ <span lang="en">Composition of functions</span></h1><p>设 g(x) = x + 2，f(x) = x²。</p><p>求 f(g(3))，先算里面的 g(3)，再把算出的数代入 f。</p><p class="eq">g(3) = 3 + 2 = 5</p><p class="eq">f(g(3)) = f(5) = 5² = 25</p><p>把 3 换成 x，仍然先加 2，再平方。</p><div class="box"><p>把 g(x) 代入 f，得到<strong>复合函数</strong>。</p><p>(f ∘ g)(x) = f(g(x)) = (x + 2)²</p></div></section><section id="p24" data-num="" hidden><div class="tag">讲解　/　04　抽象函数的定义域</div><h1>怎样求 f(g(x)) 的定义域？ <span lang="en">Domain of a composite function</span></h1><p>已知 f 的定义域是 [1, 4]。这句话告诉我们，只有括号里的数在 [1, 4] 内，f 才有意义。</p><p>例如要算 f(2x)，就要让 2x 落在 [1, 4] 内。</p><p class="eq">1 ≤ 2x ≤ 4</p><p class="eq">1/2 ≤ x ≤ 2</p><p>所以 f(2x) 的定义域是 [1/2, 2]。</p><div class="box"><p>一般地，先要能算出 g(x)，再要求 g(x) 在 f 的定义域内。</p><p>满足这两步的所有 x 组成 f(g(x)) 的定义域。</p></div></section><section id="p25" data-num="10" hidden class="example"><div class="tag">例题　/　04　抽象函数的定义域</div><h1>例题 10</h1><form><p>已知函数 y = f(x) 的定义域为 (0, 1)。</p><p>求 f(x + 1) 的定义域。</p><div class="fields"><span>定义域　<label class="entry range"><input data-key="(-1,0)" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="note">区间请写出两端的括号。</div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form><details><summary>查看答案</summary><div class="work"><p>在 f(x + 1) 中，括号里的 x + 1 必须在 (0, 1) 内。</p><p class="eq">0 &lt; x + 1 &lt; 1</p><p>三边同时减 1。</p><p class="eq">−1 &lt; x &lt; 0</p><p>当 x = −1 或 0 时，x + 1 等于 0 或 1，两个端点都要排除。</p><div class="box"><p class="eq">(−1, 0)</p></div></div></details></section><section id="p26" data-num="11" hidden class="example"><div class="tag">例题　/　04　抽象函数的定义域</div><h1>例题 11</h1><form><p>已知 y = f(x) 的定义域为 [0, 2]。求下列函数的定义域。</p><p class="eq"><math><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></math></p><div class="fields"><span>定义域　<label class="entry range"><input data-key="[0,1)" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="note">区间请写出两端的括号。</div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form><details><summary>查看答案</summary><div class="work"><p>2x 必须在 f 的定义域 [0, 2] 内，所以</p><p class="eq">0 ≤ 2x ≤ 2，得 0 ≤ x ≤ 1。</p><p>当 x = 1 时，f(2) 有意义，但整个式子的分母为零。</p><p class="eq">x − 1 ≠ 0，得 x ≠ 1。</p><div class="box"><p class="eq">[0, 1)</p></div></div></details></section><section id="p27" data-num="" hidden class="tea"><svg viewBox="0 0 122 120" width="112" role="img" aria-label="休息">
+        <g fill="none" stroke="#719586" stroke-width="3" stroke-linecap="round">
+        <path d="M18 48H94V66Q94 94 66 94H46Q18 94 18 66Z M94 55C121 48 121 82 92 79 M10 102H107"/>
+        <path d="M41 37C51 27 30 23 42 12 M57 37C68 24 45 20 58 5 M73 37C83 27 62 23 74 12"/></g></svg></section><section id="p28" data-num="" hidden><div class="tag">讲解　/　05　求函数解析式</div><h1>怎样由 f(x) 写出 f(a + 1)？ <span lang="en">Substitution</span></h1><p>设 f(x) = x² − 3x。式子里有两处 x。</p><p>求 f(2) 时，两处 x 都换成 2。</p><p class="eq">f(2) = 2² − 3 × 2 = −2</p><p>求 f(a + 1) 时，两处 x 都换成整个 a + 1。</p><p class="eq">f(a + 1) = (a + 1)² − 3(a + 1)</p><div class="box"><p>f 的括号里写的是哪个式子，就用这个式子替换原解析式中的每一个 x。</p></div></section><section id="p29" data-num="" hidden><div class="tag">讲解　/　05　求函数解析式</div><h1>分段函数该用哪一个式子？ <span lang="en">Piecewise function</span></h1><p>同一个函数可以在不同的范围内用不同的式子表示，这样的函数称为<strong>分段函数</strong>。</p><p>例如绝对值函数 f(x) = |x|。</p><p class="eq">当 x ≥ 0 时，f(x) = x。</p><p class="eq">当 x &lt; 0 时，f(x) = −x。</p><p>求 f(−3) 时，−3 &lt; 0，选第二段，得到 f(−3) = −(−3) = 3。</p><p>求 f(0) 时，0 属于第一段，得到 f(0) = 0。</p><div class="box"><p>每次代入时，都要看括号里的数满足哪一段的条件。</p></div></section><section id="p30" data-num="12" hidden class="example"><div class="tag">例题　/　05　求函数解析式</div><h1>例题 12</h1><form><p>已知</p><p class="eq"><span class="piece">f(x) = <span class="brace">{</span><span>x + 1，　x ≥ 0<br>x²，　　 x &lt; 0</span></span></p><div class="fields"><span>f(−2) = <label class="entry short"><input data-key="4" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span><span>f[f(−2)] = <label class="entry short"><input data-key="5" aria-label="第 2 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form><details><summary>查看答案</summary><div class="work"><p>先代入 −2。因为 −2 &lt; 0，选第二段。</p><p class="eq">f(−2) = (−2)² = 4</p><p>再代入 4。因为 4 ≥ 0，改用第一段。</p><p class="eq">f[f(−2)] = f(4) = 4 + 1 = 5</p><div class="box"><p>第一空　4　　　　第二空　5</p></div></div></details></section><section id="p31" data-num="" hidden><div class="tag">讲解　/　05　求函数解析式</div><h1>已知 f(2x + 1)，怎样还原 f(x)？ <span lang="en">Change of variable</span></h1><p>已知 f(2x + 1) = x − 3，其中 0 ≤ x ≤ 2。</p><p>要把左边写成 f(t)，就把括号里的 2x + 1 记作 t。</p><p class="eq">t = 2x + 1，所以 x = (t − 1)/2。</p><p>用这个式子替换等号右边的 x。</p><p class="eq">f(t) = (t − 1)/2 − 3 = (t − 7)/2</p><p>当 x 从 0 变到 2 时，t 从 1 变到 5。</p><div class="box"><p>把 t 改写为 x，得到 f(x) = (x − 7)/2，1 ≤ x ≤ 5。</p><p>题设只能确定这段范围内的函数值。</p></div></section><section id="p32" data-num="13" hidden class="example"><div class="tag">例题　/　05　求函数解析式</div><h1>例题 13</h1><form><p>已知 f(√x − 1) = x + 2√x，求 f(x)。</p><p>请在纸上写出解析式。根据题设，在哪个范围内可以确定 f(x)？</p><div class="fields"><span>x 的范围　<label class="entry range"><input data-key="[-1,inf)" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="note">区间请写出两端的括号。</div><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="∞">∞</button></div><div class="marking"><button type="submit">检查取值范围</button><span role="status" aria-live="polite"></span></div></form><details><summary>查看答案</summary><div class="work"><p>令 t = √x − 1。由于 √x ≥ 0，t ≥ −1，且每个这样的 t 都能取到。</p><p class="eq">√x = t + 1，x = (t + 1)²</p><p>把右边的 x 和 √x 分别换掉。</p><p class="eq">f(t) = (t + 1)² + 2(t + 1)</p><p class="eq">　　 = t² + 4t + 3</p><p>最后把自变量 t 改写为 x。</p><div class="box"><p>f(x) = x² + 4x + 3，x ∈ [−1, +∞)。</p><p>题设没有给出 x &lt; −1 时的函数值。</p></div></div></details></section><section id="p33" data-num="" hidden class="tea"><svg viewBox="0 0 122 120" width="112" role="img" aria-label="休息">
+        <g fill="none" stroke="#719586" stroke-width="3" stroke-linecap="round">
+        <path d="M18 48H94V66Q94 94 66 94H46Q18 94 18 66Z M94 55C121 48 121 82 92 79 M10 102H107"/>
+        <path d="M41 37C51 27 30 23 42 12 M57 37C68 24 45 20 58 5 M73 37C83 27 62 23 74 12"/></g></svg></section><section id="p34" data-num="" hidden><div class="tag">讲解　/　06　求函数值域</div><h1>同样是平方，为什么值域不同？ <span lang="en">Range of a function</span></h1><p>保持 f(x) = x²，只改变定义域。观察图上能取到哪些纵坐标。</p><div class="pair"><div>定义域　{−1, 0, 1}<figure><svg viewBox="0 0 336 182" role="img" aria-label="平方函数，定义域为三个数" font-family="Cambria Math,Microsoft YaHei,serif" text-anchor="middle"><path d="M18 142H320l-8 -4m8 4l-8 4 M168 156V8l-4 8m4 -8l4 8" stroke="#59766e" fill="none"/>
+        <path d="M48 142V38H288V142" class="grid"/><text x="48" y="166">−1</text>
+        <text x="168" y="166">0</text><text x="288" y="166">1</text>
+        <text x="150" y="44">1</text><text x="320" y="163">x</text><text x="185" y="18">y</text><circle cx="48" cy="38" r="5" fill="#096c59"/><circle cx="168" cy="142" r="5" fill="#096c59"/><circle cx="288" cy="38" r="5" fill="#096c59"/></svg></figure><b>值域　{0, 1}</b></div><div>定义域　[−1, 1]<figure><svg viewBox="0 0 336 182" role="img" aria-label="平方函数，定义域为闭区间" font-family="Cambria Math,Microsoft YaHei,serif" text-anchor="middle"><path d="M18 142H320l-8 -4m8 4l-8 4 M168 156V8l-4 8m4 -8l4 8" stroke="#59766e" fill="none"/>
+        <path d="M48 142V38H288V142" class="grid"/><text x="48" y="166">−1</text>
+        <text x="168" y="166">0</text><text x="288" y="166">1</text>
+        <text x="150" y="44">1</text><text x="320" y="163">x</text><text x="185" y="18">y</text><path d="M48 38 Q168 246 288 38" fill="none" stroke="#096c59" stroke-width="4"/><circle cx="48" cy="38" r="5" fill="#096c59"/><circle cx="168" cy="142" r="5" fill="#096c59"/><circle cx="288" cy="38" r="5" fill="#096c59"/></svg></figure><b>值域　[0, 1]</b></div></div><div class="box"><p>当 x 只能取 −1、0、1 时，算出的函数值只有 0 和 1。</p><p>当 −1 ≤ x ≤ 1 时，任取 0 ≤ y ≤ 1，都可以取 x = √y 使 x² = y。</p></div></section><section id="p35" data-num="14" hidden class="example"><div class="tag">例题　/　06　求函数值域</div><h1>例题 14</h1><form><p>已知 f(x) = x² + 2x，−2 ≤ x ≤ 1 且 x ∈ ℤ。</p><p>求 f(x) 的值域，用集合列举法表示。</p><div class="fields"><span>值域　<label class="entry short"><input data-key="{-1,0,3}" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="{">{</button><button type="button" data-insert="}">}</button><button type="button" data-insert=",">,</button></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form><details><summary>查看答案</summary><div class="work"><p>x 必须是整数，所以只需代入 −2、−1、0、1。</p><p class="eq">f(−2) = 4 − 4 = 0</p><p class="eq">f(−1) = 1 − 2 = −1</p><p class="eq">f(0) = 0，f(1) = 1 + 2 = 3</p><p>0 出现两次，列举集合元素时只写一次。</p><div class="box"><p class="eq">{−1, 0, 3}</p></div></div></details></section><section id="p36" data-num="" hidden><div class="tag">讲解　/　06　求函数值域</div><h1>怎样证明一个数在值域里？ <span lang="en">Attainable values</span></h1><p>求值域时，找到上下界后，还要检查中间有没有空缺。</p><div class="box"><p>y 在值域内，当且仅当方程 f(x) = y 在定义域内有解。</p></div><p>例如 f(x) = x² + 2，x ∈ ℝ。</p><p class="eq">x² ≥ 0，所以 y ≥ 2。</p><p>反过来，任取 y ≥ 2，取 x = √(y − 2)，就有 x² + 2 = y。</p><p>因此值域是 [2, +∞)。</p></section><section id="p37" data-num="15" hidden class="example"><div class="tag">例题　/　06　求函数值域</div><h1>例题 15</h1><form><p>求下列函数的值域。</p><p class="eq"><math><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mspace width="1em"/><mi>x</mi><mo>∈</mo><mi>ℝ</mi></math></p><div class="fields"><span>值域　<label class="entry range"><input data-key="(0,1]" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="note">区间请写出两端的括号。</div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form><details><summary>查看答案</summary><div class="work"><p>x² ≥ 0，所以分母 1 + x² ≥ 1。分子为 1，商恒正。</p><p class="eq">0 &lt; y ≤ 1</p><p>x = 0 时 y = 1。分母再大，商也不会等于 0。</p><p>再检查中间的值。任取 0 &lt; y ≤ 1，由 y = 1/(1 + x²) 得</p><p class="eq">x² = 1/y − 1 ≥ 0。</p><p>取 x = √(1/y − 1) 就能得到这个 y。</p><div class="box"><p class="eq">(0, 1]</p></div></div></details></section></main>
+    <footer><select aria-label="跳转到页面"><option value="1">01　函数</option><option value="2">02　映射</option><option value="3">03　函数</option><option value="4">04　每个 x 恰好对应一个 y</option><option value="5">05　f(−1) 表示什么？</option><option value="6">06　例题 01</option><option value="7">07　例题 02</option><option value="8">08　求 f(3) 和解 f(x) = 3 有什么区别？</option><option value="9">09　练习 03</option><option value="10">10　练习 04</option><option value="11">11　练习 05</option><option value="12">12　休息</option><option value="13">13　函数的三个要素</option><option value="14">14　三个具体的函数</option><option value="15">15　例题 06</option><option value="16">16　怎样从图像读出定义域和值域？</option><option value="17">17　例题 07</option><option value="18">18　休息</option><option value="19">19　常见函数的定义域限制</option><option value="20">20　例题 08</option><option value="21">21　例题 09</option><option value="22">22　休息</option><option value="23">23　f(g(x)) 先算哪一步？</option><option value="24">24　怎样求 f(g(x)) 的定义域？</option><option value="25">25　例题 10</option><option value="26">26　例题 11</option><option value="27">27　休息</option><option value="28">28　怎样由 f(x) 写出 f(a + 1)？</option><option value="29">29　分段函数该用哪一个式子？</option><option value="30">30　例题 12</option><option value="31">31　已知 f(2x + 1)，怎样还原 f(x)？</option><option value="32">32　例题 13</option><option value="33">33　休息</option><option value="34">34　同样是平方，为什么值域不同？</option><option value="35">35　例题 14</option><option value="36">36　怎样证明一个数在值域里？</option><option value="37">37　例题 15</option></select>
+    <span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></footer>
+    <div class="progress"></div></div><article id="teacher" hidden><a href="05-functions.html">← 学生课件</a><h1>函数 · 参考答案</h1><nav><a href="#g1">1　函数的定义</a><a href="#g2">2　函数三要素</a><a href="#g3">3　具体函数的定义域</a><a href="#g4">4　抽象函数的定义域</a><a href="#g5">5　求函数解析式</a><a href="#g6">6　求函数值域</a></nav><h2 id="g1">1　函数的定义</h2><article id="q1"><small>课件第 6 页</small>
+        <h3>例题 01　把括号里的数代入解析式</h3><p>已知 f(x) = 2x − 5。</p><div class="fields"><span>（1）f(−3) = <span class="blank short"></span></span></div><div class="fields"><span>（2）f(2) = <span class="blank short"></span></span></div>
+        <h4>答案</h4><div class="box"><p>（1）f(−3) = −11</p><p>（2）f(2) = −1</p></div><h4>解析</h4><p>（1）求 f(−3)，就是把 2x − 5 中的 x 换成 −3。</p><p class="eq">f(−3) = 2 × (−3) − 5</p><p class="eq">　　　 = −6 − 5 = −11。</p><p>（2）求 f(2)，把同一个式子中的 x 换成 2。</p><p class="eq">f(2) = 2 × 2 − 5 = −1。</p>
+        <div class="ref"><a href="https://math.libretexts.org/Courses/Borough_of_Manhattan_Community_College/MAT_206.5%3A_Intermediate_Algebra_and_Precalculus/03%3A_Functions/3.02%3A_Functions_and_Function_Notation/3.2.0E%3A_Section_3.2E%3A_Exercises" target="_blank" rel="noopener">Margaret H. Dean《3.2E: Exercises》 · 1.1.27（前两问） ↗</a><a href="05-functions.html#p6">返回本题</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q2"><small>课件第 7 页</small>
+        <h3>例题 02　对应的 y 必须在指定集合内</h3><p>已知 P = {x | 0 ≤ x ≤ 4}，Q = {y | 0 ≤ y ≤ 2}。</p><p>下列从 P 到 Q 的对应关系中，哪一个不能构成函数？</p><div class="options"><span>①　x ↦ x/2</span><span>②　x ↦ x/3</span><span>③　x ↦ 2x/3</span><span>④　x ↦ √x</span></div><div class="fields"><span>填写序号　<span class="blank short"></span></span></div>
+        <h4>答案</h4><div class="box"><p>③</p></div><h4>解析</h4><p>每个式子对 P 中的每个 x 都给出唯一的数，还要检查这个数是否在 Q 中。</p><p>③ 取 x = 4，得到 y = 8/3 &gt; 2。这个 y 不在 Q 中，所以③不符合要求。</p><p>① 0 ≤ x/2 ≤ 2</p><p>② 0 ≤ x/3 ≤ 4/3</p><p>④ 0 ≤ √x ≤ 2</p><p>其余三个式子得到的 y 都在 Q 中。</p>
+        <div class="ref"><a href="../../reference/pdf/03-函数概念与基本初等函数/第1讲　函数及其表示.pdf#page=3" target="_blank" rel="noopener">函数及其表示 · PDF 第 3 页 · 易错纠偏 1 ↗</a><a href="05-functions.html#p7">返回本题</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q3"><small>课件第 9 页</small>
+        <h3>练习 03　给定自变量求函数值，再反求自变量</h3><p>已知 f(x) = 8 − 3x。</p><div class="fields"><span>（1）f(−2) = <span class="blank short"></span></span></div><div class="fields"><span>（2）若 f(x) = −1，则 x = <span class="blank short"></span></span></div>
+        <h4>答案</h4><div class="box"><p>（1）14</p><p>（2）x = 3</p></div><h4>解析</h4><p>（1）括号中是 −2，把 −2 代入解析式。</p><p class="eq">f(−2) = 8 − 3 × (−2) = 14。</p><p>（2）已知函数值是 −1，令 8 − 3x 等于 −1。</p><p class="eq">8 − 3x = −1</p><p class="eq">−3x = −9，所以 x = 3。</p><p>代回得 f(3) = 8 − 9 = −1。</p>
+        <div class="ref"><a href="https://math.libretexts.org/Courses/Borough_of_Manhattan_Community_College/MAT_206.5%3A_Intermediate_Algebra_and_Precalculus/03%3A_Functions/3.02%3A_Functions_and_Function_Notation/3.2.0E%3A_Section_3.2E%3A_Exercises" target="_blank" rel="noopener">Margaret H. Dean《3.2E: Exercises》 · 1.1.35 ↗</a><a href="05-functions.html#p9">返回本题</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q4"><small>课件第 10 页</small>
+        <h3>练习 04　根式中的代入与反求</h3><p>已知 <math><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mi>x</mi><mo>+</mo><mn>2</mn></msqrt></math>。</p><div class="fields"><span>（1）f(7) = <span class="blank short"></span></span></div><div class="fields"><span>（2）若 f(x) = 4，则 x = <span class="blank short"></span></span></div>
+        <h4>答案</h4><div class="box"><p>（1）3</p><p>（2）x = 14</p></div><h4>解析</h4><p>（1）把 7 代入根号内的 x + 2。</p><p class="eq">f(7) = √(7 + 2) = √9 = 3。</p><p>（2）已知 √(x + 2) = 4，两边平方。</p><p class="eq">x + 2 = 16，所以 x = 14。</p><p>代回得 f(14) = √16 = 4。</p>
+        <div class="ref"><a href="https://math.libretexts.org/Courses/Borough_of_Manhattan_Community_College/MAT_206.5%3A_Intermediate_Algebra_and_Precalculus/03%3A_Functions/3.02%3A_Functions_and_Function_Notation/3.2.0E%3A_Section_3.2E%3A_Exercises" target="_blank" rel="noopener">Margaret H. Dean《3.2E: Exercises》 · 1.1.38 ↗</a><a href="05-functions.html#p10">返回本题</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q5"><small>课件第 11 页</small>
+        <h3>练习 05　同一个函数值可以对应两个不同的 x</h3><p>已知 f(x) = x² − 3x。</p><div class="fields"><span>（1）f(5) = <span class="blank short"></span></span></div><div class="fields"><span>（2）若 f(x) = 4，则 x 的解集为 <span class="blank short"></span></span></div>
+        <h4>答案</h4><div class="box"><p>（1）10</p><p>（2）{−1, 4}</p></div><h4>解析</h4><p>（1）式子里的两个 x 都要换成 5。</p><p class="eq">f(5) = 5² − 3 × 5 = 10。</p><p>（2）令 x² − 3x = 4，移项后分解因式。</p><p class="eq">x² − 3x − 4 = 0</p><p class="eq">(x + 1)(x − 4) = 0</p><p>所以 x = −1 或 x = 4。代回得 f(−1) = f(4) = 4。</p><p>两个不同的 x 可以对应同一个函数值。</p>
+        <div class="ref"><a href="https://math.libretexts.org/Courses/Borough_of_Manhattan_Community_College/MAT_206.5%3A_Intermediate_Algebra_and_Precalculus/03%3A_Functions/3.02%3A_Functions_and_Function_Notation/3.2.0E%3A_Section_3.2E%3A_Exercises" target="_blank" rel="noopener">Margaret H. Dean《3.2E: Exercises》 · 1.1.37 ↗</a><a href="05-functions.html#p11">返回本题</a><a href="#teacher">回到目录 ↑</a></div></article><h2 id="g2">2　函数三要素</h2><article id="q6"><small>课件第 15 页</small>
+        <h3>例题 06　值域与集合 B</h3><p>对于函数 f：A → B，它的值域就是集合 B。</p><div class="fields"><span>是否一定成立？　<span class="blank short"></span></span></div>
+        <h4>答案</h4><div class="box"><p>否。值域是 B 的子集，可以比 B 小。</p></div><h4>解析</h4><p>定义只要求每个函数值都属于 B。</p><p>取 A = {0, 1}，B = {0, 1, 2}，令 f(x) = x。</p><p>f(0) = 0，f(1) = 1，取不到 2。</p>
+        <div class="ref"><a href="../../reference/pdf/03-函数概念与基本初等函数/第1讲　函数及其表示.pdf#page=2" target="_blank" rel="noopener">函数及其表示 · PDF 第 2 页 · 思考辨析（1） ↗</a><a href="05-functions.html#p15">返回本题</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q7"><small>课件第 17 页</small>
+        <h3>例题 07　读出两段图像的定义域和值域</h3><div class="split"><div><p>函数 y = f(x) 的图像如图所示。</p><div class="fields"><span>定义域　<span class="blank range"></span></span></div><div class="fields"><span>值域　<span class="blank range"></span></span></div></div><figure><svg viewBox="0 0 370 296" role="img" aria-label="两段上升曲线，端点分别为 (−3,2)、(0,4) 和 (2,1)、(3,5)，均为实心点" font-family="Cambria Math,Microsoft YaHei,serif" text-anchor="middle"><path d="M46 34V264" class="grid"/><text x="46" y="286">-3</text><path d="M92 34V264" class="grid"/><text x="92" y="286">-2</text><path d="M138 34V264" class="grid"/><text x="138" y="286">-1</text><path d="M184 34V264" class="grid"/><text x="184" y="286">0</text><path d="M230 34V264" class="grid"/><text x="230" y="286">1</text><path d="M276 34V264" class="grid"/><text x="276" y="286">2</text><path d="M322 34V264" class="grid"/><text x="322" y="286">3</text><path d="M46 218H322" class="grid"/><text x="168" y="223">1</text><path d="M46 172H322" class="grid"/><text x="168" y="177">2</text><path d="M46 126H322" class="grid"/><text x="168" y="131">3</text><path d="M46 80H322" class="grid"/><text x="168" y="85">4</text><path d="M46 34H322" class="grid"/><text x="168" y="39">5</text><path d="M17 264H352l-8 -4m8 4l-8 4 M184 269V10l-4 8m4 -8l4 8" fill="none" stroke="#526e66" stroke-width="1.6"/>
+    <text x="353" y="286">x</text><text x="168" y="17">y</text>
+    <path d="M46 172C86 154 135 80 184 80 M276 218Q310 170 322 34" fill="none" stroke="#096c59" stroke-width="4"/><circle cx="46" cy="172" r="4.6" fill="#096c59"/><circle cx="184" cy="80" r="4.6" fill="#096c59"/><circle cx="276" cy="218" r="4.6" fill="#096c59"/><circle cx="322" cy="34" r="4.6" fill="#096c59"/></svg></figure></div>
+        <h4>答案</h4><div class="box"><p>定义域　[−3, 0] ∪ [2, 3]</p><p>值域　[1, 5]</p></div><h4>解析</h4><p>沿横轴读 x 的取值范围。左段从 −3 到 0，右段从 2 到 3，中间有空缺。</p><p>沿纵轴读 y 的取值范围。左段覆盖 [2, 4]，右段覆盖 [1, 5]。</p><p>两段的纵坐标范围有重叠，合并后没有空缺。实心端点可以取到。</p>
+        <div class="ref"><a href="../../reference/pdf/03-函数概念与基本初等函数/第1讲　函数及其表示.pdf#page=2" target="_blank" rel="noopener">函数及其表示 · PDF 第 2 页 · 教材衍化 2（前两空） ↗</a><a href="05-functions.html#p17">返回本题</a><a href="#teacher">回到目录 ↑</a></div></article><h2 id="g3">3　具体函数的定义域</h2><article id="q8"><small>课件第 20 页</small>
+        <h3>例题 08　根号和分母的条件取交集</h3><p>求下列函数的定义域，用区间表示。</p><p class="eq"><math><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msqrt><mn>4</mn><mo>−</mo><mi>x</mi></msqrt><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math></p><div class="fields"><span>定义域　<span class="blank range"></span></span></div>
+        <h4>答案</h4><div class="box"><p class="eq">(−∞, −1) ∪ (−1, 4]</p></div><h4>解析</h4><p>根号内可以为零，分母不能为零。</p><p class="eq">4 − x ≥ 0，得 x ≤ 4。</p><p class="eq">x + 1 ≠ 0，得 x ≠ −1。</p><p>从不超过 4 的实数中去掉 −1。取 x = 4 时，分母为 5，允许取到。</p>
+        <div class="ref"><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=35" target="_blank" rel="noopener">第一册 · 第 5 讲 · 第 38 页 · 例题 1（1） ↗</a><a href="05-functions.html#p20">返回本题</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q9"><small>课件第 21 页</small>
+        <h3>例题 09　约分前的限制</h3><p>求下列函数的定义域，用区间表示。</p><p class="eq"><math><mi>y</mi><mo>=</mo><mfrac><msup><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>−</mo><msqrt><mn>1</mn><mo>−</mo><mi>x</mi></msqrt></math></p><div class="fields"><span>定义域　<span class="blank range"></span></span></div>
+        <h4>答案</h4><div class="box"><p class="eq">(−∞, −1) ∪ (−1, 1]</p></div><h4>解析</h4><p>原式的分母是 x + 1。分子中也有这个因式，只有它不等于零时才能约掉。</p><p class="eq">x + 1 ≠ 0，得 x ≠ −1。</p><p>根式还要求 1 − x ≥ 0，即 x ≤ 1。</p><p>把两个条件取交集。</p>
+        <div class="ref"><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=35" target="_blank" rel="noopener">第一册 · 第 5 讲 · 第 38 页 · 变式 1（1） ↗</a><a href="05-functions.html#p21">返回本题</a><a href="#teacher">回到目录 ↑</a></div></article><h2 id="g4">4　抽象函数的定义域</h2><article id="q10"><small>课件第 25 页</small>
+        <h3>例题 10　由 x + 1 的范围求 x 的范围</h3><p>已知函数 y = f(x) 的定义域为 (0, 1)。</p><p>求 f(x + 1) 的定义域。</p><div class="fields"><span>定义域　<span class="blank range"></span></span></div>
+        <h4>答案</h4><div class="box"><p class="eq">(−1, 0)</p></div><h4>解析</h4><p>在 f(x + 1) 中，括号里的 x + 1 必须在 (0, 1) 内。</p><p class="eq">0 &lt; x + 1 &lt; 1</p><p>三边同时减 1。</p><p class="eq">−1 &lt; x &lt; 0</p><p>当 x = −1 或 0 时，x + 1 等于 0 或 1，两个端点都要排除。</p>
+        <div class="ref"><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=35" target="_blank" rel="noopener">第一册 · 第 5 讲 · 第 38 页 · 例题 2（1） ↗</a><a href="05-functions.html#p25">返回本题</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q11"><small>课件第 26 页</small>
+        <h3>例题 11　复合函数还要满足分母限制</h3><p>已知 y = f(x) 的定义域为 [0, 2]。求下列函数的定义域。</p><p class="eq"><math><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></math></p><div class="fields"><span>定义域　<span class="blank range"></span></span></div>
+        <h4>答案</h4><div class="box"><p class="eq">[0, 1)</p></div><h4>解析</h4><p>2x 必须在 f 的定义域 [0, 2] 内，所以</p><p class="eq">0 ≤ 2x ≤ 2，得 0 ≤ x ≤ 1。</p><p>当 x = 1 时，f(2) 有意义，但整个式子的分母为零。</p><p class="eq">x − 1 ≠ 0，得 x ≠ 1。</p>
+        <div class="ref"><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=36" target="_blank" rel="noopener">第一册 · 第 5 讲 · 第 39 页 · 变式 2（4） ↗</a><a href="05-functions.html#p26">返回本题</a><a href="#teacher">回到目录 ↑</a></div></article><h2 id="g5">5　求函数解析式</h2><article id="q12"><small>课件第 30 页</small>
+        <h3>例题 12　分段函数的两次代入</h3><p>已知</p><p class="eq"><span class="piece">f(x) = <span class="brace">{</span><span>x + 1，　x ≥ 0<br>x²，　　 x &lt; 0</span></span></p><div class="fields"><span>f(−2) = <span class="blank short"></span></span><span>f[f(−2)] = <span class="blank short"></span></span></div>
+        <h4>答案</h4><div class="box"><p>第一空　4　　　　第二空　5</p></div><h4>解析</h4><p>先代入 −2。因为 −2 &lt; 0，选第二段。</p><p class="eq">f(−2) = (−2)² = 4</p><p>再代入 4。因为 4 ≥ 0，改用第一段。</p><p class="eq">f[f(−2)] = f(4) = 4 + 1 = 5</p>
+        <div class="ref"><a href="../../reference/pdf/03-函数概念与基本初等函数/第1讲　函数及其表示.pdf#page=2" target="_blank" rel="noopener">函数及其表示 · PDF 第 2 页 · 教材衍化 4 ↗</a><a href="05-functions.html#p30">返回本题</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q13"><small>课件第 32 页</small>
+        <h3>例题 13　换元求解析式</h3><p>已知 f(√x − 1) = x + 2√x，求 f(x)。</p><p>请在纸上写出解析式。根据题设，在哪个范围内可以确定 f(x)？</p><div class="fields"><span>x 的范围　<span class="blank range"></span></span></div>
+        <h4>答案</h4><div class="box"><p>f(x) = x² + 4x + 3，x ∈ [−1, +∞)。</p><p>题设没有给出 x &lt; −1 时的函数值。</p></div><h4>解析</h4><p>令 t = √x − 1。由于 √x ≥ 0，t ≥ −1，且每个这样的 t 都能取到。</p><p class="eq">√x = t + 1，x = (t + 1)²</p><p>把右边的 x 和 √x 分别换掉。</p><p class="eq">f(t) = (t + 1)² + 2(t + 1)</p><p class="eq">　　 = t² + 4t + 3</p><p>最后把自变量 t 改写为 x。</p>
+        <div class="ref"><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=37" target="_blank" rel="noopener">第一册 · 第 5 讲 · 第 40 页 · 例题 3（1） ↗</a><a href="05-functions.html#p32">返回本题</a><a href="#teacher">回到目录 ↑</a></div></article><h2 id="g6">6　求函数值域</h2><article id="q14"><small>课件第 35 页</small>
+        <h3>例题 14　整数定义域的值域</h3><p>已知 f(x) = x² + 2x，−2 ≤ x ≤ 1 且 x ∈ ℤ。</p><p>求 f(x) 的值域，用集合列举法表示。</p><div class="fields"><span>值域　<span class="blank short"></span></span></div>
+        <h4>答案</h4><div class="box"><p class="eq">{−1, 0, 3}</p></div><h4>解析</h4><p>x 必须是整数，所以只需代入 −2、−1、0、1。</p><p class="eq">f(−2) = 4 − 4 = 0</p><p class="eq">f(−1) = 1 − 2 = −1</p><p class="eq">f(0) = 0，f(1) = 1 + 2 = 3</p><p>0 出现两次，列举集合元素时只写一次。</p>
+        <div class="ref"><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=38" target="_blank" rel="noopener">第一册 · 第 5 讲 · 第 41 页 · 变式 4 ↗</a><a href="05-functions.html#p35">返回本题</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q15"><small>课件第 37 页</small>
+        <h3>例题 15　倒数的范围与端点</h3><p>求下列函数的值域。</p><p class="eq"><math><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mspace width="1em"/><mi>x</mi><mo>∈</mo><mi>ℝ</mi></math></p><div class="fields"><span>值域　<span class="blank range"></span></span></div>
+        <h4>答案</h4><div class="box"><p class="eq">(0, 1]</p></div><h4>解析</h4><p>x² ≥ 0，所以分母 1 + x² ≥ 1。分子为 1，商恒正。</p><p class="eq">0 &lt; y ≤ 1</p><p>x = 0 时 y = 1。分母再大，商也不会等于 0。</p><p>再检查中间的值。任取 0 &lt; y ≤ 1，由 y = 1/(1 + x²) 得</p><p class="eq">x² = 1/y − 1 ≥ 0。</p><p>取 x = √(1/y − 1) 就能得到这个 y。</p>
+        <div class="ref"><a href="../../reference/深国交A1入学数学/A1教材/textbook1.pdf#page=38" target="_blank" rel="noopener">第一册 · 第 5 讲 · 第 41 页 · 例题 4 ↗</a><a href="05-functions.html#p37">返回本题</a><a href="#teacher">回到目录 ↑</a></div></article><p>第 01、03、04、05 题选自 Margaret H. Dean 的 <a href="https://math.libretexts.org/Courses/Borough_of_Manhattan_Community_College/MAT_206.5%3A_Intermediate_Algebra_and_Precalculus/03%3A_Functions/3.02%3A_Functions_and_Function_Notation/3.2.0E%3A_Section_3.2E%3A_Exercises">3.2E: Exercises</a>（LibreTexts）。题干译为中文并调整为填空，第 01 题选取前两问。译文沿用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可。</p></article><script>'use strict';
+const one = s => document.querySelector(s);
+const pages = [...document.querySelectorAll('main section')];
+let page = 1;
+function showPage() {
+  const target = Number(location.hash.match(/^#p(\d+)$/)?.[1]);
+  page = pages[target-1] ? target : 1;
+  const current = pages[page-1];
+  pages.forEach(p => p.hidden = p !== current);
+  one('select').value = page;
+  one('#prev').disabled = page === 1;
+  one('#next').disabled = page === pages.length;
+  one('#count').textContent = page + ' / ' + pages.length;
+  one('.progress').style.width = page / pages.length * 100 + '%';
+  one('main').scrollTop = 0;
+  one('#guide').href = '?teacher#' + (current.dataset.num ? 'q' + current.dataset.num : document.getElementById('n'+page) ? 'n'+page : 'teacher');
+}
+function turn(to) {
+  if (pages[to-1]) location.hash = 'p' + to;
+}
+
+const green = '#087967', grey = '#59766e', orange = '#bc4c24', ink = '#143f38';
+const fmt = v => String(Number(v.toFixed(4))).replace('-','−');
+const path = (d,c,w=2,attrs='') => '<path d="'+d+'" stroke="'+c+'" fill="none" stroke-width="'+w+'" stroke-linecap="round" '+attrs+'/>';
+const line = (x,y,u,v,c=grey,w=1.6,dash=false) =>
+  path('M'+x+' '+y+'L'+u+' '+v,c,w,dash?'stroke-dasharray="6 6"':'');
+const label = (x,y,t,c=ink,size=19) =>
+  '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-family="Cambria, Microsoft YaHei, serif" text-anchor="middle">'+t+'</text>';
+const dot = (x,y,c=orange,r=6) =>
+  '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fbfaf5" stroke-width="2"/>';
+function draw(fig) {
+  const svg = fig.querySelector('svg'), mode = fig.dataset.plot;
+  function render(desc,html) {
+    svg.setAttribute('aria-label',desc);
+    svg.innerHTML = html;
+  }
+  if (mode === 'opening') {
+    let html = '';
+    for (let i=0;i<2;i++) {
+      const x = 114+232*i, y=i?65:229, c=i?orange:green;
+      html += line(x-100,147,x+100,147)+line(x,32,x,255,grey,1.5,true)
+        +path(i?'M256 234Q346 -104 436 234':'M24 60Q114 398 204 60',c,4)
+        +dot(x,y,c)+label(x,298,i?'a < 0':'a > 0',c,25);
+    }
+    render('左图开口向上，顶点最低。右图开口向下，顶点最高。',html);
+  } else if (mode === 'cover') {
+    // Pixel coordinates X=155+64x, Y=156-32y. The quadratic Bézier is exact.
+    let html = '';
+    for(let x=27;x<=420;x+=64) html+=line(x,18,x,315,'#dfe9e0',1);
+    for(let y=28;y<=315;y+=32) html+=line(18,y,424,y,'#dfe9e0',1);
+    html += line(12,156,439,156) + path('M429 150L439 156L429 162',grey)
+      + line(155,319,155,9) + path('M149 20L155 9L161 20',grey)
+      + label(447,178,'x') + label(137,21,'y') + label(139,178,'O')
+      + line(219,17,219,321,orange,1.7,true)
+      + path('M39.8 33.12Q219 534.88 398.2 33.12',green,4)
+      + dot(91,156,green) + dot(347,156,green) + dot(219,284);
+    render('开口向上的抛物线',html);
+  } else {
+    const input = fig.querySelector('input');
+    function update() {
+      const v=Number(input.value), fixed = mode==='axis';
+      const h=fixed?v:0, l=fixed?-1:v, r=fixed?3:v+2;
+      const near=Math.max(l,Math.min(h,r));
+      const far=h===(l+r)/2 ? [l,r] : [h<(l+r)/2?r:l];
+      const f=x=>(x-h)**2, X=x=>230+55*(x-(fixed?1:0)), Y=x=>226-f(x)*(fixed?7.7:21);
+      const curve=(a,b,c,w)=>path('M'+X(a)+' '+Y(a)+'Q'+X((a+b)/2)+' '+(2*Y((a+b)/2)-(Y(a)+Y(b))/2)+' '+X(b)+' '+Y(b),c,w);
+      let html=line(14,226,446,226)+label(448,247,'x')
+        +line(X(h),34,X(h),235,grey,1.7,true)+label(X(h),22,'x = '+fmt(h),ink,18)
+        +curve(h-(fixed?5:3),h+(fixed?5:3),'#c4d4ce',3)
+        +curve(l,r,green,5)+line(X(l),268,X(r),268,green,4);
+      for (const x of [l,r]) html+=line(X(x),Y(x),X(x),232,green,1.2,true)
+        +dot(X(x),268,green,5)+label(X(x),255,fmt(x),green,18)+dot(X(x),Y(x),green,5);
+      html+=dot(X(near),Y(near),green,7);
+      for (const x of far) html+=dot(X(x),Y(x),orange,7);
+      const readout = '<b>最大值 '+fmt(f(far[0]))+'，x = '+far.map(fmt).join(' 或 ')+'</b><br>最小值 '+fmt(f(near))+'，x = '+fmt(near);
+      fig.querySelector('output').value=fmt(v);
+      fig.querySelector('figcaption').innerHTML=readout;
+      render('区间 ['+fmt(l)+', '+fmt(r)+']，对称轴 x = '+fmt(h),html);
+    }
+    input.oninput=update;
+    for(const btn of fig.querySelectorAll('button')) btn.onclick=()=>{input.value=btn.dataset.val;update()};
+    update();
+  }
+}
+if (new URLSearchParams(location.search).has('teacher')) {
+  one('#deck').hidden = true;
+  one('#teacher').hidden = false;
+  document.title = one('#teacher h1').textContent;
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+} else {
+  document.querySelectorAll('figure[data-plot]').forEach(draw);
+  one('select').onchange = e=>turn(Number(e.target.value));
+  one('#prev').onclick=()=>turn(page-1);
+  one('#next').onclick=()=>turn(page+1);
+  window.addEventListener('hashchange',showPage);
+  window.addEventListener('keydown',e=>{
+    if (e.target.matches('input,select,textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key==='ArrowLeft' || e.key==='ArrowRight') {
+      e.preventDefault();
+      turn(page+(e.key==='ArrowLeft'?-1:1));
+    }
+  });
+  showPage();
+}
+
+(() => {
+// Canonical fractions keep recurring decimals distinct from exact answers.
+function scalar(s) {
+  if(s==='inf' || s==='+inf') return 'inf';
+  if(s==='-inf') return s;
+  const m=/^([+-]?)(\d+(?:\.\d*)?|\.\d+)(?:\/([+-]?\d+))?$/.exec(s);
+  if(!m) return null;
+  let n=BigInt(m[1]+m[2].replace('.',''));
+  let d=10n**BigInt(m[2].split('.')[1]?.length || 0)*BigInt(m[3] || 1);
+  if(!d) return null;
+  if(d<0n) {n=-n; d=-d;}
+  let a=n<0n?-n:n, b=d;
+  while(b) [a,b]=[b,a%b];
+  return (n/a)+'/'+(d/a);
+}
+function canonical(s) {
+  s=s.normalize('NFKC').toLowerCase().replace(/[−–]/g,'-').replace(/⁄/g,'/')
+    .replace(/∞|infinity|oo|无穷大?/g,'inf').replace(/≤/g,'<=').replace(/≥/g,'>=');
+  if(s.length>120 || /\d\s+\d/.test(s)) return null;
+  s=s.replace(/\s/g,'').replace(/^[xab]∈/,'').replace(/^\{x[|:](.*)\}$/,'$1');
+  if (/^[a-z]∈/.test(s)) s=s.slice(2);
+  if (/[<>]/.test(s)) s=s.replace(/(?<![a-z])[ukypvm](?![a-z])/g,'x');
+  if(['r','实数集','全体实数','所有实数','实数'].includes(s)) return '(-inf,inf)';
+  if(['∅','无解','空集','{}','empty','ø','不存在'].includes(s)) return 'empty';
+  if (/^\{[^{}]+\}$/.test(s)) {
+    const values=s.slice(1,-1).split(/[,、]/).map(scalar);
+    if (values.some(v=>v===null || v.endsWith('inf'))) return null;
+    return '{'+[...new Set(values)].sort().join(',')+'}';
+  }
+  const except=/^(?:x(?:!=|≠)|r[\\∖-]\{([^{}]+)\}$)/.exec(s);
+  if(except) {
+    const v=scalar(except[1] || s.slice(except[0].length));
+    return v && ['(-inf,'+v+')','('+v+',inf)'].sort().join('U');
+  }
+  if(!/[()[\]<>]/.test(s)) return scalar(s);
+  const parts=[];
+  for(let part of s.split(/∪|u|或/)) {
+    // Convert a chained comparison or a single ray into interval notation.
+    const m=/^(?:([^<>]+)([<>]=?))?[xab](?:([<>]=?)([^<>]+))?$/.exec(part);
+    if(m && (m[2] || m[3])) {
+      if(m[2] && m[3] && m[2][0]!==m[3][0]) return null;
+      const lt=(m[2] || m[3])[0]==='<';
+      const [a,l,r,b]=lt?m.slice(1):m.slice(1).reverse();
+      part=(l?.endsWith('=')?'[':'(')+(a || '-inf')+','+(b || 'inf')+(r?.endsWith('=')?']':')');
+    }
+    const range=/^([[(])([^,]+),([^,]+)([\])])$/.exec(part);
+    if(!range) return null;
+    const left=scalar(range[2]),right=scalar(range[3]);
+    if(!left || !right) return null;
+    parts.push(range[1]+left+','+right+range[4]);
+  }
+  return [...new Set(parts)].sort().join('U');
+}
+function expected(input) {
+  return input.dataset.key ?? input.dataset.answer ?? input.dataset.solution;
+}
+function matches(value,key) {
+  const raw=value.normalize('NFKC').trim();
+  if (!raw) return false;
+  if (/^[A-D]$/.test(key)) return raw.toUpperCase()===key;
+  if (/^[是否]$/.test(key)) return raw===key;
+  if (/^[<>≤≥=]$/.test(key)) return raw.replace('>=','≥').replace('<=','≤')===key;
+  const answer=canonical(key);
+  return answer!==null && canonical(raw)===answer;
+}
+for (const form of document.forms) {
+  const fields=[...form.querySelectorAll('input')], status=form.querySelector('[role=status]');
+  const choices=form.querySelectorAll('.choice-table button,.options button,[data-order]');
+  let active=fields[0];
+  for (const i of fields) {
+    const key=expected(i);
+    const interval=/^[(\[]/.test(key)||key==='∅'||key==='empty';
+    i.dataset.kind=interval?'区间':/^[A-D是否<>≤≥=]$/.test(key)?'符号':'数值';
+    if (/[U∪]/.test(key)) i.dataset.union='';
+    i.maxLength=120;
+    i.onfocus=()=>active=i;
+    i.oninput=()=>{
+      delete i.parentElement.dataset.mark;
+      i.parentElement.classList.remove('ok','bad');
+      i.nextElementSibling.textContent='';
+      i.removeAttribute('aria-invalid');
+      for (const b of choices) b.setAttribute('aria-pressed',String(matches(i.value,b.dataset.order||b.value)));
+      status.textContent='';
+    };
+  }
+  for (const b of choices) (b.closest('tr')||b).onclick=()=>{
+    active=fields[0];
+    active.value=b.dataset.order||b.value;
+    active.focus({preventScroll:true});
+    active.dispatchEvent(new Event('input',{bubbles:true}));
+  };
+  for(const btn of form.querySelectorAll('[data-insert]')){
+    btn.onmousedown=e=>e.preventDefault();
+    btn.onclick=()=>{
+      const value=btn.dataset.insert;
+      active.focus({preventScroll:true});
+      if(active.dataset.kind==='符号')active.value=value;
+      else active.setRangeText(value,active.selectionStart,active.selectionEnd,'end');
+      active.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+  }
+  form.onsubmit=e=>{
+    e.preventDefault();
+    let correct=0;
+    for(const i of fields){
+      const ok=matches(i.value,expected(i));
+      const mark=!i.value.trim()?'pending':ok?'right':'wrong';
+      i.parentElement.dataset.mark=mark;
+      i.parentElement.classList.toggle('ok',ok);
+      i.parentElement.classList.toggle('bad',mark==='wrong');
+      i.setAttribute('aria-invalid',String(mark==='wrong'));
+      i.nextElementSibling.textContent={right:'✓',wrong:'×',pending:'未填'}[mark];
+      if(ok) correct++;
+    }
+    status.textContent=correct===fields.length?'回答正确':fields.length===1?'请再检查一下。':'答对 '+correct+' / '+fields.length+' 空';
+  };
+}
+})();
+</script></body></html>

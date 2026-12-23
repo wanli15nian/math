@@ -22,6 +22,11 @@ function canonical(s) {
   if (/[<>]/.test(s)) s=s.replace(/(?<![a-z])[ukypvm](?![a-z])/g,'x');
   if(['r','实数集','全体实数','所有实数','实数'].includes(s)) return '(-inf,inf)';
   if(['∅','无解','空集','{}','empty','ø','不存在'].includes(s)) return 'empty';
+  if (/^\{[^{}]+\}$/.test(s)) {
+    const values=s.slice(1,-1).split(/[,、]/).map(scalar);
+    if (values.some(v=>v===null || v.endsWith('inf'))) return null;
+    return '{'+[...new Set(values)].sort().join(',')+'}';
+  }
   const except=/^(?:x(?:!=|≠)|r[\\∖-]\{([^{}]+)\}$)/.exec(s);
   if(except) {
     const v=scalar(except[1] || s.slice(except[0].length));
