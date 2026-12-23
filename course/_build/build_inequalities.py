@@ -55,8 +55,8 @@ DECKS = [
     solving,
     Deck('03-inequalities.html', '不等式的基本性质', 'Properties of inequalities',
          '不等式的运算、取倒数、乘方与开方、求取值范围', [1], 'number-line'),
-    parabola,
     means,
+    parabola,
 ]
 
 
