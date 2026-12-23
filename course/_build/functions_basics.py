@@ -230,42 +230,29 @@ example('同一个函数值可以对应两个不同的 x',None,'1.1.37',
 
 section('函数三要素')
 board('函数的三个要素','',
-'''以 f：A → B，f(x) = x² 为例。
->**定义域**（Domain）是 x 可以取的所有数的集合。|这里的定义域是 A = {−1, 0, 1}。
->**对应法则**（Rule）规定了每个 x 对应哪个 y。|这里的计算方法是把 x 平方。(−1)² = 1，0² = 0，1² = 1。
->**值域**（Range）是 y 实际能取到的所有数的集合。|这里 B = {0, 1, 2}，但 y 取不到 2，所以值域是 {0, 1}。
+'''这是一个完整定义的函数：
+~f(x) = x²，　x ∈ {−1, 0, 1}
+>**定义域**（Domain）是 x 可以取的所有数的集合。|这里的定义域是 {−1, 0, 1}。
+>**对应法则**（Rule）规定了怎样由 x 得到函数值。这里把 x 平方。|f(−1) = 1，f(0) = 0，f(1) = 1。
+>**值域**（Range）是所有函数值组成的集合。|这里只得到 0 和 1，所以值域是 {0, 1}。
 定义域和对应法则一旦确定，值域也就确定了。''')
 
-board('三个具体的函数','', '')
+board('函数示例','', '')
 slides[-1]['body'] = """
 <table class="function-examples">
-<thead><tr><th>定义域</th><th>对应法则</th><th>值域</th></tr></thead>
+<thead><tr><th>函数</th><th>定义域</th><th>对应法则</th><th>值域</th></tr></thead>
 <tbody>
-<tr><td>{−1, 0, 1}</td><td>f(x) = x²<span>把 x 平方</span></td><td>{0, 1}</td></tr>
-<tr><td>{−1, 0, 1}</td><td>g(x) = 2x + 1<span>先乘 2，再加 1</span></td><td>{−1, 1, 3}</td></tr>
-<tr><td>{0, 1, 2}</td><td>h(x) = x²<span>把 x 平方</span></td><td>{0, 1, 4}</td></tr>
+<tr><td>f(x) = x²<span>x ∈ ℝ</span></td><td>ℝ</td><td>x ↦ x²</td><td>[0, +∞)</td></tr>
+<tr><td>g(x) = x²<span>x ∈ ℕ</span></td><td>ℕ</td><td>x ↦ x²</td><td>{0, 1, 4, 9, 16, …}</td></tr>
+<tr><td>h(x) = sin x<span>x ∈ [0, π/2]</span></td><td>[0, π/2]</td><td>x ↦ sin x</td><td>[0, 1]</td></tr>
+<tr><td>p(x) = 2x + 1<span>x ∈ [−1, 1]</span></td><td>[−1, 1]</td><td>x ↦ 2x + 1</td><td>[−1, 3]</td></tr>
+<tr><td>q(x) = √x<span>x ∈ [0, +∞)</span></td><td>[0, +∞)</td><td>x ↦ √x</td><td>[0, +∞)</td></tr>
 </tbody></table>"""
-slides[-1]['body'] += """
-<p>第二个函数的值域是怎样算出来的？</p>
-<div class="function-values">
-  <span>g(−1) = 2 × (−1) + 1 = −1</span>
-  <span>g(0) = 2 × 0 + 1 = 1</span>
-  <span>g(1) = 2 × 1 + 1 = 3</span>
-</div>"""
 
-example('值域与集合 B',2,'思考辨析（1）',
-'''对于函数 f：A → B，它的值域就是集合 B。
-=是否一定成立？　?''',['否'],
-'''定义只要求每个函数值都属于 B。
-取 A = {0, 1}，B = {0, 1, 2}，令 f(x) = x。
-f(0) = 0，f(1) = 1，取不到 2。''','否。值域是 B 的子集，可以比 B 小。')
 board('怎样从图像读出定义域和值域？','',
 '''函数图像上的每个点都可以写成 (x, f(x))。
 >看所有点的**横坐标**，得到定义域。|看所有点的**纵坐标**，得到值域。
-图中，y = x²，−1 ≤ x ≤ 1。
-横坐标从 −1 到 1，定义域是 [−1, 1]。
-纵坐标从 0 到 1，值域是 [0, 1]。
-两个端点和最低点都在图像上。''',squares(False))
+定义域是 [−1, 1]，值域是 [0, 1]。''',squares(False))
 example('读出两段图像的定义域和值域',2,'教材衍化 2（前两空）',
 '''函数 y = f(x) 的图像如图所示。
 {式}
@@ -325,20 +312,18 @@ example('约分前的限制',38,'变式 1（1）',
 '<math><mi>y</mi><mo>=</mo><mfrac><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>−</mo><msqrt><mn>1</mn><mo>−</mo><mi>x</mi></msqrt></math>',True)
 
 section('抽象函数的定义域')
-board('f(g(x)) 先算哪一步？','Composition of functions',
-'''设 g(x) = x + 2，f(x) = x²。
-求 f(g(3))，先算里面的 g(3)，再把算出的数代入 f。
-~g(3) = 3 + 2 = 5
-~f(g(3)) = f(5) = 5² = 25
-把 3 换成 x，仍然先加 2，再平方。
->把 g(x) 代入 f，得到**复合函数**。|(f ∘ g)(x) = f(g(x)) = (x + 2)²''')
-board('怎样求 f(g(x)) 的定义域？','Domain of a composite function',
-'''已知 f 的定义域是 [1, 4]。这句话告诉我们，只有括号里的数在 [1, 4] 内，f 才有意义。
-例如要算 f(2x)，就要让 2x 落在 [1, 4] 内。
+board('复合函数','Composition of functions',
+'''>把 g(x) 作为 f 的输入，得到**复合函数** f(g(x))。
+例如：
+~g(x) = x + 2
+~f(x) = x²
+~f(g(x)) = f(x + 2) = (x + 2)²''')
+board('复合函数的定义域','Domain of a composite function',
+'''>g(x) 有意义，且 g(x) 在 f 的定义域内。
+例如，已知 f(x) 的定义域是 [1, 4]，求 f(2x) 的定义域。
 ~1 ≤ 2x ≤ 4
-~1/2 ≤ x ≤ 2
-所以 f(2x) 的定义域是 [1/2, 2]。
->一般地，先要能算出 g(x)，再要求 g(x) 在 f 的定义域内。|满足这两步的所有 x 组成 f(g(x)) 的定义域。''')
+~½ ≤ x ≤ 2
+定义域为 [½, 2]。''')
 example('由 x + 1 的范围求 x 的范围',38,'例题 2（1）',
 '''已知函数 y = f(x) 的定义域为 (0, 1)。
 求 f(x + 1) 的定义域。
@@ -359,21 +344,12 @@ example('复合函数还要满足分母限制',39,'变式 2（4）',
 '<math><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>f</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></math>')
 
 section('求函数解析式')
-board('怎样由 f(x) 写出 f(a + 1)？','Substitution',
-'''设 f(x) = x² − 3x。式子里有两处 x。
-求 f(2) 时，两处 x 都换成 2。
-~f(2) = 2² − 3 × 2 = −2
-求 f(a + 1) 时，两处 x 都换成整个 a + 1。
-~f(a + 1) = (a + 1)² − 3(a + 1)
->f 的括号里写的是哪个式子，就用这个式子替换原解析式中的每一个 x。''')
-board('分段函数该用哪一个式子？','Piecewise function',
-'''同一个函数可以在不同的范围内用不同的式子表示，这样的函数称为**分段函数**。
-例如绝对值函数 f(x) = |x|。
-~当 x ≥ 0 时，f(x) = x。
-~当 x < 0 时，f(x) = −x。
-求 f(−3) 时，−3 < 0，选第二段，得到 f(−3) = −(−3) = 3。
-求 f(0) 时，0 属于第一段，得到 f(0) = 0。
->每次代入时，都要看括号里的数满足哪一段的条件。''')
+board('分段函数','Piecewise function',
+'''>在定义域的不同部分，用不同的解析式表示的函数，称为**分段函数**。
+例如：''')
+slides[-1]['body'] += (
+    '<p class="eq"><span class="piece">f(x) = |x| = <span class="brace">{</span>'
+    '<span>x，<br>−x，</span><span>x ≥ 0<br>x &lt; 0</span></span></p>')
 example('分段函数的两次代入',2,'教材衍化 4',
 '''已知
 ~{式}
@@ -383,14 +359,14 @@ example('分段函数的两次代入',2,'教材衍化 4',
 再代入 4。因为 4 ≥ 0，改用第一段。
 ~f[f(−2)] = f(4) = 4 + 1 = 5''','第一空　4　　　　第二空　5',
 '<span class="piece">f(x) = <span class="brace">{</span><span>x + 1，　x ≥ 0<br>x²，　　 x &lt; 0</span></span>')
-board('已知 f(2x + 1)，怎样还原 f(x)？','Change of variable',
-'''已知 f(2x + 1) = x − 3，其中 0 ≤ x ≤ 2。
-要把左边写成 f(t)，就把括号里的 2x + 1 记作 t。
-~t = 2x + 1，所以 x = (t − 1)/2。
-用这个式子替换等号右边的 x。
-~f(t) = (t − 1)/2 − 3 = (t − 7)/2
-当 x 从 0 变到 2 时，t 从 1 变到 5。
->把 t 改写为 x，得到 f(x) = (x − 7)/2，1 ≤ x ≤ 5。|题设只能确定这段范围内的函数值。''')
+board('换元法求函数解析式','Change of variable','')
+slides[-1]['body'] = """
+<p class="eq">已知　f(2x + 1) = x − 3，<span style="white-space:nowrap">0 ≤ x ≤ 2</span></p>
+<p class="eq">令　　t = 2x + 1，<span style="white-space:nowrap">1 ≤ t ≤ 5</span></p>
+<p class="eq">则　　x = <span class="frac"><span>t − 1</span><span>2</span></span></p>
+<p class="eq">　　　f(t) = <span class="frac"><span>t − 1</span><span>2</span></span> − 3
+ = <span class="frac"><span>t − 7</span><span>2</span></span></p>
+<div class="box"><p class="eq">f(x) = <span class="frac"><span>x − 7</span><span>2</span></span>，<span style="white-space:nowrap">1 ≤ x ≤ 5</span></p></div>"""
 example('换元求解析式',40,'例题 3（1）',
 '''已知 f(√x − 1) = x + 2√x，求 f(x)。
 请在纸上写出解析式。根据题设，在哪个范围内可以确定 f(x)？
@@ -405,11 +381,9 @@ example('换元求解析式',40,'例题 3（1）',
 题设没有给出 x < −1 时的函数值。''',hard=True)
 
 section('求函数值域')
-board('同样是平方，为什么值域不同？','Range of a function',
-'''保持 f(x) = x²，只改变定义域。观察图上能取到哪些纵坐标。''')
+board('定义域对值域的影响','How the domain affects the range','~f(x) = x²')
 slides[-1]['body'] += ('<div class="pair"><div>定义域　{−1, 0, 1}'+squares(True)+'<b>值域　{0, 1}</b></div>'
                        '<div>定义域　[−1, 1]'+squares(False)+'<b>值域　[0, 1]</b></div></div>')
-slides[-1]['body'] += lines('>当 x 只能取 −1、0、1 时，算出的函数值只有 0 和 1。|当 −1 ≤ x ≤ 1 时，任取 0 ≤ y ≤ 1，都可以取 x = √y 使 x² = y。')
 example('整数定义域的值域',41,'变式 4',
 '''已知 f(x) = x² + 2x，−2 ≤ x ≤ 1 且 x ∈ ℤ。
 求 f(x) 的值域，用集合列举法表示。
@@ -419,23 +393,24 @@ example('整数定义域的值域',41,'变式 4',
 ~f(−1) = 1 − 2 = −1
 ~f(0) = 0，f(1) = 1 + 2 = 3
 0 出现两次，列举集合元素时只写一次。''','~{−1, 0, 3}')
-board('怎样证明一个数在值域里？','Attainable values',
-'''求值域时，找到上下界后，还要检查中间有没有空缺。
->y 在值域内，当且仅当方程 f(x) = y 在定义域内有解。
-例如 f(x) = x² + 2，x ∈ ℝ。
-~x² ≥ 0，所以 y ≥ 2。
-反过来，任取 y ≥ 2，取 x = √(y − 2)，就有 x² + 2 = y。
+board('用方程求值域','Finding the range using an equation',
+'''>使方程 f(x) = y 在定义域内有解的所有 y 组成函数的**值域**。
+例如：
+~y = x² + 2，x ∈ ℝ
+~x² = y − 2
+方程有实数解的条件是
+~y − 2 ≥ 0
 因此值域是 [2, +∞)。''')
-example('倒数的范围与端点',41,'例题 4',
+example('用方程求值域',41,'例题 4',
 '''求下列函数的值域。
 ~{式}
 =值域　?''',['(0,1]'],
-'''x² ≥ 0，所以分母 1 + x² ≥ 1。分子为 1，商恒正。
-~0 < y ≤ 1
-x = 0 时 y = 1。分母再大，商也不会等于 0。
-再检查中间的值。任取 0 < y ≤ 1，由 y = 1/(1 + x²) 得
-~x² = 1/y − 1 ≥ 0。
-取 x = √(1/y − 1) 就能得到这个 y。''','~(0, 1]',
+'''设 y = 1/(1 + x²)。因为 1 + x² > 0，所以 y > 0。
+~x² = 1/y − 1
+方程有实数解的条件是
+~1/y − 1 ≥ 0
+两边同乘 y，得 1 − y ≥ 0。
+~0 < y ≤ 1''','~(0, 1]',
 '<math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mspace width="1em"/><mi>x</mi><mo>∈</mo><mi>ℝ</mi></math>',True)
 
 

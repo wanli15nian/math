@@ -1,12 +1,21 @@
-.function-examples{border-collapse:collapse;width:100%;text-align:center;margin-bottom:1em}
+.function-examples{border-collapse:collapse;width:100%;text-align:center}
 .function-examples th{background:var(--pale);color:var(--green);padding:.4em}
-.function-examples td{width:33.33%;border-bottom:1px solid var(--rule);padding:.5em 0;font:1.1em/1.35 "Cambria Math",Cambria,serif}
-.function-examples span{display:block;font:.72em/1.55 "Microsoft YaHei",sans-serif;color:var(--dim)}
-.function-values{display:flex;justify-content:space-between;flex-wrap:wrap;font:1.05em/1.7 "Cambria Math",Cambria,serif}
+.function-examples td{border-bottom:1px solid var(--rule);padding:.68em .2em;font:1.05em/1.35 "Cambria Math",Cambria,serif}
+.function-examples td:first-child,.function-examples td:nth-child(2),.function-examples td:nth-child(3){white-space:nowrap}
+.function-examples span{display:inline-block;width:7em;text-align:left}
+.function-examples span::before{content:"， "}
+.function-examples td:first-child{text-align:right;padding-right:2em}
 @media(max-width:800px){
- .function-values{flex-direction:column}
- .function-examples{font-size:clamp(15px,4vw,20px)}
- .function-examples span{font-size:14px}
+ .function-examples{font-size:clamp(14px,3.9vw,20px)}
+ .function-examples th{padding:.55em .1em;white-space:nowrap}
+ .function-examples td{font-size:1em;padding:.7em .12em}
+ .function-examples td:first-child{text-align:center;padding: .7em .12em}
+ .function-examples span{display:block;width:auto;text-align:center}
+ .function-examples span::before{content:none}
+}
+@media(max-width:365px){
+ .function-examples{font-size:13px}
+ .function-examples td:last-child{text-wrap:balance}
 }
 .limits table{border-collapse:collapse;width:100%;line-height:1.35}
 .limits th,.limits td{padding:.44em .85em;border-bottom:1px solid var(--rule);text-align:left}
