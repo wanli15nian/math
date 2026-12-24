@@ -18,7 +18,12 @@ def openstax(section):
 
 def web_link(p):
     name, url = p['web']
-    return (f'<a href="{url}" target="_blank" rel="noopener">{name} · {p["source"]} ↗</a>')
+    references = [(f'{name} · {p["source"]}', url), *p.get('related_web', ())]
+    links = [f'<a href="{href}" target="_blank" rel="noopener">{label} ↗</a>'
+             for label, href in references]
+    if p.get('local_source'):
+        links.insert(0, f'<span class="local-source">{p["local_source"]}</span>')
+    return '<span>' + '<br>'.join(links) + '</span>' if len(links) > 1 else links[0]
 
 PRECALCULUS = (
     'Tradler 与 Carley《Precalculus》§12.3',

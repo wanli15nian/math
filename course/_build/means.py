@@ -34,10 +34,10 @@ def exercises(items=None):
     for index, data in enumerate(items):
         num = len(questions)+1
         q = dict(data, num=num, id=len(slides)+1, title=f'第 {num:02} 题'+data['notice'],
-                 worked=index == 0)
+                 worked=index == 0 or data['worked'])
         questions.append(q)
-        add(q['title'], '', exercise_body(q), exercise_body(q, teacher=True),
-            'practice', '例题' if q['worked'] else '练习')
+        kind = '口算' if q.get('parts') else ('例题' if q['worked'] else '练习')
+        add(q['title'], '', exercise_body(q), exercise_body(q, teacher=True), 'practice', kind)
         slides[-1]['question'] = q
     group['end'] = len(questions)
 
@@ -257,7 +257,9 @@ def write(dest, book):
     def option(p):
         label = p['title']
         q = p.get('question')
-        if q and ('local_source' in q or 'web' in q):
+        if q and q.get('parts'):
+            label += ' · 口算'
+        elif q and ('local_source' in q or 'web' in q):
             label += f' · {q["source"]}'
         elif q:
             ref = f'配套第 {q["pdf"]} 页' if q['supplement'] else f'教材第 {q["printed"]} 页'

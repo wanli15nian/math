@@ -21,6 +21,27 @@
 .practice:has(details[open]){margin-block:0}
 .solution .paperblank{width:4.5em}
 .solution .paperblank+math{margin-left:.2em}
+.solution>small{display:block;margin-top:1em}
+.mental{display:grid;grid-template-columns:max-content minmax(max-content,1fr) max-content max-content;
+ max-width:34em;gap:.68em .58em;margin:.7em 0 1em;container-type:inline-size}
+.extreme-row{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center;white-space:nowrap}
+.mental .expression{display:flex;align-items:center;gap:.8em;color:var(--jade);padding-right:.6em}
+.mental .expression>math{math-style:normal}
+.mental .given{color:#49685d;font-size:.8em}
+.mental .given:before{content:"（"}
+.mental .given:after{content:"）"}
+.mental .request{text-align:right}
+.practice .mental .slot input[data-kind="数值"]{width:5.2em}
+.mental .paperblank{align-self:end;margin-bottom:.28em}
+@container (max-width:32em){
+ .mental .expression{grid-column:2/-1;gap:.32em;padding:0}
+ .mental .request{grid-column:2/4;text-align:left}
+ .extreme-row{row-gap:.28em}
+}
+@media(max-height:780px) and (max-width:740px){
+ .practice .mental:has(.extreme-row:nth-child(5)){row-gap:.42em;margin-block:.35em}
+ .practice .mental:has(.extreme-row:nth-child(5)) .extreme-row{row-gap:.12em}
+}
 .solution .options span{margin-right:.8em}
 .front nav a{font-size:.87em}
 .experiment text{font:italic 25px Cambria,"Cambria Math",serif}
