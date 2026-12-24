@@ -3,7 +3,7 @@ import re
 from html import escape
 from build_inequalities import lines, controls, prompt
 
-slug = '05-functions.html'
+slug = '01-functions.html'
 title = '函数'
 description = '从 x 与 y 的对应关系理解定义域、对应法则和值域'
 styles = ('inequalities.css', 'functions.css')
@@ -683,7 +683,7 @@ def render(p):
     if p['kind']=='封面':
         toc = ''.join(f'<a href="#p{next(s["id"] for s in slides if s.get("group")==i)}"><small>{i:02}</small>{name}</a>'
                       for i,name in enumerate(groups,1))
-        return f"""<section {attr} class="cover split"><div><div class="tag">A1 数学　/　第 2 章　/　基础过关　/　05</div>
+        return f"""<section {attr} class="cover split"><div><div class="tag">A1 数学　/　第 2 章　/　基础过关　/　{slug[:2]}</div>
         <h1>函数</h1><p lang="en">Functions</p><nav>{toc}</nav></div>{mapping(True)}</section>"""
     topic = p.get('topic', groups[p["group"]-1])
     prefix = "讲解　/　" if p["kind"] == "讲解" else ""

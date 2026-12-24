@@ -13,7 +13,7 @@ def build():
     write('sources.html', '函数题源索引', f"""<article class="catalog">
     <a href="index.html">← 函数</a>
     <h1>函数 · 题源索引</h1><p>共 {len(basics.questions)} 题。点击题号打开课件，点击出处查看原题。</p>
-    <h2>05　函数 · 基础过关</h2>{basics.CREDIT}{source_rows(basics)}</article>""",
+    <h2>{basics.slug[:2]}　函数 · 基础过关</h2>{basics.CREDIT}{source_rows(basics)}</article>""",
           out=OUT)
     build_index()
 

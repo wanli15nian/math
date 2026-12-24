@@ -276,6 +276,8 @@ def build_catalog(decks=DECKS, out=OUT, chapter=7, name='不等式', english='In
     for deck in decks:
         number = deck.slug[:2]
         amount = f'{len(deck.questions)} 题' if deck.questions else '知识点'
+        if deck.questions and all(q.get('kind') == '例题' for q in deck.questions):
+            amount = '例题 ' + amount
         section = cards.setdefault(getattr(deck, 'category', '基础过关'), [])
         section.append(f'<a class="card" href="{deck.slug}"><small>{number}　·　{amount}　·　{len(deck.slides)} 页</small>'
                      f'<h2>{escape(deck.title)}</h2><p>{escape(deck.description.rstrip("。"))}。</p></a>')
