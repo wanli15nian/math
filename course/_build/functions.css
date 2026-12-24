@@ -1,38 +1,129 @@
+.function-map svg{max-height:31vh}
+.box p strong{white-space:nowrap}
+@media(max-width:380px), (max-width:800px) and (max-height:760px){
+ .domain-range{font-size:16px;gap:.35em}
+ .domain-range svg{max-height:31vh;font-size:20px}
+}
+.function-definition span,.function-map span{display:inline-block}
+@media(max-width:480px) and (max-height:740px){
+ .function-definition,.function-map{font-size:16px}
+ .function-map{gap:.35em}
+ .function-map svg{max-height:25vh}
+}
+.function-questions{max-width:32em}
+.function-questions p{margin:0;padding:0}
+.function-questions>.eq{font-size:1.22em}
+.function-questions>div{display:grid;grid-template-columns:2.7em 1fr;align-items:baseline;row-gap:.38em;
+ margin-top:1.05em;border-top:1px solid #9ab9ad;padding-top:1.05em}
+.function-questions>div p{grid-column:2}
+.function-notation math{font-family:"Cambria Math",math;font-weight:normal}
+.notation-rule{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35em 1.4em;margin:.6em 0 1.35em}
+.notation-rule span:first-child{color:var(--dim);font-size:.88em}
+.notation-rule math{font-size:1.38em}
+.notation-columns{display:grid;grid-template-columns:43% 1fr;gap:5%}
+.function-notation table{border-collapse:collapse;width:100%;text-align:left}
+.function-notation :is(th,td){padding:.4em .6em;border-bottom:1px solid var(--rule)}
+.function-notation thead{color:var(--green);font-size:.88em}
+.function-notation tr>:first-child{width:28%;text-align:center;white-space:nowrap}
+.function-notation :is(tbody th,dt){font-weight:normal;font-size:1.18em}
+.function-notation .box{display:flex;flex-direction:column;justify-content:center;margin:0;padding:1em 1.25em}
+.function-notation .box strong{display:block}
+.function-notation dl{display:grid;grid-template-columns:2em 1fr;gap:.7em .65em;margin:1em 0 0;align-items:baseline}
+.function-notation dt{text-align:center;line-height:1}
+.function-notation dd{margin:0}
+@media(max-width:900px){
+ .notation-columns{grid-template-columns:1fr;gap:1.2em}
+ .notation-rule{margin:.4em 0 .6em}
+ .function-notation{font-size:clamp(16px,4.6vw,20px)}
+ .function-notation .box{padding:.85em 1em}
+ .function-notation dl{gap:.5em;margin-top:.65em}
+ .function-notation :is(th,td){padding:.25em .5em}
+}
+@media(max-width:375px){
+ .function-questions{font-size:16px}
+ .notation-columns{gap:.7em}
+ .function-notation :is(th,td){padding:.15em .4em;line-height:1.3}
+ .function-notation .box{padding:.5em .7em}
+ .function-notation dl{line-height:1.35;gap:.35em}
+}
+.variable-examples{border-collapse:collapse;width:100%;text-align:center;margin:1em 0}
+.variable-examples th{width:50%;background:var(--pale);color:var(--green);padding:.45em;text-wrap:balance}
+.variable-examples td{border-bottom:1px solid var(--rule);padding:.85em .1em;font:1.15em/1.45 "Cambria Math",Cambria,serif}
+.variable-examples tr>:last-child{border-left:1px solid var(--rule)}
+.variable-examples b{color:var(--green)}
+.variable-examples span::before{content:"， "}
+@media(max-width:750px){
+ .variable-examples th{font-size:.9em;padding:.4em .15em}
+ .variable-examples td{font-size:1.1em}
+ .variable-examples span{display:block}
+ .variable-examples span::before{content:none}
+}
+.function-elements .box{margin:.5em 0;padding:.3em .9em}
+.function-elements p{margin:.13em 0;line-height:1.4}
+@media(max-height:800px) and (min-width:801px){
+ .function-elements{font-size:clamp(17px,2.85vh,1em)}
+}
+@media(max-width:600px){
+ .function-elements{font-size:16px}
+ .function-elements .box{padding:.35em .6em}
+}
 .function-examples{border-collapse:collapse;width:100%;text-align:center}
 .function-examples th{background:var(--pale);color:var(--green);padding:.4em}
 .function-examples td{border-bottom:1px solid var(--rule);padding:.68em .2em;font:1.05em/1.35 "Cambria Math",Cambria,serif}
 .function-examples td:first-child,.function-examples td:nth-child(2),.function-examples td:nth-child(3){white-space:nowrap}
-.function-examples span{display:inline-block;width:7em;text-align:left}
+.function-examples span{display:inline-block}
 .function-examples span::before{content:"， "}
-.function-examples td:first-child{text-align:right;padding-right:2em}
+.range-comparison :is(th,td){border:1px solid #b3cbc1}
+.range-comparison td:last-child{color:var(--green)}
+section:has(.range-comparison) .box p{text-wrap:balance}
+@media(min-width:801px){
+ .range-comparison td:first-child{width:52%}
+ .range-comparison td:nth-child(2){width:24%}
+ .function-examples:not(.range-comparison) td:first-child{width:40%}
+}
 @media(max-width:800px){
  .function-examples{font-size:clamp(14px,3.9vw,20px)}
  .function-examples th{padding:.55em .1em;white-space:nowrap}
  .function-examples td{font-size:1em;padding:.7em .12em}
- .function-examples td:first-child{text-align:center;padding: .7em .12em}
- .function-examples span{display:block;width:auto;text-align:center}
+ .function-examples span{display:block}
  .function-examples span::before{content:none}
 }
 @media(max-width:365px){
  .function-examples{font-size:13px}
  .function-examples td:last-child{text-wrap:balance}
 }
-.limits table{border-collapse:collapse;width:100%;line-height:1.35}
-.limits th,.limits td{padding:.44em .85em;border-bottom:1px solid var(--rule);text-align:left}
+.limits table{border-collapse:collapse;width:100%;line-height:1.4}
+.limits :is(th,td){padding:.4em .8em;border-bottom:1px solid var(--rule);text-align:left}
 .limits th{background:var(--pale);color:var(--green);font-size:.9em}
-.limits td:first-child,.limits>table td:nth-child(2){font:1.05em "Cambria Math",Cambria,"Microsoft YaHei",serif}
-.limits>table td:nth-child(2){color:var(--green);font-weight:bold}
-.limits math{math-style:normal}
-.limits details{border:0;margin-top:.45em}
-.limits details table{margin:.65em 0;font-size:.9em}
-.limits details p{font-size:.86em}
-@media(max-width:800px){
- .limits{font-size:clamp(15px,4.5vw,19px)}
- .limits th,.limits td{padding:.6em .32em}
- .limits>table tr>:first-child{width:33%;white-space:nowrap}
- .limits>table tr>:nth-child(2){white-space:nowrap;width:29%}
- .limits details td:first-child{width:37%}
- .limits summary{line-height:1.55}
+.limits tr>:first-child{width:22%}
+.limits tr>:nth-child(2){width:23%}
+.limits td:nth-child(2){font:1.04em/1.35 "Cambria Math",Cambria,"Microsoft YaHei",serif;color:var(--green)}
+.limits td:nth-child(2) span{white-space:nowrap}
+.limits td:last-child{text-wrap:pretty}
+.limits td:last-child span{margin-right:.65em}
+.limits math{math-style:normal;font-family:"Cambria Math",math}
+.limits math mi+mi,.limits math msub+mi,.limits math msub+mn{margin-left:.16em}
+.limits td:first-child math{font-size:1.08em}
+.limits details{border:0;margin-top:.35em}
+.limits summary{font-size:.9em;font-weight:600}
+.limits details .note{margin:.6em 0}
+@media(max-width:980px){
+ .limits{font-size:clamp(15px,2.2vw,20px)}
+ .limits :is(th,td){padding:.55em .4em}
+}
+@media(max-width:600px){
+ .limits :is(th,td){padding:.55em .28em}
+ .limits tr>:first-child{width:31%}
+ .limits tr>:nth-child(2){width:30%}
+ .limits td:first-child math,.limits td:nth-child(2){font-size:1em}
+ .limits th{font-size:.92em}
+ .limits details td:last-child span{display:block;margin:0 0 .3em}
+}
+@media(max-width:365px){
+ .limits{font-size:14px}
+ .limits :is(th,td){padding:.36em .18em}
+ .limits th{white-space:nowrap}
+ .limits details td:first-child math{font-size:.94em}
 }
 .compare-maps{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin-top:.85em;font-size:clamp(17px,1.45vw,22px)}
 .compare-maps h2{color:var(--green);font-size:1.18em;border-bottom:2px solid #83bc99;padding-bottom:.24em}
@@ -50,17 +141,51 @@
  .compare-maps{font-size:16px}
  .correspondence text{font-size:36px}
 }
-.pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.5em;text-align:center;margin:.6em 0}
-.pair>div+div{border-left:1px solid var(--rule)}
-.pair svg{max-height:32vh}
-.pair b{color:var(--green);font-weight:500}
 figure svg{fill:var(--ink);font-size:17px}
 .grid{stroke:#b0c5bc;stroke-dasharray:4 4;fill:none}
 .example .tag{font-size:.72em}
 .example h1{font-size:1.32em}
 .example form{margin:.5em 0 .9em}
-.example .eq:has(math){margin-block:.7em}
+.with-alternative{align-items:start;row-gap:0}
+.with-alternative aside.box{margin:.5em 0 .9em;font-size:.92em}
+@media(min-width:801px){
+ .split.with-alternative{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.with-alternative aside strong{color:var(--green)}
+.written-problem{display:grid;grid-auto-rows:1fr;margin:.5em 0 .9em}
+.written-problem p{margin:0;min-height:2.55em;align-content:center}
+.written-problem .eq{padding-left:1em}
+.example:has(.written-problem) .work>p:first-child,.example:has(.written-problem) .box .eq{min-height:2.55em;align-content:center}
+.example :where(form,.work) .eq:has(math){margin-block:.7em}
 .example math, #teacher math{math-style:normal;font-size:1.15em}
+.formula-contrast h2{font-size:1em;color:var(--green)}
+.formula-contrast math{font-family:"Cambria Math",math}
+.formula-list,.formula-others{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:4%;align-items:center}
+.formula-list{font-size:1.15em;margin:.5em 0 .7em;padding-bottom:.85em;border-bottom:1px solid var(--rule)}
+.formula-others{margin-top:.5em;font-size:.92em}
+.formula-others p{margin:.8em 0}
+.formula-others p math{min-width:4.4em}
+.formula-others table{align-self:start;width:100%;border-collapse:collapse;text-align:center;font-family:"Cambria Math",serif}
+.formula-others :is(th,td){border:1px solid #b4cfc3;padding:.35em}
+.formula-others th{background:var(--pale);font-weight:normal}
+.formula-others :is(caption,figcaption){font:.88em/1.35 "Microsoft YaHei",sans-serif;color:var(--dim);text-align:center;margin-bottom:.4em}
+.formula-others svg{max-height:20vh;font-family:"Cambria Math",serif}
+@media(max-width:960px){
+ .formula-list{grid-template-columns:repeat(3,1fr);gap:.4em;font-size:1em}
+ .formula-others{grid-template-columns:1fr 1fr;gap:.5em 5%}
+ .formula-others>div{grid-column:1/-1}
+ .formula-others p{margin:.35em 0}
+}
+@media(max-width:600px){
+ .formula-list{grid-template-columns:1fr;gap:.55em}
+ .formula-others :is(th,td){padding:.22em .12em}
+ .formula-others svg{font-size:22px}
+}
+@media(max-width:600px) and (max-height:740px){
+ section:has(.formula-contrast){font-size:16px}
+ .formula-list{gap:.25em;margin:.35em 0 .45em;padding-bottom:.55em}
+ .formula-others{margin-top:.15em}
+}
 .piece{display:inline-flex;align-items:center;font-family:"Cambria Math",serif;line-height:1.55}
 .brace{font-size:3.2em;line-height:1;margin:0 .1em}
 .example .split svg,#teacher svg{max-height:32vh}
@@ -83,12 +208,6 @@ figure svg{fill:var(--ink);font-size:17px}
 }
 @media(max-width:800px){
  section h1{text-wrap:balance;font-size:clamp(23px,7vw,28px)}
- .pair:not(:has(b)) svg text{font-size:32px}
- .pair{gap:.6em;font-size:16px}
- .pair svg{font-size:22px}
- .pair:has(b){grid-template-columns:1fr;gap:1em}
- .pair>div+div{border:0}
- .pair:has(b) svg{max-height:22vh}
  .example .split svg{max-height:28vh}
  .example .options{grid-template-columns:1fr 1fr}
  .example form .entry input[data-key^="{"]{max-width:67vw}

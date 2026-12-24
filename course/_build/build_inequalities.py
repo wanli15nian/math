@@ -282,6 +282,8 @@ def build_catalog(decks=DECKS, out=OUT, chapter=7, name='不等式', english='In
     total = sum(len(d.questions) for d in decks)
     examples = sum(q.get('kind') == '例题' for d in decks for q in d.questions)
     counts = f'{examples} 道例题　·　{total-examples} 道练习' if examples else f'{total} 道练习'
+    if total and all(q.get('kind') == '题目' for d in decks for q in d.questions):
+        counts = f'{total} 题'
     catalog = '\n    '.join(f'<h2 class="section-title">{name}</h2><nav class="grid">{"".join(items)}</nav>'
                             for name, items in cards.items())
     write('index.html', f'第 {chapter} 章 · {name}', f"""<main class="catalog"><a class="back" href="../index.html">← 课程目录</a>
@@ -295,8 +297,9 @@ def build_catalog(decks=DECKS, out=OUT, chapter=7, name='不等式', english='In
 
 
 def source_rows(deck):
+    pages = getattr(deck, 'question_pages', deck.questions)
     return ''.join(f"""<div class="row"><a href="{deck.slug}#p{p['id']}">{p['title']}</a>
-            <span>{p['target']} · {p['level']}题</span>{link(p)}</div>""" for p in deck.questions)
+            <span>{p['target']} · {p['level']}题</span>{link(p)}</div>""" for p in pages)
 
 
 def build(only=None):
