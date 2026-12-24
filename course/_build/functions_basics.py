@@ -11,7 +11,7 @@ groups = []
 slides = [dict(id=1, title=title, kind='封面')]
 questions = []
 question_pages = []  # 分页的小问分别提供解析和题源，同一题号只计一次。
-notes = ('函数及其表示', '../../reference/pdf/03-函数概念与基本初等函数/第1讲　函数及其表示.pdf')
+notes = ('函数及其表示', '../../reference/高考教材/03-函数概念与基本初等函数/第1讲　函数及其表示.pdf')
 
 
 SUPPLEMENT = (

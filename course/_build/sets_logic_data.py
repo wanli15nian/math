@@ -3,7 +3,7 @@ from html import escape
 import re
 
 BOOKS = {
-    'A': '深国交A1入学数学/A1教材/textbook1.pdf',
+    'A': 'A1教材/textbook1.pdf',
     'B': 'pdf/01-集合与常用逻辑用语/第1讲　集合的概念与运算.pdf',
     'C': 'pdf/01-集合与常用逻辑用语/第1讲　高效演练分层突破.pdf',
     'D': 'pdf/01-集合与常用逻辑用语/第2讲　充分条件与必要条件、全称量词与存在量词.pdf',

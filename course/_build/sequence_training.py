@@ -74,7 +74,7 @@ def citation(source):
     page = int(number)
     if code.startswith('主'):
         book = code[1:]
-        path = REFERENCE / f'深国交A1入学数学/A1教材/textbook{book}.pdf'
+        path = REFERENCE / f'A1教材/textbook{book}.pdf'
         # Books 3 and 4 use the printed page, book 1 uses the PDF viewer's page.
         if book in ('3', '4'):
             page -= 7

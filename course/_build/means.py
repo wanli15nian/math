@@ -237,7 +237,7 @@ def note(p, book):
         source = f'<small>{q["local_source"]}</small>'
     elif q:
         if q['supplement']:
-            book = f'../../reference/pdf/02-不等式/{q["reference"]}.pdf'
+            book = f'../../reference/高考教材/02-不等式/{q["reference"]}.pdf'
             label = f'{q["reference"]} · PDF 第 {q["pdf"]} 页'
         else:
             label = f'第一册 · 第 {q["lesson"]} 讲 · 第 {q["printed"]} 页'

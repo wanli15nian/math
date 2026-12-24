@@ -534,7 +534,7 @@ task('到两个定点的距离和', '2021.04.11 第 8 题', 2,
     '''已知
     ~|x − 3| + |x + 1| ≥ 4
     求 x 的取值范围。''', '(−∞, +∞)', distance_sum_steps, student_steps=distance_sum_steps,
-    document=('深国交真题 · A1', '../../reference/深国交A1入学数学/真题/21年4年11日深国交A1入学数学真题.pdf'),
+    document=('深国交真题 · A1', '../../reference/真题/21年4年11日深国交A1入学数学真题.pdf'),
     exam=True)
 
 

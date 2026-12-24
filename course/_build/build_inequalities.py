@@ -16,8 +16,8 @@ import means
 HERE = Path(__file__).resolve().parent
 COURSE = HERE.parent
 OUT = COURSE / '07-inequalities'
-BOOK = '../../reference/深国交A1入学数学/A1教材/textbook1.pdf'
-SUPPLEMENT = '../../reference/pdf/02-不等式/第1讲　不等关系与不等式.pdf'
+BOOK = '../../reference/A1教材/textbook1.pdf'
+SUPPLEMENT = '../../reference/高考教材/02-不等式/第1讲　不等关系与不等式.pdf'
 
 
 class Deck:
@@ -144,7 +144,7 @@ def link(p):
         if name.startswith('https://'):
             book, label = escape(name), f'国中一年级数学 1 · 第 {p["printed"]} 页'
         else:
-            book, label = f'../../reference/pdf/02-不等式/{name}.pdf', f'{name} · PDF 第 {p["pdf"]} 页'
+            book, label = f'../../reference/高考教材/02-不等式/{name}.pdf', f'{name} · PDF 第 {p["pdf"]} 页'
     elif p['supplement']:
         book, label = SUPPLEMENT, f'不等关系与不等式 · PDF 第 {p["pdf"]} 页'
     else:

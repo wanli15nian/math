@@ -363,7 +363,7 @@ def reference_link(q, book):
     if 'web' in q:
         return web_link(q)
     if 'reference' in q:
-        book = f'../../reference/pdf/02-不等式/{q["reference"]}.pdf'
+        book = f'../../reference/高考教材/02-不等式/{q["reference"]}.pdf'
         ref = f'{q["reference"]} · PDF 第 {q["pdf"]} 页'
     else:
         ref = f'第一册 · 第 {q["lesson"]} 讲 · 第 {q["printed"]} 页'

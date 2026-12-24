@@ -51,10 +51,10 @@
 | 1.6 | 逻辑联结词 | Logical connectives | — |
 | 1.7 | 充分条件与必要条件 | Sufficient and necessary conditions | 1-2 |
 
-**参考讲义**（转好的 PDF 在 `../reference/pdf/` 对应章目录里）
+**参考讲义**（转好的 PDF 在 `../reference/高考教材/` 对应章目录里）
 
-- 1-1：第一章 第1讲 集合的概念与运算（`../reference/pdf/01-集合与常用逻辑用语/`）
-- 1-2：第一章 第2讲 充分条件与必要条件、全称量词与存在量词（`../reference/pdf/01-集合与常用逻辑用语/`）
+- 1-1：第一章 第1讲 集合的概念与运算（`../reference/高考教材/01-集合与常用逻辑用语/`）
+- 1-2：第一章 第2讲 充分条件与必要条件、全称量词与存在量词（`../reference/高考教材/01-集合与常用逻辑用语/`）
 
 <details><summary>考纲原文</summary>
 
@@ -86,15 +86,15 @@ Definition and representation of set; elements in a set; Use language, notation 
 | 2.14 | 反函数：互为反函数的两个函数的图像关系 | Graphical relationship between two inverse functions | — |
 | 2.15 | 用对数解方程 a<sup>x</sup> = b 及类似的不等式 | Use logarithms to solve a<sup>x</sup> = b and similar inequalities | 3-6 |
 
-**参考讲义**（转好的 PDF 在 `../reference/pdf/` 对应章目录里）
+**参考讲义**（转好的 PDF 在 `../reference/高考教材/` 对应章目录里）
 
-- 3-1：第三章 第1讲 函数及其表示（`../reference/pdf/03-函数概念与基本初等函数/`）
-- 3-2：第三章 第2讲 函数的单调性与最值（`../reference/pdf/03-函数概念与基本初等函数/`）
-- 3-3：第三章 第3讲 函数的奇偶性及周期性（`../reference/pdf/03-函数概念与基本初等函数/`）
-- 3-4：第三章 第4讲 二次函数与幂函数（`../reference/pdf/03-函数概念与基本初等函数/`）
-- 3-5：第三章 第5讲 指数与指数函数（`../reference/pdf/03-函数概念与基本初等函数/`）
-- 3-6：第三章 第6讲 对数与对数函数（`../reference/pdf/03-函数概念与基本初等函数/`）
-- 3-7：第三章 第7讲 函数的图象（`../reference/pdf/03-函数概念与基本初等函数/`）
+- 3-1：第三章 第1讲 函数及其表示（`../reference/高考教材/03-函数概念与基本初等函数/`）
+- 3-2：第三章 第2讲 函数的单调性与最值（`../reference/高考教材/03-函数概念与基本初等函数/`）
+- 3-3：第三章 第3讲 函数的奇偶性及周期性（`../reference/高考教材/03-函数概念与基本初等函数/`）
+- 3-4：第三章 第4讲 二次函数与幂函数（`../reference/高考教材/03-函数概念与基本初等函数/`）
+- 3-5：第三章 第5讲 指数与指数函数（`../reference/高考教材/03-函数概念与基本初等函数/`）
+- 3-6：第三章 第6讲 对数与对数函数（`../reference/高考教材/03-函数概念与基本初等函数/`）
+- 3-7：第三章 第7讲 函数的图象（`../reference/高考教材/03-函数概念与基本初等函数/`）
 
 <details><summary>考纲原文</summary>
 
@@ -133,14 +133,14 @@ Understand the definition of functions, domain, range, mapping, composition of f
 
 - 3.4：国内课本一般不讲这三个，A-level 常用
 
-**参考讲义**（转好的 PDF 在 `../reference/pdf/` 对应章目录里）
+**参考讲义**（转好的 PDF 在 `../reference/高考教材/` 对应章目录里）
 
-- 5-1：第五章 第1讲 任意角和弧度制及任意角的三角函数（`../reference/pdf/05-三角函数、解三角形/`）
-- 5-2：第五章 第2讲 同角三角函数的基本关系与诱导公式（`../reference/pdf/05-三角函数、解三角形/`）
-- 5-3：第五章 第3讲 两角和与差的公式、简单的三角恒等变换（`../reference/pdf/05-三角函数、解三角形/`）
-- 5-4：第五章 第4讲 三角函数的图象与性质（`../reference/pdf/05-三角函数、解三角形/`）
-- 5-5：第五章 第5讲 函数y=Asin(ωx+φ)的图象（`../reference/pdf/05-三角函数、解三角形/`）
-- 5-6：第五章 第6讲 正弦定理和余弦定理（`../reference/pdf/05-三角函数、解三角形/`）
+- 5-1：第五章 第1讲 任意角和弧度制及任意角的三角函数（`../reference/高考教材/05-三角函数、解三角形/`）
+- 5-2：第五章 第2讲 同角三角函数的基本关系与诱导公式（`../reference/高考教材/05-三角函数、解三角形/`）
+- 5-3：第五章 第3讲 两角和与差的公式、简单的三角恒等变换（`../reference/高考教材/05-三角函数、解三角形/`）
+- 5-4：第五章 第4讲 三角函数的图象与性质（`../reference/高考教材/05-三角函数、解三角形/`）
+- 5-5：第五章 第5讲 函数y=Asin(ωx+φ)的图象（`../reference/高考教材/05-三角函数、解三角形/`）
+- 5-6：第五章 第6讲 正弦定理和余弦定理（`../reference/高考教材/05-三角函数、解三角形/`）
 
 <details><summary>考纲原文</summary>
 
@@ -174,13 +174,13 @@ Period, amplitude and graph of function $y=A\sin(\omega x+\varphi)$; inverse of 
 
 - 4.5：考纲写明“不仅限于”等差、等比
 
-**参考讲义**（转好的 PDF 在 `../reference/pdf/` 对应章目录里）
+**参考讲义**（转好的 PDF 在 `../reference/高考教材/` 对应章目录里）
 
-- 7-1：第七章 第1讲 数列的概念及简单表示法（`../reference/pdf/07-数列/`）
-- 7-2：第七章 第2讲 等差数列及其前n项和（`../reference/pdf/07-数列/`）
-- 7-3：第七章 第3讲 等比数列及其前n项和（`../reference/pdf/07-数列/`）
-- 7-4：第七章 第4讲 数列求和（`../reference/pdf/07-数列/`）
-- 7-5：第七章 第5讲 数列的综合应用（`../reference/pdf/07-数列/`）
+- 7-1：第七章 第1讲 数列的概念及简单表示法（`../reference/高考教材/07-数列/`）
+- 7-2：第七章 第2讲 等差数列及其前n项和（`../reference/高考教材/07-数列/`）
+- 7-3：第七章 第3讲 等比数列及其前n项和（`../reference/高考教材/07-数列/`）
+- 7-4：第七章 第4讲 数列求和（`../reference/高考教材/07-数列/`）
+- 7-5：第七章 第5讲 数列的综合应用（`../reference/高考教材/07-数列/`）
 
 <details><summary>考纲原文</summary>
 
@@ -207,12 +207,12 @@ Recognize and solve problems in sequences. Sequences include but not limited to 
 | 5.9 | 判定两向量平行 | Parallel vectors | 6-2 |
 | 5.10 | 定比分点（同一直线上线段的比） | Ratio between line segments on the same straight line | — |
 
-**参考讲义**（转好的 PDF 在 `../reference/pdf/` 对应章目录里）
+**参考讲义**（转好的 PDF 在 `../reference/高考教材/` 对应章目录里）
 
-- 6-1：第六章 第1讲 平面向量的概念及线性运算（`../reference/pdf/06-平面向量、复数/`）
-- 6-2：第六章 第2讲 平面向量基本定理及坐标表示（`../reference/pdf/06-平面向量、复数/`）
-- 6-3：第六章 第3讲 平面向量的数量积及应用举例（`../reference/pdf/06-平面向量、复数/`）
-- 8-5：第八章 第5讲 空间向量及其运算（`../reference/pdf/08-立体几何与空间向量/`）
+- 6-1：第六章 第1讲 平面向量的概念及线性运算（`../reference/高考教材/06-平面向量、复数/`）
+- 6-2：第六章 第2讲 平面向量基本定理及坐标表示（`../reference/高考教材/06-平面向量、复数/`）
+- 6-3：第六章 第3讲 平面向量的数量积及应用举例（`../reference/高考教材/06-平面向量、复数/`）
+- 8-5：第八章 第5讲 空间向量及其运算（`../reference/高考教材/08-立体几何与空间向量/`）
 
 <details><summary>考纲原文</summary>
 
@@ -246,12 +246,12 @@ Use standard notations for vectors in both 2 and 3 dimensional spaces; position 
 
 - 6.12：考纲要求严格不等式画虚线，并且把“不要的区域”涂阴影，和国内习惯相反
 
-**参考讲义**（转好的 PDF 在 `../reference/pdf/` 对应章目录里）
+**参考讲义**（转好的 PDF 在 `../reference/高考教材/` 对应章目录里）
 
-- 9-1：第九章 第1讲 直线的倾斜角与斜率、直线方程（`../reference/pdf/09-平面解析几何/`）
-- 9-2：第九章 第2讲 两直线的位置关系（`../reference/pdf/09-平面解析几何/`）
-- 9-3：第九章 第3讲 圆的方程（`../reference/pdf/09-平面解析几何/`）
-- 9-4：第九章 第4讲 直线与圆、圆与圆的位置关系（`../reference/pdf/09-平面解析几何/`）
+- 9-1：第九章 第1讲 直线的倾斜角与斜率、直线方程（`../reference/高考教材/09-平面解析几何/`）
+- 9-2：第九章 第2讲 两直线的位置关系（`../reference/高考教材/09-平面解析几何/`）
+- 9-3：第九章 第3讲 圆的方程（`../reference/高考教材/09-平面解析几何/`）
+- 9-4：第九章 第4讲 直线与圆、圆与圆的位置关系（`../reference/高考教材/09-平面解析几何/`）
 
 <details><summary>考纲原文</summary>
 
@@ -274,11 +274,11 @@ Straight lines and equations; the concepts of gradient and the angle. Understand
 | 7.5 | 基本不等式（均值不等式）及其应用 | Arithmetic mean – geometric mean inequality and applications | 2-3 |
 | 7.6 | 不等式的证明 | Prove inequalities | — |
 
-**参考讲义**（转好的 PDF 在 `../reference/pdf/` 对应章目录里）
+**参考讲义**（转好的 PDF 在 `../reference/高考教材/` 对应章目录里）
 
-- 2-1：第二章 第1讲 不等关系与不等式（`../reference/pdf/02-不等式/`）
-- 2-2：第二章 第2讲 一元二次不等式及其解法（`../reference/pdf/02-不等式/`）
-- 2-3：第二章 第3讲 基本不等式（`../reference/pdf/02-不等式/`）
+- 2-1：第二章 第1讲 不等关系与不等式（`../reference/高考教材/02-不等式/`）
+- 2-2：第二章 第2讲 一元二次不等式及其解法（`../reference/高考教材/02-不等式/`）
+- 2-3：第二章 第3讲 基本不等式（`../reference/高考教材/02-不等式/`）
 
 <details><summary>考纲原文</summary>
 
@@ -302,11 +302,11 @@ Solve linear inequalities, quadratic inequalities; solve simultaneous linear ine
 | 8.6 | 二项式定理：(a + b)<sup>n</sup> 展开（n 为正整数） | Binomial expansion of (a + b)<sup>n</sup>, n a positive integer | 10-3 |
 | 8.7 | 二项展开式的性质 | Properties of the binomial expansion | 10-3 |
 
-**参考讲义**（转好的 PDF 在 `../reference/pdf/` 对应章目录里）
+**参考讲义**（转好的 PDF 在 `../reference/高考教材/` 对应章目录里）
 
-- 10-1：第十章 第1讲 分类加法计数原理与分步乘法计数原理（`../reference/pdf/10-计数原理、概率、随机变量及其分布/`）
-- 10-2：第十章 第2讲 排列与组合（`../reference/pdf/10-计数原理、概率、随机变量及其分布/`）
-- 10-3：第十章 第3讲 二项式定理（`../reference/pdf/10-计数原理、概率、随机变量及其分布/`）
+- 10-1：第十章 第1讲 分类加法计数原理与分步乘法计数原理（`../reference/高考教材/10-计数原理、概率、随机变量及其分布/`）
+- 10-2：第十章 第2讲 排列与组合（`../reference/高考教材/10-计数原理、概率、随机变量及其分布/`）
+- 10-3：第十章 第3讲 二项式定理（`../reference/高考教材/10-计数原理、概率、随机变量及其分布/`）
 
 <details><summary>考纲原文</summary>
 
@@ -327,10 +327,10 @@ Use tree diagrams. Understand the terms permutation and combination, and solve s
 | 9.3 | 互斥事件的概率（概率相加） | Mutually exclusive events; addition of probabilities | 10-4 |
 | 9.4 | 独立事件的概率（概率相乘） | Independent events; multiplication of probabilities | 10-6 |
 
-**参考讲义**（转好的 PDF 在 `../reference/pdf/` 对应章目录里）
+**参考讲义**（转好的 PDF 在 `../reference/高考教材/` 对应章目录里）
 
-- 10-4：第十章 第4讲 随机事件的概率与古典概型（`../reference/pdf/10-计数原理、概率、随机变量及其分布/`）
-- 10-6：第十章 第6讲 二项分布及其应用（`../reference/pdf/10-计数原理、概率、随机变量及其分布/`）
+- 10-4：第十章 第4讲 随机事件的概率与古典概型（`../reference/高考教材/10-计数原理、概率、随机变量及其分布/`）
+- 10-6：第十章 第6讲 二项分布及其应用（`../reference/高考教材/10-计数原理、概率、随机变量及其分布/`）
 
 <details><summary>考纲原文</summary>
 
@@ -351,11 +351,11 @@ Evaluate probabilities in simple cases by means of enumeration of equiprobable e
 | 10.3 | 空间直角坐标系中用向量表示点的位置 | Vector position of a point in 3D space | 8-5 |
 | 10.4 | 用向量求空间两直线的夹角 | Use vectors to find the angle between two lines in 3D | 8-6 |
 
-**参考讲义**（转好的 PDF 在 `../reference/pdf/` 对应章目录里）
+**参考讲义**（转好的 PDF 在 `../reference/高考教材/` 对应章目录里）
 
-- 8-1：第八章 第1讲 空间几何体的结构、表面积与体积（`../reference/pdf/08-立体几何与空间向量/`）
-- 8-5：第八章 第5讲 空间向量及其运算（`../reference/pdf/08-立体几何与空间向量/`）
-- 8-6：第八章 第6讲 立体几何中的向量方法（`../reference/pdf/08-立体几何与空间向量/`）
+- 8-1：第八章 第1讲 空间几何体的结构、表面积与体积（`../reference/高考教材/08-立体几何与空间向量/`）
+- 8-5：第八章 第5讲 空间向量及其运算（`../reference/高考教材/08-立体几何与空间向量/`）
+- 8-6：第八章 第6讲 立体几何中的向量方法（`../reference/高考教材/08-立体几何与空间向量/`）
 
 <details><summary>考纲原文</summary>
 
