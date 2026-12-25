@@ -466,7 +466,7 @@ form :is(.entry,.slot) input{height:2em}
     <header><strong>01 · 函数</strong>
 <nav aria-label="课程导航"><a href="index.html">本章目录</a>
 <button type="button" id="cover" onclick="location.hash='p1'">封面</button>
-<a id="guide" href="?teacher#teacher" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>
+<a hidden id="guide" href="?teacher#teacher" target="_blank" rel="noopener"></a></nav></header>
     <main><section id="p1" data-num="" hidden class="cover split"><div><div class="tag">A1 数学　/　第 2 章　/　基础过关　/　01</div>
         <h1>函数</h1><p lang="en">Functions</p><nav><a href="#p2"><small>01</small>函数的定义</a><a href="#p14"><small>02</small>函数三要素</a><a href="#p20"><small>03</small>具体函数的定义域</a><a href="#p25"><small>04</small>抽象函数的定义域</a><a href="#p33"><small>05</small>求函数解析式</a><a href="#p39"><small>06</small>求函数值域</a></nav></div><figure><svg viewBox="0 0 360 250" role="img" aria-label="−1 对应 1，0 对应 0，1 对应 1" font-family="Cambria Math,Microsoft YaHei,serif" text-anchor="middle"><ellipse cx="71" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="71" y="24" font-size="24" fill="#096c59">A</text><text x="71" y="85" font-size="24" fill="#163d36">−1</text><text x="71" y="145" font-size="24" fill="#163d36">0</text><text x="71" y="205" font-size="24" fill="#163d36">1</text><ellipse cx="289" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="289" y="24" font-size="24" fill="#096c59">B</text><text x="289" y="85" font-size="24" fill="#163d36">0</text><text x="289" y="145" font-size="24" fill="#163d36">1</text><text x="289" y="205" font-size="24" fill="#163d36">2</text><g transform="translate(94 77) rotate(19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 137) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 197) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><text x="180" y="58" fill="#096c59" font-size="22">x ↦ x²</text></svg></figure></section><section id="p2" data-num="" hidden><div class="tag">讲解　/　01　映射</div><h1>映射 <span lang="en">Mapping</span></h1><div class="split"><div><div class="box"><p>A、B 是两个非空集合。</p><p>按法则 f，A 中的<strong>每一个</strong>元素在 B 中都有<strong>唯一确定</strong>的元素与之对应，就称 f：A → B 为<strong>映射</strong>。</p></div><p>图中这两种情况都允许：</p><p>1）a 和 c 都指向 v。</p><p>2）w 没有箭头指向它。</p></div><figure><svg viewBox="0 0 360 250" role="img" aria-label="a 对应 v，b 对应 u，c 对应 v" font-family="Cambria Math,Microsoft YaHei,serif" text-anchor="middle"><ellipse cx="71" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="71" y="24" font-size="24" fill="#096c59">A</text><text x="71" y="85" font-size="24" fill="#163d36">a</text><text x="71" y="145" font-size="24" fill="#163d36">b</text><text x="71" y="205" font-size="24" fill="#163d36">c</text><ellipse cx="289" cy="137" rx="53" ry="102" fill="#eff5ed" stroke="#85a99c" stroke-width="1.6"/><text x="289" y="24" font-size="24" fill="#096c59">B</text><text x="289" y="85" font-size="24" fill="#163d36">u</text><text x="289" y="145" font-size="24" fill="#163d36">v</text><text x="289" y="205" font-size="24" fill="#163d36">w</text><g transform="translate(94 77) rotate(19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 137) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><g transform="translate(94 197) rotate(-19.23)" stroke="#096c59" stroke-width="2.4" fill="none"><path d="M0 0H182l-10 -5m10 5l-10 5"/></g><text x="180" y="58" fill="#096c59" font-size="22">f</text></svg></figure></div></section><section id="p3" data-num="" hidden><div class="tag">讲解　/　01　函数的定义</div><h1>函数 <span lang="en">Function</span></h1>
 <div class="box function-definition">
@@ -907,4 +907,14 @@ for (const form of document.forms) {
   };
 }
 })();
+
+// The deck keeps the hidden link's destination in sync with the current slide.
+document.addEventListener('keydown', event => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.code !== 'KeyT' || event.isComposing || event.defaultPrevented) return;
+  const link = document.querySelector('#guide, #teacher-link');
+  if (!link || link.parentElement.closest('[hidden]')) return;
+  event.preventDefault();
+  if (!event.repeat) link.click();
+});
 </script></body></html>

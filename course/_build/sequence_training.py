@@ -80,13 +80,13 @@ def citation(source):
             page -= 7
         label = f'A1 教材第 {book} 册'
     elif code == '技巧':
-        path, = REFERENCE.glob('pdf/07*/阅读*技巧.pdf')
+        path, = REFERENCE.glob('高考教材/07*/阅读*技巧.pdf')
         label = '解决数列问题的七大常用技巧'
     else:
         chapter, subject = SUBJECTS.get(code[0], ('07', '数列'))
         kind, lecture = code[-2:]
         name = '高效演练分层突破' if kind == '配' else '*'
-        candidates = REFERENCE.glob(f'pdf/{chapter}-*/第{lecture}讲　{name}.pdf')
+        candidates = REFERENCE.glob(f'高考教材/{chapter}-*/第{lecture}讲　{name}.pdf')
         path, = [p for p in candidates if '课件' not in p.name and ('高效演练' in p.name) == (kind == '配')]
         label = f'{subject}{"配套" if kind == "配" else "讲义"} {lecture}'
     if not path.is_file() or page < 1:

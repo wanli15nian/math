@@ -217,7 +217,7 @@ button:hover:not(:disabled){background:var(--wash)}
 @media print{.answer-catalog{max-width:none;margin:0;padding:0}.teacher-nav,.back,.deck header,.deck footer{display:none}.answer-catalog .q{break-inside:avoid}.deck{display:block;height:auto}.deck main{overflow:visible}}
 </style></head>
 <body>
-<div class="deck" id="deck"><header><strong>概率 · 第 02 课</strong><nav aria-label="课件入口"><a href="index.html">本章目录</a><button id="home">封面</button><a id="teacher-link" href="?answers=1#top" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer></div>
+<div class="deck" id="deck"><header><strong>概率 · 第 02 课</strong><nav aria-label="课件入口"><a href="index.html">本章目录</a><button id="home">封面</button><a hidden id="teacher-link" href="?answers=1#top" target="_blank" rel="noopener"></a></nav></header><main id="page" tabindex="-1"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer></div>
 <template id="teacher-answers"><main class="answer-catalog" id="top"><a class="back" href="02-mutually-exclusive-events.html">← 返回课件</a><h1>互斥事件与对立事件 · 参考答案</h1><p class="note">第 9 章 · 第 02 课 · 8 道题</p><nav class="teacher-nav" aria-label="题号跳转"><a href="#q1">第1题</a><a href="#q2">第2题</a><a href="#q3">第3题</a><a href="#q4">第4题</a><a href="#q5">第5题</a><a href="#q6">第6题</a><a href="#q7">第7题</a><a href="#q8">第8题</a></nav><section class="q" id="q1"><h2>第1题</h2><div class="prompt"><p>去开会只选一种交通工具。乘火车、轮船、汽车、飞机的概率依次是 0.3、0.2、0.1、0.4。<br>乘火车或飞机的概率是 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　0.7</p><p><strong>解析</strong>　只选一种，乘火车和乘飞机不会同时发生。概率为 0.3 + 0.4 = 0.7。</p><p class="note">教学提示　哪些选择符合要求？　一次出行会同时用到两种交通工具吗？</p><p class="note">题目来源　<a href="../../reference/高考教材/10-计数原理、概率、随机变量及其分布/%E7%AC%AC4%E8%AE%B2%E3%80%80%E9%9A%8F%E6%9C%BA%E4%BA%8B%E4%BB%B6%E7%9A%84%E6%A6%82%E7%8E%87%E4%B8%8E%E5%8F%A4%E5%85%B8%E6%A6%82%E5%9E%8B.pdf#page=6" target="_blank" rel="noopener">讲义 10-4《随机事件的概率与古典概型》，考点二交通工具题改编 · PDF 第 6 页</a></p></section>
 <section class="q" id="q2"><h2>第2题</h2><div class="prompt"><p>甲、乙下一盘棋。和棋的概率是 1/2，甲获胜的概率是 1/3。<br>甲不输的概率是 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　5/6</p><p><strong>解析</strong>　甲不输包括和棋、甲获胜，两种情况互斥。概率为 1/2 + 1/3 = 5/6。</p><p class="note">教学提示　除了获胜，哪种结果也算不输？　一盘棋能既和棋又由甲获胜吗？</p><p class="note">题目来源　<a href="../../reference/高考教材/10-计数原理、概率、随机变量及其分布/%E7%AC%AC4%E8%AE%B2%E3%80%80%E9%9A%8F%E6%9C%BA%E4%BA%8B%E4%BB%B6%E7%9A%84%E6%A6%82%E7%8E%87%E4%B8%8E%E5%8F%A4%E5%85%B8%E6%A6%82%E5%9E%8B.pdf#page=3" target="_blank" rel="noopener">讲义 10-4《随机事件的概率与古典概型》，下棋题（原题） · PDF 第 3 页</a></p></section>
 <section class="q" id="q3"><h2>第3题</h2><div class="prompt"><p>1000 张奖券中有特等奖 1 张、一等奖 10 张、二等奖 50 张，其余无奖。随机抽一张。<br>中奖的概率是 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　61/1000</p><p><strong>解析</strong>　三种奖不重叠。中奖概率为 (1 + 10 + 50) / 1000 = 61/1000。</p><p class="note">教学提示　一张票能中几个等级的奖？　把三个等级的中奖票数加起来。</p><p class="note">题目来源　<a href="../../reference/高考教材/10-计数原理、概率、随机变量及其分布/%E7%AC%AC4%E8%AE%B2%E3%80%80%E9%9A%8F%E6%9C%BA%E4%BA%8B%E4%BB%B6%E7%9A%84%E6%A6%82%E7%8E%87%E4%B8%8E%E5%8F%A4%E5%85%B8%E6%A6%82%E5%9E%8B.pdf#page=5" target="_blank" rel="noopener">讲义 10-4《随机事件的概率与古典概型》，考点二商场奖券题第 1 问（原题，精简情境） · PDF 第 5 页</a></p></section>
@@ -469,4 +469,14 @@ if(new URLSearchParams(location.search).get('answers')==='1'){
   goTo(0);
 }
 
+
+// The deck keeps the hidden link's destination in sync with the current slide.
+document.addEventListener('keydown', event => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.code !== 'KeyT' || event.isComposing || event.defaultPrevented) return;
+  const link = document.querySelector('#guide, #teacher-link');
+  if (!link || link.parentElement.closest('[hidden]')) return;
+  event.preventDefault();
+  if (!event.repeat) link.click();
+});
 </script></body></html>

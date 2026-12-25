@@ -571,7 +571,7 @@ form :is(.entry,.slot) input{height:2em}
     <header><strong>01 · 不等式基本原理</strong>
 <nav aria-label="课程导航"><a href="index.html">本章目录</a>
 <button type="button" id="cover" onclick="location.hash='p1'">封面</button>
-<a id="guide" href="?teacher#teacher" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>
+<a hidden id="guide" href="?teacher#teacher" target="_blank" rel="noopener"></a></nav></header>
     <main><section id="p1" class="front" hidden><div><div class="type">01　/　导入课 · 不等式从哪里来</div>
         <h1>不等式基本原理<small lang="en">How inequalities arise</small></h1>
         <nav><a href="#p2"><small>01</small>a − b > 0</a><a href="#p7"><small>02</small>a/b > 1</a><a href="#p19"><small>03</small>ab > 0，a/b ≥ 0</a><a href="#p30"><small>04</small>绝对值</a></nav></div>
@@ -1062,4 +1062,14 @@ for (const form of document.forms) {
   };
 }
 })();
+
+// The deck keeps the hidden link's destination in sync with the current slide.
+document.addEventListener('keydown', event => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.code !== 'KeyT' || event.isComposing || event.defaultPrevented) return;
+  const link = document.querySelector('#guide, #teacher-link');
+  if (!link || link.parentElement.closest('[hidden]')) return;
+  event.preventDefault();
+  if (!event.repeat) link.click();
+});
 </script></body></html>

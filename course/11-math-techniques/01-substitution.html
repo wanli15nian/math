@@ -291,7 +291,7 @@ form :is(.entry,.slot) input{height:2em}
     <header><strong>01 · 换元法</strong>
 <nav aria-label="课程导航"><a href="index.html">本章目录</a>
 <button type="button" id="cover" onclick="location.hash='p1'">封面</button>
-<a id="guide" href="?teacher#teacher" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>
+<a hidden id="guide" href="?teacher#teacher" target="_blank" rel="noopener"></a></nav></header>
     <main><section id="p1" data-num="" hidden class="cover split"><div>
         <div class="tag">A1 数学　/　第 11 章　/　基础过关　/　01</div><h1>换元法</h1>
         <p lang="en">Substitution</p><nav><a href="#p2"><small>01</small>整体替换与回代</a><a href="#p6"><small>02</small>用平方换元</a><a href="#p10"><small>03</small>用根式换元</a><a href="#p14"><small>04</small>换元求值域</a></nav></div><figure><svg viewBox="0 0 400 250" role="img" aria-label="令 t 等于 x 平方，将四次式写成二次式">
@@ -647,4 +647,14 @@ for (const form of document.forms) {
   };
 }
 })();
+
+// The deck keeps the hidden link's destination in sync with the current slide.
+document.addEventListener('keydown', event => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.code !== 'KeyT' || event.isComposing || event.defaultPrevented) return;
+  const link = document.querySelector('#guide, #teacher-link');
+  if (!link || link.parentElement.closest('[hidden]')) return;
+  event.preventDefault();
+  if (!event.repeat) link.click();
+});
 </script></body></html>

@@ -100,7 +100,7 @@
 
 .question .answer-group{display:inline-block;white-space:nowrap}
 .question .answer-group .entry input.wide{max-width:52vw}
-</style></head><body class=deck><header><strong>基础过关 · 数列的基本概念</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a id="teacher-link" href="?answers=1#01-sequences-and-terms" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers">
+</style></head><body class=deck><header><strong>基础过关 · 数列的基本概念</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a hidden id="teacher-link" href="?answers=1#01-sequences-and-terms" target="_blank" rel="noopener"></a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers">
 <main class="catalog answers" id="top">
 <a class="back" href="01-sequences-and-terms.html">← 返回课件</a>
 <h1>数列的基本概念 · 参考答案</h1>
@@ -328,4 +328,14 @@ $('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);$('#cover').oncli
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;if(e.key==='ArrowRight'){e.preventDefault();move(1)}if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}});
 const initial=location.hash.match(/^#page=(\d+)$/);if(initial)index=Math.min(pages.length-1,Math.max(0,Number(initial[1])-1));show();
 
-}</script></body></html>
+}
+// The deck keeps the hidden link's destination in sync with the current slide.
+document.addEventListener('keydown', event => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.code !== 'KeyT' || event.isComposing || event.defaultPrevented) return;
+  const link = document.querySelector('#guide, #teacher-link');
+  if (!link || link.parentElement.closest('[hidden]')) return;
+  event.preventDefault();
+  if (!event.repeat) link.click();
+});
+</script></body></html>

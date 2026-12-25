@@ -528,7 +528,7 @@ def render(lesson):
         options.append(f'<option value="{i-1}">{i:02d} · {label}</option>')
     return (f'<header><strong>基础过关 · {lesson["title"]}</strong>'
             '<nav><a href="index.html">本章目录</a>'
-            f'<a id="teacher-link" data-slug="{lesson["slug"]}" href="?answers=1" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>'
+            f'<a hidden id="teacher-link" data-slug="{lesson["slug"]}" href="?answers=1" target="_blank" rel="noopener"></a></nav></header>'
             f'<main id="page" aria-live="polite">{"".join(sections)}</main>'
             '<footer><nav aria-label="翻页"><button id="prev">← 上一页</button>'
             '<button id="next">下一页 →</button></nav><div class="controls">'

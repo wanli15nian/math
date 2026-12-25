@@ -6,7 +6,7 @@ def header(label, title):
     return f'''<header><strong>{escape(label)} · {escape(title)}</strong>
 <nav aria-label="课程导航"><a href="index.html">本章目录</a>
 <button type="button" id="cover" onclick="location.hash='p1'">封面</button>
-<a id="guide" href="?teacher#teacher" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>'''
+<a hidden id="guide" href="?teacher#teacher" target="_blank" rel="noopener"></a></nav></header>'''
 
 
 HEADER_CSS = """

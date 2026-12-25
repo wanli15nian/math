@@ -217,7 +217,7 @@ button:hover:not(:disabled){background:var(--wash)}
 @media print{.answer-catalog{max-width:none;margin:0;padding:0}.teacher-nav,.back,.deck header,.deck footer{display:none}.answer-catalog .q{break-inside:avoid}.deck{display:block;height:auto}.deck main{overflow:visible}}
 </style></head>
 <body>
-<div class="deck" id="deck"><header><strong>概率 · 第 03 课</strong><nav aria-label="课件入口"><a href="index.html">本章目录</a><button id="home">封面</button><a id="teacher-link" href="?answers=1#top" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer></div>
+<div class="deck" id="deck"><header><strong>概率 · 第 03 课</strong><nav aria-label="课件入口"><a href="index.html">本章目录</a><button id="home">封面</button><a hidden id="teacher-link" href="?answers=1#top" target="_blank" rel="noopener"></a></nav></header><main id="page" tabindex="-1"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer></div>
 <template id="teacher-answers"><main class="answer-catalog" id="top"><a class="back" href="03-independent-events.html">← 返回课件</a><h1>独立事件与概率乘法 · 参考答案</h1><p class="note">第 9 章 · 第 03 课 · 8 道题</p><nav class="teacher-nav" aria-label="题号跳转"><a href="#q1">第1题</a><a href="#q2">第2题</a><a href="#q3">第3题</a><a href="#q4">第4题</a><a href="#q5">第5题</a><a href="#q6">第6题</a><a href="#q7">第7题</a><a href="#q8">第8题</a></nav><section class="q" id="q1"><h2>第1题</h2><div class="prompt"><p>抛一枚均匀硬币，同时掷一枚均匀的六面骰子，两者互不影响。<br>硬币是正面，且骰子是 6 点的概率是 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　1/12</p><p><strong>解析</strong>　共有 2 × 6 = 12 种等可能搭配。正面与 6 点只占 1 种，概率为 1/12。</p><p class="note">教学提示　写出硬币和骰子可能出现的搭配。　硬币的每一面都能配几个点数？</p><p class="note">题目来源　本课新增题</p></section>
 <section class="q" id="q2"><h2>第2题</h2><div class="prompt"><p>抛一枚均匀硬币，同时掷一枚均匀的六面骰子，两者互不影响。<br>硬币是正面，且骰子点数大于 4 的概率是 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　1/6</p><p><strong>解析</strong>　12 种搭配中，正面配 5 和正面配 6 符合要求，概率为 2/12 = 1/6。</p><p class="note">教学提示　在所有搭配中，先只看正面。　正面这一行里，有几个点数大于 4？</p><p class="note">题目来源　本课新增题</p></section>
 <section class="q" id="q3"><h2>第3题</h2><div class="prompt"><p>袋里有 2 个红球、1 个白球。每次随机摸出 1 个球。第一次摸完后放回，充分摇匀再摸。<br>两次都摸到红球的概率是 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　4/9</p><p><strong>解析</strong>　每次摸红球的概率都是 2/3，两次结果独立。概率为 2/3 × 2/3 = 4/9。</p><p class="note">教学提示　第一次摸红球的概率是多少？　放回摇匀后，第二次摸红球的概率变了吗？</p><p class="note">题目来源　本课新增题</p></section>
@@ -464,4 +464,14 @@ if(new URLSearchParams(location.search).get('answers')==='1'){
   goTo(0);
 }
 
+
+// The deck keeps the hidden link's destination in sync with the current slide.
+document.addEventListener('keydown', event => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.code !== 'KeyT' || event.isComposing || event.defaultPrevented) return;
+  const link = document.querySelector('#guide, #teacher-link');
+  if (!link || link.parentElement.closest('[hidden]')) return;
+  event.preventDefault();
+  if (!event.repeat) link.click();
+});
 </script></body></html>

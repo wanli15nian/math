@@ -193,3 +193,51 @@
  .practice details p{margin:.22em 0}
  .practice:has(details[open])>div>p>math{font-size:min(1em,1.65vw)}
 }
+
+.product-bound{max-width:960px}
+.product-bound h1{font-size:min(1.65em,6.8vw);margin-bottom:.36em}
+.product-bound>div>p{font-size:.9em}
+.product-bound .key{display:grid;gap:.65em;margin-top:.4em;padding-block:.7em}
+.product-bound .key .eq{justify-content:center;flex-wrap:wrap;gap:.4em .65em}
+.product-bound .key math{font-size:min(1.42em,6.2vw)}
+.product-bound .key span{color:#47665b;font-size:.78em}
+.product-bound .derivation{margin:.8em 0 0;font-size:.84em}
+.product-bound .derivation .eq{justify-content:center;padding:.38em 0}
+.product-bound .derivation .eq math{font-size:min(1.43em,6vw)}
+
+.uses>div{font-size:.94em}
+.mean-forms{max-width:940px;font-size:clamp(17px,min(1.9vw,2.95vh),28px)}
+.mean-forms h1{font-size:1.5em;margin-bottom:.4em}
+.form-row.key{display:grid;align-items:center;grid-template-columns:39% 20% 1fr;
+  margin:.43em 0 0;padding:.4em 1em;min-height:3.65em;color:var(--jade)}
+.form-row>math{justify-self:start;font-size:min(1.32em,2.6vw,31px)}
+.form-row>span{grid-column:2;color:#47665b;font-size:.8em}
+.form-row>p{grid-column:3;margin:0;font-size:.88em;color:var(--ink)}
+.form-row>math+p{grid-column:2/-1;padding-left:.4em}
+.form-row>p math{font-size:1.12em}
+.formula-takeaway{margin:.8em 0 0;text-align:center;font-size:.92em;text-wrap:balance}
+.formula-takeaway strong{color:var(--jade)}
+.formula-proof{margin-top:.45em}
+.formula-proof summary{width:fit-content;margin:auto;font-size:.86em;color:var(--jade);
+  cursor:pointer;text-decoration:underline;text-underline-offset:.18em}
+.mean-forms:has(.formula-proof[open]) .variants{display:none}
+@media(max-width:860px){
+ .form-row.key{grid-template-columns:56% 1fr;row-gap:.28em}
+ .form-row>math{font-size:1.26em}
+ .form-row>p,.form-row>math+p{grid-column:1/-1;padding-left:0}
+}
+@media(max-width:560px){
+ .mean-forms{font-size:clamp(16px,4.6vw,20px)}
+ .form-row.key{grid-template-columns:62% 1fr;padding:.45em .68em;min-height:3.4em}
+ .form-row>math{font-size:min(1.26em,5.55vw)}
+ .form-row>span{font-size:.73em}
+ .form-row>p{font-size:.86em}
+}
+
+.mean-forms:has(.variants .form-row:nth-child(4)) .form-row{min-height:3.3em;margin-top:.32em;padding-block:.3em}
+@media(min-width:861px){
+ .mean-forms:has(.variants .form-row:nth-child(4)){font-size:clamp(17px,min(1.9vw,2.72vh),28px)}
+}
+@media(max-width:560px) and (max-height:710px){
+ .mean-forms:has(.variants .form-row:nth-child(4)) .form-row{padding-block:.2em;row-gap:.1em}
+}

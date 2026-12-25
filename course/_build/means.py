@@ -1,4 +1,5 @@
 """第一册第 4 讲，知识点二。用 build_inequalities.py 生成。"""
+from html import escape
 from pathlib import Path
 from parabola import formula as math
 from inequality_nav import HEADER_CSS, header
@@ -18,23 +19,22 @@ def add(name, english, body, notes, style='', kind='知识点'):
                        body=body, notes=notes, style=style, kind=kind))
 
 
-def start_group(name):
+def start_group(name, separator='tea'):
     if groups:
-        add('休息', '', '', '', 'tea', '休息')
+        label = '空白分隔页' if separator == 'blank' else '休息'
+        add(label, '', '', '', separator, '休息')
     groups.append(dict(name=name, start=len(slides)+1))
 
 
-def exercises(items=None):
+def exercises(items):
     group = groups[-1]
-    group.setdefault('first', len(slides)+1)
-    group.setdefault('begin', len(questions)+1)
-    if items is None:
-        items = practice[len(groups)-1]
-    # Each call follows a new explanation, including the two parts of 三种平均数.
-    for index, data in enumerate(items):
+    if 'first' not in group:
+        group['first'] = len(slides)+1
+        group['begin'] = len(questions)+1
+    for data in items:
         num = len(questions)+1
         q = dict(data, num=num, id=len(slides)+1, title=f'第 {num:02} 题'+data['notice'],
-                 worked=index == 0 or data['worked'])
+                 worked=num == group['begin'] or data['worked'])
         questions.append(q)
         kind = '口算' if q.get('parts') else ('例题' if q['worked'] else '练习')
         add(q['title'], '', exercise_body(q), exercise_body(q, teacher=True), 'practice', kind)
@@ -42,8 +42,8 @@ def exercises(items=None):
     group['end'] = len(questions)
 
 
-def eq(expr):
-    return f'<div class="eq">{math(expr)}</div>'
+def eq(expr, *, condition=''):
+    return f'<div class="eq">{math(expr, condition=condition)}</div>'
 
 
 def key(expr, note=''):
@@ -68,7 +68,7 @@ add('平方非负', 'Non-negative squares',
     <div class="example">例如　{math('(a-b)²≥0')}</div>''',
     'a、b 是任意实数，a − b 也是实数。只有 a = b 时，这个平方才等于 0。', 'squares')
 
-add('算术平均数大于或等于几何平均数', 'Arithmetic mean–geometric mean inequality',
+add('算术平均数 ≥ 几何平均数', 'Arithmetic mean–geometric mean inequality',
     f'''{mean_statement('{a+b/2}≥√{ab}')}
     <div class="derivation"><h2>证明</h2>
       {eq('(a-b)²≥0')}
@@ -119,46 +119,41 @@ add('积一定，和什么时候最小？', 'Fixed product', lab('product'),
     '当 ab = p 且 a、b 为正数时，a + b ≥ 2√p。只有 a = b = √p 时取到下界。'
     '本页 p = 16，最小值为 8。若另有限制，要检查两个数能否相等。', 'lab', '动手试一试')
 
-exercises()
-start_group('三种平均数')
-am, gm, rms = '{a+b/2}', '√{ab}', '√{a²+b²/2}'
-add('平方平均数与算术平均数', 'Root mean square and arithmetic mean',
-    f'''{mean_statement(am+'≤'+rms)}
-    <div class="derivation"><h2>证明</h2>
-      {eq(am+'≤'+rms)}
-      {eq('⇔(a+b)²≤2(a²+b²)')}
-      {eq('⇔a²+2ab+b²≤2a²+2b²')}
-      {eq('⇔a²-2ab+b²≥0')}
-      {eq('⇔(a-b)²≥0')}
-    </div>''',
-    '从要证的不等式倒推。两边都为正，所以平方前后等价。平方后两边同乘 4，展开、移项，最后凑成完全平方。'
-    '每一步都能反过来，因此最后一行成立，原不等式也成立。只有 a = b 时取等号。', 'compare')
 
-exercises(practice[1][:3])
+def formula_page(topic, original, variants):
+    def box(expr, condition='', note=''):
+        qualifier = f'<span>{math(condition)}</span>' if condition else ''
+        explanation = f'<p>{note}</p>' if note else ''
+        return f'<div class="key form-row">{expr}{qualifier}{explanation}</div>'
 
-averages = [
-    ('平方平均数', 'Root mean square', rms, '两个正方形的面积取平均，求对应的边长。'),
-    ('算术平均数', 'Arithmetic mean', am, '两段时间相同，求平均速度。'),
-    ('几何平均数', 'Geometric mean', gm, '连续两次增长，求每次的平均增长倍数。'),
-]
-add('三种平均数', 'Three means',
-    '<p>a、b 都是正数。</p><div class="means">' +
-    ''.join(f'<div><h2>{label}<small lang="en">{en}</small></h2>{math(expr)}<p>{scene}</p></div>'
-            for label,en,expr,scene in averages) + '</div>' +
-    key(rms+'≥'+am+'≥'+gm, '（当且仅当 a = b 时，等号成立）'),
-    '把两个数都换成同一个数 m。保持两个正方形的总面积，需要 2m² = a² + b²。'
-    '等时间行驶相同的总路程，需要 2m = a + b。保持两期总增长倍数，需要 m² = ab。'
-    '这里的增长倍数是新值与原值的比。将前面两条均值不等式连起来，三个平均数在 a = b 时相等。', 'uses')
+    head = box(math(original), '(a>0,b>0)', '当且仅当 a = b 时，等号成立。')
+    formulas = ''.join(box(expr, condition) for expr, condition, _ in variants)
+    proof = ''.join(box(expr, condition, reason) for expr, condition, reason in variants)
+    emphasis = '<p class="formula-takeaway"><strong>这些公式的数学本质是一样的，</strong>只是数学语言的表达方式不同。</p>'
+    body = (head + f'<div class="variants">{formulas}</div>' + emphasis
+            + f'<details class="formula-proof"><summary>推导过程</summary>{proof}</details>')
+    add('公式变形', '', body, head + emphasis + '<h3>推导过程</h3>' + proof, 'mean-forms')
+    slides[-1]['menu_title'] = '公式变形 · ' + topic
 
-exercises(practice[1][3:])
-start_group('基本不等式的推广')
-add('算术平均数 ≥ 几何平均数', 'AM–GM for positive numbers',
+
+formula_page('算术平均数与几何平均数', '{a+b/2}≥√{ab}', [
+    (math('a+b≥2√{ab}'), '', '原式两边乘 2。'),
+    (math('a²+b²≥2ab'), '',
+     '把上一式中的两个数换成 a² 和 b²，得到 ' + math('a²+b²≥2√{a²b²}=2ab') + '。'),
+    (math('ab<({a+b/2})²'), '(a≠b)', '此时原式的等号不成立。两边平方，再交换左右两边。'),
+])
+
+exercises(practice[0])
+start_group('算术平均数 ≥ 几何平均数（多项）')
+arithmetic_mean = '''<mfrac><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub>
+        <mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><mi>n</mi></mfrac>'''
+factor_product = '''<mrow><msub><mi>a</mi><mn>1</mn></msub><msub><mi>a</mi><mn>2</mn></msub>
+      <mo>⋯</mo><msub><mi>a</mi><mi>n</mi></msub></mrow>'''
+geometric_mean = f'<mroot>{factor_product}<mi>n</mi></mroot>'
+multi_am_gm = f'<math>{arithmetic_mean}<mo>≥</mo>{geometric_mean}</math>'
+add('算术平均数 ≥ 几何平均数（多项）', 'AM–GM for positive numbers',
     f'''<p>设 a₁、a₂、…、aₙ 为 n 个正数。</p>
-    <div class="key"><div class="eq"><math>
-      <mfrac><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub>
-        <mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><mi>n</mi></mfrac>
-      <mo>≥</mo><mroot><mrow><msub><mi>a</mi><mn>1</mn></msub><msub><mi>a</mi><mn>2</mn></msub>
-      <mo>⋯</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><mi>n</mi></mroot></math></div>
+    <div class="key"><div class="eq">{multi_am_gm}</div>
     <p>当且仅当各数相等时，等号成立。</p></div>
     <div class="derivation">
       <h2>证明</h2>
@@ -185,7 +180,77 @@ add('算术平均数 ≥ 几何平均数', 'AM–GM for positive numbers',
     '<br>已经等于 m 的数不再动，每次至少多一个数等于 m。最多调整 n − 1 次，所有数就都等于 m，此时总积是 mⁿ。'
     '<br>原来的积不超过 mⁿ。两边开 n 次方，得到几何平均数不超过 m。只有一开始所有数都相等时，才取等号。', 'extend')
 
-exercises()
+exercises(practice[3][:5])
+
+mean_symbol = '<mover accent="true"><mi>a</mi><mo>¯</mo></mover>'
+mean_power = f'<msup>{mean_symbol}<mi>n</mi></msup>'
+add('和一定，各数相等时积最大', '',
+    f'''<p>设 a₁、a₂、…、aₙ 为 n 个正数。</p>
+    <div class="key">
+      <div class="eq"><math>{mean_symbol}<mo>=</mo>{arithmetic_mean}</math></div>
+      <div class="eq"><math>{factor_product}<mo>&lt;</mo>{mean_power}</math>
+        <span>（a₁、a₂、…、aₙ 不全相等）</span></div>
+    </div>
+    <div class="derivation">
+      <h2>证明</h2>
+      <p>这个公式不用另证。把多项均值不等式换个写法就能看出来。</p>
+      <div class="eq"><math>{geometric_mean}<mo>≤</mo>{mean_symbol}</math></div>
+      <p>两边同时取 n 次方，去掉根号。</p>
+      <div class="eq"><math>{factor_product}<mo>≤</mo>{mean_power}</math></div>
+      <p>只有各数全相等时，等号才成立。</p>
+    </div>''',
+    '先看方框，请孩子用自己的话说说，原来的积和把每个数都换成平均数以后的积，哪个大。'
+    '再看下面两行，观察去掉左边的根号时，右边发生了什么变化。'
+    '如果孩子把两式当成两个独立的公式，先让他指认两式中相同的乘积和平均数，再从下往上读一遍。'
+    '能看出它们说的是同一件事，并能解释为什么不全相等时用小于号，就可以继续。', 'product-bound')
+
+exercises(practice[3][5:])
+start_group('平方平均数与算术平均数')
+am, gm, rms = '{a+b/2}', '√{ab}', '√{a²+b²/2}'
+
+averages = [
+    ('平方平均数', 'Root mean square', rms,
+     '也叫均方根。统计学中的方差也用到了“先平方，再平均”的思路。<br>'
+     '均方根会放大较大数的影响。两数之和不变时，两个数离得越远，均方根就越大，相等时最小。'),
+    ('算术平均数', 'Arithmetic mean', am, '两段时间相同，求平均速度。'),
+    ('几何平均数', 'Geometric mean', gm, '连续两次增长，求每次的平均增长倍数。'),
+]
+add('三种平均数', 'Three means',
+    '<p>a、b 都是正数。</p><div class="means">' +
+    ''.join(f'<div><h2>{label}<small lang="en">{en}</small></h2>{math(expr)}<p>{scene}</p></div>'
+            for label,en,expr,scene in averages) + '</div>' +
+    key(rms+'≥'+am+'≥'+gm, '（当且仅当 a = b 时，等号成立）'),
+    '均方根对原数求平方，方差对各数与平均数的差求平方。均方根的平方等于算术平均数的平方加上总体方差。<br>等时间行驶相同的总路程，需要 2m = a + b。保持两期总增长倍数，需要 m² = ab。'
+    '这里的增长倍数是新值与原值的比。算术平均数与几何平均数的关系已在第一节得到。'
+    '下一页证明平方平均数与算术平均数的关系。三个平均数在 a = b 时相等。', 'uses')
+
+add('平方平均数与算术平均数', '',
+    f'''{mean_statement(am+'≤'+rms)}
+    <div class="derivation"><h2>证明</h2>
+      <p>两边都是正数，可以用平方比较。</p>
+      {eq('{a²+b²/2}-({a+b/2})²={(a-b)²/4}≥0')}
+    </div>''',
+    '先比较平方平均数的平方与算术平均数的平方。通分后两者的差是 (a − b)²/4。'
+    '两种平均数都为正，所以比较平方就能比较原数。差为 0 当且仅当 a = b。', 'compare')
+
+formula_page('平方平均数与算术平均数', rms+'≥'+am, [
+    (math('a²+b²≥2('+am+')²'), '', '原式两边平方，再乘 2。'),
+    (math('a²+b²≥{(a+b)²/2}'), '', '右边的分母平方后是 4，与 2 约分。'),
+    (math('(a+b)²≤2(a²+b²)'), '', '上式两边乘 2，再交换左右两边。'),
+])
+
+exercises(practice[1])
+start_group('两个实数的平方和', separator='blank')
+add('两个实数的平方和', '',
+    f'''{mean_statement('a²+b²≥2ab', '(a,b∈ℝ)')}
+    <div class="derivation"><h2>证明</h2>
+      {eq('a²+b²-2ab=(a-b)²≥0')}
+    </div>''',
+    '这条平方和不等式由作差得到，不限制两个数的正负。两个负数相等时也会取等。'
+    '平方平均数本身总是非负。对任意实数，前一小节的作差式推出平方平均数不小于算术平均数的绝对值。'
+    '因此相等的负数虽然在平方和不等式中取等，其算术平均数仍小于平方平均数。', 'compare')
+
+exercises(practice[2])
 start_group('三个数的平方和')
 add('三个数的平方和', 'Sums of squares',
     f'''<p>a、b、c 为任意实数。</p>
@@ -202,14 +267,15 @@ add('三个数的平方和', 'Sums of squares',
     '左边除以 9，就是平方平均数的平方减去算术平均数的平方。2019 年第 7 题考了这一等价关系。'
     '现有真题样本中未见直接给出两数平方平均数公式要求比较的题。', 'three')
 
-exercises()
-
+exercises(practice[4])
 
 def render(p):
     body = p['body']
     title = p['title']
     if notice := p.get('question', {}).get('notice'):
         title = title.removesuffix(notice) + f'<span class="notice">{notice}</span>'
+    if p['style'] == 'blank':
+        return f'<section id="p{p["id"]}" class="blank" aria-label="空白分隔页" hidden></section>'
     if p['style'] == 'tea':
         return f'''<section id="p{p['id']}" class="tea" hidden>
         <svg viewBox="0 0 122 120" width="112" role="img" aria-label="休息">
@@ -227,7 +293,7 @@ def render(p):
 
 
 def note(p, book):
-    if p['style'] == 'tea':
+    if p['kind'] == '休息':
         return ''
     source = ''
     q = p.get('question')
@@ -236,7 +302,10 @@ def note(p, book):
     elif q and 'local_source' in q:
         source = f'<small>{q["local_source"]}</small>'
     elif q:
-        if q['supplement']:
+        if 'document' in q:
+            label, book = map(escape, q['document'])
+            label += f' · PDF 第 {q["pdf"]} 页'
+        elif q['supplement']:
             book = f'../../reference/高考教材/02-不等式/{q["reference"]}.pdf'
             label = f'{q["reference"]} · PDF 第 {q["pdf"]} 页'
         else:
@@ -254,13 +323,16 @@ def write(dest, book):
     js = (here / 'means.js').read_text('utf-8')
     css += (here/'inequality_inputs.css').read_text('utf8')
     js += '\n' + (here/'inequality_inputs.js').read_text('utf8')
+    js += '\n' + (here/'teacher_shortcut.js').read_text('utf8')
     def option(p):
-        label = p['title']
+        label = p.get('menu_title', p['title'])
         q = p.get('question')
         if q and q.get('parts'):
             label += ' · 口算'
         elif q and ('local_source' in q or 'web' in q):
             label += f' · {q["source"]}'
+        elif q and 'document' in q:
+            label += f' · {escape(q["document"][0])} {q["source"]}'
         elif q:
             ref = f'配套第 {q["pdf"]} 页' if q['supplement'] else f'教材第 {q["printed"]} 页'
             label += f' · {ref} {q["source"]}'

@@ -223,7 +223,7 @@ form.extended{font-size:clamp(17px,1.48vw,21px)}
 }
 </style></head><body><div class="deck" id="slides"><header><strong>01　/　03　韦恩图与集合运算</strong>
     <nav><a href="index.html">本章目录</a><button type="button" id="cover">封面</button>
-    <a target="_blank" rel="noopener" id="teacher-link" href="?teacher=1">老师入口 ↗</a></nav></header>
+    <a hidden target="_blank" rel="noopener" id="teacher-link" href="?teacher=1"></a></nav></header>
     <main id="page"><section class="page cover"><div class="tag">第 1 章　/　基础过关　03</div>
     <h1>韦恩图与集合运算</h1><div lang="en">Venn Diagrams and Set Operations</div><p>用韦恩图理解交集、并集、补集和差集，计算并集的元素个数，用数轴判断区间端点的取舍。</p><div class="tabs"><a href="#page=2">韦恩图、交集与并集</a><a href="#page=14">补集与差集</a><a href="#page=23">区间的运算</a></div></section><section class="page" hidden><div class="tag">定义　·　韦恩图、交集与并集<span lang="en">Venn diagram</span></div><h1>韦恩图</h1><div class="venn-intro"><dl><dt>全班<strong>U</strong></dt><dd>张三、李四、王五、赵六</dd><dt>画画组<strong>A</strong></dt><dd>张三、李四</dd><dt>合唱组<strong>B</strong></dt><dd>李四、王五</dd></dl><figure><svg role="img" aria-label="画画组 A 与合唱组 B" viewBox="0 -18 460 224">
     <rect x="2" y="-16" width="456" height="220" rx="10" fill="#fffefb" stroke="#a6bbb1" stroke-width="2"/>
@@ -652,4 +652,14 @@ document.querySelectorAll('form').forEach(form=>{
 
  openPage();
 }
+
+// The deck keeps the hidden link's destination in sync with the current slide.
+document.addEventListener('keydown', event => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.code !== 'KeyT' || event.isComposing || event.defaultPrevented) return;
+  const link = document.querySelector('#guide, #teacher-link');
+  if (!link || link.parentElement.closest('[hidden]')) return;
+  event.preventDefault();
+  if (!event.repeat) link.click();
+});
 </script></body></html>

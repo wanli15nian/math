@@ -122,7 +122,7 @@ form.extended{font-size:clamp(17px,1.48vw,21px)}
 }
 </style></head><body><div class="deck" id="slides"><header><strong>01　/　06　练习</strong>
     <nav><a href="index.html">本章目录</a><button type="button" id="cover">封面</button>
-    <a target="_blank" rel="noopener" id="teacher-link" href="?teacher=1">老师入口 ↗</a></nav></header>
+    <a hidden target="_blank" rel="noopener" id="teacher-link" href="?teacher=1"></a></nav></header>
     <main id="page"><section class="page cover"><div class="tag">第 1 章　/　分类题型　06</div>
     <h1>练习</h1><div lang="en">Practice</div><p>集合运算、包含关系和充分必要条件。</p><div class="tabs"><a href="#page=2">读出集合中的对象</a><a href="#page=6">把运算结果读成一句话</a><a href="#page=10">检验两个推理方向</a></div></section><section class="page" hidden><div class="tag">练习</div><h1>第 1 题</h1><form class=""><p>定义 A − B = {x ∣ x ∈ A 且 x ∉ B}。</p><p>若 M = {1, 2, 3, 4, 5}，</p><p>N = {x ∣ x = 2k − 1, k ∈ ℤ}，</p><p>则 M − N 的子集有 <label class="entry"><input class="" type="text" inputmode="numeric" data-kind="数值" data-key="4" aria-label="第 1 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label> 个。</p><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>4 个。</p><strong>解析</strong><p>N 是所有奇数组成的集合。</p><p>M − N = {2, 4}，子集为 ∅、{2}、{4}、{2, 4}。</p></div></details></section><section class="page" hidden><div class="tag">练习</div><h1>第 2 题</h1><form class=""><p>已知全集 U = ℝ，</p><p>A = {x ∣ (x − 1)(x − 3) &lt; 0}，</p><p>B = {x ∣ 2 &lt; x &lt; 4}。</p><p>A ∩ B = <label class="entry"><input class="medium" type="text" inputmode="text" data-kind="区间" data-key="(2,3)" aria-label="第 2 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label></p><p>A ∪ B = <label class="entry"><input class="medium" type="text" inputmode="text" data-kind="区间" data-key="(1,4)" aria-label="第 2 题第 2 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label></p><p>Aᶜ ∪ B = <label class="entry"><input class="wide" type="text" inputmode="text" data-kind="区间" data-key="(-∞,1]∪(2,+∞)" aria-label="第 2 题第 3 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label></p><div class="note">区间请写出两端的括号。</div><div class="palette" role="group" aria-label="插入符号"><button type="button" data-insert="∞">∞</button><button type="button" data-insert="∪">∪</button></div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>(2, 3)，</p><p>(1, 4)，</p><p>(−∞, 1] ∪ (2, +∞)。</p><strong>解析</strong><p>乘积为负时两因子异号，故 A = (1, 3)。</p><p>与 B 重叠在 (2, 3)，合起来覆盖 (1, 4)。</p><p>A 在实数集中的补集为 (−∞, 1] ∪ [3, +∞)，再并入 (2, 4)，右边成为 (2, +∞)。</p></div></details></section><section class="page" hidden><div class="tag">练习</div><h1>第 3 题</h1><form class=""><p>已知全集 U = {不大于 30 的质数}，M, N 是 U 的两个子集，且</p><p>M ∩ Nᶜ = {3, 5}，</p><p>N ∩ Mᶜ = {7, 19}，</p><p>(M ∪ N)ᶜ = {2, 17}。</p><p>M = {<label class="entry"><input class="wide" type="text" inputmode="text" data-kind="集合" data-key="3,5,11,13,23,29" aria-label="第 3 题第 1 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>}</p><p>N = {<label class="entry"><input class="wide" type="text" inputmode="text" data-kind="集合" data-key="7,11,13,19,23,29" aria-label="第 3 题第 2 空" autocomplete="off" spellcheck="false" maxlength="96"><b></b></label>}</p><div class="note">花括号内只填元素，多个元素用逗号隔开。</div><div class="marking"><button type="submit">检查本题</button><span role="status"></span></div></form><details class="reveal"><summary>查看答案</summary><div class="solution"><strong>答案</strong><p>M = {3, 5, 11, 13, 23, 29}，</p><p>N = {7, 11, 13, 19, 23, 29}。</p><strong>解析</strong><p>U = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29}。</p><p>已知三块依次为仅 M、仅 N、两者都不属于。</p><p>余下的 11、13、23、29 同时属于两者。</p><p>分别加上各自独有的两个质数。</p></div></details></section><section class="cup" aria-label="休息"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
 <path d="M15 46H91V72Q91 94 69 94H37Q15 94 15 72Z M91 54H99C118 54 115 81 91 81 M8 102H104
@@ -343,4 +343,14 @@ document.querySelectorAll('form').forEach(form=>{
 
  openPage();
 }
+
+// The deck keeps the hidden link's destination in sync with the current slide.
+document.addEventListener('keydown', event => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.code !== 'KeyT' || event.isComposing || event.defaultPrevented) return;
+  const link = document.querySelector('#guide, #teacher-link');
+  if (!link || link.parentElement.closest('[hidden]')) return;
+  event.preventDefault();
+  if (!event.repeat) link.click();
+});
 </script></body></html>

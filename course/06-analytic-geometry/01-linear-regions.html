@@ -305,7 +305,7 @@ form :is(.entry,.slot) input{height:2em}
     <header><strong>01 · 二元一次不等式与平面区域</strong>
 <nav aria-label="课程导航"><a href="index.html">本章目录</a>
 <button type="button" id="cover" onclick="location.hash='p1'">封面</button>
-<a id="guide" href="?teacher#teacher" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>
+<a hidden id="guide" href="?teacher#teacher" target="_blank" rel="noopener"></a></nav></header>
     <main><section id="p1" data-num="" hidden class="cover split"><div>
         <div class="tag">A1 数学　/　第 6 章　/　基础过关　/　01</div><h1>二元一次不等式<br>与平面区域</h1>
         <p lang="en">Linear inequalities in two variables</p><nav><a href="#p2"><small>01</small>直线的上方与下方</a><a href="#p3"><small>02</small>边界与公共区域</a><a href="#p4"><small>03</small>第 01–05 题</a></nav></div><figure class="region"><svg viewBox="0 0 400 400" role="img" aria-label="两条直线之间的公共区域">
@@ -700,4 +700,14 @@ for (const form of document.forms) {
   };
 }
 })();
+
+// The deck keeps the hidden link's destination in sync with the current slide.
+document.addEventListener('keydown', event => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.code !== 'KeyT' || event.isComposing || event.defaultPrevented) return;
+  const link = document.querySelector('#guide, #teacher-link');
+  if (!link || link.parentElement.closest('[hidden]')) return;
+  event.preventDefault();
+  if (!event.repeat) link.click();
+});
 </script></body></html>

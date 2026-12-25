@@ -111,7 +111,7 @@
  .explore-answer[open]{margin-top:8px;padding-top:5px}
 }
 @media(max-width:700px){.page h1{font-size:26px}.sets{font-size:15px}.sets button{padding:6px 9px}}
-</style></head><body class=deck><header><strong>分类题型 · 变换与分组求和</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a id="teacher-link" href="?answers=1#09-grouping-and-pairing" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers">
+</style></head><body class=deck><header><strong>分类题型 · 变换与分组求和</strong><nav aria-label="课程导航"><a href="index.html">本章目录</a><button id="cover">封面</button><a hidden id="teacher-link" href="?answers=1#09-grouping-and-pairing" target="_blank" rel="noopener"></a></nav></header><main id="page" tabindex="-1" aria-label="当前页面"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer><noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript><template id="teacher-answers">
 <main class="catalog answers" id="top">
 <a class="back" href="09-grouping-and-pairing.html">← 返回课件</a>
 <h1>变换与分组求和 · 参考答案</h1>
@@ -465,5 +465,15 @@ document.getElementById('page')?.addEventListener('click', event => {
  const select=document.getElementById('jump');
  select.value=button.dataset.page;
  select.dispatchEvent(new Event('change'));
+});
+
+// The deck keeps the hidden link's destination in sync with the current slide.
+document.addEventListener('keydown', event => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.code !== 'KeyT' || event.isComposing || event.defaultPrevented) return;
+  const link = document.querySelector('#guide, #teacher-link');
+  if (!link || link.parentElement.closest('[hidden]')) return;
+  event.preventDefault();
+  if (!event.repeat) link.click();
 });
 </script></body></html>

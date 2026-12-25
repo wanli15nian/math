@@ -36,7 +36,7 @@ def build():
     write(SLUG, TITLE, f'''<div id="deck">
     <header><strong>函数 · {TITLE}</strong><nav aria-label="课程导航">
     <a href="../index.html">课程目录</a><a href="#p1">讲解</a>
-    <a id="guide" href="?teacher#teacher" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>
+    <a hidden id="guide" href="?teacher#teacher" target="_blank" rel="noopener"></a></nav></header>
     <main><section id="p1" class="board" hidden><div><div class="type">分母有理化</div>
     <h1>{TITLE}<small lang="en">Rationalising the denominator</small></h1>{lesson}</div></section>
     <section id="p2" class="practice" data-num="1" hidden><div><div class="type">练习</div>

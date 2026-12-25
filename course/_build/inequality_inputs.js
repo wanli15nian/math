@@ -113,6 +113,8 @@ for (const form of document.forms) {
       if(ok) correct++;
     }
     status.textContent=correct===fields.length?'回答正确':fields.length===1?'请再检查一下。':'答对 '+correct+' / '+fields.length+' 空';
+    const feedback=correct===fields.length?form.dataset.rightFeedback:form.dataset.wrongFeedback;
+    if(feedback && fields.some(i=>i.value.trim())) status.textContent+=' '+feedback;
   };
 }
 })();

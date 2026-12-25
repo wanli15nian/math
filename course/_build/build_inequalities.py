@@ -245,7 +245,7 @@ def write(name, title, content, script='', styles=('inequalities.css',), *, out=
     if script:
         css += HEADER_CSS + (HERE/'inequality_inputs.css').read_text('utf8')
         files = (script,) if isinstance(script, str) else script
-        script = '\n'.join((HERE / file).read_text('utf-8') for file in (*files, 'inequality_inputs.js'))
+        script = '\n'.join((HERE / file).read_text('utf-8') for file in (*files, 'inequality_inputs.js', 'teacher_shortcut.js'))
         script = '<script>' + script + '</script>'
     ((out or OUT) / name).write_text(f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -279,8 +279,13 @@ def build_catalog(decks=DECKS, out=OUT, chapter=7, name='不等式', english='In
         if deck.questions and all(q.get('kind') == '例题' for q in deck.questions):
             amount = '例题 ' + amount
         section = cards.setdefault(getattr(deck, 'category', '基础过关'), [])
-        section.append(f'<a class="card" href="{deck.slug}"><small>{number}　·　{amount}　·　{len(deck.slides)} 页</small>'
-                     f'<h2>{escape(deck.title)}</h2><p>{escape(deck.description.rstrip("。"))}。</p></a>')
+        card = (f'<a class="card" href="{deck.slug}"><small>{number}　·　{amount}　·　{len(deck.slides)} 页</small>'
+                f'<h2>{escape(deck.title)}</h2><p>{escape(deck.description.rstrip("。"))}。</p></a>')
+        if subsections := getattr(deck, 'catalog_sections', ()):
+            links = ''.join(f'<a href="{deck.slug}#p{group["start"]}">{escape(group["name"])}</a>'
+                            for group in subsections)
+            card = f'<div>{card}<div class="site-links">{links}</div></div>'
+        section.append(card)
     total = sum(len(d.questions) for d in decks)
     examples = sum(q.get('kind') == '例题' for d in decks for q in d.questions)
     counts = f'{examples} 道例题　·　{total-examples} 道练习' if examples else f'{total} 道练习'
@@ -294,7 +299,7 @@ def build_catalog(decks=DECKS, out=OUT, chapter=7, name='不等式', english='In
     <div class="small">{len(decks)} 份课件　·　{counts}</div></header>
     {catalog}
     <h2 class="section-title">老师资料</h2><nav class="site-links"><a href="课件规划.md">课件规划</a>
-    <a href="sources.html">题源索引</a></nav><footer>用左右方向键翻页，或从页码菜单跳转。每课的老师入口可打开当前页的讲解与答案。</footer></main>""",
+    <a href="sources.html">题源索引</a></nav><footer>用左右方向键翻页，或从页码菜单跳转。</footer></main>""",
           styles=('chapter_catalog.css',), out=out)
 
 

@@ -92,7 +92,7 @@ button:hover:not(:disabled){background:var(--wash)}
 @media print{.answer-catalog{max-width:none;margin:0;padding:0}.teacher-nav,.back,.deck header,.deck footer{display:none}.answer-catalog .q{break-inside:avoid}.deck{display:block;height:auto}.deck main{overflow:visible}}
 </style></head>
 <body>
-<div class="deck" id="deck"><header><strong>排列、组合与二项式定理 · 第 01 课</strong><nav aria-label="课件入口"><a href="index.html">本章目录</a><button id="home">封面</button><a id="teacher-link" href="?answers=1#top" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer></div>
+<div class="deck" id="deck"><header><strong>排列、组合与二项式定理 · 第 01 课</strong><nav aria-label="课件入口"><a href="index.html">本章目录</a><button id="home">封面</button><a hidden id="teacher-link" href="?answers=1#top" target="_blank" rel="noopener"></a></nav></header><main id="page" tabindex="-1"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer></div>
 <template id="teacher-answers"><main class="answer-catalog" id="top"><a class="back" href="01-counting.html">← 返回课件</a><h1>计数探索 · 参考答案</h1><p class="note">第 8 章 · 第 01 课 · 14 道题</p><nav class="teacher-nav" aria-label="题号跳转"><a href="#q1">第1题</a><a href="#q2">第2题</a><a href="#q3">第3题</a><a href="#q4">第4题</a><a href="#q5">第5题</a><a href="#q6">第6题</a><a href="#q7">第7题</a><a href="#q8">第8题</a><a href="#q9">第9题</a><a href="#q10">第10题</a><a href="#q11">第11题</a><a href="#q12">第12题</a><a href="#q13">第13题</a><a href="#q14">第14题</a></nav><section class="q" id="q1"><h2>第1题</h2><div class="prompt"><p>有红、黄、蓝3支不同颜色的笔。</p><p>从中选出2支，一共有<span class="blank" aria-label="填空"></span>种不同的选法。</p></div><p class="answer"><strong>答案</strong>　3</p><p><strong>解析</strong>　可以选红和黄、红和蓝、黄和蓝，共3种。选取的先后顺序不影响结果。</p><p class="note">教学提示　先选红笔，另一支可以选什么颜色？　含红笔的选法数完后，还有哪种选法不含红笔？</p><p class="note">题目来源　本课新增题</p></section>
 <section class="q" id="q2"><h2>第2题</h2><div class="prompt"><p>用1、2、3、4、5这五个数字组成两位数，数字可以重复使用。</p><p>一共可以组成<span class="blank" aria-label="填空"></span>个不同的两位数。</p></div><p class="answer"><strong>答案</strong>　25</p><p><strong>解析</strong>　十位可选1、2、3、4、5，选好十位后，个位仍有5种选择，共5 × 5 = 25个。</p><p class="note">教学提示　先让十位是1，可以写出哪些两位数？　分别让十位是1、2、3、4、5，检查每组是否有遗漏。</p><p class="note">题目来源　本课新增题</p></section>
 <section class="q" id="q3"><h2>第3题</h2><div class="prompt"><p>用1、2、3、4、5这五个数字组成两位数，每个数字最多使用一次。</p><p>一共可以组成<span class="blank" aria-label="填空"></span>个不同的两位数。</p></div><p class="answer"><strong>答案</strong>　20</p><p><strong>解析</strong>　十位有5种选择，个位要与十位不同，剩4种，共5 × 4 = 20个。也可从上一题的25个数中去掉11、22、33、44、55。</p><p class="note">教学提示　和上一题相比，哪一个条件变了？　上一题中的哪些两位数现在不能用了？</p><p class="note">题目来源　本课新增题</p></section>
@@ -447,4 +447,14 @@ if(new URLSearchParams(location.search).get('answers')==='1'){
   goTo(0);
 }
 
+
+// The deck keeps the hidden link's destination in sync with the current slide.
+document.addEventListener('keydown', event => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.code !== 'KeyT' || event.isComposing || event.defaultPrevented) return;
+  const link = document.querySelector('#guide, #teacher-link');
+  if (!link || link.parentElement.closest('[hidden]')) return;
+  event.preventDefault();
+  if (!event.repeat) link.click();
+});
 </script></body></html>

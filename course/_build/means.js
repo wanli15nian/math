@@ -63,7 +63,7 @@ if (new URLSearchParams(location.search).has('teacher')) {
     get('select').value = page;
     get('#count').textContent = page+' / '+pages.length;
     get('#progress').style.width = (100*page/pages.length)+'%';
-    get('#guide').href = '?teacher#'+(page === 1 || pages[page-1].classList.contains('tea') ? 'teacher' : 'n'+page);
+    get('#guide').href = '?teacher#'+(page === 1 || pages[page-1].matches('.tea, .blank') ? 'teacher' : 'n'+page);
     get('main').scrollTop = 0;
   }
   function go(n) {

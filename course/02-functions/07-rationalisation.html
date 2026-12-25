@@ -369,7 +369,7 @@ p>span.ratio{display:inline-flex;flex-direction:column;vertical-align:middle;lin
 </style></head><body><div id="deck">
     <header><strong>函数 · 用平方差去掉根号</strong><nav aria-label="课程导航">
     <a href="../index.html">课程目录</a><a href="#p1">讲解</a>
-    <a id="guide" href="?teacher#teacher" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>
+    <a hidden id="guide" href="?teacher#teacher" target="_blank" rel="noopener"></a></nav></header>
     <main><section id="p1" class="board" hidden><div><div class="type">分母有理化</div>
     <h1>用平方差去掉根号<small lang="en">Rationalising the denominator</small></h1><p>√5 − 2 与 √5 + 2 只有中间的符号不同。</p><p class="expr">(√5 − 2)(√5 + 2) = 5 − 4 = 1</p><p>分子和分母同乘 √5 + 2，分数的值不变。</p><p class="expr"><span class="ratio"><span>1</span><span>√5 − 2</span></span> = <span class="ratio"><span>√5 + 2</span><span>(√5 − 2)(√5 + 2)</span></span> = √5 + 2</p><div class="key"><p>把这样的一对式子称为共轭式。</p><p class="expr">(√a − √b)(√a + √b) = a − b</p><p>a、b 非负，作分母的因子不能为零。</p></div></div></section>
     <section id="p2" class="practice" data-num="1" hidden><div><div class="type">练习</div>
@@ -574,4 +574,14 @@ if(new URLSearchParams(location.search).has('teacher')) {
   });
   show();
 }
+
+// The deck keeps the hidden link's destination in sync with the current slide.
+document.addEventListener('keydown', event => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.code !== 'KeyT' || event.isComposing || event.defaultPrevented) return;
+  const link = document.querySelector('#guide, #teacher-link');
+  if (!link || link.parentElement.closest('[hidden]')) return;
+  event.preventDefault();
+  if (!event.repeat) link.click();
+});
 </script></body></html>

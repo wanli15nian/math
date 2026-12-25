@@ -217,7 +217,7 @@ button:hover:not(:disabled){background:var(--wash)}
 @media print{.answer-catalog{max-width:none;margin:0;padding:0}.teacher-nav,.back,.deck header,.deck footer{display:none}.answer-catalog .q{break-inside:avoid}.deck{display:block;height:auto}.deck main{overflow:visible}}
 </style></head>
 <body>
-<div class="deck" id="deck"><header><strong>概率 · 第 01 课</strong><nav aria-label="课件入口"><a href="index.html">本章目录</a><button id="home">封面</button><a id="teacher-link" href="?answers=1#top" target="_blank" rel="noopener">老师入口 ↗</a></nav></header><main id="page" tabindex="-1"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer></div>
+<div class="deck" id="deck"><header><strong>概率 · 第 01 课</strong><nav aria-label="课件入口"><a href="index.html">本章目录</a><button id="home">封面</button><a hidden id="teacher-link" href="?answers=1#top" target="_blank" rel="noopener"></a></nav></header><main id="page" tabindex="-1"></main><footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav><div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer></div>
 <template id="teacher-answers"><main class="answer-catalog" id="top"><a class="back" href="01-probability.html">← 返回课件</a><h1>概率与等可能的结果 · 参考答案</h1><p class="note">第 9 章 · 第 01 课 · 15 道题</p><nav class="teacher-nav" aria-label="题号跳转"><a href="#q1">第1题</a><a href="#q2">第2题</a><a href="#q3">第3题</a><a href="#q4">第4题</a><a href="#q5">第5题</a><a href="#q6">第6题</a><a href="#q7">第7题</a><a href="#q8">第8题</a><a href="#q9">第9题</a><a href="#q10">第10题</a><a href="#q11">第11题</a><a href="#q12">第12题</a><a href="#q13">第13题</a><a href="#q14">第14题</a><a href="#q15">第15题</a></nav><section class="q" id="q1"><h2>第1题</h2><div class="prompt"><p>掷一枚六面骰子，1 到 6 各点出现的机会相同。这样的骰子叫均匀骰子。<br>掷出 6 点的概率是 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　1/6</p><p><strong>解析</strong>　6 个点数机会相同，只有 6 点符合，概率为 1/6。</p><p class="note">教学提示　哪几个点数可能朝上？　这几个点数的机会相同，其中几个符合要求？</p><p class="note">题目来源　本课新增题</p></section>
 <section class="q" id="q2"><h2>第2题</h2><div class="prompt"><p>掷一枚均匀的六面骰子。<br>掷出偶数的概率是 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　1/2</p><p><strong>解析</strong>　2、4、6 共占 6 个点数中的 3 个，概率为 3/6 = 1/2。</p><p class="note">教学提示　把六个点数写下来。　圈出其中的偶数，数一数圈了几个。</p><p class="note">题目来源　本课新增题</p></section>
 <section class="q" id="q3"><h2>第3题</h2><div class="prompt"><p>掷一枚均匀的六面骰子。<br>点数小于 5 的概率是 <span class="blank" aria-label="填空"></span>。</p></div><p class="answer"><strong>答案</strong>　2/3</p><p><strong>解析</strong>　符合的点数是 1、2、3、4，概率为 4/6 = 2/3。</p><p class="note">教学提示　5 本身符合条件吗？　从 1 开始列出比 5 小的点数。</p><p class="note">题目来源　<a href="../../reference/高考教材/10-计数原理、概率、随机变量及其分布/%E7%AC%AC4%E8%AE%B2%E3%80%80%E9%9A%8F%E6%9C%BA%E4%BA%8B%E4%BB%B6%E7%9A%84%E6%A6%82%E7%8E%87%E4%B8%8E%E5%8F%A4%E5%85%B8%E6%A6%82%E5%9E%8B.pdf#page=3" target="_blank" rel="noopener">讲义 10-4《随机事件的概率与古典概型》，掷骰子题改编 · PDF 第 3 页</a></p></section>
@@ -592,4 +592,14 @@ if(new URLSearchParams(location.search).get('answers')==='1'){
   goTo(0);
 }
 
+
+// The deck keeps the hidden link's destination in sync with the current slide.
+document.addEventListener('keydown', event => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.code !== 'KeyT' || event.isComposing || event.defaultPrevented) return;
+  const link = document.querySelector('#guide, #teacher-link');
+  if (!link || link.parentElement.closest('[hidden]')) return;
+  event.preventDefault();
+  if (!event.repeat) link.click();
+});
 </script></body></html>

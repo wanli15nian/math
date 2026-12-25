@@ -167,7 +167,7 @@ if(answers){
 """ + Path(__file__).with_name('sets_logic_check.js').read_text('utf8') + r"""
  openPage();
 }
-"""
+""" + '\n' + Path(__file__).with_name('teacher_shortcut.js').read_text('utf8')
 
 
 def save(name, title, content, js='', *, extra_css=''):
@@ -363,7 +363,7 @@ def make_deck(d):
                      f'<div class="body">{prompt}</div>{notes}</article>')
     body = f"""<div class="deck" id="slides"><header><strong>01　/　{slug[:2]}　{title}</strong>
     <nav><a href="index.html">本章目录</a><button type="button" id="cover">封面</button>
-    <a target="_blank" rel="noopener" id="teacher-link" href="?teacher=1">老师入口 ↗</a></nav></header>
+    <a hidden target="_blank" rel="noopener" id="teacher-link" href="?teacher=1"></a></nav></header>
     <main id="page">{''.join(pages)}</main>
     <footer><select id="jump" aria-label="跳转到指定页">{''.join(options)}</select>
     <div class="controls"><button id="prev">上一页</button><span id="count" aria-live="polite"></span>
@@ -392,7 +392,7 @@ def catalogs(total):
     <h2 class="section-title">基础过关</h2><nav class="grid">{''.join(map(card,lessons[:-1]))}</nav>
     <h2 class="section-title">分类题型</h2><nav class="grid">{card(lessons[-1])}</nav>
     <h2 class="section-title">老师资料</h2><nav class="site-links"><a href="课件规划.md">课件规划</a>
-    <a href="sources.html">题源索引</a></nav><footer>用左右方向键翻页，或从页码菜单跳转。每课的老师入口可打开当前页的讲解与答案。</footer></main>"""
+    <a href="sources.html">题源索引</a></nav><footer>用左右方向键翻页，或从页码菜单跳转。</footer></main>"""
     save('index.html','第 1 章',body)
     build_index()
 
@@ -423,7 +423,7 @@ def planning(total):
 点击节名可打开该节首页。[题源索引](sources.html)可按题号查看练习与原题出处。第 03 课的 18 道练习已逐题复核所属小节、答案和解析。
 
 - 全章共 {blanks} 个在线填空，支持逐空判分、修改重试和翻页保留作答。第 02、06 课可逐题展开答案。第 01、03、04 课只显示判分结果。
-- 第 05 课每节 6 题。第 5、15、17 题包含纸笔改写，第 18 题包含纸笔证明，这四题可展开答案核对。第 10、16 题按条件检查学生给出的整数反例。各课的老师入口均提供完整答案和解析。
+- 第 05 课每节 6 题。第 5、15、17 题包含纸笔改写，第 18 题包含纸笔证明，这四题可展开答案核对。第 10、16 题按条件检查学生给出的整数反例。在课件中按 `Alt + T` 可在新标签页查看完整答案和解析。
 - 未注明时，数值变量按实数讨论，ℕ 包含 0。
 
 ## 2. 考纲与真题
@@ -457,7 +457,7 @@ def planning(total):
     for j,g in enumerate(lessons[-1]['groups'],1):
         items = [p for p in lessons[-1]['pages'] if p['group']==j and 'src' in p]
         plan.extend([f'### 06-{j}　{g["title"]}（{len(items)} 题）','',g['intro']+g['method'][2]+' '+g['method'][3],''])
-    plan.append("""第 3 题需要主动发现未给出的交集，列为难题。其余均为简单题，复杂题 0 道。各组的原理、例子及逐题讲法放在老师入口。
+    plan.append("""第 3 题需要主动发现未给出的交集，列为难题。其余均为简单题，复杂题 0 道。各组的原理、例子及逐题讲法放在教师页。
 
 ## 5. 习题集（综合题）
 

@@ -347,6 +347,8 @@ ALGEBRA = f'/*!\n{LICENSE}\n*/\n' + (ENGINE / 'nerdamer.js').read_text(encoding=
 
 def wrap(title, body, script='', deck=False, extra_css=''):
     styles = CSS + extra_css
+    if deck:
+        script += '\n' + Path(__file__).with_name('teacher_shortcut.js').read_text('utf8')
     return ('<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{escape(title)}</title><style>{styles}</style></head>'
@@ -516,7 +518,7 @@ def make_deck(lesson):
     body = (f'<header><strong>{header} · {title}</strong>'
             '<nav aria-label="课程导航"><a href="index.html">本章目录</a>'
             '<button id="cover">封面</button>'
-            f'<a id="teacher-link" href="{teacher}#{slug}" target="_blank" rel="noopener">老师入口 ↗</a></nav></header>'
+            f'<a hidden id="teacher-link" href="{teacher}#{slug}" target="_blank" rel="noopener"></a></nav></header>'
             '<main id="page" tabindex="-1" aria-label="当前页面"></main>'
             '<footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav>'
             '<div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer>'

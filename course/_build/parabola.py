@@ -435,6 +435,7 @@ def write(dest,book):
     js=(here/'parabola.js').read_text('utf-8-sig')
     css += (here/'inequality_inputs.css').read_text('utf8')
     js += '\n' + (here/'inequality_inputs.js').read_text('utf8')
+    js += '\n' + (here/'teacher_shortcut.js').read_text('utf8')
     def option(p):
         label=f'{p["id"]:02}　{p["title"]}'
         if q := p.get('question'):
