@@ -702,16 +702,19 @@ def catalog_and_sources():
     question_count = sum(total.values())
     practice_count = sum(map(count, PRACTICE))
     group_count = sum(len({p['purpose'] for p in l['pages'] if p['kind'] == '练习'}) for l in PRACTICE)
+    basic = INTRO_LESSONS
+    advanced = [arithmetic_properties.LESSON, *PRACTICE]
+    property_thoughts = count(arithmetic_properties.LESSON)
     chapter = ('<main class="catalog"><a class="back" href="../index.html">← 新课程总入口</a><header>'
                '<small>深国交 A1 数学 · 第 4 章</small><h1>数列</h1><p class="lead" lang="en">Sequences</p>'
-               '</header><h2 class="section-title">基础过关</h2>'
-               f'<p>{len(LESSONS)} 课 · {total["简单题"] + total["难题"]} 道练习 · {total["思考题"]} 道思考题</p>'
-               f'<nav class="grid" aria-label="基础过关">{cards(LESSONS)}</nav>'
-               '<h2 class="section-title">分类题型</h2>'
-               f'<p>{len(PRACTICE)} 课 · {group_count} 组 · {practice_count} 题</p>'
-               f'<nav class="grid" aria-label="分类题型">{cards(PRACTICE)}</nav>'
-               '<h2 class="section-title">习题集（综合题）</h2>'
-               f'<nav class="grid" aria-label="综合题">{cards([REVIEW])}</nav>'
+               '</header><h2 class="section-title">基础</h2>'
+               f'<p>{len(basic)} 课 · {total["简单题"] + total["难题"]} 道练习 · {total["思考题"] - property_thoughts} 道思考题</p>'
+               f'<nav class="grid" aria-label="基础">{cards(basic)}</nav>'
+               '<h2 class="section-title">进阶</h2>'
+               f'<p>{len(advanced)} 课 · {group_count} 组训练 · {practice_count} 题 · {property_thoughts} 道思考题</p>'
+               f'<nav class="grid" aria-label="进阶">{cards(advanced)}</nav>'
+               '<h2 class="section-title">习题集</h2>'
+               f'<nav class="grid" aria-label="习题集">{cards([REVIEW])}</nav>'
                '<h2 class="section-title">老师资料</h2>'
                '<div class="site-links"><a href="sources.html">考纲覆盖与教材来源</a></div><footer>每个课件均可独立离线打开。'
                '用方向键或按钮翻页，答题框填好后按回车检查。思考题和其他课件中的纸笔练习可按页面提示核对。</footer></main>')

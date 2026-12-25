@@ -225,7 +225,7 @@ add('三种平均数', 'Three means',
     '下一页证明平方平均数与算术平均数的关系。三个平均数在 a = b 时相等。', 'uses')
 
 add('平方平均数与算术平均数', '',
-    f'''{mean_statement(am+'≤'+rms)}
+    f'''{mean_statement(rms+'≥'+am)}
     <div class="derivation"><h2>证明</h2>
       <p>两边都是正数，可以用平方比较。</p>
       {eq('{a²+b²/2}-({a+b/2})²={(a-b)²/4}≥0')}
@@ -240,8 +240,8 @@ formula_page('平方平均数与算术平均数', rms+'≥'+am, [
 ])
 
 exercises(practice[1])
-start_group('两个实数的平方和', separator='blank')
-add('两个实数的平方和', '',
+start_group('平方和', separator='blank')
+add('平方和', '',
     f'''{mean_statement('a²+b²≥2ab', '(a,b∈ℝ)')}
     <div class="derivation"><h2>证明</h2>
       {eq('a²+b²-2ab=(a-b)²≥0')}

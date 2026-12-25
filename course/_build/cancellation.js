@@ -87,6 +87,18 @@
     return terms.map(([k,v])=>String(v*sign)+':'+k).join(',');
   }
   const factors = value => value.factors.filter(p=>p.size>1).map(p=>signature(p,true)).sort().join('|');
+  for (const field of document.querySelectorAll('[data-property-check="polynomial"] input')) {
+    const expected = signature(parse(field.dataset.key).poly);
+    field.checkAnswer = raw => {
+      // The input can contain the requested expression alone or its left-hand label.
+      const value = raw.replace(/^\s*[fｆ][(（](?:[xｘ]|36|３６)[)）]\s*[=＝]\s*/i,'');
+      try {
+        return signature(parse(value).poly) === expected;
+      } catch {
+        return false;
+      }
+    };
+  }
   for (const box of document.querySelectorAll('.algebra')) {
     const field=box.querySelector('input'), status=box.querySelector('[role=status]');
     const expected=parse(box.dataset.result);

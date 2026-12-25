@@ -5,6 +5,11 @@ from vectors_data import C as V
 from geometry_data import C as G
 from inequalities_data import C as N
 CHAPTERS=[F,V,G,N]
+ADVANCED_LESSONS = {
+    '10-exponential-logarithmic-equations',
+    '06-intersections-and-tangency',
+    '06-proving-inequalities',
+}
 from teaching import apply as apply_teaching
 apply_teaching(CHAPTERS)
 # Preserve authored markup, but escape mathematical '<' so a<b is never an HTML tag.
@@ -65,11 +70,12 @@ assert len(topics)==89
 all_decks=[]
 for C in CHAPTERS:
  folder=OUT/C['slug'];folder.mkdir(exist_ok=True)
- cards=[];guides=[];plan=[];coverage={}
+ cards={'基础': [], '进阶': []};guides=[];plan=[];coverage={}
  for i,L in enumerate(C['lessons'],1):
   data=write_deck(C,L['slug'],L['title'],L['sub'],L['ids'],L['pages']);all_decks.append((C['slug'],L['slug'],False,data))
   for id in L['ids']:coverage[id]=L['slug']
-  cards.append(f'<a class="card" href="{L["slug"]}.html"><small>{i:02d} · 考纲 {"、".join(L["ids"])}</small><h2>{L["title"]}</h2><p>{L["sub"]}</p></a>')
+  category = '进阶' if L['slug'] in ADVANCED_LESSONS else '基础'
+  cards[category].append(f'<a class="card" href="{L["slug"]}.html"><small>{i:02d} · 考纲 {"、".join(L["ids"])}</small><h2>{L["title"]}</h2><p>{L["sub"]}</p></a>')
   plan.append(f'<tr><td><a href="{L["slug"]}.html">{i:02d} {L["title"]}</a></td><td>{"、".join(L["ids"])}</td><td>{L["sub"]}</td><td>{L["goal"]}</td></tr>')
   guides.append(f'<section id="{L["slug"]}"><h2>{i:02d} · {L["title"]}</h2><p><a href="{L["slug"]}.html">打开学生课件</a></p><p><strong>目标与完成标准：</strong>{L["goal"]}。</p><p><strong>前置知识：</strong>{L["pre"]}。</p><p><strong>教学起点：</strong>先用本课定义页中的具体例子说明对象与符号；请学生给一个符合定义的例子和一个不符合的例子，再进入练习。</p><p><strong>题组安排：</strong>第1—2题检查基本理解；第3—4题独立尝试，再讨论共同关系；后面的结论或方法页讲清适用条件；第5题检查迁移。题量可随学生进度调整。</p><div class="callout"><strong>题组后讨论与追问：</strong>{L["discussion"]}</div><p><strong>课后检查：</strong>遮住公式，请学生用自己的话解释本课结论的条件；改变一个数字或边界后再独立完成，并说明原理由是否仍适用。</p>')
   for p in L['pages']:
@@ -93,7 +99,9 @@ for C in CHAPTERS:
  table=''
  for id in sorted(coverage,key=lambda t:int(t.split('.')[1])):
   t=topics[id];table+=f'<tr><td>{id}</td><td>{t["zh"]}<br><small lang="en">{t["en"]}</small></td><td><a href="{coverage[id]}.html">{next(l["title"] for l in C["lessons"] if l["slug"]==coverage[id])}</a></td></tr>'
- index=f'<main class="catalog"><a class="back" href="../index.html">← 数学课程总入口</a><header><small>深国交 A1 数学 · 第 {C["n"]} 章</small><h1>{C["title"]}</h1><p class="lead" lang="en">{C["en"]}</p><p>{len(C["lessons"])} 课 · {sum(p["kind"]=="练习" for l in C["lessons"] for p in l["pages"])} 道课堂练习 · 4 类专项卷，共 30 题</p></header><nav class="grid" aria-label="选择课件">'+''.join(cards)+'</nav><h2 class="section-title">分类练习</h2><nav class="grid practice" aria-label="选择练习卷">'+''.join(papers)+'</nav><h2 class="section-title">老师资料</h2><div class="site-links"><a href="teacher-guide.html">教学指导、答案与分级提示</a><a href="sources.html">课次规划与资料说明</a></div><details style="margin-top:26px"><summary>逐项查看考纲与课程对应</summary><div class="table-scroll"><table><thead><tr><th>编号</th><th>知识点 / English</th><th>课程</th></tr></thead><tbody>'+table+'</tbody></table></div></details><footer>每个课件和练习卷可独立离线打开。方向键或按钮翻页，回车检查本题。老师指导在独立页面打开。</footer></main>'
+ groups = ''.join(f'<h2 class="section-title">{name}</h2><nav class="grid" aria-label="{name}">{"".join(items)}</nav>'
+                  for name, items in cards.items() if items)
+ index=f'<main class="catalog"><a class="back" href="../index.html">← 数学课程总入口</a><header><small>深国交 A1 数学 · 第 {C["n"]} 章</small><h1>{C["title"]}</h1><p class="lead" lang="en">{C["en"]}</p><p>{len(C["lessons"])} 课 · {sum(p["kind"]=="练习" for l in C["lessons"] for p in l["pages"])} 道课堂练习 · 4 份题卷，共 30 题</p></header>{groups}<h2 class="section-title">习题集</h2><nav class="grid practice" aria-label="习题集">'+''.join(papers)+'</nav><h2 class="section-title">老师资料</h2><div class="site-links"><a href="teacher-guide.html">教学指导、答案与分级提示</a><a href="sources.html">课次规划与资料说明</a></div><details style="margin-top:26px"><summary>逐项查看考纲与课程对应</summary><div class="table-scroll"><table><thead><tr><th>编号</th><th>知识点 / English</th><th>课程</th></tr></thead><tbody>'+table+'</tbody></table></div></details><footer>每个课件和练习卷可独立离线打开。方向键或按钮翻页，回车检查本题。老师指导在独立页面打开。</footer></main>'
  (folder/'index.html').write_text(wrap(f'第{C["n"]}章 · {C["title"]}',index))
  C['coverage']=coverage;C['plan_html']=''.join(plan)
  shutil.copyfile(HERE/'THIRD-PARTY-LICENSE.txt',folder/'THIRD-PARTY-LICENSE.txt')
@@ -154,7 +162,7 @@ for n,(name,en) in names.items():
   li.append('<li>'+ (f'<a href="{maptopic[t["id"]]}">{label}</a>' if t['id'] in maptopic else label)+f'<br><span class="small" lang="en">{t["en"]}</span></li>')
  search=html.escape(' '.join([str(n),name,en,briefs[n]]+[t['id']+' '+t['zh']+' '+t['en'] for t in ts]),quote=True)
  hubcards.append(f'<article class="card chapter-card" id="chapter-{n:02d}" data-search="{search}"><small>CHAPTER {n:02d} · {len(ts)} 个知识点</small><h2>{name}</h2><p class="small" lang="en">{en}</p><p>{briefs[n]}</p><p>{link}</p><details><summary>考纲知识点与对应课程</summary><ul class="topic-list">{"".join(li)}</ul></details></article>')
-hub=f'<main class="catalog"><header><small>深国交 A1 · 数学课程</small><h1>考试大纲与课程导航</h1><p class="lead">按章节查课程，也可搜索知识点、考纲编号或英文术语。</p><div class="callout"><strong>70 分钟 · 100 分 · 闭卷笔试 · 英文填空题 · 不使用计算器</strong><br>答题卡只填最终答案；试卷上保留简要演算。考纲依据：2025年1月修订的 A1 考生手册。</div><p class="small">完整大纲共10章、89个知识点；当前第1—9章有课程，第10章待制作。这里的“精炼大纲”是课程查找摘要，详细范围以原文为准。</p><div class="site-links"><a href="../course-prompts/scie-a1-math-syllabus.md">完整分章大纲</a><a href="../exam/深国交2025秋季招生考试-A1考生手册.pdf">考生手册原文 PDF</a><a href="../checklist/深国交A1数学考纲-知识点核对表.html">知识点核对表</a></div></header><label for="search"><strong>查找课程</strong></label><input id="search" class="search" type="search" placeholder="例如：对数、定比分点、6.11、inverse" autocomplete="off"><p id="search-status" class="small" role="status">显示全部 10 章</p><div id="chapters" class="grid">'+''.join(hubcards)+'</div><p class="empty" id="empty" hidden>未找到对应内容，请换一个知识点或章节名。</p><footer>课堂课件先讲概念与结论，再独立练习；各章提供简单、难、复杂、综合四类练习入口。课件可直接离线打开。第6章作图约定：严格不等式画虚线，给不要的区域涂阴影。</footer></main>'
+hub=f'<main class="catalog"><header><small>深国交 A1 · 数学课程</small><h1>考试大纲与课程导航</h1><p class="lead">按章节查课程，也可搜索知识点、考纲编号或英文术语。</p><div class="callout"><strong>70 分钟 · 100 分 · 闭卷笔试 · 英文填空题 · 不使用计算器</strong><br>答题卡只填最终答案；试卷上保留简要演算。考纲依据：2025年1月修订的 A1 考生手册。</div><p class="small">完整大纲共10章、89个知识点；当前第1—9章有课程，第10章待制作。这里的“精炼大纲”是课程查找摘要，详细范围以原文为准。</p><div class="site-links"><a href="../course-prompts/scie-a1-math-syllabus.md">完整分章大纲</a><a href="../exam/深国交2025秋季招生考试-A1考生手册.pdf">考生手册原文 PDF</a><a href="../checklist/深国交A1数学考纲-知识点核对表.html">知识点核对表</a></div></header><label for="search"><strong>查找课程</strong></label><input id="search" class="search" type="search" placeholder="例如：对数、定比分点、6.11、inverse" autocomplete="off"><p id="search-status" class="small" role="status">显示全部 10 章</p><div id="chapters" class="grid">'+''.join(hubcards)+'</div><p class="empty" id="empty" hidden>未找到对应内容，请换一个知识点或章节名。</p><footer>课堂课件先讲概念与结论，再独立练习；各章习题集提供简单、难、复杂、综合四种题卷。课件可直接离线打开。第6章作图约定：严格不等式画虚线，给不要的区域涂阴影。</footer></main>'
 hubjs="""const search=document.querySelector('#search'),cards=[...document.querySelectorAll('.chapter-card')];function filter(){const term=search.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const yes=c.dataset.search.toLowerCase().includes(term);c.hidden=!yes;if(yes)n++;if(term&&yes)c.querySelector('details').open=true;else if(!term)c.querySelector('details').open=false});document.querySelector('#search-status').textContent=term?`找到 ${n} 个相关章节`:'显示全部 10 章';document.querySelector('#empty').hidden=n>0;}search.addEventListener('input',filter);"""
 (OUT/'index.html').write_text(wrap('深国交 A1 数学 · 考试大纲与课程导航',hub,hubjs))
 # Add a visible return link to existing chapter indexes, without touching their lessons.

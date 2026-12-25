@@ -63,6 +63,9 @@ function matches(value,key) {
   const answer=canonical(key);
   return answer!==null && canonical(raw)===answer;
 }
+function checkAnswer(input,value,key) {
+  return input.checkAnswer ? input.checkAnswer(value,key,matches) : matches(value,key);
+}
 for (const form of document.forms) {
   const fields=[...form.querySelectorAll('input')], status=form.querySelector('[role=status]');
   const choices=form.querySelectorAll('.choice-table button,.options button,[data-order]');
@@ -79,7 +82,7 @@ for (const form of document.forms) {
       i.parentElement.classList.remove('ok','bad');
       i.nextElementSibling.textContent='';
       i.removeAttribute('aria-invalid');
-      for (const b of choices) b.setAttribute('aria-pressed',String(matches(i.value,b.dataset.order||b.value)));
+      for (const b of choices) b.setAttribute('aria-pressed',String(checkAnswer(i,i.value,b.dataset.order||b.value)));
       status.textContent='';
     };
   }
@@ -103,7 +106,7 @@ for (const form of document.forms) {
     e.preventDefault();
     let correct=0;
     for(const i of fields){
-      const ok=matches(i.value,expected(i));
+      const ok=checkAnswer(i,i.value,expected(i));
       const mark=!i.value.trim()?'pending':ok?'right':'wrong';
       i.parentElement.dataset.mark=mark;
       i.parentElement.classList.toggle('ok',ok);

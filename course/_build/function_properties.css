@@ -1,0 +1,117 @@
+.property-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.55em,3vw,1.45em);margin:.45em 0 .65em}
+.property-panels .box{margin:0 .1em .45em;font-size:.9em}
+.property-panels figure,.cover:has(.property-curve) figure{max-width:390px;margin:auto}
+.property-panels svg{max-height:24vh}
+.property-axis,.property-curve{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.property-axis{stroke:#59766e;stroke-width:1.35}
+.property-curve{stroke:var(--green);stroke-width:2.8}
+.property-point{fill:var(--rust);stroke:var(--paper);stroke-width:1.25}
+.property-interval{fill:none;stroke:var(--rust);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.property-interval-start{fill:var(--rust)}
+.property-value{font-size:15px}
+.cover .property-value{display:none}
+.property-monotone .property-panels{margin:.35em 0 .5em}
+.property-monotone .property-panels .box{margin:0}
+.monotone-graphs svg{max-height:24vh}
+.monotone-rules .box p{margin:.2em 0}
+.monotone-equivalence{font-family:"Cambria Math",Cambria,serif}
+.monotone-equivalence span{white-space:nowrap}
+.abstraction-intro{text-align:center}
+.abstraction-intro h1{font-size:clamp(28px,5.35vw,64px);margin:0 0 .7em}
+.abstraction-intro h1 span,h1 .abstraction-heading{display:inline-block;font-size:inherit}
+.abstraction-intro p{font-size:clamp(12px,3.75vw,24px);margin:.45em 0}
+.number-abstraction .box{margin-block:.55em;padding:.5em .8em}
+.number-box-note{font-size:.85em}
+.number-condition{display:flex;flex-wrap:wrap;align-items:baseline;gap:.05em .8em}
+.number-equation{display:flex;justify-content:center;align-items:baseline;gap:.75em;margin:.3em 0}
+.number-equation math,#teacher .number-equation math{font-size:clamp(28px,4.1vw,48px);math-style:normal}
+.function-abstraction .box{margin-block:.55em;padding:.5em .8em}
+.function-abstraction .number-equation{margin:.12em 0}
+.function-abstraction .function-condition{margin:0 0 .55em;text-align:center;font-size:.8em;color:var(--dim)}
+.function-derivation{border:0;margin-top:.35em;padding:0}
+.function-derivation summary{list-style:none;width:max-content;text-decoration:underline;text-underline-offset:.18em}
+.function-proof{margin-top:.25em;font-size:.85em}
+.model-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.1em .35em;margin:.19em 0}
+.model-row math,#teacher .model-row math{font-size:1.06em;math-style:normal}
+.function-abstraction>.box>.model-row math{font-size:clamp(16px,2.05vw,27px)}
+.example .work:has(.property-curve) figure,#teacher figure:has(.property-curve){max-width:285px;margin:.2em 0}
+.example .work:has(.property-curve) svg{max-height:23vh}
+.example .work>p.eq{margin-block:.32em}
+.example .eq,#teacher article[id^="q"] .eq{padding-inline-start:0;text-align:start}
+.example .fields,#teacher article[id^="q"] .fields{display:grid;justify-items:start;gap:.4em}
+.example .aligned-fields,#teacher article[id^="q"] .aligned-fields{
+ grid-template-columns:max-content minmax(0,1fr) max-content
+}
+.aligned-fields>span{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;justify-self:stretch}
+.aligned-fields .entry{justify-self:start;max-width:100%}
+.aligned-fields .entry input{max-width:100%}
+.example :is(.practice-options,.marking,.palette){justify-content:start}
+.example:has(details[open]) form :is(.palette,.marking){display:flex;margin-inline:0}
+.example .work>.box,#teacher article[id^="q"]>.box{
+ padding-inline:0;border-inline:0;background:none;color:var(--green)
+}
+.practice-reasons{font-size:.85em;margin:.35em 0;color:var(--ink)}
+.practice-reasons p{margin:.24em 0}
+.exam-stem > p{margin:.25em 0}
+.exam-stem > p:first-child{margin:0 0 .55em;color:var(--dim);font-size:clamp(14px,.72em,20px);font-weight:600}
+.example form .exam-stem .eq:has(math){margin:.25em 0}
+.exam-ask{display:flex;flex-wrap:wrap;align-items:center;gap:.25em .4em;margin-top:.35em}
+.exam-ask > span:last-child{display:inline-flex;align-items:center}
+.exam-ask .entry.range input{width:clamp(7.3em,19vw,9.5em)}
+.parity-fill-rows{display:grid;gap:.42em;margin:.65em 0}
+.parity-fill-line{display:grid;grid-template-columns:3.4em max-content minmax(0,1fr);gap:.4em;align-items:center}
+.parity-fill-line select{width:auto;max-width:100%;padding:.2em .4em;font-size:.9em;background:#fffefa}
+.parity-result{font-size:.8em;color:var(--dim)}
+.parity-result[data-state="right"]{color:#166f61}
+.parity-result[data-state="wrong"]{color:#9b351d}
+.parity-fill-row .practice-reasons{margin:.2em 0 0}
+.cover:has(.property-curve) h1{white-space:normal}
+.practice-paper{margin:.5em 0 .9em}
+.practice-paper p{margin:.35em 0}
+.practice-paper .eq{padding-inline-start:.75em}
+.practice-options{display:grid;grid-template-columns:1fr;gap:.35em;padding:0;background:none}
+.example:has(details[open]) .practice-options{grid-template-columns:1fr}
+.practice-options button{display:flex;align-items:baseline;gap:.5em;padding-inline-start:0;text-align:left;white-space:normal}
+.practice-options button b{flex:none}
+.practice-options button[aria-pressed="true"]{background:#e1efe7;border-color:var(--green);color:var(--green)}
+.practice-form[data-property-check="polynomial"] input{width:min(12em,72vw)}
+.practice-form[data-property-check="letters"] input{width:5.5em}
+.practice-graph{max-width:500px;margin:.45em auto}
+.practice-graph img,.practice-graph-pair img{display:block;width:100%;height:auto}
+.practice-graph-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em}
+.practice-with-graph{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);
+ grid-template-areas:"stem graph" "fields graph";gap:0 4%;align-items:center}
+.practice-with-graph .practice-stem{grid-area:stem}
+.practice-with-graph .practice-graph{grid-area:graph}
+.practice-with-graph .fields{grid-area:fields}
+.practice-with-graph.practice-pair{grid-template-columns:1fr;grid-template-areas:"stem";gap:.3em}
+.practice-pair .practice-graph-pair{max-width:600px;margin:.3em auto}
+@media(max-width:800px){
+ .property-panels .box{margin-inline:0;padding-inline:.5em}
+ .property-panels svg{max-height:22vh}
+ .property-panels text{font-weight:600}
+ .cover:has(.property-curve) figure{max-width:285px}
+ .example:has(details[open]) .written-problem{grid-auto-rows:auto;margin-block:.35em .6em}
+ .example:has(details[open]) .written-problem p{min-height:0;margin:.25em 0}
+ .example:has(.written-problem) .work>p:first-child,.example:has(.written-problem) .box .eq{min-height:0}
+ .example .practice-options{grid-template-columns:1fr}
+ .practice-with-graph:not(.practice-pair){grid-template-columns:1fr;grid-template-areas:"stem" "graph" "fields";gap:.25em}
+}
+@media(max-width:420px){
+ .example .exam-stem > p:not(.eq) math{font-size:1em}
+ .property-monotone .property-panels .monotone-equivalence{font-size:clamp(12px,3.6vw,16px)}
+ .practice-graph-pair{grid-template-columns:1fr;margin-inline:auto}
+ .practice-pair .practice-graph-pair,#teacher .practice-graph-pair{max-width:210px}
+ .property-panels .box{font-size:clamp(13px,3.65vw,16px)}
+ .property-panels .box p{line-height:1.42}
+ .example .written-problem:has(p:nth-child(5)){grid-auto-rows:auto}
+ .example .written-problem:has(p:nth-child(5)) p{min-height:0;margin:.28em 0}
+ .property-monotone,.function-abstraction{font-size:clamp(16px,4.4vw,18px)}
+ .function-abstraction .number-equation math{font-size:clamp(19px,6.5vw,27px)}
+ #teacher .function-abstraction .number-equation math{font-size:clamp(18px,5.9vw,26px)}
+ section:has(.abstraction-heading) h1{margin:.15em 0 .38em;line-height:1.24}
+}
+@media(max-width:360px){
+ .example .exam-stem > p:nth-child(3){font-size:.94em}
+ .example .exam-stem > p:nth-child(3) math{font-size:.91em}
+}

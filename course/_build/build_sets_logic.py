@@ -389,8 +389,8 @@ def catalogs(total):
     <header class="chapter"><small>第 1 章　/　Sets and simple logic</small>
     <h1>集合与简易逻辑</h1><p class="lead">读出符号的意思，也把自己的想法准确地写出来。</p>
     <div class="small">6 份课件　·　{total} 道练习</div></header>
-    <h2 class="section-title">基础过关</h2><nav class="grid">{''.join(map(card,lessons[:-1]))}</nav>
-    <h2 class="section-title">分类题型</h2><nav class="grid">{card(lessons[-1])}</nav>
+    <h2 class="section-title">基础</h2><nav class="grid">{''.join(map(card,lessons[:-1]))}</nav>
+    <h2 class="section-title">进阶</h2><nav class="grid">{card(lessons[-1])}</nav>
     <h2 class="section-title">老师资料</h2><nav class="site-links"><a href="课件规划.md">课件规划</a>
     <a href="sources.html">题源索引</a></nav><footer>用左右方向键翻页，或从页码菜单跳转。</footer></main>"""
     save('index.html','第 1 章',body)

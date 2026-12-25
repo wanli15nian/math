@@ -678,13 +678,14 @@ def task(p, teacher=False):
     return body
 
 
-def render(p):
+def render_slide(p, *, slides, groups, slug, title, category, artwork, subtitle='', render_task=task):
     attr = f'id="p{p["id"]}" data-num="{p.get("num","")}" hidden'
     if p['kind']=='封面':
         toc = ''.join(f'<a href="#p{next(s["id"] for s in slides if s.get("group")==i)}"><small>{i:02}</small>{name}</a>'
                       for i,name in enumerate(groups,1))
-        return f"""<section {attr} class="cover split"><div><div class="tag">A1 数学　/　第 2 章　/　基础过关　/　{slug[:2]}</div>
-        <h1>函数</h1><p lang="en">Functions</p><nav>{toc}</nav></div>{mapping(True)}</section>"""
+        subtitle = f'<p lang="en">{subtitle}</p>' if subtitle else ''
+        return f"""<section {attr} class="cover split"><div><div class="tag">A1 数学　/　第 2 章　/　{category}　/　{slug[:2]}</div>
+        <h1>{title}</h1>{subtitle}<nav>{toc}</nav></div>{artwork}</section>"""
     topic = p.get('topic', groups[p["group"]-1])
     prefix = "讲解　/　" if p["kind"] == "讲解" else ""
     intro = f'<div class="tag">{prefix}{p["group"]:02}　{topic}</div>'
@@ -695,19 +696,30 @@ def render(p):
     if p['show_answer']:
         answer = (f'<details><summary>查看答案</summary><div class="work">{p["proof"]}'
                   f'<div class="box">{p["answer"]}</div></div></details>')
-    return f'<section {attr} class="example">{intro}<h1>{p["title"]}</h1>{task(p)}{answer}</section>'
+    return f'<section {attr} class="example">{intro}<h1>{p["title"]}</h1>{render_task(p)}{answer}</section>'
 
 
-def teacher(book, source_link):
+def render(p):
+    return render_slide(p, slides=slides, groups=groups, slug=slug, title=title,
+                        category='基础过关', artwork=mapping(True) if p['kind']=='封面' else '',
+                        subtitle='Functions')
+
+
+def render_teacher(*, groups, question_pages, slug, title, source_link, credit='', render_task=task):
     nav = ''.join(f'<a href="#g{i}">{i}　{name}</a>' for i,name in enumerate(groups,1))
-    out = [f'<article id="teacher" hidden><a href="{slug}">← 学生课件</a><h1>函数 · 参考答案</h1><nav>{nav}</nav>']
+    out = [f'<article id="teacher" hidden><a href="{slug}">← 学生课件</a><h1>{title} · 参考答案</h1><nav>{nav}</nav>']
     current_group = None
     for p in question_pages:
         if p['group'] != current_group:
             current_group = p['group']
             out.append(f'<h2 id="g{p["group"]}">{p["group"]}　{groups[p["group"]-1]}</h2>')
         out.append(f"""<article id="q{p['num']}"><small>课件第 {p['id']} 页</small>
-        <h3>{p['title']}　{p['target']}</h3>{task(p,True)}
+        <h3>{p['title']}　{p['target']}</h3>{render_task(p,True)}
         <h4>答案</h4><div class="box">{p['answer']}</div><h4>解析</h4>{p['proof']}
         <div class="ref">{source_link(p)}<a href="{slug}#p{p['id']}">返回本题</a><a href="#teacher">回到目录 ↑</a></div></article>""")
-    return ''.join(out)+CREDIT+'</article>'
+    return ''.join(out)+credit+'</article>'
+
+
+def teacher(book, source_link):
+    return render_teacher(groups=groups, question_pages=question_pages, slug=slug,
+                          title=title, source_link=source_link, credit=CREDIT)

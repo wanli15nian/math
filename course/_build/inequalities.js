@@ -1,13 +1,14 @@
 'use strict';
 const one = s => document.querySelector(s);
 const pages = [...document.querySelectorAll('main section')];
+const pageMenu = one('footer select');
 let page = 1;
 function showPage() {
   const target = Number(location.hash.match(/^#p(\d+)$/)?.[1]);
   page = pages[target-1] ? target : 1;
   const current = pages[page-1];
   pages.forEach(p => p.hidden = p !== current);
-  one('select').value = page;
+  pageMenu.value = page;
   one('#prev').disabled = page === 1;
   one('#next').disabled = page === pages.length;
   one('#count').textContent = page + ' / ' + pages.length;
@@ -89,7 +90,7 @@ if (new URLSearchParams(location.search).has('teacher')) {
   document.getElementById(location.hash.slice(1))?.scrollIntoView();
 } else {
   document.querySelectorAll('figure[data-plot]').forEach(draw);
-  one('select').onchange = e=>turn(Number(e.target.value));
+  pageMenu.onchange = e=>turn(Number(e.target.value));
   one('#prev').onclick=()=>turn(page-1);
   one('#next').onclick=()=>turn(page+1);
   window.addEventListener('hashchange',showPage);

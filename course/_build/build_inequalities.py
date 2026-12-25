@@ -272,14 +272,15 @@ def build_deck(deck, out=OUT):
 def build_catalog(decks=DECKS, out=OUT, chapter=7, name='不等式', english='Inequalities',
                   lead='比较大小，找出取值范围，判断什么时候能取到最值。'):
     decks = [d for d in decks if (out / d.slug).is_file()]
-    cards = {}
+    category_names = {'基础过关': '基础', '分类题型': '进阶', '习题集': '习题集'}
+    cards = {name: [] for name in category_names.values()}
     shortcuts = []
     for deck in decks:
         number = deck.slug[:2]
         amount = f'{len(deck.questions)} 题' if deck.questions else '知识点'
         if deck.questions and all(q.get('kind') == '例题' for q in deck.questions):
             amount = '例题 ' + amount
-        section = cards.setdefault(getattr(deck, 'category', '基础过关'), [])
+        section = cards[category_names[getattr(deck, 'category', '基础过关')]]
         card = (f'<a class="card" href="{deck.slug}"><small>{number}　·　{amount}　·　{len(deck.slides)} 页</small>'
                 f'<h2>{escape(deck.title)}</h2><p>{escape(deck.description.rstrip("。"))}。</p></a>')
         if subsections := getattr(deck, 'catalog_sections', ()):
@@ -295,7 +296,7 @@ def build_catalog(decks=DECKS, out=OUT, chapter=7, name='不等式', english='In
     if total and all(q.get('kind') == '题目' for d in decks for q in d.questions):
         counts = f'{total} 题'
     catalog = '\n    '.join(f'<h2 class="section-title">{name}</h2><nav class="grid">{"".join(items)}</nav>'
-                            for name, items in cards.items())
+                            for name, items in cards.items() if items)
     if shortcuts:
         catalog += '\n    ' + '\n    '.join(shortcuts)
     write('index.html', f'第 {chapter} 章 · {name}', f"""<main class="catalog"><a class="back" href="../index.html">← 课程目录</a>
