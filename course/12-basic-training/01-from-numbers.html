@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>相消</title>
+<a href="../11-math-techniques/02-cancellation.html">前往第 11 章《相消》</a>
+<script>
+let hash = location.hash;
+const match = hash.match(/^#([pn])(\d+)$/);
+if (match) {
+  const [, kind, digits] = match;
+  const number = Number(digits);
+  // Keep old bookmarks pointing to the same content after the inserted exercise.
+  if ((kind === 'p' && number >= 25 && number <= 36) ||
+      (kind === 'n' && (number === 28 || number === 32))) {
+    hash = '#' + kind + (number + 1);
+  }
+}
+location.replace('../11-math-techniques/02-cancellation.html' + location.search + hash);
+</script></html>

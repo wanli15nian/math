@@ -34,22 +34,45 @@ math{font-size:1.23em;math-style:normal;font-family:"Cambria Math",math;vertical
 .key{padding:.6em .9em;background:var(--mist);border-left:5px solid #76b49a;margin:.85em 0}
 .key p{margin:.22em 0}
 .board{max-width:960px}
-.line{display:flex;align-items:center;padding:.38em .75em;gap:.5em}
-.line span{width:8em;flex:none;color:#547065;font-size:.82em}
-.line math{font-size:1.34em}
-.line.key{margin:.38em 0;padding-block:.58em;color:var(--jade)}
-.line.key span{color:var(--jade);font-weight:600}
-.compact .line{padding-block:.25em}
-.compact .line math{font-size:1.17em}
-.roots .line span{display:none}
-.roots .line{padding:.6em 0}
-.notation{padding:0;margin:.35em 0 0}
-.notation .line{padding-left:calc(.75em - 5px)}
-.notation .line:last-child{font-weight:bold;color:var(--jade)}
-.long .line{padding-block:.23em}
-.long h1{margin-bottom:.32em}
-.long .line math{font-size:1.08em}
 .board p{font-size:.88em;padding-left:.85em}
+.root-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:clamp(1.25rem,4vw,3.5rem)}
+.root-examples{display:grid;gap:.9em}
+.roots h2{font-size:1em;margin:0 0 .28em}
+.root-steps{display:grid;row-gap:.26em}
+.root-step{display:grid;grid-template-columns:1.15em minmax(0,1fr);justify-items:start;align-items:baseline;column-gap:.35em}
+.roots .root-method{margin:0}
+.roots .root-method p{padding:0;margin:.32em 0 .5em;text-wrap:balance}
+.roots .root-method .root-example-label{margin:.45em 0 .22em}
+.square-work{font-size:clamp(17px,1.5vw,22px)}
+.square-work .type{font-size:clamp(13px,1.27vw,18px)}
+.square-work h1{font-size:clamp(30px,3vw,44px);margin-bottom:.62em}
+.square-work math,.square-teacher math{color:#000}
+.square-work math{font-size:1.04em}
+.square-chain{display:grid;row-gap:.75em}
+.square-step{display:grid;grid-template-areas:"note arrow equation";grid-template-columns:var(--step-note) 1.15em minmax(0,1fr);align-items:center;column-gap:.55em}
+.square-note{grid-area:note;color:#547065;font-size:.84em;line-height:1.4}
+.square-note .square-condition{display:block}
+.square-condition{font-size:.86em}
+.square-arrow{grid-area:arrow;justify-self:start}
+.square-equation{display:flex;flex-wrap:wrap;align-items:center;gap:.14em .55em}
+.square-step .square-equation{grid-area:equation}
+.complete-square{--step-note:3.85em;--proof-inset:1.15em;max-width:600px}
+.complete-square .square-chain{padding-inline:var(--proof-inset)}
+.complete-square .square-notation{display:grid;gap:.6em;margin:1.45em 0 0;padding:1em var(--proof-inset) 1.05em calc(var(--proof-inset) - 5px)}
+.square-notation>div{display:grid;grid-template-columns:calc(var(--step-note) + 1.7em) minmax(0,1fr);gap:.55em;align-items:center}
+.square-notation strong,.root-summary strong{color:var(--jade);font-weight:600}
+.square-notation :is(strong,span),.root-summary strong{font-size:.88em}
+.square-notation>div>math,.root-summary>math{justify-self:start}
+.root-solution{--step-note:5.65em}
+.root-solution .square-note{text-align:right}
+.root-solution-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(1.65rem,3.7vw,3.25rem);align-items:start}
+.root-solution .root-cases{margin:0;padding:1.05em 1.2em 1.15em}
+.root-summary{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.65em .88em;align-items:center}
+.root-summary strong{justify-self:end}
+.root-cases dl{display:grid;gap:.65em;border-top:1px solid var(--edge);margin:1em 0 0;padding-top:.85em;font-size:.9em}
+.root-cases dl>div{display:grid;grid-template-columns:3.25em minmax(0,1fr);gap:.55em;align-items:center}
+.root-cases dd{display:flex;flex-wrap:wrap;align-items:center;gap:.14em .45em;margin:0}
+.root-double{white-space:nowrap}
 .why h2{font-size:1em;margin:0 0 .4em}
 .why p+h2{margin-top:1.45em}
 .why>div>math{font-size:1.36em}
@@ -57,10 +80,11 @@ math{font-size:1.23em;math-style:normal;font-family:"Cambria Math",math;vertical
 .why p math{font-size:1.1em}
 .why p span{display:inline-block;white-space:nowrap}
 .front,.paired{display:grid;grid-template-columns:1fr 1.05fr;gap:4%;align-items:center}
-.front h1{font-size:2.5em;margin-bottom:.52em}
+.front{width:min(100%,1040px)}
+.front h1{font-size:2.5em;margin-bottom:.44em}
 .front h1 small{font-size:.41em}
 .front nav{display:grid;grid-template-columns:1fr 1fr;gap:.1em .9em}
-.front nav a{padding:.55em 0;border-bottom:1px solid var(--edge);font-size:.85em}
+.front nav a{padding:.48em 0;border-bottom:1px solid var(--edge);font-size:.85em}
 .front nav small{font:italic .82em Georgia,serif;color:var(--red);margin-right:.6em}
 figure svg{display:block;width:100%;max-height:55vh}
 .front figure svg{max-height:64vh}
@@ -70,11 +94,20 @@ svg .tick{font-size:15px}
 .coefficients div{display:flex;align-items:center;gap:1.45em;margin-top:.55em}
 .coefficients div math{font-size:1.06em}
 .vertex>div{font-size:.92em}
-.vertex p{margin:.4em 0}
-.vertex .vertex-point{margin-top:1em}
-.vertex strong{white-space:nowrap}
 .vertex h1{margin-bottom:.4em}
-.vertex strong,.coefficients>math{color:var(--jade)}
+.coefficients>math{color:var(--jade)}
+.vertex-lesson{--vertex-label:3.2em;--vertex-gap:.68em;width:min(100%,460px);font-size:clamp(16px,1.5vw,22px)}
+.vertex-lesson math{color:#000;font-size:1.04em}
+.vertex-general{display:flex;flex-wrap:wrap;align-items:center;gap:.15em .75em}
+.vertex-lesson .key{padding:.72em .95em;margin:.78em 0 0}
+.vertex-form-box>div:first-child,.vertex-conclusion>div{display:grid;grid-template-columns:var(--vertex-label) minmax(0,1fr);gap:var(--vertex-gap);align-items:center}
+.vertex-form-box>div:first-child>math,.vertex-conclusion math{justify-self:start}
+.vertex-note{color:#547065;font-size:.88em}
+.vertex-parameters{display:flex;flex-wrap:wrap;align-items:center;gap:.38em .8em;margin:.55em 0 0 calc(var(--vertex-label) + var(--vertex-gap))}
+.vertex .vertex-reason{display:flex;flex-wrap:wrap;gap:0 .25em;margin:.76em 0 0;font-size:.92em}
+.vertex-reason span{white-space:nowrap}
+.vertex-lesson .vertex-conclusion{display:grid;gap:.42em;margin-top:.75em}
+.vertex-conclusion strong{color:var(--jade);font-size:.88em;font-weight:600;white-space:nowrap}
 .still{position:relative;width:min(100%,70vh);margin:auto;container-type:inline-size}
 .still svg{max-height:none}
 .still svg text{font-size:18.5px}
@@ -186,7 +219,6 @@ h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
  .coefficients div{gap:1em}
  .coefficients div math{font-size:1em}
  .front h1{font-size:2em}
- .line span{width:6.6em}
  .reading svg{max-height:32vh}
  .comparison{font-size:clamp(15px,2vw,17px)}
  .identities,.analysis-area{grid-template-columns:57% 41%;gap:2%}
@@ -195,22 +227,13 @@ h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
  .sign-proof{grid-template-columns:1fr;gap:.25em}
  .sign-proof svg{max-height:23vh}
  figure svg,.front figure svg{max-height:35vh}
- .line math{font-size:1.15em}
  .key{margin:.45em 0;padding:.45em .65em}
  .slider{padding:0}
  .caption{margin:0}
 }
 @media(max-width:560px){
  section,article{font-size:clamp(16px,4.6vw,19px)}
- .line{flex-wrap:wrap;padding:.3em .4em;gap:.2em}
- .line span{width:100%;font-size:.82em}
- .line span:empty{display:none}
- .line math,.compact .line math,math{font-size:1.08em}
- .long .line math{font-size:clamp(14px,4.25vw,21px)}
- .roots .line math{font-size:clamp(14px,4.55vw,21px)}
- .roots .key br{display:none}
- .roots .key{text-wrap:balance}
- .long .line{padding-block:.16em}
+ math{font-size:1.08em}
  header,footer{font-size:13px;gap:.5em}
  button,select{padding:.52em .55em}
  h1{font-size:1.48em;margin-bottom:.45em}
@@ -221,6 +244,8 @@ h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
  article{padding:1em 5vw}
 }
 @media(max-width:740px){
+ .roots{max-width:540px}
+ .root-layout{grid-template-columns:minmax(0,1fr);gap:.8em}
  .comparison{font-size:clamp(16px,4.45vw,19px);max-width:540px}
  .comparison h1,.reading h1{font-size:1.28em}
  .identities{grid-template-columns:59% 39%;gap:2%;font-size:clamp(12px,3.55vw,18px);margin:.52em 0}
@@ -243,7 +268,29 @@ h3{font-size:1em;margin:1em 0 .25em;color:var(--jade)}
  .statement{gap:.5em}
  .meaning{margin-top:.25em}
 }
+@media(min-width:961px) and (max-width:1050px){
+ .root-solution-layout{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:1.5em}
+}
+@media(max-width:960px){
+ .root-solution{max-width:600px}
+ .root-solution-layout{grid-template-columns:minmax(0,1fr);gap:1.4em}
+}
+@media(max-width:560px){
+ .square-work{font-size:clamp(15px,4vw,18px)}
+ .complete-square{--proof-inset:.72em}
+ .square-work h1{margin-bottom:.55em}
+ .square-chain{row-gap:.6em}
+ .square-notation>div{grid-template-columns:3em minmax(0,1fr);gap:.55em}
+ .root-solution .root-cases{padding-inline:.82em}
+}
+@media(max-width:520px){
+ .complete-square .square-chain{padding-right:0}
+ .square-step{grid-template-areas:". note" "arrow equation";grid-template-columns:1.05em minmax(0,1fr);gap:0 .45em}
+ .root-solution .square-note{text-align:left}
+ .square-note .square-condition{display:inline;margin-left:.3em}
+}
 @media(max-width:385px){
+ .vertex-parameters{margin-left:0}
  .identities math{font-size:.94em}
  .statement{font-size:3.7vw}
  .meaning{font-size:3.78vw}

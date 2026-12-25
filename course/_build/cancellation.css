@@ -1,0 +1,71 @@
+.cover figure {max-width:435px;margin-inline:auto}
+section.cover h1{font-size:clamp(32px,4.2vw,66px)}
+section.cover a{font-size:1.04em}
+.derivation,.identity,.expr,.algebra input,.symbols button{font-family:"Cambria Math",Cambria,Georgia,"Microsoft YaHei",serif}
+.derivation{display:grid;gap:.34em;line-height:1.38;font-size:clamp(21px,2.65vw,38px);margin:.6em 0}
+.derivation>div{display:block;position:relative;padding-left:1.25em;white-space:nowrap}
+.derivation>div:not(:first-child)::before{content:"=";position:absolute;left:0;color:var(--dim)}
+.take{color:#a8401b}
+.give{color:#00694e}
+.cancel{position:relative;font-weight:600}
+.cancel::after{content:"";position:absolute;top:52%;left:-2%;right:-2%;border-top:.055em solid currentColor;transform:rotate(-13deg)}
+.series{font-family:"Cambria Math",Cambria,Georgia,"Microsoft YaHei",serif}
+.powers sup{font-size:.65em}
+.powers{line-height:1.65;gap:.55em}
+@media(max-width:940px){
+ .powers .negative-powers{display:block;margin-left:.72em}
+}
+.series>span{white-space:nowrap}
+.series{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.75em .12em;max-width:100%}
+section>.eq{padding-left:0;font-size:1.35em}
+@media(max-width:720px){
+ section>.eq{font-size:20px}
+ .series{font-size:.89em}
+}
+details .derivation{font-size:1.25em}
+#teacher .derivation{font-size:clamp(16px,3.1vw,26px)}
+.identity{font-size:1.5em;color:var(--green);margin-block:.64em}
+.cube-identities{display:grid;justify-content:center;gap:clamp(16px,3vw,32px);margin:0;font-size:clamp(16px,4.6vw,34px);line-height:1.5}
+.cube-identities>div{display:grid;grid-template-columns:auto auto;align-items:baseline;gap:.75em;white-space:nowrap}
+.cube-identities dt{font-weight:700}
+.cube-identities dd{display:grid;grid-template-columns:3.2em auto auto;gap:.25em;margin:0;font-family:"Cambria Math",Cambria,Georgia,serif;color:var(--green)}
+.expr,section form>.eq{font-size:1.42em;padding:0;margin:.5em 0}
+.algebra{margin-bottom:1em}
+.algebra input{width:min(100%,19em);padding:.25em .6em;font-size:1.2em;border:1px solid #9bb7a7;border-bottom:2px solid var(--green);border-radius:7px;background:#fff}
+.algebra input::placeholder{font-size:.68em;color:#677b74}
+.algebra[data-mark=wrong] input{border-color:var(--rust);background:#fff6f0}
+.algebra[data-mark=right] input{background:#e4f3e9}
+.algebra[data-mark=wrong] [role=status]{color:var(--rust)}
+.symbols,.submit{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:.85em;font-size:17px}
+.symbols button{font-size:20px;min-width:2.1em;line-height:1.3;padding:6px}
+.submit{gap:12px;color:var(--green)}
+.submit button{background:var(--green);color:white}
+.submit button:hover{background:#104d3f}
+#teacher .eq,.work .eq{padding-left:0;overflow-wrap:anywhere}
+.ref a,.row a{overflow-wrap:anywhere}
+@media(max-width:720px){
+ .derivation,#teacher .derivation{font-size:clamp(16px,5vw,28px);gap:.65em}
+ details .derivation{font-size:clamp(19px,5.7vw,26px)}
+ #teacher .derivation{font-size:clamp(14px,4.3vw,24px)}
+ .identity{font-size:clamp(18px,5.5vw,29px);padding:.6em .4em}
+ .cover .tag{font-size:12px;letter-spacing:0}
+ .algebra input{font-size:22px}
+ .symbols{gap:4px}
+ .symbols button{min-width:1.86em;font-size:18px}
+ .expr,section form>.eq{font-size:clamp(20px,5.7vw,26px)}
+ section.cover figure{max-width:230px}
+ section.cover h1{font-size:32px}
+ .submit{font-size:15px}
+ .work .eq{white-space:normal}
+}
+@media(max-height:740px){section:has(details[open]){font-size:18px}section.cover svg{max-height:26vh}}
+@media(max-height:850px){
+ section:has(details[open]){font-size:18px}
+ section:has(details[open]) :is(h1,.expr,.box,.algebra,.symbols,.submit,.note,form){margin-block:.36em}
+ section:has(details[open]) .work{font-size:16px}
+}
+@media(max-width:380px){
+ .symbols{gap:3px}
+ .symbols button{min-width:1.68em;padding:5px}
+ section:has(details[open]) .work p{margin-block:.18em;line-height:1.38}
+}

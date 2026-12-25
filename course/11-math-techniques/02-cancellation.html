@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>相消 · A1 数学</title><style>/* Shared classroom and handout styles, embedded by build_inequalities.py. */
+:root{--ink:#163d36;--green:#096c59;--pale:#edf5eb;--rule:#d2dfd5;--rust:#b44a26;--dim:#536e66;--paper:#fbfaf5}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:18px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+[hidden]{display:none!important}
+a{color:var(--green);text-underline-offset:4px}
+a:hover,summary:hover{color:var(--rust)}
+button,input,select{font:inherit;color:inherit;min-width:0}
+select,button{padding:7px 14px;background:#fffefa;border:1px solid #adbfaf;border-radius:7px;cursor:pointer}
+button:hover:not(:disabled),.card:hover{background:var(--pale);border-color:var(--green)}
+button:disabled{cursor:default;opacity:.4}
+:focus-visible{outline:3px solid #cb7336;outline-offset:3px}
+#deck{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto 3px}
+header,footer{display:flex;align-items:center;gap:18px;font-size:15px;padding:12px 3.5vw;border-bottom:1px solid var(--rule)}
+header a,footer a,nav a,.card{text-decoration:none}
+footer{border-top:1px solid var(--rule);border-bottom:none}
+select{width:min(32vw,315px);text-overflow:ellipsis}
+#count{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--dim)}
+.progress{background:var(--green)}
+main{overflow:auto;display:flex;flex-direction:column;padding:3vh 6vw}
+section{margin:auto;width:100%;max-width:1120px;line-height:1.56;font-size:clamp(21px,1.85vw,29px)}
+h1,h2,h3,h4,p{margin:0;line-height:1.4}
+h1{font-size:1.64em;margin:.24em 0 .55em;letter-spacing:.02em}
+h1 span{font-size:.48em;display:inline-block}
+[lang=en],small,.note,.ref{color:var(--dim);font-weight:400;letter-spacing:0}
+.tag,small,.ref,.note{font-size:clamp(15px,1.1vw,18px)}
+.tag{font-weight:bold;color:var(--green);letter-spacing:.06em}
+p{line-height:1.55;margin:.32em 0;text-wrap:pretty}
+strong,h4{color:var(--green)}
+.box{border-left:5px solid #83bc99;background:var(--pale);padding:.45em .9em;margin:.86em 0}
+.box:last-child{margin-bottom:0}
+.box p{margin:.16em 0}
+.laws{display:grid;gap:1em}
+.laws .box{display:grid;grid-template-columns:8em minmax(0,1fr);align-items:center;margin:0;padding:1em}
+.laws p{font:1.3em/1.35 "Cambria Math",Cambria,serif}
+.laws p{display:grid;grid-template-columns:1fr 2.4em 1fr;white-space:nowrap;margin:0}
+.laws p span:first-child{text-align:right}
+.laws p span:nth-child(2){text-align:center;color:var(--green)}
+.products p{grid-template-columns:1.45fr 2.4em 1fr;align-items:center}
+.products p+p{margin-top:.55em}
+.products math{math-style:normal;justify-self:start}
+.laws .condition{color:var(--rust)}
+.powers .box{display:grid;grid-template-columns:1fr 2.2fr 1.3fr;align-items:center;padding:1em}
+.powers .box div,.powers .box>math{font:1.3em/1.6 "Cambria Math",Cambria,serif;white-space:nowrap}
+.powers .box>math{color:var(--green)}
+@media(max-width:720px){
+ .powers .box{grid-template-columns:1.8fr 1fr;gap:.5em;padding:.75em}
+ .powers strong{grid-column:1/-1}
+ .powers .box div,.powers .box>math{font-size:clamp(16px,4.9vw,22px)}
+}
+.multiply table,.choice-table{border-collapse:collapse;width:100%;margin:1em 0;text-align:center}
+.multiply th,.choice-table thead{background:var(--pale);color:var(--green)}
+.multiply th,.multiply td{padding:.62em 0}
+.multiply th:first-child{width:42%}
+.multiply th+th,.multiply td+td{border-left:4px solid #83bc99}
+.multiply td{border-bottom:1px solid var(--rule);font:1.3em/1.35 "Cambria Math",Cambria,serif;white-space:nowrap}
+.multiply td span{display:inline-block;text-align:left}
+.multiply td:first-child span{width:4.5em}
+.multiply td+td{background:#f2f7ef}
+.multiply td+td span:first-child{width:3em}
+.multiply td+td span:nth-child(2){width:2em;color:var(--green)}
+.multiply td+td span:last-child{width:6.2em}
+.multiply tr:last-child td span:last-child{color:var(--rust)}
+.choice-table th,.choice-table td{padding:.32em .18em;border-bottom:1px solid var(--rule);white-space:nowrap}
+.choice-table td,.choice-table thead th:not(:first-child){font:1.1em/1.35 "Cambria Math",Cambria,serif}
+.choice-table th:first-child{font-size:.85em}
+.choice-table button{padding:.15em .65em}
+form .choice-table tbody tr{cursor:pointer}
+form .choice-table tbody tr:hover,.choice-table tr:has([aria-pressed=true]){background:var(--pale)}
+.choice-table button[aria-pressed=true]{background:var(--green);color:white}
+@media(max-width:720px){
+ .multiply td{font-size:clamp(16px,4.8vw,23px)}
+ .multiply td:first-child span{display:block;margin:auto;text-align:center}
+ .multiply td+td span:first-child,.multiply td+td span:nth-child(2){width:auto;margin-right:.4em}
+ .multiply td+td span:last-child{width:auto}
+ .multiply th:first-child{width:36%}
+ .multiply th{font-size:.9em}
+ .choice-table{font-size:clamp(12px,3.55vw,19px)}
+ .choice-table th,.choice-table td{padding:.55em .06em}
+ .choice-table button{min-width:2em;padding:.3em .1em}
+ #teacher .choice-table{font-size:clamp(11px,3.25vw,17px)}
+}
+@media(max-width:960px){
+ .laws{gap:.75em}
+ .laws .box{display:block;padding:.6em .7em}
+ .laws p{font-size:clamp(18px,5.3vw,25px);line-height:1.35;margin:.35em 0 0;grid-template-columns:1fr 1.65em 1fr}
+ .products p{grid-template-columns:1.7fr 1.65em 1fr}
+}
+@media(max-width:370px){
+ .laws p{font-size:16px}
+}
+.eq,.case,.options,.frac,.fields{font-family:"Cambria Math",Cambria,"Microsoft YaHei",serif}
+.eq{padding-left:1em;font-size:1.1em;line-height:1.4}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.91em;line-height:1.06;margin:0 .12em}
+.frac>span{padding:.07em .18em}
+.frac>span:first-child{border-bottom:1px solid}
+.split{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:4%;align-items:center}
+.cover h1{font-size:clamp(42px,4.5vw,72px);margin:.1em 0}
+.cover p{font:1.15em Georgia,serif;margin:0;color:var(--green)}
+.cover nav{display:grid;margin-top:1.4em;font-size:.85em}
+.cover a{border-bottom:1px solid var(--rule);padding:.33em .1em;display:flex;align-items:center;gap:1em}
+.cover a:hover{background:var(--pale)}
+.cover small{font:italic .86em Georgia;color:var(--rust)}
+.tea{display:grid;place-items:center}
+figure{margin:0;width:100%}
+figure svg{width:100%;display:block;overflow:hidden}
+figure label,.marks{display:flex;gap:12px;justify-content:center;align-items:center;line-height:1.35;font-size:.85em}
+figure input{accent-color:var(--green);width:70%}
+output{font-variant-numeric:tabular-nums;min-width:3.2em}
+.marks{margin:.6em 0}
+.marks button{font-size:.83em;padding:4px 10px}
+figcaption{text-align:center;font-size:.82em;line-height:1.6}
+figcaption b{color:var(--rust)}
+form{margin-top:1em}
+.fields,.options{display:flex;align-items:center;flex-wrap:wrap;gap:.45em 1.15em;margin:.65em 0}
+.fields>span,.options>span{display:inline-flex;align-items:center;gap:.38em}
+.options{background:#f1f3eb;padding:.55em .85em;justify-content:space-between}
+.options:has(>span:nth-child(2):last-child){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr))}
+.entry{display:inline-flex;position:relative;vertical-align:middle;align-items:center;padding-right:1em}
+.entry b{font:bold .8em sans-serif;position:absolute;right:0}
+.entry input{width:4.1em;text-align:center;background:white;border:1px solid #97b7a9;border-bottom:2px solid var(--green);padding:.18em;border-radius:5px;line-height:1.36}
+.entry.range input{width:7.5em}
+.entry[data-ok="yes"]{color:#126541}
+.entry[data-ok="yes"] input{background:#e2f4e7}
+.entry[data-ok="no"]{color:#aa3616}
+.entry[data-ok="no"] input{background:#fff1e7;border-color:#b45726}
+.check{display:flex;align-items:center;gap:14px;font-size:17px;margin:1.4em 0 .25em}
+.check button,#next{color:white;background:var(--green);border-color:var(--green)}
+.check button:hover:not(:disabled),#next:hover:not(:disabled){background:#084f40}
+.note{margin:1.6em 0 1em}
+details{border-top:1px solid var(--rule);padding-top:.5em}
+summary{color:var(--green);font-size:.85em;cursor:pointer}
+.work{font-size:.82em}
+.case{display:grid;grid-template-columns:1fr 1.65fr 1.25fr;gap:.4em;margin:.25em 0}
+.case span:first-child{font-weight:bold}
+#teacher,.catalog{max-width:1040px;padding:36px 5vw 90px;margin:auto}
+article h1{margin:.65em 0;font-size:2em}
+article h2{font-size:1.55em;margin:1.75em 0 .5em}
+article h3{font-size:1.25em;margin:.5em 0}
+article h4{margin:1.05em 0 .35em}
+article nav,.ref{display:flex;flex-wrap:wrap;gap:.65em 1.25em}
+article nav a{text-decoration:underline}
+article article{margin:1.35em 0;padding:1.4em;background:#fffefa;border:1px solid var(--rule);border-radius:9px}
+article,.box,h2{scroll-margin:1em}
+.ref{border-top:1px solid var(--rule);padding-top:1em;margin-top:1.25em;justify-content:space-between}
+.blank{display:inline-block;border-bottom:1px solid;min-width:3em;margin:0 .2em}
+.blank.range{min-width:6em}
+.answer{margin-top:.45em}
+.catalog .tag{margin-top:2em}
+.catalog h1,.card h2{margin:.15em 0 .4em}
+.card{display:block;border:1px solid var(--rule);border-radius:10px;padding:1.25em;background:white;margin:1.5em 0}
+.card p{margin:0;color:var(--dim)}
+.row{display:grid;grid-template-columns:5em 1fr 1fr;gap:1em;padding:.85em 0;border-top:1px solid var(--rule);font-size:16px}
+@media(min-width:801px) and (max-height:820px){
+ main{padding-block:14px}section{font-size:clamp(20px,1.75vw,24px)}.box{margin:.65em 0}
+ .cover a{padding:.23em .1em}.cover nav{margin-top:1em}figure svg{max-height:37vh}.cover svg{max-height:55vh}
+}
+@media(max-width:800px){
+ .split{grid-template-columns:1fr;gap:1em}figure{max-width:440px;margin:auto}
+ main{padding:20px 5vw}section{font-size:19px}h1{font-size:1.5em}h1 span{display:block;font-size:16px;margin-top:.35em}
+ .box{padding:.5em .7em}.eq{font-size:1em;padding:0}
+ .cover a{font-size:18px}.cover h1{font-size:39px}.cover p{font-size:22px}
+ .cover figure{max-width:280px}.fields,.options{gap:.55em 1em}
+ .options{display:grid;grid-template-columns:1fr 1fr;padding:.55em;font-size:.94em}
+ header,footer{font-size:14px;padding:10px 12px;gap:8px}
+ footer button,select{padding:7px 8px}select{width:0;flex:1}
+ .tag,small,.note,.ref{font-size:14px}
+ .case{grid-template-columns:1fr 1fr;gap:.12em .45em;padding:.38em 0}
+ .case span:first-child{grid-column:1/-1}
+ #teacher,.catalog{font-size:17px;padding:20px 4vw 52px}article article{padding:.9em}
+ article h1{font-size:1.6em}.row{display:flex;flex-direction:column;gap:.3em}
+ .work{font-size:.92em}
+}
+@media(max-width:430px){
+ header,footer{font-size:13px;gap:6px}footer button{padding-inline:6px}
+ .case{display:flex;flex-direction:column}.entry input{font-size:18px}
+ form .eq,#teacher .eq{font-size:clamp(16px,4.8vw,19px)}
+ form p .entry.short input{width:3.1em}
+ .options{font-size:16px;gap:10px 5px}
+}
+@media print{body{background:white}#teacher{padding:0}article article,.box{break-inside:avoid}footer,header,.progress{display:none}#deck{display:block}main{overflow:visible}}
+.region{width:100%;max-width:410px;margin:auto;text-align:center}
+.region svg{display:block;width:100%;max-height:48vh}
+.region figcaption{font-size:.78em;color:var(--dim)}
+.work .split,#teacher .split{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1em}
+@media(max-width:800px){
+ .work .split,#teacher .split{grid-template-columns:minmax(0,1fr)}
+ .fields>span{max-width:100%;flex-wrap:wrap}
+ .region svg{max-height:none}
+}
+
+.cover figure {max-width:435px;margin-inline:auto}
+section.cover h1{font-size:clamp(32px,4.2vw,66px)}
+section.cover a{font-size:1.04em}
+.derivation,.identity,.expr,.algebra input,.symbols button{font-family:"Cambria Math",Cambria,Georgia,"Microsoft YaHei",serif}
+.derivation{display:grid;gap:.34em;line-height:1.38;font-size:clamp(21px,2.65vw,38px);margin:.6em 0}
+.derivation>div{display:block;position:relative;padding-left:1.25em;white-space:nowrap}
+.derivation>div:not(:first-child)::before{content:"=";position:absolute;left:0;color:var(--dim)}
+.take{color:#a8401b}
+.give{color:#00694e}
+.cancel{position:relative;font-weight:600}
+.cancel::after{content:"";position:absolute;top:52%;left:-2%;right:-2%;border-top:.055em solid currentColor;transform:rotate(-13deg)}
+.series{font-family:"Cambria Math",Cambria,Georgia,"Microsoft YaHei",serif}
+.powers sup{font-size:.65em}
+.powers{line-height:1.65;gap:.55em}
+@media(max-width:940px){
+ .powers .negative-powers{display:block;margin-left:.72em}
+}
+.series>span{white-space:nowrap}
+.series{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.75em .12em;max-width:100%}
+section>.eq{padding-left:0;font-size:1.35em}
+@media(max-width:720px){
+ section>.eq{font-size:20px}
+ .series{font-size:.89em}
+}
+details .derivation{font-size:1.25em}
+#teacher .derivation{font-size:clamp(16px,3.1vw,26px)}
+.identity{font-size:1.5em;color:var(--green);margin-block:.64em}
+.cube-identities{display:grid;justify-content:center;gap:clamp(16px,3vw,32px);margin:0;font-size:clamp(16px,4.6vw,34px);line-height:1.5}
+.cube-identities>div{display:grid;grid-template-columns:auto auto;align-items:baseline;gap:.75em;white-space:nowrap}
+.cube-identities dt{font-weight:700}
+.cube-identities dd{display:grid;grid-template-columns:3.2em auto auto;gap:.25em;margin:0;font-family:"Cambria Math",Cambria,Georgia,serif;color:var(--green)}
+.expr,section form>.eq{font-size:1.42em;padding:0;margin:.5em 0}
+.algebra{margin-bottom:1em}
+.algebra input{width:min(100%,19em);padding:.25em .6em;font-size:1.2em;border:1px solid #9bb7a7;border-bottom:2px solid var(--green);border-radius:7px;background:#fff}
+.algebra input::placeholder{font-size:.68em;color:#677b74}
+.algebra[data-mark=wrong] input{border-color:var(--rust);background:#fff6f0}
+.algebra[data-mark=right] input{background:#e4f3e9}
+.algebra[data-mark=wrong] [role=status]{color:var(--rust)}
+.symbols,.submit{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:.85em;font-size:17px}
+.symbols button{font-size:20px;min-width:2.1em;line-height:1.3;padding:6px}
+.submit{gap:12px;color:var(--green)}
+.submit button{background:var(--green);color:white}
+.submit button:hover{background:#104d3f}
+#teacher .eq,.work .eq{padding-left:0;overflow-wrap:anywhere}
+.ref a,.row a{overflow-wrap:anywhere}
+@media(max-width:720px){
+ .derivation,#teacher .derivation{font-size:clamp(16px,5vw,28px);gap:.65em}
+ details .derivation{font-size:clamp(19px,5.7vw,26px)}
+ #teacher .derivation{font-size:clamp(14px,4.3vw,24px)}
+ .identity{font-size:clamp(18px,5.5vw,29px);padding:.6em .4em}
+ .cover .tag{font-size:12px;letter-spacing:0}
+ .algebra input{font-size:22px}
+ .symbols{gap:4px}
+ .symbols button{min-width:1.86em;font-size:18px}
+ .expr,section form>.eq{font-size:clamp(20px,5.7vw,26px)}
+ section.cover figure{max-width:230px}
+ section.cover h1{font-size:32px}
+ .submit{font-size:15px}
+ .work .eq{white-space:normal}
+}
+@media(max-height:740px){section:has(details[open]){font-size:18px}section.cover svg{max-height:26vh}}
+@media(max-height:850px){
+ section:has(details[open]){font-size:18px}
+ section:has(details[open]) :is(h1,.expr,.box,.algebra,.symbols,.submit,.note,form){margin-block:.36em}
+ section:has(details[open]) .work{font-size:16px}
+}
+@media(max-width:380px){
+ .symbols{gap:3px}
+ .symbols button{min-width:1.68em;padding:5px}
+ section:has(details[open]) .work p{margin-block:.18em;line-height:1.38}
+}
+
+#deck header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 3vw;font-size:14px;line-height:1.5}
+#deck header nav{display:flex;align-items:center;gap:10px;white-space:nowrap}
+#deck header button{padding:8px 13px;border-radius:8px}
+@media(max-width:720px){
+ #deck header{padding:8px 12px;gap:6px}
+ #deck header nav{gap:8px;font-size:13px}
+ #deck header button{padding:6px 10px}
+}
+@media(max-width:380px){
+ #deck header{font-size:12px;padding:7px 8px}
+ #deck header nav{font-size:12px;gap:6px}
+ #deck header button{padding:5px 7px}
+}
+@media(max-height:740px){
+ #deck header{padding-block:6px}
+}
+form .note{font-size:17px;color:#536e66;line-height:1.5;margin:10px 0}
+form .palette,form .marking{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0}
+form .palette button{font:18px/1.25 "Cambria Math","Microsoft YaHei",serif;min-width:37px;padding:5px 9px;color:#163d36;background:#fffefa;border:1px solid #adbfaf}
+form .palette button:hover{background:#e1efe7;color:#096c59}
+form .marking{font-size:17px;gap:14px;margin:14px 0 0}
+form .marking button{background:#096c59;color:white;border-color:#096c59}
+form .marking button:hover{background:#10594e}
+form :is(.entry,.slot){position:relative;gap:0;padding-right:0}
+form :is(.entry,.slot) b{position:absolute;right:5px;pointer-events:none;font:14px/1.3 "Microsoft YaHei",sans-serif;width:auto}
+form [data-mark="right"] b{color:#166f61}
+form [data-mark="wrong"] b{color:#9b351d}
+form [data-mark="pending"] b{inset:50% 0 auto;transform:translateY(-50%);text-align:center;color:#536e66}
+form :is([data-mark="right"],[data-mark="wrong"]) input{padding-right:20px}
+form .field:has(.ratio) [data-mark] input{padding-right:.5em}
+form .field:has(.ratio) [data-mark] b{top:100%;bottom:auto;left:0;right:0;transform:none;width:auto;text-align:center}
+form .field:has(.ratio) + .palette{margin-top:1.2em}
+form input[data-kind="区间"],form .entry.range input{width:10em;max-width:70vw}
+form input[data-union]{width:14em}
+form input[data-kind="数值"]{width:4.5em}
+form :is(.entry,.slot) input{height:2em}
+@media(max-width:720px){
+ form .palette{gap:4px}
+ form .palette button{min-width:32px;padding-inline:6px;font-size:17px}
+ form .marking,form .note{font-size:15px}
+ form input[data-kind="区间"],form .entry.range input{width:min(10em,68vw)}
+ form input[data-union]{width:76vw}
+}
+@media(min-width:900px) and (max-height:850px){
+ .practice:has(.worked-answer[open]) form{display:flex;flex-wrap:wrap;gap:.3em 1em;align-items:center}
+ .practice:has(.worked-answer[open]) form p{width:100%}
+ .practice:has(.worked-answer[open]) form :is(.field,.palette,.marking){margin:0}
+ .practice:has(.worked-answer[open]) form .note{display:none}
+ .practice:has(.worked-answer[open]) form .field:has(.ratio){margin-bottom:.65em}
+ section:has(.choice-table) form{margin-top:.4em}
+ section:has(.choice-table) .choice-table{margin:.5em 0}
+ section:has(.work .region):has(details[open]){font-size:19px}
+ section:has(.work .region):has(details[open]) :is(.note,h1,p){margin-block:.16em}
+ .work .region svg{max-height:36vh}
+}
+</style></head><body><div id="deck">
+    <header><strong>02 · 相消</strong>
+<nav aria-label="课程导航"><a href="index.html">本章目录</a>
+<button type="button" id="cover" onclick="location.hash='p1'">封面</button>
+<a hidden id="guide" href="?teacher#teacher" target="_blank" rel="noopener"></a></nav></header>
+    <main><section id="p1" data-num="" hidden class="cover split"><div>
+        <div class="tag">A1 数学　/　第 11 章　/　02</div><h1>相消</h1>
+        <p lang="en">Cancellation</p><nav><a href="#p2"><small>01</small>平方差公式</a><a href="#p20"><small>02</small>加减相消</a><a href="#p29"><small>03</small>根式相消</a><a href="#p33"><small>04</small>分式相消</a></nav></div><figure><svg viewBox="0 0 420 255" aria-hidden="true"><g font-size="18" fill="#32685e" text-anchor="middle"><circle cx="102" cy="56" r="12" fill="#69ac90"/><circle cx="138" cy="56" r="12" fill="#69ac90"/><circle cx="174" cy="56" r="12" fill="#69ac90"/><circle cx="210" cy="56" r="12" fill="#69ac90"/><circle cx="246" cy="56" r="12" fill="#69ac90"/><circle cx="282" cy="56" r="12" fill="#69ac90"/><circle cx="318" cy="56" r="12" fill="#69ac90"/><circle cx="66" cy="119" r="12" fill="#08755e"/><circle cx="102" cy="119" r="12" fill="#08755e"/><circle cx="138" cy="119" r="12" fill="#08755e"/><circle cx="174" cy="119" r="12" fill="#08755e"/><circle cx="210" cy="119" r="12" fill="#08755e"/><circle cx="246" cy="119" r="12" fill="#08755e"/><circle cx="282" cy="119" r="12" fill="#08755e"/><circle cx="318" cy="119" r="12" fill="#08755e"/><circle cx="354" cy="119" r="12" fill="#08755e"/><circle cx="30" cy="182" r="12" fill="#c36939"/><circle cx="66" cy="182" r="12" fill="#c36939"/><circle cx="102" cy="182" r="12" fill="#c36939"/><circle cx="138" cy="182" r="12" fill="#c36939"/><circle cx="174" cy="182" r="12" fill="#c36939"/><circle cx="210" cy="182" r="12" fill="#c36939"/><circle cx="246" cy="182" r="12" fill="#c36939"/><circle cx="282" cy="182" r="12" fill="#c36939"/><circle cx="318" cy="182" r="12" fill="#c36939"/><circle cx="354" cy="182" r="12" fill="#c36939"/><circle cx="390" cy="182" r="12" fill="#c36939"/><path d="M210 24v190" stroke="#155a4e" stroke-dasharray="4 5" stroke-width="2"/></g></svg></figure></section><section id="p2" data-num="1" hidden><div class="tag">练习</div>
+    <h1>第 01 题（口算） <span lang="en"></span></h1><form data-wrong-feedback=""><p>计算</p><p class="eq">49 × 51</p><div class="fields"><span>结果　<label class="entry short"><input data-key="2499" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form><details><summary>查看答案</summary><div class="work"><p>把 49 看成 50 少 1，51 看成 50 多 1。</p><p class="eq">50 × 51 − 51 = 2550 − 51 = 2499</p><div class="box"><p>2499</p></div></div></details></section><section id="p3" data-num="2" hidden><div class="tag">练习</div>
+    <h1>第 02 题（口算） <span lang="en"></span></h1><form data-wrong-feedback=""><p>计算</p><p class="eq">95 × 105</p><div class="fields"><span>结果　<label class="entry short"><input data-key="9975" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form></section><section id="p4" hidden><div class="tag">观察</div><h1>拆一块，补一块</h1><div class="discovery"><div class="derivation">
+<div>95 × 105</div>
+<div>(100 <span class="take">− 5</span>)(100 <span class="give">+ 5</span>)</div>
+<div>100² <span class="give cancel">+ 100 × 5</span> <span class="take cancel">− 5 × 100</span> − 5²</div>
+<div>10000 − 25</div>
+<div>9975</div></div></div></section><section id="p5" hidden><div class="tag">知识点</div><h1>平方差公式</h1><div class="discovery"><p>用 <b>m</b> 表示中间的数，用 <b>d</b> 表示两边各离它多远。</p>
+<div class="box identity">(m − d)(m + d) = m² − d²</div>
+<details><summary>代数推导过程</summary><div class="derivation">
+<div>(m <span class="take">− d</span>)(m <span class="give">+ d</span>)</div>
+<div>m² <span class="give cancel">+ md</span> <span class="take cancel">− md</span> − d²</div>
+<div>m² − d²</div></div>
+<p>这个等式对任意实数 m、d 都成立。</p></details></div></section><section id="p6" data-num="3" hidden><div class="tag">练习</div>
+        <h1>第 03 题（口算）</h1><p>展开并化简</p><p class="expr">(ab + 1)(ab − 1)</p><div class="algebra" data-mode="expand" data-result="a²b² − 1"
+            data-feedback="中间的数是整个 ab。平方时，两个因数都要平方。">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="a">a</button><button type="button" data-char="b">b</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div></section><section id="p7" data-num="4" hidden><div class="tag">练习</div>
+        <h1>第 04 题（口算）</h1><p>展开并化简</p><p class="expr">(2a − 3b)(2a + 3b)</p><div class="algebra" data-mode="expand" data-result="4a² − 9b²"
+            data-feedback="检查两个系数是否也各自平方了。">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="a">a</button><button type="button" data-char="b">b</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div></section><section id="p8" data-num="5" hidden><div class="tag">练习</div>
+        <h1>第 05 题（口算）</h1><p>展开并化简</p><p class="expr">(a⁴ + b)(a⁴ − b)</p><div class="algebra" data-mode="expand" data-result="a⁸ − b²"
+            data-feedback="">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="a">a</button><button type="button" data-char="b">b</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div></section><section id="p9" data-num="6" hidden><div class="tag">练习</div>
+        <h1>第 06 题（口算）</h1><p>展开并化简</p><p class="expr">(y + c + d)(y + c − d)</p><div class="algebra" data-mode="expand" data-result="y² + 2yc + c² − d²"
+            data-feedback="">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="c">c</button><button type="button" data-char="d">d</button><button type="button" data-char="y">y</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div><details><summary>查看答案</summary><div class="work"><p>两个括号里都有 y + c，一个加 d，一个减 d。</p><p class="eq">原式 = (y + c)² − d²</p><p class="eq">　　 = y² + 2yc + c² − d²</p>
+            <div class="box">y² + 2yc + c² − d²</div></div></details></section><section id="p10" data-num="7" hidden><div class="tag">练习</div>
+        <h1>第 07 题（口算）</h1><p>展开并化简</p><p class="expr">(y + c + d)(y − c − d)</p><div class="algebra" data-mode="expand" data-result="y² − c² − 2cd − d²"
+            data-feedback="再看第二个括号，哪些项变了号？">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="c">c</button><button type="button" data-char="d">d</button><button type="button" data-char="y">y</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div></section><section id="p11" data-num="8" hidden><div class="tag">练习</div>
+        <h1>第 08 题（口算）</h1><p>展开并化简</p><p class="expr">(−2x + y)(−2x − y)</p><div class="algebra" data-mode="expand" data-result="4x² − y²"
+            data-feedback="看清两个括号中相同的那一项。负数平方后符号怎样变化？">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="x">x</button><button type="button" data-char="y">y</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div></section><section id="p12" data-num="9" hidden><div class="tag">练习</div>
+        <h1>第 09 题（口算）</h1><p>展开并化简</p><p class="expr">(−p + q)(−p − q)</p><div class="algebra" data-mode="expand" data-result="p² − q²"
+            data-feedback="">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="p">p</button><button type="button" data-char="q">q</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div></section><section id="p13" data-num="10" hidden><div class="tag">练习</div>
+        <h1>第 10 题（口算）</h1><p>展开并化简</p><p class="expr">(x + 1)(x − 1)(x² + 1)</p><div class="algebra" data-mode="expand" data-result="x⁴ − 1"
+            data-feedback="">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="x">x</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div></section><section id="p14" data-num="11" hidden><div class="tag">练习</div>
+        <h1>第 11 题（口算）</h1><p>分解因式</p><p class="expr">9x² − 4y²</p><div class="algebra" data-mode="factor" data-result="(3x − 2y)(3x + 2y)"
+            data-feedback="">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="x">x</button><button type="button" data-char="y">y</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div></section><section id="p15" data-num="12" hidden><div class="tag">练习</div>
+        <h1>第 12 题（口算）</h1><p>分解因式</p><p class="expr">2x² − 32</p><div class="algebra" data-mode="factor" data-result="2(x − 4)(x + 4)"
+            data-feedback="先检查有没有漏掉公因数，再看括号里能否继续分解。">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="x">x</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div></section><section id="p16" data-num="13" hidden><div class="tag">练习</div>
+        <h1>第 13 题（口算）</h1><p>分解因式</p><p class="expr">h² − p⁴</p><div class="algebra" data-mode="factor" data-result="(h − p²)(h + p²)"
+            data-feedback="">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="h">h</button><button type="button" data-char="p">p</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div></section><section id="p17" data-num="14" hidden><div class="tag">练习</div>
+        <h1>第 14 题（口算）</h1><p>分解因式</p><p class="expr">y⁴ − 16</p><div class="algebra" data-mode="factor" data-result="(y − 2)(y + 2)(y² + 4)"
+            data-feedback="">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="y">y</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div></section><section id="p18" data-num="15" hidden><div class="tag">练习</div>
+    <h1>第 15 题（口算） <span lang="en"></span></h1><form data-wrong-feedback=""><p>已知 a + b = 4，a − b = −3。求下式的值。</p><p class="eq">½a² − ½b²</p><div class="fields"><span>结果　<label class="entry short"><input data-key="-6" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form><details><summary>查看答案</summary><div class="work"><p>已知的和与差相乘，正好得到 a² − b²。</p><p class="eq">a² − b² = 4 × (−3) = −12</p><p>再取一半，得到 −6。</p><div class="box"><p>-6</p></div></div></details></section><section id="p19" data-num="" hidden class="tea"><svg viewBox="0 0 122 120" width="112" role="img" aria-label="休息">
+        <g fill="none" stroke="#719586" stroke-width="3" stroke-linecap="round">
+        <path d="M18 48H94V66Q94 94 66 94H46Q18 94 18 66Z M94 55C121 48 121 82 92 79 M10 102H107"/>
+        <path d="M41 37C51 27 30 23 42 12 M57 37C68 24 45 20 58 5 M73 37C83 27 62 23 74 12"/></g></svg></section><section id="p20" hidden><div class="tag">观察</div><h1>加减相消</h1><div class="discovery"><div class="derivation powers">
+<div>(1 − q)(1 + q + q² + ⋯ + q<sup>n</sup>)</div>
+<div>1 <span class="give cancel">+ q</span> <span class="give cancel">+ q²</span> <span class="give cancel">+ ⋯</span> <span class="give cancel">+ q<sup>n</sup></span>
+<span class="negative-powers"><span class="take cancel">− q</span> <span class="take cancel">− q²</span> <span class="take cancel">− ⋯</span> <span class="take cancel">− q<sup>n</sup></span> − q<sup>n+1</sup></span></div>
+<div>1 − q<sup>n+1</sup></div>
+</div></div></section><section id="p21" data-num="16" hidden><div class="tag">练习</div>
+        <h1>第 16 题</h1><p>分解因式</p><p class="expr">a⁷ − 1</p><div class="algebra" data-mode="factor" data-result="(a − 1)(a⁶ + a⁵ + a⁴ + a³ + a² + a + 1)"
+            data-feedback="">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="a">a</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div><details><summary>查看答案</summary><div class="work"><p>把上一页的等式从右往左读。要留下 a⁷，括号里最高次是 a⁶。</p><p class="eq">(1 − a)(1 + a + ⋯ + a⁶) = 1 − a⁷</p><p>两边都变号，就得到 a⁷ − 1 的分解。</p>
+            <div class="box">(a − 1)(a⁶ + a⁵ + a⁴ + a³ + a² + a + 1)</div></div></details></section><section id="p22" data-num="17" hidden><div class="tag">练习</div>
+        <h1>第 17 题</h1><p>分解因式</p><p class="expr">1 + x⁵</p><div class="algebra" data-mode="factor" data-result="(x + 1)(x⁴ − x³ + x² − x + 1)"
+            data-feedback="">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="x">x</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div></section><section id="p23" data-num="18" hidden><div class="tag">练习</div>
+        <h1>第 18 题</h1><p>展开并化简</p><p class="expr">(a − b)(a² + ab + b²)</p><div class="algebra" data-mode="expand" data-result="a³ − b³"
+            data-feedback="">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="a">a</button><button type="button" data-char="b">b</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div></section><section id="p24" data-num="19" hidden><div class="tag">练习</div>
+        <h1>第 19 题</h1><p>展开并化简</p><p class="expr">(a + b)(a² − ab + b²)</p><div class="algebra" data-mode="expand" data-result="a³ + b³"
+            data-feedback="">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="a">a</button><button type="button" data-char="b">b</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div></section><section id="p25" aria-label="立方和与立方差公式" hidden><dl class="cube-identities">
+<div><dt>立方和</dt><dd><span>a³ + b³</span> <span>=</span> <span>(a + b)(a² − ab + b²)</span></dd></div>
+<div><dt>立方差</dt><dd><span>a³ − b³</span> <span>=</span> <span>(a − b)(a² + ab + b²)</span></dd></div>
+</dl></section><section id="p26" data-num="20" hidden><div class="tag">练习</div>
+        <h1>第 20 题</h1><p>分解因式</p><p class="expr">x⁶ − y³</p><div class="algebra" data-mode="factor" data-result="(x² − y)(x⁴ + x²y + y²)"
+            data-feedback="">
+            <input aria-label="代数式答案" autocomplete="off" spellcheck="false" maxlength="90" placeholder="写出结果">
+            <div class="symbols" role="group" aria-label="输入符号"><button type="button" data-char="x">x</button><button type="button" data-char="y">y</button><button type="button" data-char="+">+</button><button type="button" data-char="−">−</button><button type="button" data-char="²">²</button><button type="button" data-char="^">^</button><button type="button" data-char="(">(</button><button type="button" data-char=")">)</button></div>
+            <div class="submit"><button type="button" class="check-it">检查本题</button>
+            <span role="status" aria-live="polite"></span></div></div></section><section id="p27" data-num="21" hidden><div class="tag">练习</div>
+        <h1>第 21 题</h1><p>不用计算器，化简下式。</p><p class="eq">(2 + 1)(2² + 1)(2⁴ + 1)(2⁸ + 1)(2¹⁶ + 1)(2³² + 1)</p><p class="note">请在纸上写出你的思路。</p><details><summary>查看答案</summary><div class="work"><p>第一个括号前缺一个 2 − 1。它恰好等于 1，补上不改变乘积。</p><p class="eq">(2 − 1)(2 + 1) = 2² − 1</p><p class="eq">(2² − 1)(2² + 1) = 2⁴ − 1</p><p>每乘一个括号，指数就翻一倍。</p><p class="eq">(2³² − 1)(2³² + 1) = 2⁶⁴ − 1</p>
+            <div class="box">2⁶⁴ − 1</div></div></details></section><section id="p28" data-num="" hidden class="tea"><svg viewBox="0 0 122 120" width="112" role="img" aria-label="休息">
+        <g fill="none" stroke="#719586" stroke-width="3" stroke-linecap="round">
+        <path d="M18 48H94V66Q94 94 66 94H46Q18 94 18 66Z M94 55C121 48 121 82 92 79 M10 102H107"/>
+        <path d="M41 37C51 27 30 23 42 12 M57 37C68 24 45 20 58 5 M73 37C83 27 62 23 74 12"/></g></svg></section><section id="p29" hidden><div class="tag">知识点</div><h1>根式相消</h1><div class="discovery"><div class="identity">(a + b)(a − b) = a² − b²</div>
+<div class="box identity conjugate">(<math><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></math> + <math><msqrt><mi>n</mi></msqrt></math>)(<math><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></math> − <math><msqrt><mi>n</mi></msqrt></math>) = 1</div>
+<div class="box identity conjugate"><span class="frac"><span>1</span><span><math><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></math> + <math><msqrt><mi>n</mi></msqrt></math></span></span> = <math><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></math> − <math><msqrt><mi>n</mi></msqrt></math></div>
+<p class="note">n 为非负整数。</p></div></section><section id="p30" data-num="22" hidden><div class="tag">练习</div>
+        <h1>第 22 题</h1><p>分别化简下列两式。</p><p class="eq"><span class="frac"><span>1</span><span><math><msqrt><mn>6</mn></msqrt></math> + <math><msqrt><mn>5</mn></msqrt></math></span></span>　，　<span class="frac"><span>1</span><span><math><msqrt><mn>100</mn></msqrt></math> + <math><msqrt><mn>99</mn></msqrt></math></span></span></p><p class="note">请在纸上写出你的思路。</p><details><summary>查看答案</summary><div class="work"><p>6 − 5 和 100 − 99 都是 1。把分母中的加号换成减号，和与差的乘积就是 1。</p><p class="eq">(<math><msqrt><mn>6</mn></msqrt></math> + <math><msqrt><mn>5</mn></msqrt></math>)(<math><msqrt><mn>6</mn></msqrt></math> − <math><msqrt><mn>5</mn></msqrt></math>) = 1</p><p class="eq">(<math><msqrt><mn>100</mn></msqrt></math> + <math><msqrt><mn>99</mn></msqrt></math>)(<math><msqrt><mn>100</mn></msqrt></math> − <math><msqrt><mn>99</mn></msqrt></math>) = 1</p>
+            <div class="box"><math><msqrt><mn>6</mn></msqrt></math> − <math><msqrt><mn>5</mn></msqrt></math>，10 − <math><msqrt><mn>99</mn></msqrt></math></div></div></details></section><section id="p31" data-num="23" hidden><div class="tag">练习</div>
+        <h1>第 23 题</h1><p>设 n 为正整数，求下列 n 项的和。</p><p class="eq"><span class="series"><span><span class="frac"><span>1</span><span><math><msqrt><mn>2</mn></msqrt></math> + 1</span></span></span><span> + <span class="frac"><span>1</span><span><math><msqrt><mn>3</mn></msqrt></math> + <math><msqrt><mn>2</mn></msqrt></math></span></span></span><span> + <span class="frac"><span>1</span><span><math><msqrt><mn>4</mn></msqrt></math> + <math><msqrt><mn>3</mn></msqrt></math></span></span></span><span> + ⋯</span><span> + <span class="frac"><span>1</span><span><math><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></math> + <math><msqrt><mi>n</mi></msqrt></math></span></span></span></span></p><p class="note">请在纸上写出你的思路。</p><details><summary>查看答案</summary><div class="work"><p>每一项的分母乘以相应的差，结果都是 1。</p><p class="eq">(<math><msqrt><mn>2</mn></msqrt></math> − 1) + (<math><msqrt><mn>3</mn></msqrt></math> − <math><msqrt><mn>2</mn></msqrt></math>) + (<math><msqrt><mn>4</mn></msqrt></math> − <math><msqrt><mn>3</mn></msqrt></math>) + ⋯ + (<math><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></math> − <math><msqrt><mi>n</mi></msqrt></math>)</p><p>中间各项一正一负，抵消后只剩最后的 <math><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></math> 和最初的 −1。</p>
+            <div class="box"><math><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></math> − 1</div></div></details></section><section id="p32" data-num="" hidden class="tea"><svg viewBox="0 0 122 120" width="112" role="img" aria-label="休息">
+        <g fill="none" stroke="#719586" stroke-width="3" stroke-linecap="round">
+        <path d="M18 48H94V66Q94 94 66 94H46Q18 94 18 66Z M94 55C121 48 121 82 92 79 M10 102H107"/>
+        <path d="M41 37C51 27 30 23 42 12 M57 37C68 24 45 20 58 5 M73 37C83 27 62 23 74 12"/></g></svg></section><section id="p33" data-num="24" hidden><div class="tag">练习</div>
+        <h1>第 24 题</h1><p>设 n 是大于 1 的整数，化简下式。</p><p class="eq"><span class="frac"><span>1</span><span>n</span></span> − <span class="frac"><span>1</span><span>n − 1</span></span></p><p class="note">请在纸上写出你的思路。</p><details><summary>查看答案</summary><div class="work"><div class="eq"><span class="frac"><span>1</span><span>n</span></span> − <span class="frac"><span>1</span><span>n − 1</span></span> = <span class="frac"><span>(n − 1) − n</span><span>n(n − 1)</span></span></div>
+            <div class="box"><div class="eq"><span class="frac"><span>1</span><span>n</span></span> − <span class="frac"><span>1</span><span>n − 1</span></span> = −<span class="frac"><span>1</span><span>n(n − 1)</span></span></div>
+    <div class="eq"><span class="frac"><span>1</span><span>n − 1</span></span> − <span class="frac"><span>1</span><span>n</span></span> = <span class="frac"><span>1</span><span>n(n − 1)</span></span></div></div></div></details></section><section id="p34" data-num="25" hidden><div class="tag">练习</div>
+    <h1>第 25 题 <span lang="en"></span></h1><form data-wrong-feedback=""><p>计算</p><p class="eq"><span class="series"><span><span class="frac"><span>1</span><span>1 × 2</span></span></span><span> + <span class="frac"><span>1</span><span>2 × 3</span></span></span><span> + <span class="frac"><span>1</span><span>3 × 4</span></span></span><span> + ⋯</span><span> + <span class="frac"><span>1</span><span>10 × 11</span></span></span></span></p><div class="fields"><span>结果　<label class="entry short"><input data-key="10/11" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form><details><summary>查看答案</summary><div class="work"><p>试着把 1/2 − 1/3 通分，分子正好是 3 − 2 = 1。</p><p class="eq">1/[k(k + 1)] = 1/k − 1/(k + 1)</p><p class="eq">(1 − 1/2) + (1/2 − 1/3) + ⋯ + (1/10 − 1/11)</p><p>相邻两项抵消，剩下 1 − 1/11。</p><div class="box"><p>10/11</p></div></div></details></section><section id="p35" data-num="26" hidden><div class="tag">练习</div>
+    <h1>第 26 题 <span lang="en"></span></h1><form data-wrong-feedback="把 1/3 − 1/5 通分，检查分子是多少。"><p>计算</p><p class="eq"><span class="series"><span><span class="frac"><span>1</span><span>3 × 5</span></span></span><span> + <span class="frac"><span>1</span><span>5 × 7</span></span></span><span> + <span class="frac"><span>1</span><span>7 × 9</span></span></span><span> + ⋯</span><span> + <span class="frac"><span>1</span><span>99 × 101</span></span></span></span></p><div class="fields"><span>结果　<label class="entry short"><input data-key="49/303" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form></section><section id="p36" data-num="27" hidden><div class="tag">练习</div>
+    <h1>第 27 题 <span lang="en"></span></h1><form data-wrong-feedback=""><p>计算</p><p class="eq"><span class="series"><span><span class="frac"><span>1</span><span>3² − 1</span></span></span><span> + <span class="frac"><span>1</span><span>5² − 1</span></span></span><span> + <span class="frac"><span>1</span><span>7² − 1</span></span></span><span> + ⋯</span><span> + <span class="frac"><span>1</span><span>201² − 1</span></span></span></span></p><div class="fields"><span>结果　<label class="entry short"><input data-key="25/101" aria-label="第 1 空" autocomplete="off" spellcheck="false"><b aria-live="polite"></b></label></span></div><div class="marking"><button type="submit">检查本题</button><span role="status" aria-live="polite"></span></div></form></section><section id="p37" data-num="28" hidden><div class="tag">练习</div>
+        <h1>第 28 题</h1><p>设 n 是正整数，计算下式。</p><p class="eq"><span class="series"><span><span class="frac"><span>1</span><span>1 × 3</span></span></span><span> + <span class="frac"><span>1</span><span>2 × 4</span></span></span><span> + <span class="frac"><span>1</span><span>3 × 5</span></span></span><span> + <span class="frac"><span>1</span><span>4 × 6</span></span></span><span> + ⋯</span><span> + <span class="frac"><span>1</span><span>n(n + 2)</span></span></span></span></p><p class="note">请在纸上写出你的思路。</p><details><summary>查看答案</summary><div class="work"><p>这次通分，分子变成了 2，所以拆开后要乘 ½。</p><p class="eq">1/[k(k + 2)] = ½ [1/k − 1/(k + 2)]</p><p>前几项的括号里是</p><p class="eq">(1 − 1/3) + (1/2 − 1/4) + (1/3 − 1/5) + ⋯</p><p>−1/3 和第三项里的 1/3 抵消。隔一项才相消，所以两头各留两项。</p>
+            <div class="box">½ [1 + 1/2 − 1/(n + 1) − 1/(n + 2)]</div></div></details></section></main>
+    <footer><select aria-label="跳转到页面"><option value="1">01　相消</option><option value="2">02　第 01 题（口算）</option><option value="3">03　第 02 题（口算）</option><option value="4">04　拆一块，补一块</option><option value="5">05　平方差公式</option><option value="6">06　第 03 题（口算）</option><option value="7">07　第 04 题（口算）</option><option value="8">08　第 05 题（口算）</option><option value="9">09　第 06 题（口算）</option><option value="10">10　第 07 题（口算）</option><option value="11">11　第 08 题（口算）</option><option value="12">12　第 09 题（口算）</option><option value="13">13　第 10 题（口算）</option><option value="14">14　第 11 题（口算）</option><option value="15">15　第 12 题（口算）</option><option value="16">16　第 13 题（口算）</option><option value="17">17　第 14 题（口算）</option><option value="18">18　第 15 题（口算）</option><option value="19">19　休息</option><option value="20">20　加减相消</option><option value="21">21　第 16 题</option><option value="22">22　第 17 题</option><option value="23">23　第 18 题</option><option value="24">24　第 19 题</option><option value="25">25　立方和与立方差公式</option><option value="26">26　第 20 题</option><option value="27">27　第 21 题</option><option value="28">28　休息</option><option value="29">29　根式相消</option><option value="30">30　第 22 题</option><option value="31">31　第 23 题</option><option value="32">32　休息</option><option value="33">33　第 24 题</option><option value="34">34　第 25 题</option><option value="35">35　第 26 题</option><option value="36">36　第 27 题</option><option value="37">37　第 28 题</option></select>
+    <span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></footer>
+    <div class="progress"></div></div><article hidden id="teacher"><a href="02-cancellation.html">← 学生课件</a><h1>相消 · 参考答案</h1><nav><a href="#q1">01</a><a href="#q2">02</a><a href="#q3">03</a><a href="#q4">04</a><a href="#q5">05</a><a href="#q6">06</a><a href="#q7">07</a><a href="#q8">08</a><a href="#q9">09</a><a href="#q10">10</a><a href="#q11">11</a><a href="#q12">12</a><a href="#q13">13</a><a href="#q14">14</a><a href="#q15">15</a><a href="#q16">16</a><a href="#q17">17</a><a href="#q18">18</a><a href="#q19">19</a><a href="#q20">20</a><a href="#q21">21</a><a href="#q22">22</a><a href="#q23">23</a><a href="#q24">24</a><a href="#q25">25</a><a href="#q26">26</a><a href="#q27">27</a><a href="#q28">28</a></nav><article id="q1"><small>第 2 页</small><h3>第 01 题（口算）</h3><p>计算</p><p class="eq">49 × 51</p><div class="fields"><span>结果　<span class="blank short"></span></span></div><div class="box">2499</div><h4>解析</h4><p>把 49 看成 50 少 1，51 看成 50 多 1。</p><p class="eq">50 × 51 − 51 = 2550 − 51 = 2499</p><div class="ref"><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=21" target="_blank" rel="noopener">《学习之友》七下 · §1.5 · 印刷第 15 页 · 课内 2 ↗</a><a href="02-cancellation.html#p2">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q2"><small>第 3 页</small><h3>第 02 题（口算）</h3><p>计算</p><p class="eq">95 × 105</p><div class="fields"><span>结果　<span class="blank short"></span></span></div><div class="box">9975</div><h4>解析</h4><p>把 95 和 105 分别写成 100 − 5 和 100 + 5。</p><p class="eq">(100 − 5)(100 + 5)</p><p class="eq">= 100² + 100 × 5 − 5 × 100 − 5²</p><p>中间的 +100 × 5 和 −5 × 100 正好抵消。</p><p class="eq">10000 − 25 = 9975</p><div class="ref"><a href="https://archive.org/details/academicalgebra00milnrich/page/66/mode/1up" target="_blank" rel="noopener">Academic Algebra · 印刷第 66 页 · 62 ↗</a><a href="02-cancellation.html#p3">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="n4"><small>第 4 页</small><h3>拆一块，补一块</h3><div class="derivation">
+<div>95 × 105</div>
+<div>(100 <span class="take">− 5</span>)(100 <span class="give">+ 5</span>)</div>
+<div>100² <span class="give cancel">+ 100 × 5</span> <span class="take cancel">− 5 × 100</span> − 5²</div>
+<div>10000 − 25</div>
+<div>9975</div></div><h4>讲评</h4><p>补上的 100 × 5 和拆下的 5 × 100 正好抵消。最后一项来自 (−5) × 5，所以还要减 25。</p><div class="ref"><a href="02-cancellation.html#p4">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="n5"><small>第 5 页</small><h3>平方差公式</h3><p>用 <b>m</b> 表示中间的数，用 <b>d</b> 表示两边各离它多远。</p>
+<div class="box identity">(m − d)(m + d) = m² − d²</div>
+<details><summary>代数推导过程</summary><div class="derivation">
+<div>(m <span class="take">− d</span>)(m <span class="give">+ d</span>)</div>
+<div>m² <span class="give cancel">+ md</span> <span class="take cancel">− md</span> − d²</div>
+<div>m² − d²</div></div>
+<p>这个等式对任意实数 m、d 都成立。</p></details><h4>讲评</h4><p>这里的 +md 和 −md 对应上一页的 +100 × 5 和 −5 × 100。若孩子自己认出这是同一个关系，告诉他：“你的数学直觉就是数学本质。”</p><div class="ref"><a href="02-cancellation.html#p5">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q3"><small>第 6 页</small><h3>第 03 题（口算）</h3><p>展开并化简</p><p class="eq">(ab + 1)(ab − 1)</p><div class="box">a²b² − 1</div><h4>解析</h4><p>中间的数是 ab。</p><p class="eq">(ab)² − 1² = a²b² − 1</p><div class="ref"><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=19" target="_blank" rel="noopener">《学习之友》七下 · §1.5 · 印刷第 13 页 · 课内 6 ↗</a><a href="02-cancellation.html#p6">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q4"><small>第 7 页</small><h3>第 04 题（口算）</h3><p>展开并化简</p><p class="eq">(2a − 3b)(2a + 3b)</p><div class="box">4a² − 9b²</div><h4>解析</h4><p>相同的部分是 2a，变号的部分是 3b。</p><p class="eq">(2a)² − (3b)² = 4a² − 9b²</p><div class="ref"><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=20" target="_blank" rel="noopener">《学习之友》七下 · §1.5 · 印刷第 14 页 · 课内 11（1） ↗</a><a href="02-cancellation.html#p7">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q5"><small>第 8 页</small><h3>第 05 题（口算）</h3><p>展开并化简</p><p class="eq">(a⁴ + b)(a⁴ − b)</p><div class="box">a⁸ − b²</div><h4>解析</h4><p>把 a⁴ 整体平方，就是两个 a⁴ 相乘。</p><p class="eq">(a⁴)² − b² = a⁸ − b²</p><div class="ref"><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=21" target="_blank" rel="noopener">《学习之友》七下 · §1.5 · 印刷第 15 页 · 课后 9 ↗</a><a href="02-cancellation.html#p8">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q6"><small>第 9 页</small><h3>第 06 题（口算）</h3><p>展开并化简</p><p class="eq">(y + c + d)(y + c − d)</p><div class="box">y² + 2yc + c² − d²</div><h4>解析</h4><p>两个括号里都有 y + c，一个加 d，一个减 d。</p><p class="eq">原式 = (y + c)² − d²</p><p class="eq">　　 = y² + 2yc + c² − d²</p><div class="ref"><a href="https://archive.org/details/academicalgebra00milnrich/page/65/mode/1up" target="_blank" rel="noopener">Academic Algebra · 印刷第 65 页 · 36 ↗</a><a href="02-cancellation.html#p9">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q7"><small>第 10 页</small><h3>第 07 题（口算）</h3><p>展开并化简</p><p class="eq">(y + c + d)(y − c − d)</p><div class="box">y² − c² − 2cd − d²</div><h4>解析</h4><p>后一个括号里的 c 和 d 都变了号。</p><p class="eq">y − c − d = y − (c + d)</p><p class="eq">原式 = y² − (c + d)²</p><p class="eq">　　 = y² − (c² + 2cd + d²)</p><p class="eq">　　 = y² − c² − 2cd − d²</p><div class="ref"><a href="https://archive.org/details/academicalgebra00milnrich/page/65/mode/1up" target="_blank" rel="noopener">Academic Algebra · 印刷第 65 页 · 35 ↗</a><a href="02-cancellation.html#p10">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q8"><small>第 11 页</small><h3>第 08 题（口算）</h3><p>展开并化简</p><p class="eq">(−2x + y)(−2x − y)</p><div class="box">4x² − y²</div><h4>解析</h4><p>相同的部分是 −2x。</p><p class="eq">(−2x)² − y² = 4x² − y²</p><div class="ref"><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=19" target="_blank" rel="noopener">《学习之友》七下 · §1.5 · 印刷第 13 页 · 课内 8 ↗</a><a href="02-cancellation.html#p11">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q9"><small>第 12 页</small><h3>第 09 题（口算）</h3><p>展开并化简</p><p class="eq">(−p + q)(−p − q)</p><div class="box">p² − q²</div><h4>解析</h4><p>两个括号里的 −p 都没变，q 变号。</p><p class="eq">(−p)² − q² = p² − q²</p><div class="ref"><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=20" target="_blank" rel="noopener">《学习之友》七下 · §1.5 · 印刷第 14 页 · 课内 11（2） ↗</a><a href="02-cancellation.html#p12">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q10"><small>第 13 页</small><h3>第 10 题（口算）</h3><p>展开并化简</p><p class="eq">(x + 1)(x − 1)(x² + 1)</p><div class="box">x⁴ − 1</div><h4>解析</h4><p>前两个括号的积是 x² − 1。</p><p class="eq">(x² − 1)(x² + 1) = (x²)² − 1</p><p>这样就连续用了两次同一个关系。</p><div class="ref"><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=21" target="_blank" rel="noopener">《学习之友》七下 · §1.5 · 印刷第 15 页 · 课后 2 ↗</a><a href="02-cancellation.html#p13">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q11"><small>第 14 页</small><h3>第 11 题（口算）</h3><p>分解因式</p><p class="eq">9x² − 4y²</p><div class="box">(3x − 2y)(3x + 2y)</div><h4>解析</h4><p>两项分别是 3x 和 2y 的平方。</p><p class="eq">(3x)² − (2y)² = (3x − 2y)(3x + 2y)</p><div class="ref"><a href="https://corbettmaths.com/wp-content/uploads/2018/09/Difference-Between-Two-Squares-pdf.pdf#page=1" target="_blank" rel="noopener">Corbettmaths · Difference Between Two Squares · Workout · 1(s) ↗</a><a href="02-cancellation.html#p14">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q12"><small>第 15 页</small><h3>第 12 题（口算）</h3><p>分解因式</p><p class="eq">2x² − 32</p><div class="box">2(x − 4)(x + 4)</div><h4>解析</h4><p>两项都含有因数 2。</p><p class="eq">2x² − 32 = 2(x² − 16)</p><p>括号里还可以写成 (x − 4)(x + 4)。</p><div class="ref"><a href="https://corbettmaths.com/wp-content/uploads/2018/09/Difference-Between-Two-Squares-pdf.pdf#page=1" target="_blank" rel="noopener">Corbettmaths · Difference Between Two Squares · Workout · 2(a) ↗</a><a href="02-cancellation.html#p15">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q13"><small>第 16 页</small><h3>第 13 题（口算）</h3><p>分解因式</p><p class="eq">h² − p⁴</p><div class="box">(h − p²)(h + p²)</div><h4>解析</h4><p>p⁴ 是 p² 的平方。</p><p class="eq">h² − (p²)² = (h − p²)(h + p²)</p><div class="ref"><a href="https://corbettmaths.com/wp-content/uploads/2018/09/Difference-Between-Two-Squares-pdf.pdf#page=1" target="_blank" rel="noopener">Corbettmaths · Difference Between Two Squares · Workout · 3(e) ↗</a><a href="02-cancellation.html#p16">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q14"><small>第 17 页</small><h3>第 14 题（口算）</h3><p>分解因式</p><p class="eq">y⁴ − 16</p><div class="box">(y − 2)(y + 2)(y² + 4)</div><h4>解析</h4><p>先把 y² 和 4 作为两个数。</p><p class="eq">y⁴ − 16 = (y² − 4)(y² + 4)</p><p>其中 y² − 4 = (y − 2)(y + 2)。</p><p>y² + 4 在整系数范围内不能再分解。</p><div class="ref"><a href="https://corbettmaths.com/wp-content/uploads/2018/09/Difference-Between-Two-Squares-pdf.pdf#page=1" target="_blank" rel="noopener">Corbettmaths · Difference Between Two Squares · Workout · 3(b) ↗</a><a href="02-cancellation.html#p17">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q15"><small>第 18 页</small><h3>第 15 题（口算）</h3><p>已知 a + b = 4，a − b = −3。求下式的值。</p><p class="eq">½a² − ½b²</p><div class="fields"><span>结果　<span class="blank short"></span></span></div><div class="box">-6</div><h4>解析</h4><p>已知的和与差相乘，正好得到 a² − b²。</p><p class="eq">a² − b² = 4 × (−3) = −12</p><p>再取一半，得到 −6。</p><div class="ref"><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=21" target="_blank" rel="noopener">《学习之友》七下 · §1.5 · 印刷第 15 页 · 课后 10 ↗</a><a href="02-cancellation.html#p18">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="n20"><small>第 20 页</small><h3>加减相消</h3><div class="derivation powers">
+<div>(1 − q)(1 + q + q² + ⋯ + q<sup>n</sup>)</div>
+<div>1 <span class="give cancel">+ q</span> <span class="give cancel">+ q²</span> <span class="give cancel">+ ⋯</span> <span class="give cancel">+ q<sup>n</sup></span>
+<span class="negative-powers"><span class="take cancel">− q</span> <span class="take cancel">− q²</span> <span class="take cancel">− ⋯</span> <span class="take cancel">− q<sup>n</sup></span> − q<sup>n+1</sup></span></div>
+<div>1 − q<sup>n+1</sup></div>
+</div><div class="ref"><a href="02-cancellation.html#p20">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q16"><small>第 21 页</small><h3>第 16 题</h3><p>分解因式</p><p class="eq">a⁷ − 1</p><div class="box">(a − 1)(a⁶ + a⁵ + a⁴ + a³ + a² + a + 1)</div><h4>解析</h4><p>把上一页的等式从右往左读。要留下 a⁷，括号里最高次是 a⁶。</p><p class="eq">(1 − a)(1 + a + ⋯ + a⁶) = 1 − a⁷</p><p>两边都变号，就得到 a⁷ − 1 的分解。</p><div class="ref"><a href="https://archive.org/details/academicalgebra00milnrich/page/102/mode/1up" target="_blank" rel="noopener">Academic Algebra · 印刷第 102 页 · §133 第 9 题 ↗</a><a href="02-cancellation.html#p21">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q17"><small>第 22 页</small><h3>第 17 题</h3><p>分解因式</p><p class="eq">1 + x⁵</p><div class="box">(x + 1)(x⁴ − x³ + x² − x + 1)</div><h4>解析</h4><p>五次方保留负号，所以 1 + x⁵ = 1 − (−x)⁵。</p><p>把 q 换成 −x，中间的幂就会正负交替。</p><p class="eq">(1 + x)(1 − x + x² − x³ + x⁴) = 1 + x⁵</p><div class="ref"><a href="https://archive.org/details/academicalgebra00milnrich/page/102/mode/1up" target="_blank" rel="noopener">Academic Algebra · 印刷第 102 页 · §132 第 7 题 ↗</a><a href="02-cancellation.html#p22">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q18"><small>第 23 页</small><h3>第 18 题</h3><p>展开并化简</p><p class="eq">(a − b)(a² + ab + b²)</p><div class="box">a³ − b³</div><h4>解析</h4><p>分别用 a 和 −b 乘第二个括号。</p><p class="eq">a³ + a²b + ab²</p><p class="eq">　 − a²b − ab² − b³</p><p>两行相加，只剩 a³ − b³。</p><div class="ref"><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=19" target="_blank" rel="noopener">《学习之友》七下 · 印刷第 13 页 · 第 15 题（2） ↗</a><a href="02-cancellation.html#p23">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q19"><small>第 24 页</small><h3>第 19 题</h3><p>展开并化简</p><p class="eq">(a + b)(a² − ab + b²)</p><div class="box">a³ + b³</div><h4>解析</h4><p>上一题中的 b 换成 −b，平方项不变，奇次项变号。</p><p class="eq">a³ − (−b)³ = a³ + b³</p><div class="ref"><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=19" target="_blank" rel="noopener">《学习之友》七下 · 印刷第 13 页 · 第 15 题（1） ↗</a><a href="02-cancellation.html#p24">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="n25"><small>第 25 页</small><h3>立方和与立方差公式</h3><dl class="cube-identities">
+<div><dt>立方和</dt><dd><span>a³ + b³</span> <span>=</span> <span>(a + b)(a² − ab + b²)</span></dd></div>
+<div><dt>立方差</dt><dd><span>a³ − b³</span> <span>=</span> <span>(a − b)(a² + ab + b²)</span></dd></div>
+</dl><div class="ref"><a href="02-cancellation.html#p25">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q20"><small>第 26 页</small><h3>第 20 题</h3><p>分解因式</p><p class="eq">x⁶ − y³</p><div class="box">(x² − y)(x⁴ + x²y + y²)</div><h4>解析</h4><p>x⁶ 也是一个数的立方。</p><p class="eq">x⁶ − y³ = (x²)³ − y³</p><p>把第 18 题倒过来用，a 换成 x²，b 换成 y。</p><div class="ref"><a href="https://archive.org/details/academicalgebra00milnrich/page/102/mode/1up" target="_blank" rel="noopener">Academic Algebra · 印刷第 102 页 · §133 第 11 题 ↗</a><a href="02-cancellation.html#p26">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q21"><small>第 27 页</small><h3>第 21 题</h3><p>不用计算器，化简下式。</p><p class="eq">(2 + 1)(2² + 1)(2⁴ + 1)(2⁸ + 1)(2¹⁶ + 1)(2³² + 1)</p><div class="box">2⁶⁴ − 1</div><h4>解析</h4><p>第一个括号前缺一个 2 − 1。它恰好等于 1，补上不改变乘积。</p><p class="eq">(2 − 1)(2 + 1) = 2² − 1</p><p class="eq">(2² − 1)(2² + 1) = 2⁴ − 1</p><p>每乘一个括号，指数就翻一倍。</p><p class="eq">(2³² − 1)(2³² + 1) = 2⁶⁴ − 1</p><div class="ref"><a href="https://dianzijiaocai.oss-cn-beijing.aliyuncs.com/ShuXue/JiaoFu/%E6%95%B0%E5%AD%A6%E5%90%8C%E6%AD%A5%E7%BB%83%E4%B9%A0%E5%86%8C7%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C.pdf#page=83" target="_blank" rel="noopener">《数学同步练习册》七下 · 印刷第 78 页 · 开阔视野 · 连锁反应 ↗</a><a href="02-cancellation.html#p27">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="n29"><small>第 29 页</small><h3>根式相消</h3><div class="identity">(a + b)(a − b) = a² − b²</div>
+<div class="box identity conjugate">(<math><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></math> + <math><msqrt><mi>n</mi></msqrt></math>)(<math><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></math> − <math><msqrt><mi>n</mi></msqrt></math>) = 1</div>
+<div class="box identity conjugate"><span class="frac"><span>1</span><span><math><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></math> + <math><msqrt><mi>n</mi></msqrt></math></span></span> = <math><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></math> − <math><msqrt><mi>n</mi></msqrt></math></div>
+<p class="note">n 为非负整数。</p><h4>讲评</h4><p>把平方差公式中的 a 和 b 分别换成 √(n + 1) 和 √n，平方后相减得到 (n + 1) − n = 1。</p><div class="ref"><a href="02-cancellation.html#p29">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q22"><small>第 30 页</small><h3>第 22 题</h3><p>分别化简下列两式。</p><p class="eq"><span class="frac"><span>1</span><span><math><msqrt><mn>6</mn></msqrt></math> + <math><msqrt><mn>5</mn></msqrt></math></span></span>　，　<span class="frac"><span>1</span><span><math><msqrt><mn>100</mn></msqrt></math> + <math><msqrt><mn>99</mn></msqrt></math></span></span></p><div class="box"><math><msqrt><mn>6</mn></msqrt></math> − <math><msqrt><mn>5</mn></msqrt></math>，10 − <math><msqrt><mn>99</mn></msqrt></math></div><h4>解析</h4><p>6 − 5 和 100 − 99 都是 1。把分母中的加号换成减号，和与差的乘积就是 1。</p><p class="eq">(<math><msqrt><mn>6</mn></msqrt></math> + <math><msqrt><mn>5</mn></msqrt></math>)(<math><msqrt><mn>6</mn></msqrt></math> − <math><msqrt><mn>5</mn></msqrt></math>) = 1</p><p class="eq">(<math><msqrt><mn>100</mn></msqrt></math> + <math><msqrt><mn>99</mn></msqrt></math>)(<math><msqrt><mn>100</mn></msqrt></math> − <math><msqrt><mn>99</mn></msqrt></math>) = 1</p><div class="ref"><a href="https://dfiles.jiajiaoban.com/ohr/2021/01/19/164832_60069ce065877.pdf#page=9" target="_blank" rel="noopener">2019 广东初二期中 · 二次根式 · 第 12 题（1） ↗</a><a href="02-cancellation.html#p30">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q23"><small>第 31 页</small><h3>第 23 题</h3><p>设 n 为正整数，求下列 n 项的和。</p><p class="eq"><span class="series"><span><span class="frac"><span>1</span><span><math><msqrt><mn>2</mn></msqrt></math> + 1</span></span></span><span> + <span class="frac"><span>1</span><span><math><msqrt><mn>3</mn></msqrt></math> + <math><msqrt><mn>2</mn></msqrt></math></span></span></span><span> + <span class="frac"><span>1</span><span><math><msqrt><mn>4</mn></msqrt></math> + <math><msqrt><mn>3</mn></msqrt></math></span></span></span><span> + ⋯</span><span> + <span class="frac"><span>1</span><span><math><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></math> + <math><msqrt><mi>n</mi></msqrt></math></span></span></span></span></p><div class="box"><math><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></math> − 1</div><h4>解析</h4><p>每一项的分母乘以相应的差，结果都是 1。</p><p class="eq">(<math><msqrt><mn>2</mn></msqrt></math> − 1) + (<math><msqrt><mn>3</mn></msqrt></math> − <math><msqrt><mn>2</mn></msqrt></math>) + (<math><msqrt><mn>4</mn></msqrt></math> − <math><msqrt><mn>3</mn></msqrt></math>) + ⋯ + (<math><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></math> − <math><msqrt><mi>n</mi></msqrt></math>)</p><p>中间各项一正一负，抵消后只剩最后的 <math><msqrt><mi>n</mi><mo>+</mo><mn>1</mn></msqrt></math> 和最初的 −1。</p><div class="ref"><a href="https://dfiles.jiajiaoban.com/ohr/2021/01/19/164832_60069ce065877.pdf#page=9" target="_blank" rel="noopener">2019 广东初二期中 · 二次根式 · 第 12 题（3）· 改为前 n 项求和 ↗</a><a href="02-cancellation.html#p31">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q24"><small>第 33 页</small><h3>第 24 题</h3><p>设 n 是大于 1 的整数，化简下式。</p><p class="eq"><span class="frac"><span>1</span><span>n</span></span> − <span class="frac"><span>1</span><span>n − 1</span></span></p><div class="box"><div class="eq"><span class="frac"><span>1</span><span>n</span></span> − <span class="frac"><span>1</span><span>n − 1</span></span> = −<span class="frac"><span>1</span><span>n(n − 1)</span></span></div>
+    <div class="eq"><span class="frac"><span>1</span><span>n − 1</span></span> − <span class="frac"><span>1</span><span>n</span></span> = <span class="frac"><span>1</span><span>n(n − 1)</span></span></div></div><h4>解析</h4><div class="eq"><span class="frac"><span>1</span><span>n</span></span> − <span class="frac"><span>1</span><span>n − 1</span></span> = <span class="frac"><span>(n − 1) − n</span><span>n(n − 1)</span></span></div><div class="ref"><span class="local-source">家长提供的引导题</span><a href="02-cancellation.html#p33">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q25"><small>第 34 页</small><h3>第 25 题</h3><p>计算</p><p class="eq"><span class="series"><span><span class="frac"><span>1</span><span>1 × 2</span></span></span><span> + <span class="frac"><span>1</span><span>2 × 3</span></span></span><span> + <span class="frac"><span>1</span><span>3 × 4</span></span></span><span> + ⋯</span><span> + <span class="frac"><span>1</span><span>10 × 11</span></span></span></span></p><div class="fields"><span>结果　<span class="blank short"></span></span></div><div class="box">10/11</div><h4>解析</h4><p>试着把 1/2 − 1/3 通分，分子正好是 3 − 2 = 1。</p><p class="eq">1/[k(k + 1)] = 1/k − 1/(k + 1)</p><p class="eq">(1 − 1/2) + (1/2 − 1/3) + ⋯ + (1/10 − 1/11)</p><p>相邻两项抵消，剩下 1 − 1/11。</p><div class="ref"><a href="https://www.tup.tsinghua.edu.cn/upload/books/yz/079013-01.pdf#page=26" target="_blank" rel="noopener">清华大学出版社《管理类联考数学高分突破》印刷第 5 页 · 题型 2 · 例 3 ↗</a><a href="02-cancellation.html#p34">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q26"><small>第 35 页</small><h3>第 26 题</h3><p>计算</p><p class="eq"><span class="series"><span><span class="frac"><span>1</span><span>3 × 5</span></span></span><span> + <span class="frac"><span>1</span><span>5 × 7</span></span></span><span> + <span class="frac"><span>1</span><span>7 × 9</span></span></span><span> + ⋯</span><span> + <span class="frac"><span>1</span><span>99 × 101</span></span></span></span></p><div class="fields"><span>结果　<span class="blank short"></span></span></div><div class="box">49/303</div><h4>解析</h4><p>1/3 − 1/5 通分后是 2/(3 × 5)，恰好是第一项的两倍。</p><p class="eq">原式 ＝ ½ [(1/3 − 1/5) + ⋯ + (1/99 − 1/101)]</p><p class="eq">＝ ½ (1/3 − 1/101) ＝ 49/303</p><div class="ref"><a href="https://mathbyfirstprinciples.org/intro-to-algebra/sequences-and-series/telescoping/practice/5/" target="_blank" rel="noopener">Math by First Principles · Telescoping Sums · 练习 2 · 第 8 题 ↗</a><a href="02-cancellation.html#p35">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q27"><small>第 36 页</small><h3>第 27 题</h3><p>计算</p><p class="eq"><span class="series"><span><span class="frac"><span>1</span><span>3² − 1</span></span></span><span> + <span class="frac"><span>1</span><span>5² − 1</span></span></span><span> + <span class="frac"><span>1</span><span>7² − 1</span></span></span><span> + ⋯</span><span> + <span class="frac"><span>1</span><span>201² − 1</span></span></span></span></p><div class="fields"><span>结果　<span class="blank short"></span></span></div><div class="box">25/101</div><h4>解析</h4><p>分母都是平方差。3² − 1 = 2 × 4，5² − 1 = 4 × 6，最后是 200 × 202。</p><p class="eq">原式 ＝ ½ [(1/2 − 1/4) + ⋯ + (1/200 − 1/202)]</p><p class="eq">＝ ½ (1/2 − 1/202) ＝ 25/101</p><div class="ref"><a href="https://files.mathbyiiserite.com/2025/07/Sequence-Series-Solution-PYQ.pdf#page=139" target="_blank" rel="noopener">JEE Main 2021 · Sequence and Series · 第 136 题 ↗</a><a href="02-cancellation.html#p36">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article><article id="q28"><small>第 37 页</small><h3>第 28 题</h3><p>设 n 是正整数，计算下式。</p><p class="eq"><span class="series"><span><span class="frac"><span>1</span><span>1 × 3</span></span></span><span> + <span class="frac"><span>1</span><span>2 × 4</span></span></span><span> + <span class="frac"><span>1</span><span>3 × 5</span></span></span><span> + <span class="frac"><span>1</span><span>4 × 6</span></span></span><span> + ⋯</span><span> + <span class="frac"><span>1</span><span>n(n + 2)</span></span></span></span></p><div class="box">½ [1 + 1/2 − 1/(n + 1) − 1/(n + 2)]</div><h4>解析</h4><p>这次通分，分子变成了 2，所以拆开后要乘 ½。</p><p class="eq">1/[k(k + 2)] = ½ [1/k − 1/(k + 2)]</p><p>前几项的括号里是</p><p class="eq">(1 − 1/3) + (1/2 − 1/4) + (1/3 − 1/5) + ⋯</p><p>−1/3 和第三项里的 1/3 抵消。隔一项才相消，所以两头各留两项。</p><div class="ref"><a href="https://www.tup.tsinghua.edu.cn/upload/books/yz/079013-01.pdf#page=26" target="_blank" rel="noopener">清华大学出版社《管理类联考数学高分突破》印刷第 5 页 · 题型 2 · 变式 1 ↗</a><a href="02-cancellation.html#p37">返回这一页</a><a href="#teacher">回到目录 ↑</a></div></article></article><script>'use strict';
+const one = s => document.querySelector(s);
+const pages = [...document.querySelectorAll('main section')];
+let page = 1;
+function showPage() {
+  const target = Number(location.hash.match(/^#p(\d+)$/)?.[1]);
+  page = pages[target-1] ? target : 1;
+  const current = pages[page-1];
+  pages.forEach(p => p.hidden = p !== current);
+  one('select').value = page;
+  one('#prev').disabled = page === 1;
+  one('#next').disabled = page === pages.length;
+  one('#count').textContent = page + ' / ' + pages.length;
+  one('.progress').style.width = page / pages.length * 100 + '%';
+  one('main').scrollTop = 0;
+  one('#guide').href = '?teacher#' + (current.dataset.num ? 'q' + current.dataset.num : document.getElementById('n'+page) ? 'n'+page : 'teacher');
+}
+function turn(to) {
+  if (pages[to-1]) location.hash = 'p' + to;
+}
+
+const green = '#087967', grey = '#59766e', orange = '#bc4c24', ink = '#143f38';
+const fmt = v => String(Number(v.toFixed(4))).replace('-','−');
+const path = (d,c,w=2,attrs='') => '<path d="'+d+'" stroke="'+c+'" fill="none" stroke-width="'+w+'" stroke-linecap="round" '+attrs+'/>';
+const line = (x,y,u,v,c=grey,w=1.6,dash=false) =>
+  path('M'+x+' '+y+'L'+u+' '+v,c,w,dash?'stroke-dasharray="6 6"':'');
+const label = (x,y,t,c=ink,size=19) =>
+  '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-family="Cambria, Microsoft YaHei, serif" text-anchor="middle">'+t+'</text>';
+const dot = (x,y,c=orange,r=6) =>
+  '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fbfaf5" stroke-width="2"/>';
+function draw(fig) {
+  const svg = fig.querySelector('svg'), mode = fig.dataset.plot;
+  function render(desc,html) {
+    svg.setAttribute('aria-label',desc);
+    svg.innerHTML = html;
+  }
+  if (mode === 'opening') {
+    let html = '';
+    for (let i=0;i<2;i++) {
+      const x = 114+232*i, y=i?65:229, c=i?orange:green;
+      html += line(x-100,147,x+100,147)+line(x,32,x,255,grey,1.5,true)
+        +path(i?'M256 234Q346 -104 436 234':'M24 60Q114 398 204 60',c,4)
+        +dot(x,y,c)+label(x,298,i?'a < 0':'a > 0',c,25);
+    }
+    render('左图开口向上，顶点最低。右图开口向下，顶点最高。',html);
+  } else if (mode === 'cover') {
+    // Pixel coordinates X=155+64x, Y=156-32y. The quadratic Bézier is exact.
+    let html = '';
+    for(let x=27;x<=420;x+=64) html+=line(x,18,x,315,'#dfe9e0',1);
+    for(let y=28;y<=315;y+=32) html+=line(18,y,424,y,'#dfe9e0',1);
+    html += line(12,156,439,156) + path('M429 150L439 156L429 162',grey)
+      + line(155,319,155,9) + path('M149 20L155 9L161 20',grey)
+      + label(447,178,'x') + label(137,21,'y') + label(139,178,'O')
+      + line(219,17,219,321,orange,1.7,true)
+      + path('M39.8 33.12Q219 534.88 398.2 33.12',green,4)
+      + dot(91,156,green) + dot(347,156,green) + dot(219,284);
+    render('开口向上的抛物线',html);
+  } else {
+    const input = fig.querySelector('input');
+    function update() {
+      const v=Number(input.value), fixed = mode==='axis';
+      const h=fixed?v:0, l=fixed?-1:v, r=fixed?3:v+2;
+      const near=Math.max(l,Math.min(h,r));
+      const far=h===(l+r)/2 ? [l,r] : [h<(l+r)/2?r:l];
+      const f=x=>(x-h)**2, X=x=>230+55*(x-(fixed?1:0)), Y=x=>226-f(x)*(fixed?7.7:21);
+      const curve=(a,b,c,w)=>path('M'+X(a)+' '+Y(a)+'Q'+X((a+b)/2)+' '+(2*Y((a+b)/2)-(Y(a)+Y(b))/2)+' '+X(b)+' '+Y(b),c,w);
+      let html=line(14,226,446,226)+label(448,247,'x')
+        +line(X(h),34,X(h),235,grey,1.7,true)+label(X(h),22,'x = '+fmt(h),ink,18)
+        +curve(h-(fixed?5:3),h+(fixed?5:3),'#c4d4ce',3)
+        +curve(l,r,green,5)+line(X(l),268,X(r),268,green,4);
+      for (const x of [l,r]) html+=line(X(x),Y(x),X(x),232,green,1.2,true)
+        +dot(X(x),268,green,5)+label(X(x),255,fmt(x),green,18)+dot(X(x),Y(x),green,5);
+      html+=dot(X(near),Y(near),green,7);
+      for (const x of far) html+=dot(X(x),Y(x),orange,7);
+      const readout = '<b>最大值 '+fmt(f(far[0]))+'，x = '+far.map(fmt).join(' 或 ')+'</b><br>最小值 '+fmt(f(near))+'，x = '+fmt(near);
+      fig.querySelector('output').value=fmt(v);
+      fig.querySelector('figcaption').innerHTML=readout;
+      render('区间 ['+fmt(l)+', '+fmt(r)+']，对称轴 x = '+fmt(h),html);
+    }
+    input.oninput=update;
+    for(const btn of fig.querySelectorAll('button')) btn.onclick=()=>{input.value=btn.dataset.val;update()};
+    update();
+  }
+}
+if (new URLSearchParams(location.search).has('teacher')) {
+  one('#deck').hidden = true;
+  one('#teacher').hidden = false;
+  document.title = one('#teacher h1').textContent;
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+} else {
+  document.querySelectorAll('figure[data-plot]').forEach(draw);
+  one('select').onchange = e=>turn(Number(e.target.value));
+  one('#prev').onclick=()=>turn(page-1);
+  one('#next').onclick=()=>turn(page+1);
+  window.addEventListener('hashchange',showPage);
+  window.addEventListener('keydown',e=>{
+    if (e.target.matches('input,select,textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key==='ArrowLeft' || e.key==='ArrowRight') {
+      e.preventDefault();
+      turn(page+(e.key==='ArrowLeft'?-1:1));
+    }
+  });
+  showPage();
+}
+
+(() => {
+  function insert(el, text) {
+    if (el.value.length < el.maxLength) el.setRangeText(text,el.selectionStart,el.selectionEnd,'end');
+    el.dispatchEvent(new Event('input'));
+    el.focus({preventScroll:true});
+  }
+
+  // Small integer polynomials. Monomial keys are sorted strings of variable names.
+  // Retain the top-level product as well as its value to check complete factorisation.
+  function check(test) { if (!test) throw new Error('format'); }
+  function plus(a,b,sign=1n) {
+    const c = new Map(a);
+    for (const [k,n] of b) {
+      const coefficient = (c.get(k)||0n) + sign*n;
+      if (coefficient) c.set(k,coefficient); else c.delete(k);
+    }
+    check(c.size<=80);
+    return c;
+  }
+  function times(a,b) {
+    let c = new Map();
+    for (const [x,u] of a) for (const [y,v] of b) {
+      check(x.length+y.length<=12);
+      const key = [...x,...y].sort().join('');
+      const n = (c.get(key)||0n) + u*v;
+      check(String(n).length<=45);
+      if (n) c.set(key,n); else c.delete(key);
+      check(c.size<=80);
+    }
+    return c;
+  }
+  const atom = poly => ({poly, factors:[poly], expanded:true});
+  const scalar = n => atom(n ? new Map([['',n]]) : new Map());
+  function product(a,b) {
+    return {poly:times(a.poly,b.poly), factors:a.factors.concat(b.factors),
+      expanded:a.expanded && b.expanded && a.poly.size<=1 && b.poly.size<=1};
+  }
+  function parse(raw) {
+    const powers = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+    const s = raw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/gu,t=>'^'+[...t].map(c=>powers.indexOf(c)).join(''))
+      .normalize('NFKC').replace(/[−–]/g,'-').replace(/[×·⋅]/g,'*').replace(/\*\*/g,'^');
+    check(!/\d\s+\d/.test(s));
+    const t = s.replace(/\s+/g,'').match(/\d+|./gu)||[];
+    let i = 0;
+    const take = x => t[i]===x && (++i>0);
+    const digit = () => /^\d+$/.test(t[i]||'');
+    const letter = () => /^[a-z]$/.test(t[i]||'');
+    function power() {
+      let v;
+      if (take('(')) { v=sum(); check(take(')')); }
+      else if (digit()) v=scalar(BigInt(t[i++]));
+      else { check(letter()); v=atom(new Map([[t[i++],1n]])); }
+      if (take('^')) {
+        check(digit());
+        const n=Number(t[i++]);
+        check(n<=10 && v.factors.length*n<=70);
+        let p=scalar(1n);
+        for(let j=0;j<n;j++) p=product(p,v);
+        return p;
+      }
+      return v;
+    }
+    function term() {
+      let a=power();
+      while(take('*') || t[i]==='(' || letter()) a=product(a,power());
+      return a;
+    }
+    function sum() {
+      const neg=take('-');
+      if (!neg) take('+');
+      let a=term();
+      if(neg) a={...a,poly:plus(new Map(),a.poly,-1n)};
+      while(t[i]==='+' || t[i]==='-') {
+        const sign=t[i++]==='+' ? 1n : -1n, b=term();
+        const poly=plus(a.poly,b.poly,sign);
+        a={...atom(poly),expanded:a.expanded && b.expanded && poly.size===a.poly.size+b.poly.size};
+      }
+      return a;
+    }
+    const result=sum();
+    check(i===t.length);
+    return result;
+  }
+  function signature(p,ignoreSign=false) {
+    const terms=[...p].sort(([a],[b])=>a<b?-1:a>b?1:0);
+    const sign=ignoreSign && terms[0]?.[1]<0n ? -1n : 1n;
+    return terms.map(([k,v])=>String(v*sign)+':'+k).join(',');
+  }
+  const factors = value => value.factors.filter(p=>p.size>1).map(p=>signature(p,true)).sort().join('|');
+  for (const box of document.querySelectorAll('.algebra')) {
+    const field=box.querySelector('input'), status=box.querySelector('[role=status]');
+    const expected=parse(box.dataset.result);
+    function grade() {
+      const mark = (msg,state) => {
+        box.dataset.mark=state;
+        field.setAttribute('aria-invalid',String(state==='wrong'));
+        status.textContent=msg;
+      };
+      if (!field.value.trim()) return mark('先写下你的结果。','pending');
+      try {
+        const value=parse(field.value);
+        if(signature(value.poly)!==signature(expected.poly))
+          return mark(box.dataset.feedback || '再检查一下每一项的符号和系数。','wrong');
+        if(box.dataset.mode==='factor' && factors(value)!==factors(expected))
+          return mark('等式成立。还能继续分解或提出公因数吗？','pending');
+        if(box.dataset.mode==='expand' && !value.expanded)
+          return mark('等式成立。请继续展开并合并同类项。','pending');
+        mark('回答正确','right');
+      } catch {
+        mark('请用题中的字母写整系数式子，指数可写成 ^2。','pending');
+      }
+    }
+    field.oninput=()=>{delete box.dataset.mark;field.removeAttribute('aria-invalid');status.textContent=''};
+    field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();grade()}};
+    for(const button of box.querySelectorAll('[data-char]')) {
+      button.onmousedown=e=>e.preventDefault();
+      button.onclick=()=>insert(field,button.dataset.char);
+    }
+    box.querySelector('.check-it').onclick=grade;
+  }
+})();
+
+(() => {
+// Canonical fractions keep recurring decimals distinct from exact answers.
+function scalar(s) {
+  if(s==='inf' || s==='+inf') return 'inf';
+  if(s==='-inf') return s;
+  const m=/^([+-]?)(\d+(?:\.\d*)?|\.\d+)(?:\/([+-]?\d+))?$/.exec(s);
+  if(!m) return null;
+  let n=BigInt(m[1]+m[2].replace('.',''));
+  let d=10n**BigInt(m[2].split('.')[1]?.length || 0)*BigInt(m[3] || 1);
+  if(!d) return null;
+  if(d<0n) {n=-n; d=-d;}
+  let a=n<0n?-n:n, b=d;
+  while(b) [a,b]=[b,a%b];
+  return (n/a)+'/'+(d/a);
+}
+function canonical(s) {
+  s=s.normalize('NFKC').toLowerCase().replace(/[−–]/g,'-').replace(/⁄/g,'/')
+    .replace(/∞|infinity|oo|无穷大?/g,'inf').replace(/≤/g,'<=').replace(/≥/g,'>=');
+  if(s.length>120 || /\d\s+\d/.test(s)) return null;
+  s=s.replace(/\s/g,'').replace(/^[xab]∈/,'').replace(/^\{x[|:](.*)\}$/,'$1');
+  if (/^[a-z]∈/.test(s)) s=s.slice(2);
+  if (/[<>]/.test(s)) s=s.replace(/(?<![a-z])[ukypvm](?![a-z])/g,'x');
+  if(['r','实数集','全体实数','所有实数','实数'].includes(s)) return '(-inf,inf)';
+  if(['∅','无解','空集','{}','empty','ø','不存在'].includes(s)) return 'empty';
+  if (/^\{[^{}]+\}$/.test(s)) {
+    const values=s.slice(1,-1).split(/[,、]/).map(scalar);
+    if (values.some(v=>v===null || v.endsWith('inf'))) return null;
+    return '{'+[...new Set(values)].sort().join(',')+'}';
+  }
+  const except=/^(?:x(?:!=|≠)|r[\\∖-]\{([^{}]+)\}$)/.exec(s);
+  if(except) {
+    const v=scalar(except[1] || s.slice(except[0].length));
+    return v && ['(-inf,'+v+')','('+v+',inf)'].sort().join('U');
+  }
+  if(!/[()[\]<>]/.test(s)) return scalar(s);
+  const parts=[];
+  for(let part of s.split(/∪|u|或/)) {
+    // Convert a chained comparison or a single ray into interval notation.
+    const m=/^(?:([^<>]+)([<>]=?))?[xab](?:([<>]=?)([^<>]+))?$/.exec(part);
+    if(m && (m[2] || m[3])) {
+      if(m[2] && m[3] && m[2][0]!==m[3][0]) return null;
+      const lt=(m[2] || m[3])[0]==='<';
+      const [a,l,r,b]=lt?m.slice(1):m.slice(1).reverse();
+      part=(l?.endsWith('=')?'[':'(')+(a || '-inf')+','+(b || 'inf')+(r?.endsWith('=')?']':')');
+    }
+    const range=/^([[(])([^,]+),([^,]+)([\])])$/.exec(part);
+    if(!range) return null;
+    const left=scalar(range[2]),right=scalar(range[3]);
+    if(!left || !right) return null;
+    parts.push(range[1]+left+','+right+range[4]);
+  }
+  return [...new Set(parts)].sort().join('U');
+}
+function expected(input) {
+  return input.dataset.key ?? input.dataset.answer ?? input.dataset.solution;
+}
+function matches(value,key) {
+  const raw=value.normalize('NFKC').trim();
+  if (!raw) return false;
+  if (/^[A-D]$/.test(key)) return raw.toUpperCase()===key;
+  if (/^[是否]$/.test(key)) return raw===key;
+  if (/^[<>≤≥=]$/.test(key)) return raw.replace('>=','≥').replace('<=','≤')===key;
+  const answer=canonical(key);
+  return answer!==null && canonical(raw)===answer;
+}
+for (const form of document.forms) {
+  const fields=[...form.querySelectorAll('input')], status=form.querySelector('[role=status]');
+  const choices=form.querySelectorAll('.choice-table button,.options button,[data-order]');
+  let active=fields[0];
+  for (const i of fields) {
+    const key=expected(i);
+    const interval=/^[(\[]/.test(key)||key==='∅'||key==='empty';
+    i.dataset.kind=interval?'区间':/^[A-D是否<>≤≥=]$/.test(key)?'符号':'数值';
+    if (/[U∪]/.test(key)) i.dataset.union='';
+    i.maxLength=120;
+    i.onfocus=()=>active=i;
+    i.oninput=()=>{
+      delete i.parentElement.dataset.mark;
+      i.parentElement.classList.remove('ok','bad');
+      i.nextElementSibling.textContent='';
+      i.removeAttribute('aria-invalid');
+      for (const b of choices) b.setAttribute('aria-pressed',String(matches(i.value,b.dataset.order||b.value)));
+      status.textContent='';
+    };
+  }
+  for (const b of choices) (b.closest('tr')||b).onclick=()=>{
+    active=fields[0];
+    active.value=b.dataset.order||b.value;
+    active.focus({preventScroll:true});
+    active.dispatchEvent(new Event('input',{bubbles:true}));
+  };
+  for(const btn of form.querySelectorAll('[data-insert]')){
+    btn.onmousedown=e=>e.preventDefault();
+    btn.onclick=()=>{
+      const value=btn.dataset.insert;
+      active.focus({preventScroll:true});
+      if(active.dataset.kind==='符号')active.value=value;
+      else active.setRangeText(value,active.selectionStart,active.selectionEnd,'end');
+      active.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+  }
+  form.onsubmit=e=>{
+    e.preventDefault();
+    let correct=0;
+    for(const i of fields){
+      const ok=matches(i.value,expected(i));
+      const mark=!i.value.trim()?'pending':ok?'right':'wrong';
+      i.parentElement.dataset.mark=mark;
+      i.parentElement.classList.toggle('ok',ok);
+      i.parentElement.classList.toggle('bad',mark==='wrong');
+      i.setAttribute('aria-invalid',String(mark==='wrong'));
+      i.nextElementSibling.textContent={right:'✓',wrong:'×',pending:'未填'}[mark];
+      if(ok) correct++;
+    }
+    status.textContent=correct===fields.length?'回答正确':fields.length===1?'请再检查一下。':'答对 '+correct+' / '+fields.length+' 空';
+    const feedback=correct===fields.length?form.dataset.rightFeedback:form.dataset.wrongFeedback;
+    if(feedback && fields.some(i=>i.value.trim())) status.textContent+=' '+feedback;
+  };
+}
+})();
+
+// The deck keeps the hidden link's destination in sync with the current slide.
+document.addEventListener('keydown', event => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.code !== 'KeyT' || event.isComposing || event.defaultPrevented) return;
+  const link = document.querySelector('#guide, #teacher-link');
+  if (!link || link.parentElement.closest('[hidden]')) return;
+  event.preventDefault();
+  if (!event.repeat) link.click();
+});
+</script></body></html>

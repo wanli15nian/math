@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>相消</title>
+<a href="../11-math-techniques/02-cancellation.html#p11">继续学习相消</a>
+<script>
+const teacher = new URLSearchParams(location.search).has('teacher');
+const match = location.hash.match(/^#([pqg])([0-9]+)$/);
+const n = match ? Number(match[2]) : 1;
+const q = match && match[1]==='g' ? [8,14,20][n-1] :
+          match && match[1]==='q' ? n+7 : n+6-(n>=8?1:0)-(n>=15?1:0);
+// Map earlier bookmarks to the next surviving exercise, or the final one.
+const kept = [10,11,13,16,17,18,19,20];
+const index = kept.findIndex(old => old >= (q || 8));
+const id = index < 0 ? 15 : 8 + index;
+location.replace('../11-math-techniques/02-cancellation.html'+(teacher?'?teacher#q'+id:'#p'+(id+3)));
+</script></html>

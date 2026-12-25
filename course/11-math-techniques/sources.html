@@ -190,13 +190,87 @@ article,.box,h2{scroll-margin:1em}
  .fields>span{max-width:100%;flex-wrap:wrap}
  .region svg{max-height:none}
 }
+
+.cover figure {max-width:435px;margin-inline:auto}
+section.cover h1{font-size:clamp(32px,4.2vw,66px)}
+section.cover a{font-size:1.04em}
+.derivation,.identity,.expr,.algebra input,.symbols button{font-family:"Cambria Math",Cambria,Georgia,"Microsoft YaHei",serif}
+.derivation{display:grid;gap:.34em;line-height:1.38;font-size:clamp(21px,2.65vw,38px);margin:.6em 0}
+.derivation>div{display:block;position:relative;padding-left:1.25em;white-space:nowrap}
+.derivation>div:not(:first-child)::before{content:"=";position:absolute;left:0;color:var(--dim)}
+.take{color:#a8401b}
+.give{color:#00694e}
+.cancel{position:relative;font-weight:600}
+.cancel::after{content:"";position:absolute;top:52%;left:-2%;right:-2%;border-top:.055em solid currentColor;transform:rotate(-13deg)}
+.series{font-family:"Cambria Math",Cambria,Georgia,"Microsoft YaHei",serif}
+.powers sup{font-size:.65em}
+.powers{line-height:1.65;gap:.55em}
+@media(max-width:940px){
+ .powers .negative-powers{display:block;margin-left:.72em}
+}
+.series>span{white-space:nowrap}
+.series{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.75em .12em;max-width:100%}
+section>.eq{padding-left:0;font-size:1.35em}
+@media(max-width:720px){
+ section>.eq{font-size:20px}
+ .series{font-size:.89em}
+}
+details .derivation{font-size:1.25em}
+#teacher .derivation{font-size:clamp(16px,3.1vw,26px)}
+.identity{font-size:1.5em;color:var(--green);margin-block:.64em}
+.cube-identities{display:grid;justify-content:center;gap:clamp(16px,3vw,32px);margin:0;font-size:clamp(16px,4.6vw,34px);line-height:1.5}
+.cube-identities>div{display:grid;grid-template-columns:auto auto;align-items:baseline;gap:.75em;white-space:nowrap}
+.cube-identities dt{font-weight:700}
+.cube-identities dd{display:grid;grid-template-columns:3.2em auto auto;gap:.25em;margin:0;font-family:"Cambria Math",Cambria,Georgia,serif;color:var(--green)}
+.expr,section form>.eq{font-size:1.42em;padding:0;margin:.5em 0}
+.algebra{margin-bottom:1em}
+.algebra input{width:min(100%,19em);padding:.25em .6em;font-size:1.2em;border:1px solid #9bb7a7;border-bottom:2px solid var(--green);border-radius:7px;background:#fff}
+.algebra input::placeholder{font-size:.68em;color:#677b74}
+.algebra[data-mark=wrong] input{border-color:var(--rust);background:#fff6f0}
+.algebra[data-mark=right] input{background:#e4f3e9}
+.algebra[data-mark=wrong] [role=status]{color:var(--rust)}
+.symbols,.submit{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:.85em;font-size:17px}
+.symbols button{font-size:20px;min-width:2.1em;line-height:1.3;padding:6px}
+.submit{gap:12px;color:var(--green)}
+.submit button{background:var(--green);color:white}
+.submit button:hover{background:#104d3f}
+#teacher .eq,.work .eq{padding-left:0;overflow-wrap:anywhere}
+.ref a,.row a{overflow-wrap:anywhere}
+@media(max-width:720px){
+ .derivation,#teacher .derivation{font-size:clamp(16px,5vw,28px);gap:.65em}
+ details .derivation{font-size:clamp(19px,5.7vw,26px)}
+ #teacher .derivation{font-size:clamp(14px,4.3vw,24px)}
+ .identity{font-size:clamp(18px,5.5vw,29px);padding:.6em .4em}
+ .cover .tag{font-size:12px;letter-spacing:0}
+ .algebra input{font-size:22px}
+ .symbols{gap:4px}
+ .symbols button{min-width:1.86em;font-size:18px}
+ .expr,section form>.eq{font-size:clamp(20px,5.7vw,26px)}
+ section.cover figure{max-width:230px}
+ section.cover h1{font-size:32px}
+ .submit{font-size:15px}
+ .work .eq{white-space:normal}
+}
+@media(max-height:740px){section:has(details[open]){font-size:18px}section.cover svg{max-height:26vh}}
+@media(max-height:850px){
+ section:has(details[open]){font-size:18px}
+ section:has(details[open]) :is(h1,.expr,.box,.algebra,.symbols,.submit,.note,form){margin-block:.36em}
+ section:has(details[open]) .work{font-size:16px}
+}
+@media(max-width:380px){
+ .symbols{gap:3px}
+ .symbols button{min-width:1.68em;padding:5px}
+ section:has(details[open]) .work p{margin-block:.18em;line-height:1.38}
+}
 </style></head><body><article class="catalog">
     <a href="index.html">← 数学技巧</a><h1>数学技巧 · 题源索引</h1>
-    <p>共 8 题。点击题号打开课件，点击出处查看原题。</p>
+    <p>共 36 题。点击题号打开课件，有链接的出处可点击查看原题。</p>
+    <nav><a href="#substitution">01　换元法</a>　<a href="#cancellation">02　相消</a></nav>
+    <h2 id="substitution">01　换元法</h2>
     <p>第 01–06 题译自 OpenStax《Intermediate Algebra》第一版 §9.5E，经 LibreTexts 发布
     （<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。只求实数解，解析另写。原题链接需联网。</p>
     <p>第 07、08 题取自 A1 教材第一册第 5 讲，链接指向本地 PDF。</p>
-    <h2>01　换元法</h2><div class="row"><a href="01-substitution.html#p3">第 01 题</a>
+    <div class="row"><a href="01-substitution.html#p3">第 01 题</a>
             <span>把括号看成整体 · 简单题</span><a href="https://math.libretexts.org/Bookshelves/Algebra/Intermediate_Algebra_1e_%28OpenStax%29/09%3A_Quadratic_Equations_and_Functions/905%3A_Solve_Quadratic_Equations_in_Quadratic_Form/9.5E%3A_Exercises" target="_blank" rel="noopener">OpenStax · Intermediate Algebra 1e §9.5 · 练习 9 ↗</a></div><div class="row"><a href="01-substitution.html#p4">第 02 题</a>
             <span>回代后解一次方程 · 简单题</span><a href="https://math.libretexts.org/Bookshelves/Algebra/Intermediate_Algebra_1e_%28OpenStax%29/09%3A_Quadratic_Equations_and_Functions/905%3A_Solve_Quadratic_Equations_in_Quadratic_Form/9.5E%3A_Exercises" target="_blank" rel="noopener">OpenStax · Intermediate Algebra 1e §9.5 · 练习 11 ↗</a></div><div class="row"><a href="01-substitution.html#p7">第 03 题</a>
             <span>一个正根对应两个实数 · 简单题</span><a href="https://math.libretexts.org/Bookshelves/Algebra/Intermediate_Algebra_1e_%28OpenStax%29/09%3A_Quadratic_Equations_and_Functions/905%3A_Solve_Quadratic_Equations_in_Quadratic_Form/9.5E%3A_Exercises" target="_blank" rel="noopener">OpenStax · Intermediate Algebra 1e §9.5 · 练习 6 ↗</a></div><div class="row"><a href="01-substitution.html#p8">第 04 题</a>
@@ -204,4 +278,8 @@ article,.box,h2{scroll-margin:1em}
             <span>先筛根再平方 · 简单题</span><a href="https://math.libretexts.org/Bookshelves/Algebra/Intermediate_Algebra_1e_%28OpenStax%29/09%3A_Quadratic_Equations_and_Functions/905%3A_Solve_Quadratic_Equations_in_Quadratic_Form/9.5E%3A_Exercises" target="_blank" rel="noopener">OpenStax · Intermediate Algebra 1e §9.5 · 练习 17 ↗</a></div><div class="row"><a href="01-substitution.html#p12">第 06 题</a>
             <span>两个根都在范围内 · 难题</span><a href="https://math.libretexts.org/Bookshelves/Algebra/Intermediate_Algebra_1e_%28OpenStax%29/09%3A_Quadratic_Equations_and_Functions/905%3A_Solve_Quadratic_Equations_in_Quadratic_Form/9.5E%3A_Exercises" target="_blank" rel="noopener">OpenStax · Intermediate Algebra 1e §9.5 · 练习 18 ↗</a></div><div class="row"><a href="01-substitution.html#p15">第 07 题</a>
             <span>根式换元后配方 · 简单题</span><a href="../../reference/A1教材/textbook1.pdf#page=38" target="_blank" rel="noopener">第一册 · 第 5 讲 · 第 41 页 · 例题 5（2） ↗</a></div><div class="row"><a href="01-substitution.html#p16">第 08 题</a>
-            <span>由函数值域限制新变量 · 难题</span><a href="../../reference/A1教材/textbook1.pdf#page=39" target="_blank" rel="noopener">第一册 · 第 5 讲 · 第 42 页 · 变式 5 第 2 题 ↗</a></div></article></body></html>
+            <span>由函数值域限制新变量 · 难题</span><a href="../../reference/A1教材/textbook1.pdf#page=39" target="_blank" rel="noopener">第一册 · 第 5 讲 · 第 42 页 · 变式 5 第 2 题 ↗</a></div>
+    <h2 id="cancellation">02　相消</h2>
+    <p>第 06、07 题取自 Academic Algebra 印刷第 65 页，按原题第 36、35 题排列。第 4 页展开第 02 题，不另计题量。</p>
+    <p>第 22、23 题的原卷链接可能失效，题目和解析均已保存在课件中。</p>
+    <div class="row"><a href="02-cancellation.html#p2">第 01 题（口算）</a><span>49 × 51</span><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=21" target="_blank" rel="noopener">《学习之友》七下 · §1.5 · 印刷第 15 页 · 课内 2 ↗</a></div><div class="row"><a href="02-cancellation.html#p3">第 02 题（口算）</a><span>95 × 105</span><a href="https://archive.org/details/academicalgebra00milnrich/page/66/mode/1up" target="_blank" rel="noopener">Academic Algebra · 印刷第 66 页 · 62 ↗</a></div><div class="row"><a href="02-cancellation.html#p6">第 03 题（口算）</a><span>(ab + 1)(ab − 1)</span><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=19" target="_blank" rel="noopener">《学习之友》七下 · §1.5 · 印刷第 13 页 · 课内 6 ↗</a></div><div class="row"><a href="02-cancellation.html#p7">第 04 题（口算）</a><span>(2a − 3b)(2a + 3b)</span><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=20" target="_blank" rel="noopener">《学习之友》七下 · §1.5 · 印刷第 14 页 · 课内 11（1） ↗</a></div><div class="row"><a href="02-cancellation.html#p8">第 05 题（口算）</a><span>(a⁴ + b)(a⁴ − b)</span><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=21" target="_blank" rel="noopener">《学习之友》七下 · §1.5 · 印刷第 15 页 · 课后 9 ↗</a></div><div class="row"><a href="02-cancellation.html#p9">第 06 题（口算）</a><span>(y + c + d)(y + c − d)</span><a href="https://archive.org/details/academicalgebra00milnrich/page/65/mode/1up" target="_blank" rel="noopener">Academic Algebra · 印刷第 65 页 · 36 ↗</a></div><div class="row"><a href="02-cancellation.html#p10">第 07 题（口算）</a><span>(y + c + d)(y − c − d)</span><a href="https://archive.org/details/academicalgebra00milnrich/page/65/mode/1up" target="_blank" rel="noopener">Academic Algebra · 印刷第 65 页 · 35 ↗</a></div><div class="row"><a href="02-cancellation.html#p11">第 08 题（口算）</a><span>(−2x + y)(−2x − y)</span><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=19" target="_blank" rel="noopener">《学习之友》七下 · §1.5 · 印刷第 13 页 · 课内 8 ↗</a></div><div class="row"><a href="02-cancellation.html#p12">第 09 题（口算）</a><span>(−p + q)(−p − q)</span><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=20" target="_blank" rel="noopener">《学习之友》七下 · §1.5 · 印刷第 14 页 · 课内 11（2） ↗</a></div><div class="row"><a href="02-cancellation.html#p13">第 10 题（口算）</a><span>(x + 1)(x − 1)(x² + 1)</span><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=21" target="_blank" rel="noopener">《学习之友》七下 · §1.5 · 印刷第 15 页 · 课后 2 ↗</a></div><div class="row"><a href="02-cancellation.html#p14">第 11 题（口算）</a><span>9x² − 4y²</span><a href="https://corbettmaths.com/wp-content/uploads/2018/09/Difference-Between-Two-Squares-pdf.pdf#page=1" target="_blank" rel="noopener">Corbettmaths · Difference Between Two Squares · Workout · 1(s) ↗</a></div><div class="row"><a href="02-cancellation.html#p15">第 12 题（口算）</a><span>2x² − 32</span><a href="https://corbettmaths.com/wp-content/uploads/2018/09/Difference-Between-Two-Squares-pdf.pdf#page=1" target="_blank" rel="noopener">Corbettmaths · Difference Between Two Squares · Workout · 2(a) ↗</a></div><div class="row"><a href="02-cancellation.html#p16">第 13 题（口算）</a><span>h² − p⁴</span><a href="https://corbettmaths.com/wp-content/uploads/2018/09/Difference-Between-Two-Squares-pdf.pdf#page=1" target="_blank" rel="noopener">Corbettmaths · Difference Between Two Squares · Workout · 3(e) ↗</a></div><div class="row"><a href="02-cancellation.html#p17">第 14 题（口算）</a><span>y⁴ − 16</span><a href="https://corbettmaths.com/wp-content/uploads/2018/09/Difference-Between-Two-Squares-pdf.pdf#page=1" target="_blank" rel="noopener">Corbettmaths · Difference Between Two Squares · Workout · 3(b) ↗</a></div><div class="row"><a href="02-cancellation.html#p18">第 15 题（口算）</a><span>½a² − ½b²</span><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=21" target="_blank" rel="noopener">《学习之友》七下 · §1.5 · 印刷第 15 页 · 课后 10 ↗</a></div><div class="row"><a href="02-cancellation.html#p21">第 16 题</a><span>a⁷ − 1</span><a href="https://archive.org/details/academicalgebra00milnrich/page/102/mode/1up" target="_blank" rel="noopener">Academic Algebra · 印刷第 102 页 · §133 第 9 题 ↗</a></div><div class="row"><a href="02-cancellation.html#p22">第 17 题</a><span>1 + x⁵</span><a href="https://archive.org/details/academicalgebra00milnrich/page/102/mode/1up" target="_blank" rel="noopener">Academic Algebra · 印刷第 102 页 · §132 第 7 题 ↗</a></div><div class="row"><a href="02-cancellation.html#p23">第 18 题</a><span>(a − b)(a² + ab + b²)</span><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=19" target="_blank" rel="noopener">《学习之友》七下 · 印刷第 13 页 · 第 15 题（2） ↗</a></div><div class="row"><a href="02-cancellation.html#p24">第 19 题</a><span>(a + b)(a² − ab + b²)</span><a href="https://oem-ningxia.oss-cn-shenzhen.aliyuncs.com/cms/news/2020-02-18/_lYf_WQ2R7KlwDbII2uiTg.pdf#page=19" target="_blank" rel="noopener">《学习之友》七下 · 印刷第 13 页 · 第 15 题（1） ↗</a></div><div class="row"><a href="02-cancellation.html#p26">第 20 题</a><span>x⁶ − y³</span><a href="https://archive.org/details/academicalgebra00milnrich/page/102/mode/1up" target="_blank" rel="noopener">Academic Algebra · 印刷第 102 页 · §133 第 11 题 ↗</a></div><div class="row"><a href="02-cancellation.html#p27">第 21 题</a><span>(2 + 1)(2² + 1)(2⁴ + 1)(2⁸ + 1)(2¹⁶ + 1)(2³² + 1)</span><a href="https://dianzijiaocai.oss-cn-beijing.aliyuncs.com/ShuXue/JiaoFu/%E6%95%B0%E5%AD%A6%E5%90%8C%E6%AD%A5%E7%BB%83%E4%B9%A0%E5%86%8C7%E5%B9%B4%E7%BA%A7%E4%B8%8B%E5%86%8C.pdf#page=83" target="_blank" rel="noopener">《数学同步练习册》七下 · 印刷第 78 页 · 开阔视野 · 连锁反应 ↗</a></div><div class="row"><a href="02-cancellation.html#p30">第 22 题</a><span>1/(√6 + √5)，1/(√100 + √99)</span><a href="https://dfiles.jiajiaoban.com/ohr/2021/01/19/164832_60069ce065877.pdf#page=9" target="_blank" rel="noopener">2019 广东初二期中 · 二次根式 · 第 12 题（1） ↗</a></div><div class="row"><a href="02-cancellation.html#p31">第 23 题</a><span>1/(√2 + 1) + 1/(√3 + √2) + 1/(√4 + √3) + ⋯ + 1/(√(n + 1) + √n)</span><a href="https://dfiles.jiajiaoban.com/ohr/2021/01/19/164832_60069ce065877.pdf#page=9" target="_blank" rel="noopener">2019 广东初二期中 · 二次根式 · 第 12 题（3）· 改为前 n 项求和 ↗</a></div><div class="row"><a href="02-cancellation.html#p33">第 24 题</a><span>1/n − 1/(n − 1)</span><span class="local-source">家长提供的引导题</span></div><div class="row"><a href="02-cancellation.html#p34">第 25 题</a><span>1/(1×2) + 1/(2×3) + 1/(3×4) + ⋯ + 1/(10×11)</span><a href="https://www.tup.tsinghua.edu.cn/upload/books/yz/079013-01.pdf#page=26" target="_blank" rel="noopener">清华大学出版社《管理类联考数学高分突破》印刷第 5 页 · 题型 2 · 例 3 ↗</a></div><div class="row"><a href="02-cancellation.html#p35">第 26 题</a><span>1/(3×5) + 1/(5×7) + 1/(7×9) + ⋯ + 1/(99×101)</span><a href="https://mathbyfirstprinciples.org/intro-to-algebra/sequences-and-series/telescoping/practice/5/" target="_blank" rel="noopener">Math by First Principles · Telescoping Sums · 练习 2 · 第 8 题 ↗</a></div><div class="row"><a href="02-cancellation.html#p36">第 27 题</a><span>1/(3² − 1) + 1/(5² − 1) + 1/(7² − 1) + ⋯ + 1/(201² − 1)</span><a href="https://files.mathbyiiserite.com/2025/07/Sequence-Series-Solution-PYQ.pdf#page=139" target="_blank" rel="noopener">JEE Main 2021 · Sequence and Series · 第 136 题 ↗</a></div><div class="row"><a href="02-cancellation.html#p37">第 28 题</a><span>1/(1×3) + 1/(2×4) + 1/(3×5) + 1/(4×6) + ⋯ + 1/[n(n+2)]</span><a href="https://www.tup.tsinghua.edu.cn/upload/books/yz/079013-01.pdf#page=26" target="_blank" rel="noopener">清华大学出版社《管理类联考数学高分突破》印刷第 5 页 · 题型 2 · 变式 1 ↗</a></div></article></body></html>

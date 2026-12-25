@@ -1,7 +1,8 @@
-"""生成第 11 章数学技巧、第一课换元法及课程目录。"""
-from build_inequalities import COURSE, build_catalog, build_deck, build_index, source_rows, write
+"""生成第 11 章数学技巧、换元法和相消及课程目录。"""
+from build_inequalities import COURSE, build_catalog, build_deck, build_index, link, source_rows, write
 from inequality_sources import openstax
 from linear_practice import LinearDeck
+from cancellation import deck as cancellation
 
 OUT = COURSE / '11-math-techniques'
 cover = """<figure><svg viewBox="0 0 400 250" role="img" aria-label="令 t 等于 x 平方，将四次式写成二次式">
@@ -165,16 +166,26 @@ deck.ask('变式 5 第 2 题', '由函数值域限制新变量', """已知 f(x) 
 
 def build():
     OUT.mkdir(exist_ok=True)
-    build_deck(deck, out=OUT)
-    build_catalog([deck], OUT, 11, '数学技巧', 'Mathematical techniques',
+    lessons = [deck, cancellation]
+    for lesson in lessons:
+        build_deck(lesson, out=OUT)
+    rows = ''.join(f'<div class="row"><a href="{cancellation.slug}#p{q["id"]}">{q["title"]}</a>'
+                   f'<span>{q["expression"]}</span>{link(q)}</div>' for q in cancellation.questions)
+    build_catalog(lessons, OUT, 11, '数学技巧', 'Mathematical techniques',
                   '从不同题目中找出相同的数学关系，把新问题化成会做的问题。')
     write('sources.html', '数学技巧题源索引', f"""<article class="catalog">
     <a href="index.html">← 数学技巧</a><h1>数学技巧 · 题源索引</h1>
-    <p>共 {len(deck.questions)} 题。点击题号打开课件，点击出处查看原题。</p>
+    <p>共 {sum(len(lesson.questions) for lesson in lessons)} 题。点击题号打开课件，有链接的出处可点击查看原题。</p>
+    <nav><a href="#substitution">01　换元法</a>　<a href="#cancellation">02　相消</a></nav>
+    <h2 id="substitution">01　换元法</h2>
     <p>第 01–06 题译自 OpenStax《Intermediate Algebra》第一版 §9.5E，经 LibreTexts 发布
     （<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。只求实数解，解析另写。原题链接需联网。</p>
     <p>第 07、08 题取自 A1 教材第一册第 5 讲，链接指向本地 PDF。</p>
-    <h2>01　换元法</h2>{source_rows(deck)}</article>""", out=OUT)
+    {source_rows(deck)}
+    <h2 id="cancellation">02　相消</h2>
+    <p>第 06、07 题取自 Academic Algebra 印刷第 65 页，按原题第 36、35 题排列。第 4 页展开第 02 题，不另计题量。</p>
+    <p>第 22、23 题的原卷链接可能失效，题目和解析均已保存在课件中。</p>
+    {rows}</article>""", styles=('inequalities.css','cancellation.css'), out=OUT)
     build_index()
 
 

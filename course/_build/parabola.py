@@ -47,8 +47,20 @@ def formula(source, *, condition=''):
     return '<math>' + parse(source) + suffix + '</math>'
 
 
-def row(expr, note='', box=False):
-    return f'<div class="line{" key" if box else ""}"><span>{note}</span>{formula(expr)}</div>'
+def square_step(equation, note='', *, condition=''):
+    arrow = formula('⇒') if note else ''
+    requirement = f'<span class="square-condition">{formula(f"({condition})")}</span>' if condition else ''
+    return (f'<div class="square-step"><span class="square-note">{note}</span>'
+            f'<span class="square-arrow">{arrow}</span>'
+            f'<div class="square-equation">{formula(equation)}{requirement}</div></div>')
+
+
+def root_steps(*equations):
+    steps = []
+    for i, equation in enumerate(equations):
+        arrow = formula('⇒') if i else '<span></span>'
+        steps.append(f'<div class="root-step">{arrow}{formula(equation)}</div>')
+    return '<div class="root-steps">' + ''.join(steps) + '</div>'
 
 
 def page(kind, name, body, style='', english='', art=''):
@@ -68,26 +80,54 @@ page('A1 数学　/　第 7 章　/　04','二次函数','', 'front', 'Quadratic
      plot('title','二次函数的图像与一对等高点'))
 
 page('复习','从平方求根',
-     row('x²=9 ⇒ x=±3') +
-     row('(x-2)²=9 ⇒ x-2=±3') +
-     '<div class="key"><strong>配方法</strong>就是把一元二次方程化成“一个平方等于一个常数”的形式，再开平方求解。</div>',
+     '<div class="root-layout"><div class="root-examples">'
+     '<div><h2>最简单的二次方程</h2>' +
+     root_steps('x²=9', 'x=±3') + '</div>' +
+     '<div><h2>次简单的：</h2>' +
+     root_steps('(x-2)²=9', 'x-2=±3', 'x=±3+2') + '</div></div>' +
+     '<div class="key root-method"><h2>配方法</h2>'
+     '<p>就是把一个二次方程化成一个平方等于一个常数的形式，后面就好推导了。</p>'
+     '<p class="root-example-label">例如：</p>' +
+     root_steps('x²-4x-5=0', 'x²-4x+4=9', '(x-2)²=9') + '</div></div>',
      'board roots','Square roots')
 
+completed_square = 'a(x+{b/2a})²+{4ac-b²/4a}=0'
+short_form = 'a(x-h)²+k=0'
+shift = 'h=-{b/2a}'
+constant = 'k={4ac-b²/4a}'
+isolated_term = 'a(x+{b/2a})²={b²-4ac/4a}'
+isolated_square = '(x+{b/2a})²={b²-4ac/4a²}'
+square_root_step = 'x+{b/2a}=±{√{b²-4ac}/2a}'
+expanded_roots = 'x={-b±√{b²-4ac}/2a}'
+discriminant = 'Δ=b²-4ac'
+quadratic_roots = 'x={-b±√{Δ}/2a}'
+double_root = 'x=-{b/2a}'
+
 page('复习','配方法',
-     row('ax²+bx+c=0','（a ≠ 0）') +
-     row('a(x²+{b/a}x)+c=0', '提出 a') +
-     row('a[x²+{b/a}x+({b/2a})²]-{b²/4a}+c=0','补成平方') +
-     '<div class="key notation">' +
-     row('a(x+{b/2a})²+{4ac-b²/4a}=0', '合并') +
-     row('h=-{b/2a}, k={4ac-b²/4a}','记') +
-     row('a(x-h)²+k=0','简写为') + '</div>',
-     'board long compact','Completing the square')
+     '<div class="square-chain">' +
+     square_step('ax²+bx+c=0', condition='a≠0') +
+     square_step('a(x²+{b/a}x)+c=0', '提出 '+formula('a')) +
+     square_step('a[x²+{b/a}x+({b/2a})²]-{b²/4a}+c=0', '补成平方') +
+     square_step(completed_square, '合并') + '</div>' +
+     '<div class="key square-notation">'
+     '<div><strong>简写为</strong>'+formula(short_form)+'</div>' +
+     '<div><span>其中</span><div class="square-equation">'+formula(shift+',')+formula(constant)+'</div></div>' +
+     '</div>', 'square-work complete-square','Completing the square')
 
 page('复习','求解',
-     row('a(x-h)²+k=0') +
-     row('(x-h)²={-k/a}','移项，再除以 a') +
-     row('x=h±√{-k/a}','右边非负时') +
-     row('x={-b±√{b²-4ac}/2a}','b² − 4ac ≥ 0',True), 'board compact')
+     '<div class="root-solution-layout"><div class="square-chain">' +
+     square_step(completed_square, condition='a≠0') +
+     square_step(isolated_term, '移项') +
+     square_step(isolated_square, '两边除以 '+formula('a')) +
+     square_step(square_root_step, '开平方<span class="square-condition">'+formula('(b²-4ac≥0)')+'</span>') +
+     square_step(expanded_roots, '移项') + '</div>' +
+     '<div class="key root-cases">'
+     '<div class="root-summary"><strong>判别式</strong>'+formula(discriminant) +
+     '<strong>求根公式</strong>'+formula(quadratic_roots)+'</div><dl>' +
+     '<div><dt>'+formula('Δ<0')+'</dt><dd>无实根</dd></div>' +
+     '<div><dt>'+formula('Δ=0')+'</dt><dd>一个实根<span class="root-double">'+formula(double_root)+'（重根）</span></dd></div>' +
+     '<div><dt>'+formula('Δ>0')+'</dt><dd>两个不同实根</dd></div>' +
+     '</dl></div></div>', 'square-work root-solution')
 
 motivation_page = len(slides)+1
 page('引入','为什么研究二次函数？',
@@ -124,11 +164,15 @@ vertex_page = len(slides)+1
 vertex_form = ('<div class="key coefficients">'+formula('y=a(x-h)²+k')+
                '<div>'+formula('h=-{b/2a}')+formula('k={4ac-b²/4a}')+'</div></div>')
 page('图像','顶点式',
-     formula('y=ax²+bx+c')+'　<small>a ≠ 0</small>'
-     '<p>配方后</p>'+vertex_form+
-     '<p>平方项 '+formula('(x-h)²≥0')+'，为 0 时得到顶点。</p>'
-     '<p class="vertex-point"><strong>顶点</strong>　　'+formula('(h,k)')+'</p>'
-     '<p><strong>对称轴</strong>　'+formula('x=-{b/2a}')+'</p>',
+     '<div class="vertex-lesson">'
+     '<div class="vertex-general">'+formula('y=ax²+bx+c')+'<small>'+formula('(a≠0)')+'</small></div>' +
+     '<div class="key vertex-form-box">'
+     '<div><span class="vertex-note">配方后</span>'+formula('y=a(x-h)²+k')+'</div>' +
+     '<div class="vertex-parameters">'+formula(shift)+formula(constant)+'</div></div>' +
+     '<p class="vertex-reason"><span>平方项 '+formula('(x-h)²≥0')+'，</span><span>为 '+formula('0')+' 时得到顶点。</span></p>' +
+     '<div class="key vertex-conclusion">'
+     '<div><strong>顶点</strong>'+formula('(h,k)')+'</div>' +
+     '<div><strong>对称轴</strong>'+formula('x=h')+'</div></div></div>',
      'paired vertex','Vertex form',
      '<div class="still">'+plot('fixed','开口向上的二次函数图像，对称轴 x = −b/(2a) 经过顶点')+
      '<div class="axis-label">'+formula('x=-{b/2a}')+'</div>'
@@ -210,58 +254,15 @@ def problem(source, printed, difficulty, focus, body, keys, answer, proof, model
     slides[-1]['question']=q
 
 
-unit('一元二次不等式','求 y > 0，就是看哪些 x 对应的图像在横轴上方。\n第 01 题要同时看开口方向和判别式。')
+notes_ref = '第2讲　一元二次不等式及其解法'
+set_ref = '第2讲　高效演练分层突破'
+
+unit('一元二次不等式','求 y > 0，就是看哪些 x 对应的图像在横轴上方。\n第 01 题要同时看开口方向和判别式。第 02、03 题对照两个零点之间和外侧。第 04 题没有实根。\n第 05 题把两条限制取交集。')
 problem('变式 1（1）',30,'简单','开口向上，没有零点',
         '解下列不等式\nx² + x + 2 > 0\nx ∈ _',
         ['(-inf,inf)'],'x ∈ ℝ。',
         'a = 1 > 0，函数图像开口向上。\nΔ = 1² − 4 × 1 × 2 = −7 < 0，图像与 x 轴没有交点。\n所以对任意实数 x，x² + x + 2 恒大于 0。',model='positive',lesson=4,pdf_page=28)
 
-unit('区间上的最值','第 02、03 题都开口向上，顶点都在给定区间内。\n顶点给出最小值。\n顶点式中 (x − h)² 随离轴距离增大而增大。\n离轴最远的点在端点，所以比较两个端点就能得到最大值。')
-problem('例题 2',21,'简单','区间内的最大值和最小值',
-        '函数 y = x² − 2x + 5（0 ≤ x ≤ 4）的\n最大值为 _，　最小值为 _。',
-        ['13','4'],'最大值 13，最小值 4。',
-        'y = (x − 1)² + 4。\nx = 1 在区间内，最小值是 4。\n左右端点的函数值是 5 和 13，最大值是 13。')
-problem('课后巩固 1',27,'简单','闭区间上的最值',
-        '函数 y = x² + x + 2（−1 ≤ x ≤ 3）的\n最大值为 _，　最小值为 _。',
-        ['14','7/4'],'最大值 14，最小值 7/4。',
-        'y = (x + 1/2)² + 7/4。\nx = −1/2 在区间内，此时取最小值 7/4。\nf(−1) = 2，f(3) = 14，故最大值是 14。')
-
-unit('恒成立与存在性','两题的左边都是 x² + x + a。\n第 04 题要求每个实数 x 都满足，看最低点。\n第 05 题只需区间内有一个 x 满足，看区间内的最高点。')
-problem('例题 5（2）',24,'简单','由最小值求参数范围',
-        '若不等式 x² + x + a ≥ 0 对一切实数 x 恒成立，\n求 a 的取值范围。\na ∈ _',
-        ['[1/4,inf)'],'a ≥ 1/4。',
-        'x² + x + a = (x + 1/2)² + a − 1/4。\nx = −1/2 时，最小值为 a − 1/4。\n要使不等式恒成立，最低点也必须在横轴上或上方。\n反过来，最低点符合条件，其余各点就都符合。\n因此 a − 1/4 ≥ 0。\n所以 a ≥ 1/4。')
-problem('例题 6',26,'简单','存在一个非负函数值',
-        '若存在 x ∈ [−2, 2]，使得不等式 x² + x + a ≥ 0 成立，\n求 a 的取值范围。\na ∈ _',
-        ['[-6,inf)'],'[−6, +∞)',
-        '令 f(x) = x² + x + a。开口向上，最大值在端点取得。\nf(−2) = a + 2，f(2) = a + 6。\n若最大值为负，所有函数值都为负。\n若最大值非负，取 x = 2 就满足题意。\n因此 a + 6 ≥ 0，得 a ≥ −6。\na = −6 时，x = 2 满足要求。')
-
-unit('区间上恒成立','两题都要求整段图像不高于横轴。函数图像开口向上，最大值在端点取得，因此两端都要检验。\n第 06 题的两个端点是 −1 和 1。第 07 题换成 −2 和 1，注意左端点的平方和一次项都变了。')
-problem('课后巩固 3',27,'简单','区间上恒不大于零',
-        '若不等式 x² + 2ax − 3 ≤ 0 对一切 x ∈ [−1, 1] 恒成立，\n求 a 的取值范围。\na ∈ _',
-        ['[-1,1]'],'[−1, 1]',
-        '令 f(x) = x² + 2ax − 3。开口向上，检验两个端点即可。\nf(−1) = −2 − 2a ≤ 0，得 a ≥ −1。\nf(1) = −2 + 2a ≤ 0，得 a ≤ 1。\n所以 −1 ≤ a ≤ 1。')
-problem('例题 5（1）',24,'难','非对称区间上恒不大于零',
-        '若 −2 ≤ x ≤ 1 时，不等式 x² + 2ax − 3 ≤ 0 恒成立，\n求 a 的取值范围。\na ∈ _',
-        ['[1/4,1]'],'1/4 ≤ a ≤ 1。',
-        '令 f(x) = x² + 2ax − 3。开口向上，区间最大值在端点取得。\nf(−2) = 1 − 4a ≤ 0，得到 a ≥ 1/4。\nf(1) = 2a − 2 ≤ 0，得到 a ≤ 1。\n所以 1/4 ≤ a ≤ 1。')
-
-unit('分离参数','第 08 题中 a 的系数是 x²，第 09 题中是 x² + 2x。在 [1, 2] 上，这两个系数都为正。\n把不等式化成 a ≥ g(x)。只要有一个 x 满足，就看 g(x) 能取到的最小值。')
-problem('变式 6（1）',26,'难','除以 x² 求参数范围',
-        '若存在 x ∈ [1, 2]，使得不等式 ax² + x + 1 ≥ 0 成立，\n求 a 的取值范围。\na ∈ _',
-        ['[-2,inf)'],'a ≥ −2。',
-        '因为 x² > 0，所以 a ≥ −1/x − 1/x²。\nx 从 1 增至 2 时，1/x 和 1/x² 都减小，取相反数后两项都增大。\nx = 1 时，右边取最小值 −1 − 1 = −2。\n若 a < −2，区间内没有满足条件的 x。\n若 a ≥ −2，取 x = 1 即可。')
-problem('变式 6（2）',26,'难','提取 a 后求参数范围',
-        '若存在 x ∈ [1, 2]，使得不等式 ax² + 2ax + 1 ≥ 0 成立，\n求 a 的取值范围。\na ∈ _',
-        ['[-1/3,inf)'],'a ≥ −1/3。',
-        '原不等式可写成 a(x² + 2x) ≥ −1。\n因为 x² + 2x > 0，所以 a ≥ −1/(x² + 2x)。\nx 从 1 增至 2 时，正分母增大，倒数减小，取相反数后右边增大。\nx = 1 时，右边取最小值 −1/3。\n若 a < −1/3，区间内没有满足条件的 x。\n若 a ≥ −1/3，取 x = 1 即可。')
-
-
-
-# Keep the original exercises at pages 11–19, including bookmarked parameter problems.
-notes_ref = '第2讲　一元二次不等式及其解法'
-set_ref = '第2讲　高效演练分层突破'
-unit('零点与解集','第 10、11 题对照两个零点之间和外侧。第 12 题没有实根。\n第 13 题把两条限制取交集，第 14 题从端点反推系数。')
 problem('易错纠偏 1',2,'简单','开口向下，含两个零点',
         '解不等式。\n−x² − 2x + 3 ≥ 0\nx ∈ _',['[-3,1]'],'[−3, 1]',
         '−x² − 2x + 3 = −(x + 3)(x − 1)。\n零点是 −3 和 1，开口向下，两根之间的图像在横轴上方。\n题目允许等于 0，所以保留两个端点。',reference=notes_ref)
@@ -275,6 +276,51 @@ problem('练习 9',None,'简单','开口向下，没有零点',
 problem('考点一 · 考法全练 1',4,'难','两个二次不等式取交集',
         '解不等式。\n0 < x² − x − 2 ≤ 4\nx ∈ _',['[-2,-1)U(2,3]'],'[−2, −1) ∪ (2, 3]',
         '① 大于 0，要求 (x + 1)(x − 2) > 0。\n得到 x < −1 或 x > 2。\n② 不超过 4，要求 x² − x − 6 ≤ 0。\n即 (x + 2)(x − 3) ≤ 0，得到 −2 ≤ x ≤ 3。\n只保留①在 [−2, 3] 中的部分。\n−1 和 2 使原式中间一项为 0，必须排除。',reference=notes_ref)
+
+
+unit('区间上的最值','第 06、07 题都开口向上，顶点都在给定区间内。\n顶点给出最小值。\n顶点式中 (x − h)² 随离轴距离增大而增大。\n离轴最远的点在端点，所以比较两个端点就能得到最大值。')
+problem('例题 2',21,'简单','区间内的最大值和最小值',
+        '函数 y = x² − 2x + 5（0 ≤ x ≤ 4）的\n最大值为 _，　最小值为 _。',
+        ['13','4'],'最大值 13，最小值 4。',
+        'y = (x − 1)² + 4。\nx = 1 在区间内，最小值是 4。\n左右端点的函数值是 5 和 13，最大值是 13。')
+problem('课后巩固 1',27,'简单','闭区间上的最值',
+        '函数 y = x² + x + 2（−1 ≤ x ≤ 3）的\n最大值为 _，　最小值为 _。',
+        ['14','7/4'],'最大值 14，最小值 7/4。',
+        'y = (x + 1/2)² + 7/4。\nx = −1/2 在区间内，此时取最小值 7/4。\nf(−1) = 2，f(3) = 14，故最大值是 14。')
+
+unit('恒成立与存在性','两题的左边都是 x² + x + a。\n第 08 题要求每个实数 x 都满足，看最低点。\n第 09 题只需区间内有一个 x 满足，看区间内的最高点。')
+problem('例题 5（2）',24,'简单','由最小值求参数范围',
+        '若不等式 x² + x + a ≥ 0 对一切实数 x 恒成立，\n求 a 的取值范围。\na ∈ _',
+        ['[1/4,inf)'],'a ≥ 1/4。',
+        'x² + x + a = (x + 1/2)² + a − 1/4。\nx = −1/2 时，最小值为 a − 1/4。\n要使不等式恒成立，最低点也必须在横轴上或上方。\n反过来，最低点符合条件，其余各点就都符合。\n因此 a − 1/4 ≥ 0。\n所以 a ≥ 1/4。')
+problem('例题 6',26,'简单','存在一个非负函数值',
+        '若存在 x ∈ [−2, 2]，使得不等式 x² + x + a ≥ 0 成立，\n求 a 的取值范围。\na ∈ _',
+        ['[-6,inf)'],'[−6, +∞)',
+        '令 f(x) = x² + x + a。开口向上，最大值在端点取得。\nf(−2) = a + 2，f(2) = a + 6。\n若最大值为负，所有函数值都为负。\n若最大值非负，取 x = 2 就满足题意。\n因此 a + 6 ≥ 0，得 a ≥ −6。\na = −6 时，x = 2 满足要求。')
+
+unit('区间上恒成立','两题都要求整段图像不高于横轴。函数图像开口向上，最大值在端点取得，因此两端都要检验。\n第 10 题的两个端点是 −1 和 1。第 11 题换成 −2 和 1，注意左端点的平方和一次项都变了。')
+problem('课后巩固 3',27,'简单','区间上恒不大于零',
+        '若不等式 x² + 2ax − 3 ≤ 0 对一切 x ∈ [−1, 1] 恒成立，\n求 a 的取值范围。\na ∈ _',
+        ['[-1,1]'],'[−1, 1]',
+        '令 f(x) = x² + 2ax − 3。开口向上，检验两个端点即可。\nf(−1) = −2 − 2a ≤ 0，得 a ≥ −1。\nf(1) = −2 + 2a ≤ 0，得 a ≤ 1。\n所以 −1 ≤ a ≤ 1。')
+problem('例题 5（1）',24,'难','非对称区间上恒不大于零',
+        '若 −2 ≤ x ≤ 1 时，不等式 x² + 2ax − 3 ≤ 0 恒成立，\n求 a 的取值范围。\na ∈ _',
+        ['[1/4,1]'],'1/4 ≤ a ≤ 1。',
+        '令 f(x) = x² + 2ax − 3。开口向上，区间最大值在端点取得。\nf(−2) = 1 − 4a ≤ 0，得到 a ≥ 1/4。\nf(1) = 2a − 2 ≤ 0，得到 a ≤ 1。\n所以 1/4 ≤ a ≤ 1。')
+
+unit('分离参数','第 12 题中 a 的系数是 x²，第 13 题中是 x² + 2x。在 [1, 2] 上，这两个系数都为正。\n把不等式化成 a ≥ g(x)。只要有一个 x 满足，就看 g(x) 能取到的最小值。')
+problem('变式 6（1）',26,'难','除以 x² 求参数范围',
+        '若存在 x ∈ [1, 2]，使得不等式 ax² + x + 1 ≥ 0 成立，\n求 a 的取值范围。\na ∈ _',
+        ['[-2,inf)'],'a ≥ −2。',
+        '因为 x² > 0，所以 a ≥ −1/x − 1/x²。\nx 从 1 增至 2 时，1/x 和 1/x² 都减小，取相反数后两项都增大。\nx = 1 时，右边取最小值 −1 − 1 = −2。\n若 a < −2，区间内没有满足条件的 x。\n若 a ≥ −2，取 x = 1 即可。')
+problem('变式 6（2）',26,'难','提取 a 后求参数范围',
+        '若存在 x ∈ [1, 2]，使得不等式 ax² + 2ax + 1 ≥ 0 成立，\n求 a 的取值范围。\na ∈ _',
+        ['[-1/3,inf)'],'a ≥ −1/3。',
+        '原不等式可写成 a(x² + 2x) ≥ −1。\n因为 x² + 2x > 0，所以 a ≥ −1/(x² + 2x)。\nx 从 1 增至 2 时，正分母增大，倒数减小，取相反数后右边增大。\nx = 1 时，右边取最小值 −1/3。\n若 a < −1/3，区间内没有满足条件的 x。\n若 a ≥ −1/3，取 x = 1 即可。')
+
+
+
+unit('零点与解集','第 14 题从解集的端点反推系数。')
 problem('基础题组练 9',2,'难','由解集反推系数',
         '已知 ax² + 5x − 2 > 0 的解集是 (1/2, 2)。\n① a = _\n② ax² − 5x + a² − 1 > 0 的解集为 _',
         ['-2','(-3,1/2)'],'① a = −2\n② (−3, 1/2)',
@@ -348,8 +394,7 @@ def render(p):
     body=p['body']
     if p['style']=='front':
         links=[(2,'配方解方程'),(motivation_page,'从方程到函数'),(reading_page,'从图像读解集'),
-               (vertex_page,'顶点式'),(explore_page,'动手试一试'),(discriminant_page,'判别式'),
-               (units[0][1],'基础练习'),(units[2][1],'含参练习'),(units[5][1],'零点与解集'),(units[-2][1],'恒成立与高次式')]
+               (vertex_page,'顶点式'),(explore_page,'动手试一试'),(discriminant_page,'判别式')]
         body='<nav>'+''.join(f'<a href="#p{i}"><small>{idx:02}</small>{label}</a>' for idx,(i,label) in enumerate(links,1))+'</nav>'
     if 'question' in p:
         body=task(p['question'])
@@ -373,8 +418,19 @@ def reference_link(q, book):
 def teacher(book):
     links=''.join(f'<a href="#g{i}">{name}</a>' for i,(name,_,_) in enumerate(units,1))
     out=[f'<article id="teacher" hidden><a href="{slug}#p1">返回课件</a><h1>二次函数 · 参考答案</h1><nav>'+links+'</nav>',
-         '<h2>从配方到图像</h2><p>第 2 页　x² = 9 时，x = ±3。<br>(x − 2)² = 9 时，x − 2 = ±3，所以 x = −1 或 5。</p>',
-         '<p>第 3–4 页　a ≠ 0 时，先提出 a，再在括号内加上 (b/2a)²。<br>外面要同时减去 a(b/2a)²，保持总值不变。<br>得到 (x − h)² = −k/a = Δ/(4a²)。<br>Δ &lt; 0 时没有实根。<br>Δ ≥ 0 时，右边的平方根为 √Δ/(2|a|)。<br>因为前面有 ±，分母换成 2a 仍给出同一组根。</p>',
+         '<h2>从配方到图像</h2><p>第 2 页　x² = 9 时，x = ±3。<br>(x − 2)² = 9 时，把 x − 2 看成一个数，得到 x − 2 = ±3。<br>两边加 2，得到 x = ±3 + 2，即 x = −1 或 5。</p>'
+         '<p>由 x² − 4x − 5 = 0 移项得到 x² − 4x = 5。<br>两边加 4，得到 x² − 4x + 4 = 9，即 (x − 2)² = 9。</p>',
+         '<p class="square-teacher">第 3 页　'+formula('a≠0')+' 时，先提出 '+formula('a')+'，再在括号内加上 '+formula('({b/2a})²')+'。<br>'
+         '外面同时减去 '+formula('a({b/2a})²')+'，保持总值不变。<br>合并得到 '+formula(completed_square)+'。<br>'
+         '简写为 '+formula(short_form)+'，其中 '+formula(shift)+'，'+formula(constant)+'。</p>',
+         '<p class="square-teacher">第 4 页　从 '+formula(completed_square)+' 出发，其中 '+formula('a≠0')+'。<br>'
+         '移项，得到 '+formula(isolated_term)+'。<br>'
+         '两边除以 '+formula('a')+'，得到 '+formula(isolated_square)+'。<br>'
+         '当 '+formula('b²-4ac≥0')+' 时，两边开平方。因为 '+formula('√{4a²}=2|a|')+'，两支的分母起初是 '+formula('2|a|')+'。<br>'
+         '用 '+formula('±')+' 合写两支时，分母可写成 '+formula('2a')+'。'+formula('a<0')+' 时两支只是互换，得到的解相同。于是 '+formula(square_root_step)+'。<br>'
+         '再移项得到 '+formula(expanded_roots)+'。判别式是 '+formula(discriminant)+'，求根公式写成 '+formula(quadratic_roots)+'。<br>' +
+         formula('Δ<0')+' 时无实根。<br>'+formula('Δ=0')+' 时有一个实根 '+formula(double_root)+'（重根）。<br>' +
+         formula('Δ>0')+' 时有两个不同实根。</p>',
          f'<p>第 {motivation_page} 页　解方程 ax² + bx + c = 0（a ≠ 0），只需找出满足方程的 x。<br>'
          '把同一个式子的值记作 y。<br>研究二次函数时，除了看 y 什么时候等于 0，还要看 x 变化时这个式子的值怎样变化。</p>',
          '<h2>从图像读解集</h2>',

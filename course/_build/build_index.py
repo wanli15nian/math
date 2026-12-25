@@ -112,6 +112,9 @@ def build_index():
         available += 1
         href, summary, lessons, questions = techniques
         extra = ' · <a href="#ch11">第 11 章 数学技巧</a>'
+        cancellation = ''
+        if (COURSE/'11-math-techniques/02-cancellation.html').is_file():
+            cancellation = '<li><span class="code">11.2</span><a href="11-math-techniques/02-cancellation.html">相消</a><span lang="en">Cancellation</span></li>'
         cards.append(f'''<section aria-labelledby="ch11">
   <a class="card" href="{href}">
     <small>第 11 章 · 补充专题<span>{lessons} 个课件 · {questions} 题 <b>进入本章 →</b></span></small>
@@ -119,8 +122,37 @@ def build_index():
     <p>{summary}</p></a>
   <ol class="points" aria-label="数学技巧">
     <li><span class="code">11.1</span><a href="11-math-techniques/01-substitution.html">换元法</a><span lang="en">Substitution</span></li>
+    {cancellation}
   </ol>
-  <div class="original"><p>本章归纳跨章节的解题方法。换元法可用于解方程、求函数值域和最值。</p></div>
+  <div class="original"><p>本章归纳跨章节的解题方法。换元法把重复出现的式子看成整体，相消让长算式中相反的项互相抵消。</p></div>
+</section>''')
+
+    training = published_chapter(12)
+    if not training:
+        extra += ' · <a href="#ch12">第 12 章 基础训练</a>'
+        cards.append("""<section aria-labelledby="ch12">
+  <div class="card pending" aria-disabled="true">
+    <small>第 12 章 · 补充专题<span>暂无课件</span></small>
+    <h2 id="ch12">基础训练 <span lang="en">Foundations</span></h2>
+  </div>
+</section>""")
+    else:
+        available += 1
+        href, summary, lessons, questions = training
+        extra += ' · <a href="#ch12">第 12 章 基础训练</a>'
+        training_dir = (COURSE / href).parent
+        entries = re.findall(r'<a class="card" href="(\d\d-[^"]+\.html)">\s*'
+                             r'<small>.*?</small>\s*<h2>(.*?)</h2>', (COURSE / href).read_text('utf-8'), re.S)
+        links = ''.join(f'<li><span class="code">12.{int(slug[:2])}</span>'
+                        f'<a href="{training_dir.name}/{slug}">{title}</a></li>'
+                        for slug, title in entries if (training_dir / slug).is_file())
+        cards.append(f'''<section aria-labelledby="ch12">
+  <a class="card" href="{href}">
+    <small>第 12 章 · 补充专题<span>{lessons} 个课件 · {questions} 题 <b>进入本章 →</b></span></small>
+    <h2 id="ch12">基础训练 <span lang="en">Foundations</span></h2>
+    <p>{summary}</p></a>
+  <ol class="points" aria-label="基础训练">{links}</ol>
+  <div class="original"><p>基础阶段每天练一点。从整数中发现规律，自己用字母表达，再把常用运算练熟。</p></div>
 </section>''')
 
     css = Path(__file__).with_name('chapter_catalog.css').read_text(encoding='utf-8')
