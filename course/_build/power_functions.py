@@ -204,11 +204,11 @@ def exponent_explorer(default, *, sign=0, integers=False, first_quadrant=False):
         if first_quadrant:
             observation = (
                 '<div class="box power-observation power-quadrant-facts"><ol>'
-                f'<li>图像都经过点 {expression("(1,1)")}。</li>'
+                f'<li>幂函数的图像都经过点 {expression("(1,1)")}。'
+                f'在这一点，{expression("|a|")} 越大，图像越陡。</li>'
                 f'<li>{expression("a>0")} 时，在 {expression("[0,+∞)")} 上是增函数，图像经过原点。</li>'
                 f'<li>{expression("a<0")} 时，在 {expression("(0,+∞)")} 上是减函数，'
                 f'图像不经过原点<span class="power-whole-phrase">（{expression("x=0")} 时无定义）。</span></li>'
-                f'<li>{expression("a>0")} 时，取相同的 {expression("x≥1")}，{expression("a")} 越大，图像越陡。</li>'
                 '</ol></div>'
             )
     else:

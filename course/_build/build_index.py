@@ -177,16 +177,40 @@ def build_index():
     <div class="small">考纲共 {syllabus_count} 章 · {points} 个知识点</div>
   </div>
   <div class="views" role="radiogroup" aria-label="章节说明">
-    <label><input type="radio" name="view" id="points" checked>知识点对照</label>
-    <label><input type="radio" name="view" id="original">考纲原文</label>
-    <label><input type="radio" name="view" id="compact">仅看目录</label>
+    <label><input type="radio" name="view" id="points" autocomplete="off">知识点对照</label>
+    <label><input type="radio" name="view" id="original" autocomplete="off">考纲原文</label>
+    <label><input type="radio" name="view" id="compact" autocomplete="off" checked>仅看目录</label>
   </div>
 </header>
 <div class="chapters">
 {content}
 </div>
 <footer>考纲来源　《深国交 2025 秋季招生考试 A1 考生手册》（2025 年 1 月修订）</footer>
-</main></body></html>
+</main>
+<script>
+(() => {{
+  const views = [...document.querySelectorAll('.views input[name="view"]')];
+  const defaultView = document.getElementById('compact');
+  function showView() {{
+    const requested = new URLSearchParams(location.search).get('view');
+    const selected = views.find(view => view.id === requested) ?? defaultView;
+    selected.checked = true;
+  }}
+
+  showView();
+  window.addEventListener('pageshow', showView);
+  window.addEventListener('popstate', showView);
+  if (location.protocol === 'file:') return;
+
+  views.forEach(view => view.addEventListener('change', () => {{
+    const url = new URL(location.href);
+    if (view === defaultView) url.searchParams.delete('view');
+    else url.searchParams.set('view', view.id);
+    history.replaceState(history.state, '', url);
+  }}));
+}})();
+</script>
+</body></html>
 '''
     (COURSE / 'index.html').write_text(html, encoding='utf-8')
 
