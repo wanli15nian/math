@@ -16,6 +16,55 @@
 .monotone-rules .box p{margin:.2em 0}
 .monotone-equivalence{font-family:"Cambria Math",Cambria,serif}
 .monotone-equivalence span{white-space:nowrap}
+.monotone-example{font-size:.9em}
+.monotone-example-formula{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15em .95em;margin:.2em 0 .45em}
+.monotone-example-formula math{font-size:1.2em}
+.monotone-example-view{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,36%);grid-template-areas:"reading figure";
+ align-items:center;gap:0 clamp(.65em,3vw,1.5em)}
+.monotone-example-view figure{grid-area:figure;justify-self:center;max-width:350px}
+.monotone-example-view svg{max-height:220px}
+.monotone-example-reading{grid-area:reading}
+.monotone-example-reading p{margin:.2em 0}
+.monotone-example-reading p:first-child span{white-space:nowrap}
+.monotone-example-reading h2{font-size:1em;margin:.5em 0 .18em}
+.monotone-example-falling{color:var(--rust)}
+.property-curve.monotone-example-falling{stroke:var(--rust)}
+.monotone-example-rising{color:var(--green)}
+.monotone-example-vertex{fill:var(--ink);stroke:var(--paper);stroke-width:1.1}
+.monotone-example-math{font-family:"Cambria Math",Cambria,serif;white-space:nowrap}
+.monotone-example .box{margin:.5em 0;padding:.38em .65em}
+.monotone-example .box p{margin:0}
+.monotone-example-note{font-size:.86em;color:var(--dim);margin:.4em 0 0}
+@media(max-width:690px){
+ .monotone-example-view{grid-template-columns:1fr;grid-template-areas:"figure" "reading";gap:.35em}
+ .monotone-example-view svg{max-height:175px}
+}
+section:has(> .monotone-example-comparison){max-width:980px}
+section:has(> .monotone-example-comparison) h1{margin-bottom:.35em}
+.monotone-example-comparison{--monotone-red:#b12838;font-size:clamp(17px,1.53vw,23px)}
+.monotone-example-comparison .monotone-example-formula{margin:.15em 0 .37em}
+.monotone-example-intro{margin:0;line-height:1.55}
+.monotone-example-intro > span,.monotone-example-setup > span{white-space:nowrap}
+.monotone-example-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.1em,4vw,2.9em);
+ margin:.85em 0 1.05em}
+.monotone-example-panels > div{width:100%;max-width:430px;justify-self:center}
+.monotone-example-panels figure{width:min(100%,clamp(226px,51vh,367px));margin:0 auto}
+.monotone-example-judgment{margin:.32em 0 0;line-height:1.52}
+.monotone-example-setup,.monotone-example-result{display:block}
+.monotone-example-panels .monotone-branch-muted{stroke:#6e817a}
+.monotone-example-panels .monotone-branch-red{stroke:var(--monotone-red)}
+.monotone-example-panels .monotone-vertex-red{fill:var(--monotone-red)}
+.monotone-example-comparison .box{margin:0;padding:.56em 0 0;border:0;border-top:1px solid var(--rule);background:none}
+.monotone-example-comparison .monotone-example-note{margin:.35em 0 0}
+.monotone-example-comparison :is(.box p,.monotone-example-note) > span{white-space:nowrap}
+@media(min-width:651px) and (max-height:700px){
+ .monotone-example-panels figure{width:min(100%,30vh)}
+}
+@media(max-width:650px){
+ .monotone-example-panels{grid-template-columns:1fr;gap:1.15em;margin:.7em 0 .9em}
+ .monotone-example-panels > div{max-width:none}
+ .monotone-example-panels figure{width:min(100%,284px)}
+}
 .abstraction-intro{text-align:center}
 .abstraction-intro h1{font-size:clamp(28px,5.35vw,64px);margin:0 0 .7em}
 .abstraction-intro h1 span,h1 .abstraction-heading{display:inline-block;font-size:inherit}

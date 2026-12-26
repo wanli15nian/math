@@ -1,0 +1,74 @@
+/* Graphs, print-source options, and worked examples for the third functions lesson. */
+.power-examples>.eq{margin:0;padding:0;line-height:1.2;text-align:left}
+.power-examples>.eq+.eq{margin-top:.18em}
+.power-examples .eq math,#teacher .power-examples .eq math{
+ font-size:clamp(23px,2.2vw,32px);math-style:normal
+}
+.power-examples msup mfrac>mrow{math-depth:1;font-size:max(19px,1em)}
+@media(max-width:800px) and (max-height:680px){
+ main:has(>#p2:not([hidden])){padding-block:10px}
+ #p2 h1{margin:.16em 0 .38em}
+ #p2 h1 span{display:inline-block;margin:0}
+ #p2>.box{margin:.6em 0}
+}
+.power-rules{display:grid;gap:.55em;max-width:32em}
+.power-rule>.box{margin:0;padding:.24em .65em}
+.power-rule>.box p,.power-exponent-combined p{margin:0}
+.power-rule>p{margin:.12em 0 0;padding-inline-start:calc(.65em + 5px)}
+.power-exponent-combined{margin-top:.55em}
+.power-exponent-equation{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:.15em}
+.power-exponent-steps{display:flex;align-items:baseline;flex-wrap:wrap;gap:.15em}
+.power-rule math,.power-exponent-equation math{math-style:normal}
+.power-rule msup mfrac>mrow,.power-exponent-equation msup mfrac>mrow{
+ math-depth:1;font-size:max(13px,1em)
+}
+@media(max-width:800px){
+ main:has(>section:not([hidden])>.power-rules){padding-block:12px}
+ section:has(>.power-rules) h1{margin:.16em 0 .4em}
+ .power-rules,.power-exponent-combined{font-size:17px}
+ .power-rule>.box{padding-block:.2em}
+}
+@media(min-width:320px) and (max-width:420px){
+ #p4 .power-rule:last-child>p:last-child{
+  font-size:clamp(14px,4.5vw,17px);padding-inline-start:calc(.65 * 17px + 5px);white-space:nowrap
+ }
+}
+@media(max-width:480px) and (max-height:640px){
+ main:has(>#p3:not([hidden])){padding-block:6px}
+ #p3 .power-rules{gap:.35em}
+ #p3 .power-rule>.box{padding-block:.14em}
+ #p3 .power-exponent-combined{margin-top:.35em}
+}
+.power-plots,.power-hook-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55em 1.25em;align-items:center}
+.power-plots{margin:.65em auto 0;max-width:760px;align-items:start}
+.power-plot figure,.power-hook-row figure{max-width:380px;margin:auto}
+.power-plot p{text-align:center;margin:0;padding:0;font-size:.94em}
+.power-legend{display:flex;justify-content:center;gap:.8em;color:var(--green)}
+.power-straight{stroke:#52699a;stroke-dasharray:5 3}
+.power-label-straight{color:#52699a}
+.power-square{stroke:#9e5927}
+.power-label-square{color:#9e5927}
+.power-dash{stroke:#778f88;stroke-width:1.2;stroke-dasharray:4 4;fill:none}
+.power-point-label{font-size:14px;paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+.power-hook-row>.box{margin:.4em 0;min-width:0}
+.example .practice-options{margin:.5em 0}
+.example .power-graph-options,#teacher .power-graph-options{
+ grid-template-columns:repeat(4,minmax(0,1fr));max-width:830px;gap:.55em;margin:.5em 0
+}
+.power-graph-options :is(button,div){
+ display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:.2em;
+ padding:.3em .45em;min-width:0;background:#fff;border:1px solid var(--rule);border-radius:7px
+}
+.power-graph-options span,.power-graph-options img{display:block;width:100%}
+.power-graph-options img{height:clamp(58px,12vh,122px);object-fit:contain}
+.power-graph-options button[aria-pressed="true"]{background:var(--pale);border-color:var(--green)}
+.practice-form[data-positive-radical] input{width:8.5em}
+.example .work .property-curve{stroke-width:2.3}
+#teacher .power-hook-row figure:has(.property-curve){max-width:380px;margin:auto}
+section:has(.power-hook-row) .eq,section:has(.power-plots) .eq{padding-left:0}
+@media(max-width:700px){
+ .power-plots{gap:.3em .55em}
+ .power-hook-row{grid-template-columns:1fr;gap:.2em}
+ .power-hook-row figure svg{max-height:27vh}
+ .example .power-graph-options,#teacher .power-graph-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

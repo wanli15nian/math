@@ -1,0 +1,87 @@
+.think{font-size:clamp(19px,min(1.82vw,2.88vh),27px);line-height:1.58}
+.think h1{font-size:1.58em;letter-spacing:0;margin:.16em 0 .52em;text-wrap:balance}
+.think h1 span{font-size:.49em;margin-left:.45em}
+.think h3{font-size:1em;color:var(--green);margin-bottom:.7em}
+.think .gap{margin-top:1em}
+.think .box{border-width:4px;font-size:.96em}
+.think .math,.think .big,.think i{font-family:"Cambria Math",Cambria,"Times New Roman",serif}
+.think .math{font-size:1.24em;line-height:1.43}
+.think .big{font-size:1.6em;color:var(--green)}
+.think .x{color:#086b5e}.think .y{color:#ae451f}
+.think math{font-family:"Cambria Math",math}
+.roots .big{line-height:1.6}
+.think sup{line-height:0;font-size:.7em}
+.duo,.pair,.trio{display:grid;align-items:center;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:4%}
+.think figure{max-width:485px;justify-self:center}
+.think figure svg{max-height:min(45vh,395px)}
+.think .front svg,.think #helix{max-height:min(49vh,455px)}
+#p1 h1{font-size:clamp(36px,min(4vw,6.8vh),58px);margin-bottom:.06em}
+.front .lead{font-size:1.13em;line-height:1.75;max-width:25em}
+.front nav{margin-top:1.4em}
+.front nav a{display:block;border-top:1px solid var(--rule);padding:.55em 0;font-weight:600}
+.front nav b{color:var(--rust);margin-right:.7em;font:italic 1em Cambria,serif}
+.front nav span{font-size:.78em;float:right;font-weight:400;color:var(--dim);margin-top:.28em}
+.pair,.trio{align-items:stretch;gap:1em;grid-template-columns:repeat(2,minmax(0,1fr));margin:1em 0}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pair>div,.trio>div{border-top:2px solid #86b4a5;background:#fffefa;padding:.8em 1em}
+.pair>div+div{border-color:#cf835a}
+.trio .big{margin:.13em 0}
+.roots strong{color:var(--rust);font-weight:500}
+.think .controls{display:flex;gap:.52em;flex-wrap:wrap;justify-content:center;font-size:.8em;margin:.55em auto}
+.controls button{padding:.35em .72em}
+.controls [aria-pressed=true],#multiply{background:var(--green);border-color:var(--green);color:white}
+.think .pick{justify-content:flex-start;font-size:.9em}
+.think figcaption{color:var(--dim);margin:.55em auto 0;text-wrap:balance}
+.think .slider output{width:4em;font-variant-numeric:tabular-nums}
+.think .slider input{min-height:22px;cursor:pointer}
+#coords,#product{font-variant-numeric:tabular-nums;color:var(--ink)}
+#sign{min-height:3.1em}
+#branch,#liftReadout{font-variant-numeric:tabular-nums}
+.compare{font-size:.9em}
+.compare>div{display:grid;grid-template-columns:.6fr 1fr 1.15fr 1.2fr;gap:1em;padding:.8em 0;border-bottom:1px solid var(--rule)}
+.compare strong:first-child{grid-column:2}
+.compare b{color:var(--rust)}
+@media(max-width:900px){
+ .think{font-size:18px}
+ .front nav span{font-size:.74em}
+ .trio,.pair{gap:.6em}
+ .trio>div,.pair>div{padding:.6em}
+}
+@media(max-width:800px){
+ .duo{grid-template-columns:1fr;gap:1em}
+ .think .front svg{max-height:270px}
+ .think h1 span{margin-left:0;font-size:.59em}
+ .think figure{max-width:400px}
+ .think .math{font-size:1.15em}
+ .think .controls{font-size:16px}
+ #sign{min-height:0}
+ .front nav{margin-top:1em}
+ .compare>div{grid-template-columns:1fr;gap:.38em}
+ .compare>div:first-child{display:none}
+ .compare span:before{color:var(--dim);font-size:.89em;margin-right:.65em}
+ .compare span:nth-child(2):before{content:'原有限制'}
+ .compare span:nth-child(3):before{content:'保留规律'}
+ .compare span:nth-child(4):before{content:'扩展方法'}
+}
+@media(max-width:640px){
+ .pair,.trio{grid-template-columns:1fr}
+ .front .lead{font-size:1.05em}
+ #p1 h1{font-size:clamp(24px,8vw,36px)}
+ .think h1{font-size:1.36em}
+ .trio>div{display:flex;align-items:center;flex-wrap:wrap;gap:.25em .85em}
+ .trio .big{font-size:1.32em}
+ .trio>div p{margin:0}
+ .roots small{width:100%}
+ .controls button{padding:.36em .61em}
+ .think .slider input{width:60%}
+}
+@media(max-width:380px){
+ .front nav span{float:none;display:block;margin-left:2.55em}
+ .think{font-size:17px}
+}
+@media print{
+ #deck:not([hidden]){height:auto}
+ #deck main{display:block;padding:0}
+ #deck section.think[hidden],#deck section.think{display:block!important;break-after:page;font-size:15pt}
+ .think .controls,.think .slider{display:none}
+}

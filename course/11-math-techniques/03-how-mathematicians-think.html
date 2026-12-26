@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数学家是如何思考问题的 · A1 数学</title><style>/* Shared classroom and handout styles, embedded by build_inequalities.py. */
+:root{--ink:#163d36;--green:#096c59;--pale:#edf5eb;--rule:#d2dfd5;--rust:#b44a26;--dim:#536e66;--paper:#fbfaf5}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:18px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+[hidden]{display:none!important}
+a{color:var(--green);text-underline-offset:4px}
+a:hover,summary:hover{color:var(--rust)}
+button,input,select{font:inherit;color:inherit;min-width:0}
+select,button{padding:7px 14px;background:#fffefa;border:1px solid #adbfaf;border-radius:7px;cursor:pointer}
+button:hover:not(:disabled),.card:hover{background:var(--pale);border-color:var(--green)}
+button:disabled{cursor:default;opacity:.4}
+:focus-visible{outline:3px solid #cb7336;outline-offset:3px}
+#deck{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto 3px}
+header,footer{display:flex;align-items:center;gap:18px;font-size:15px;padding:12px 3.5vw;border-bottom:1px solid var(--rule)}
+header a,footer a,nav a,.card{text-decoration:none}
+footer{border-top:1px solid var(--rule);border-bottom:none}
+select{width:min(32vw,315px);text-overflow:ellipsis}
+#count{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--dim)}
+.progress{background:var(--green)}
+main{overflow:auto;display:flex;flex-direction:column;padding:3vh 6vw}
+section{margin:auto;width:100%;max-width:1120px;line-height:1.56;font-size:clamp(21px,1.85vw,29px)}
+h1,h2,h3,h4,p{margin:0;line-height:1.4}
+h1{font-size:1.64em;margin:.24em 0 .55em;letter-spacing:.02em}
+h1 span{font-size:.48em;display:inline-block}
+[lang=en],small,.note,.ref{color:var(--dim);font-weight:400;letter-spacing:0}
+.tag,small,.ref,.note{font-size:clamp(15px,1.1vw,18px)}
+.tag{font-weight:bold;color:var(--green);letter-spacing:.06em}
+p{line-height:1.55;margin:.32em 0;text-wrap:pretty}
+strong,h4{color:var(--green)}
+.box{border-left:5px solid #83bc99;background:var(--pale);padding:.45em .9em;margin:.86em 0}
+.box:last-child{margin-bottom:0}
+.box p{margin:.16em 0}
+.laws{display:grid;gap:1em}
+.laws .box{display:grid;grid-template-columns:8em minmax(0,1fr);align-items:center;margin:0;padding:1em}
+.laws p{font:1.3em/1.35 "Cambria Math",Cambria,serif}
+.laws p{display:grid;grid-template-columns:1fr 2.4em 1fr;white-space:nowrap;margin:0}
+.laws p span:first-child{text-align:right}
+.laws p span:nth-child(2){text-align:center;color:var(--green)}
+.products p{grid-template-columns:1.45fr 2.4em 1fr;align-items:center}
+.products p+p{margin-top:.55em}
+.products math{math-style:normal;justify-self:start}
+.laws .condition{color:var(--rust)}
+.powers .box{display:grid;grid-template-columns:1fr 2.2fr 1.3fr;align-items:center;padding:1em}
+.powers .box div,.powers .box>math{font:1.3em/1.6 "Cambria Math",Cambria,serif;white-space:nowrap}
+.powers .box>math{color:var(--green)}
+@media(max-width:720px){
+ .powers .box{grid-template-columns:1.8fr 1fr;gap:.5em;padding:.75em}
+ .powers strong{grid-column:1/-1}
+ .powers .box div,.powers .box>math{font-size:clamp(16px,4.9vw,22px)}
+}
+.multiply table,.choice-table{border-collapse:collapse;width:100%;margin:1em 0;text-align:center}
+.multiply th,.choice-table thead{background:var(--pale);color:var(--green)}
+.multiply th,.multiply td{padding:.62em 0}
+.multiply th:first-child{width:42%}
+.multiply th+th,.multiply td+td{border-left:4px solid #83bc99}
+.multiply td{border-bottom:1px solid var(--rule);font:1.3em/1.35 "Cambria Math",Cambria,serif;white-space:nowrap}
+.multiply td span{display:inline-block;text-align:left}
+.multiply td:first-child span{width:4.5em}
+.multiply td+td{background:#f2f7ef}
+.multiply td+td span:first-child{width:3em}
+.multiply td+td span:nth-child(2){width:2em;color:var(--green)}
+.multiply td+td span:last-child{width:6.2em}
+.multiply tr:last-child td span:last-child{color:var(--rust)}
+.choice-table th,.choice-table td{padding:.32em .18em;border-bottom:1px solid var(--rule);white-space:nowrap}
+.choice-table td,.choice-table thead th:not(:first-child){font:1.1em/1.35 "Cambria Math",Cambria,serif}
+.choice-table th:first-child{font-size:.85em}
+.choice-table button{padding:.15em .65em}
+form .choice-table tbody tr{cursor:pointer}
+form .choice-table tbody tr:hover,.choice-table tr:has([aria-pressed=true]){background:var(--pale)}
+.choice-table button[aria-pressed=true]{background:var(--green);color:white}
+@media(max-width:720px){
+ .multiply td{font-size:clamp(16px,4.8vw,23px)}
+ .multiply td:first-child span{display:block;margin:auto;text-align:center}
+ .multiply td+td span:first-child,.multiply td+td span:nth-child(2){width:auto;margin-right:.4em}
+ .multiply td+td span:last-child{width:auto}
+ .multiply th:first-child{width:36%}
+ .multiply th{font-size:.9em}
+ .choice-table{font-size:clamp(12px,3.55vw,19px)}
+ .choice-table th,.choice-table td{padding:.55em .06em}
+ .choice-table button{min-width:2em;padding:.3em .1em}
+ #teacher .choice-table{font-size:clamp(11px,3.25vw,17px)}
+}
+@media(max-width:960px){
+ .laws{gap:.75em}
+ .laws .box{display:block;padding:.6em .7em}
+ .laws p{font-size:clamp(18px,5.3vw,25px);line-height:1.35;margin:.35em 0 0;grid-template-columns:1fr 1.65em 1fr}
+ .products p{grid-template-columns:1.7fr 1.65em 1fr}
+}
+@media(max-width:370px){
+ .laws p{font-size:16px}
+}
+.eq,.case,.options,.frac,.fields{font-family:"Cambria Math",Cambria,"Microsoft YaHei",serif}
+.eq{padding-left:1em;font-size:1.1em;line-height:1.4}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.91em;line-height:1.06;margin:0 .12em}
+.frac>span{padding:.07em .18em}
+.frac>span:first-child{border-bottom:1px solid}
+.split{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:4%;align-items:center}
+.cover h1{font-size:clamp(42px,4.5vw,72px);margin:.1em 0}
+.cover p{font:1.15em Georgia,serif;margin:0;color:var(--green)}
+.cover nav{display:grid;margin-top:1.4em;font-size:.85em}
+.cover a{border-bottom:1px solid var(--rule);padding:.33em .1em;display:flex;align-items:center;gap:1em}
+.cover a:hover{background:var(--pale)}
+.cover small{font:italic .86em Georgia;color:var(--rust)}
+.tea{display:grid;place-items:center}
+figure{margin:0;width:100%}
+figure svg{width:100%;display:block;overflow:hidden}
+figure label,.marks{display:flex;gap:12px;justify-content:center;align-items:center;line-height:1.35;font-size:.85em}
+figure input{accent-color:var(--green);width:70%}
+output{font-variant-numeric:tabular-nums;min-width:3.2em}
+.marks{margin:.6em 0}
+.marks button{font-size:.83em;padding:4px 10px}
+figcaption{text-align:center;font-size:.82em;line-height:1.6}
+figcaption b{color:var(--rust)}
+form{margin-top:1em}
+.fields,.options{display:flex;align-items:center;flex-wrap:wrap;gap:.45em 1.15em;margin:.65em 0}
+.fields>span,.options>span{display:inline-flex;align-items:center;gap:.38em}
+.options{background:#f1f3eb;padding:.55em .85em;justify-content:space-between}
+.options:has(>span:nth-child(2):last-child){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr))}
+.entry{display:inline-flex;position:relative;vertical-align:middle;align-items:center;padding-right:1em}
+.entry b{font:bold .8em sans-serif;position:absolute;right:0}
+.entry input{width:4.1em;text-align:center;background:white;border:1px solid #97b7a9;border-bottom:2px solid var(--green);padding:.18em;border-radius:5px;line-height:1.36}
+.entry.range input{width:7.5em}
+.entry[data-ok="yes"]{color:#126541}
+.entry[data-ok="yes"] input{background:#e2f4e7}
+.entry[data-ok="no"]{color:#aa3616}
+.entry[data-ok="no"] input{background:#fff1e7;border-color:#b45726}
+.check{display:flex;align-items:center;gap:14px;font-size:17px;margin:1.4em 0 .25em}
+.check button,#next{color:white;background:var(--green);border-color:var(--green)}
+.check button:hover:not(:disabled),#next:hover:not(:disabled){background:#084f40}
+.note{margin:1.6em 0 1em}
+details{border-top:1px solid var(--rule);padding-top:.5em}
+summary{color:var(--green);font-size:.85em;cursor:pointer}
+.work{font-size:.82em}
+.case{display:grid;grid-template-columns:1fr 1.65fr 1.25fr;gap:.4em;margin:.25em 0}
+.case span:first-child{font-weight:bold}
+#teacher,.catalog{max-width:1040px;padding:36px 5vw 90px;margin:auto}
+article h1{margin:.65em 0;font-size:2em}
+article h2{font-size:1.55em;margin:1.75em 0 .5em}
+article h3{font-size:1.25em;margin:.5em 0}
+article h4{margin:1.05em 0 .35em}
+article nav,.ref{display:flex;flex-wrap:wrap;gap:.65em 1.25em}
+article nav a{text-decoration:underline}
+article article{margin:1.35em 0;padding:1.4em;background:#fffefa;border:1px solid var(--rule);border-radius:9px}
+article,.box,h2{scroll-margin:1em}
+.ref{border-top:1px solid var(--rule);padding-top:1em;margin-top:1.25em;justify-content:space-between}
+.blank{display:inline-block;border-bottom:1px solid;min-width:3em;margin:0 .2em}
+.blank.range{min-width:6em}
+.answer{margin-top:.45em}
+.catalog .tag{margin-top:2em}
+.catalog h1,.card h2{margin:.15em 0 .4em}
+.card{display:block;border:1px solid var(--rule);border-radius:10px;padding:1.25em;background:white;margin:1.5em 0}
+.card p{margin:0;color:var(--dim)}
+.row{display:grid;grid-template-columns:5em 1fr 1fr;gap:1em;padding:.85em 0;border-top:1px solid var(--rule);font-size:16px}
+@media(min-width:801px) and (max-height:820px){
+ main{padding-block:14px}section{font-size:clamp(20px,1.75vw,24px)}.box{margin:.65em 0}
+ .cover a{padding:.23em .1em}.cover nav{margin-top:1em}figure svg{max-height:37vh}.cover svg{max-height:55vh}
+}
+@media(max-width:800px){
+ .split{grid-template-columns:1fr;gap:1em}figure{max-width:440px;margin:auto}
+ main{padding:20px 5vw}section{font-size:19px}h1{font-size:1.5em}h1 span{display:block;font-size:16px;margin-top:.35em}
+ .box{padding:.5em .7em}.eq{font-size:1em;padding:0}
+ .cover a{font-size:18px}.cover h1{font-size:39px}.cover p{font-size:22px}
+ .cover figure{max-width:280px}.fields,.options{gap:.55em 1em}
+ .options{display:grid;grid-template-columns:1fr 1fr;padding:.55em;font-size:.94em}
+ header,footer{font-size:14px;padding:10px 12px;gap:8px}
+ footer button,select{padding:7px 8px}select{width:0;flex:1}
+ .tag,small,.note,.ref{font-size:14px}
+ .case{grid-template-columns:1fr 1fr;gap:.12em .45em;padding:.38em 0}
+ .case span:first-child{grid-column:1/-1}
+ #teacher,.catalog{font-size:17px;padding:20px 4vw 52px}article article{padding:.9em}
+ article h1{font-size:1.6em}.row{display:flex;flex-direction:column;gap:.3em}
+ .work{font-size:.92em}
+}
+@media(max-width:430px){
+ header,footer{font-size:13px;gap:6px}footer button{padding-inline:6px}
+ .case{display:flex;flex-direction:column}.entry input{font-size:18px}
+ form .eq,#teacher .eq{font-size:clamp(16px,4.8vw,19px)}
+ form p .entry.short input{width:3.1em}
+ .options{font-size:16px;gap:10px 5px}
+}
+@media print{body{background:white}#teacher{padding:0}article article,.box{break-inside:avoid}footer,header,.progress{display:none}#deck{display:block}main{overflow:visible}}
+.region{width:100%;max-width:410px;margin:auto;text-align:center}
+.region svg{display:block;width:100%;max-height:48vh}
+.region figcaption{font-size:.78em;color:var(--dim)}
+.work .split,#teacher .split{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1em}
+@media(max-width:800px){
+ .work .split,#teacher .split{grid-template-columns:minmax(0,1fr)}
+ .fields>span{max-width:100%;flex-wrap:wrap}
+ .region svg{max-height:none}
+}
+
+.think{font-size:clamp(19px,min(1.82vw,2.88vh),27px);line-height:1.58}
+.think h1{font-size:1.58em;letter-spacing:0;margin:.16em 0 .52em;text-wrap:balance}
+.think h1 span{font-size:.49em;margin-left:.45em}
+.think h3{font-size:1em;color:var(--green);margin-bottom:.7em}
+.think .gap{margin-top:1em}
+.think .box{border-width:4px;font-size:.96em}
+.think .math,.think .big,.think i{font-family:"Cambria Math",Cambria,"Times New Roman",serif}
+.think .math{font-size:1.24em;line-height:1.43}
+.think .big{font-size:1.6em;color:var(--green)}
+.think .x{color:#086b5e}.think .y{color:#ae451f}
+.think math{font-family:"Cambria Math",math}
+.roots .big{line-height:1.6}
+.think sup{line-height:0;font-size:.7em}
+.duo,.pair,.trio{display:grid;align-items:center;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:4%}
+.think figure{max-width:485px;justify-self:center}
+.think figure svg{max-height:min(45vh,395px)}
+.think .front svg,.think #helix{max-height:min(49vh,455px)}
+#p1 h1{font-size:clamp(36px,min(4vw,6.8vh),58px);margin-bottom:.06em}
+.front .lead{font-size:1.13em;line-height:1.75;max-width:25em}
+.front nav{margin-top:1.4em}
+.front nav a{display:block;border-top:1px solid var(--rule);padding:.55em 0;font-weight:600}
+.front nav b{color:var(--rust);margin-right:.7em;font:italic 1em Cambria,serif}
+.front nav span{font-size:.78em;float:right;font-weight:400;color:var(--dim);margin-top:.28em}
+.pair,.trio{align-items:stretch;gap:1em;grid-template-columns:repeat(2,minmax(0,1fr));margin:1em 0}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pair>div,.trio>div{border-top:2px solid #86b4a5;background:#fffefa;padding:.8em 1em}
+.pair>div+div{border-color:#cf835a}
+.trio .big{margin:.13em 0}
+.roots strong{color:var(--rust);font-weight:500}
+.think .controls{display:flex;gap:.52em;flex-wrap:wrap;justify-content:center;font-size:.8em;margin:.55em auto}
+.controls button{padding:.35em .72em}
+.controls [aria-pressed=true],#multiply{background:var(--green);border-color:var(--green);color:white}
+.think .pick{justify-content:flex-start;font-size:.9em}
+.think figcaption{color:var(--dim);margin:.55em auto 0;text-wrap:balance}
+.think .slider output{width:4em;font-variant-numeric:tabular-nums}
+.think .slider input{min-height:22px;cursor:pointer}
+#coords,#product{font-variant-numeric:tabular-nums;color:var(--ink)}
+#sign{min-height:3.1em}
+#branch,#liftReadout{font-variant-numeric:tabular-nums}
+.compare{font-size:.9em}
+.compare>div{display:grid;grid-template-columns:.6fr 1fr 1.15fr 1.2fr;gap:1em;padding:.8em 0;border-bottom:1px solid var(--rule)}
+.compare strong:first-child{grid-column:2}
+.compare b{color:var(--rust)}
+@media(max-width:900px){
+ .think{font-size:18px}
+ .front nav span{font-size:.74em}
+ .trio,.pair{gap:.6em}
+ .trio>div,.pair>div{padding:.6em}
+}
+@media(max-width:800px){
+ .duo{grid-template-columns:1fr;gap:1em}
+ .think .front svg{max-height:270px}
+ .think h1 span{margin-left:0;font-size:.59em}
+ .think figure{max-width:400px}
+ .think .math{font-size:1.15em}
+ .think .controls{font-size:16px}
+ #sign{min-height:0}
+ .front nav{margin-top:1em}
+ .compare>div{grid-template-columns:1fr;gap:.38em}
+ .compare>div:first-child{display:none}
+ .compare span:before{color:var(--dim);font-size:.89em;margin-right:.65em}
+ .compare span:nth-child(2):before{content:'原有限制'}
+ .compare span:nth-child(3):before{content:'保留规律'}
+ .compare span:nth-child(4):before{content:'扩展方法'}
+}
+@media(max-width:640px){
+ .pair,.trio{grid-template-columns:1fr}
+ .front .lead{font-size:1.05em}
+ #p1 h1{font-size:clamp(24px,8vw,36px)}
+ .think h1{font-size:1.36em}
+ .trio>div{display:flex;align-items:center;flex-wrap:wrap;gap:.25em .85em}
+ .trio .big{font-size:1.32em}
+ .trio>div p{margin:0}
+ .roots small{width:100%}
+ .controls button{padding:.36em .61em}
+ .think .slider input{width:60%}
+}
+@media(max-width:380px){
+ .front nav span{float:none;display:block;margin-left:2.55em}
+ .think{font-size:17px}
+}
+@media print{
+ #deck:not([hidden]){height:auto}
+ #deck main{display:block;padding:0}
+ #deck section.think[hidden],#deck section.think{display:block!important;break-after:page;font-size:15pt}
+ .think .controls,.think .slider{display:none}
+}
+
+#deck header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 3vw;font-size:14px;line-height:1.5}
+#deck header nav{display:flex;align-items:center;gap:10px;white-space:nowrap}
+#deck header button{padding:8px 13px;border-radius:8px}
+@media(max-width:720px){
+ #deck header{padding:8px 12px;gap:6px}
+ #deck header nav{gap:8px;font-size:13px}
+ #deck header button{padding:6px 10px}
+}
+@media(max-width:380px){
+ #deck header{font-size:12px;padding:7px 8px}
+ #deck header nav{font-size:12px;gap:6px}
+ #deck header button{padding:5px 7px}
+}
+@media(max-height:740px){
+ #deck header{padding-block:6px}
+}
+form .note{font-size:17px;color:#536e66;line-height:1.5;margin:10px 0}
+form .palette,form .marking{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0}
+form .palette button{font:18px/1.25 "Cambria Math","Microsoft YaHei",serif;min-width:37px;padding:5px 9px;color:#163d36;background:#fffefa;border:1px solid #adbfaf}
+form .palette button:hover{background:#e1efe7;color:#096c59}
+form .marking{font-size:17px;gap:14px;margin:14px 0 0}
+form .marking button{background:#096c59;color:white;border-color:#096c59}
+form .marking button:hover{background:#10594e}
+form :is(.entry,.slot){position:relative;gap:0;padding-right:0}
+form :is(.entry,.slot) b{position:absolute;right:5px;pointer-events:none;font:14px/1.3 "Microsoft YaHei",sans-serif;width:auto}
+form [data-mark="right"] b{color:#166f61}
+form [data-mark="wrong"] b{color:#9b351d}
+form [data-mark="pending"] b{inset:50% 0 auto;transform:translateY(-50%);text-align:center;color:#536e66}
+form :is([data-mark="right"],[data-mark="wrong"]) input{padding-right:20px}
+form .field:has(.ratio) [data-mark] input{padding-right:.5em}
+form .field:has(.ratio) [data-mark] b{top:100%;bottom:auto;left:0;right:0;transform:none;width:auto;text-align:center}
+form .field:has(.ratio) + .palette{margin-top:1.2em}
+form input[data-kind="区间"],form .entry.range input{width:10em;max-width:70vw}
+form input[data-union]{width:14em}
+form input[data-kind="数值"]{width:4.5em}
+form :is(.entry,.slot) input{height:2em}
+@media(max-width:720px){
+ form .palette{gap:4px}
+ form .palette button{min-width:32px;padding-inline:6px;font-size:17px}
+ form .marking,form .note{font-size:15px}
+ form input[data-kind="区间"],form .entry.range input{width:min(10em,68vw)}
+ form input[data-union]{width:76vw}
+}
+@media(min-width:900px) and (max-height:850px){
+ .practice:has(.worked-answer[open]) form{display:flex;flex-wrap:wrap;gap:.3em 1em;align-items:center}
+ .practice:has(.worked-answer[open]) form p{width:100%}
+ .practice:has(.worked-answer[open]) form :is(.field,.palette,.marking){margin:0}
+ .practice:has(.worked-answer[open]) form .note{display:none}
+ .practice:has(.worked-answer[open]) form .field:has(.ratio){margin-bottom:.65em}
+ section:has(.choice-table) form{margin-top:.4em}
+ section:has(.choice-table) .choice-table{margin:.5em 0}
+ section:has(.work .region):has(details[open]){font-size:19px}
+ section:has(.work .region):has(details[open]) :is(.note,h1,p){margin-block:.16em}
+ .work .region svg{max-height:36vh}
+}
+</style></head><body><div id="deck">
+    <header><strong>03 · 数学家是如何思考问题的</strong>
+<nav aria-label="课程导航"><a href="index.html">本章目录</a>
+<button type="button" id="cover" onclick="location.hash='p1'">封面</button>
+<a hidden id="guide" href="?teacher#teacher" target="_blank" rel="noopener"></a></nav></header>
+    <main><section class="think" id="p1" hidden>
+    <div class="tag">第 11 章　/　数学技巧　·　专题</div>
+    <h1>数学家是如何思考问题的 <span lang="en"></span></h1>
+<div class="duo front"><div><p class="lead">遇到旧定义的局限，数学家会先想清楚要保留哪些规律，再尝试扩展定义、检验边界。</p>
+<nav aria-label="三个例子">
+<a href="#p2"><b>01</b> 三角函数 <span>从锐角到任意角</span></a>
+<a href="#p6"><b>02</b> 虚数 <i>i</i> <span>从一条数轴到一个平面</span></a>
+<a href="#p10"><b>03</b> 幂函数与黎曼曲面 <span>把圈数记下来</span></a>
+</nav></div>
+<figure><svg id="hero" role="img" viewBox="0 0 440 410" aria-label="螺旋曲面上不同高度的点，投影在同一位置"></svg></figure></div></section><section class="think" id="p2" hidden>
+    <div class="tag">01　/　三角函数　·　演示</div>
+    <h1>两个 60°，转出了锐角的范围 <span lang="en">Unit circle</span></h1>
+<div class="duo"><div>
+<p>在直角三角形里，取斜边长为 1。</p>
+<p>锐角的余弦等于邻边长，正弦等于对边长。</p>
+<p class="gap">画一个半径为 1 的圆。从 (1, 0) 出发，先转 60°，再转 60°。留意哪个坐标变了号。</p>
+<div class="box"><p>在单位圆上，用终点的坐标定义</p>
+<p class="math"><b class="x">cos θ = x</b>　　 <b class="y">sin θ = y</b></p></div>
+<p id="sign"></p></div>
+<figure><svg id="circle" viewBox="0 0 420 320" role="img"></svg>
+<div class="controls"><button data-angle="60">60°</button><button data-angle="120">120°</button>
+<button data-angle="-60">−60°</button><button data-angle="420">420°</button></div>
+<label class="slider">θ <input id="angle" type="range" min="-180" max="540" step="1" value="60"><output id="degrees" for="angle"></output></label>
+<figcaption id="coords"></figcaption></figure></div></section><section class="think" id="p3" hidden>
+    <div class="tag">01　/　三角函数　·　推导</div>
+    <h1>把角度相加，就等于接着转 <span lang="en">Angle addition</span></h1>
+<div class="duo"><div>
+<p>先转 60°，终点在右上方。</p>
+<p class="math">P = (1/2, √3/2)</p>
+<p class="gap">再转 60°，终点与 P 关于纵轴对称。<br>横坐标变号，纵坐标不变。</p>
+<p class="math">Q = (−1/2, √3/2)</p>
+<div class="box"><p class="math">cos 120° = −1/2</p><p class="math">sin 120° = √3/2</p></div>
+</div>
+<figure><svg id="twice" viewBox="0 0 420 320" role="img" aria-label="单位圆上六十度和一百二十度两点关于纵轴对称"></svg>
+<figcaption>两次各转 60°，与一次转 120° 到达同一点。</figcaption></figure></div></section><section class="think" id="p4" hidden>
+    <div class="tag">01　/　三角函数　·　推导</div>
+    <h1>为什么定义域可以取遍实数？ <span lang="en">Extension</span></h1>
+<div class="trio">
+<div><small>逆时针</small><p class="big">+60°</p><p>沿正方向转。</p></div>
+<div><small>顺时针</small><p class="big">−60°</p><p>沿相反方向转。</p></div>
+<div><small>多转一圈</small><p class="big">420°</p><p>与 60° 的终点重合。</p></div>
+</div>
+<p>任意正角 θ 都能分成 n 份。只要 n 足够大，每份 θ/n 都是锐角。</p>
+<p>把这些小角依次转完，就能确定终点。负角反向转，零角停在 (1, 0)。</p>
+<div class="box">每个实数角都有唯一的终点，所以正弦、余弦都能定义在 ℝ 上。<br>多转一整圈，两个坐标都不变。</div></section><section id="p5" data-num="" hidden class="tea"><svg viewBox="0 0 122 120" width="112" role="img" aria-label="休息">
+        <g fill="none" stroke="#719586" stroke-width="3" stroke-linecap="round">
+        <path d="M18 48H94V66Q94 94 66 94H46Q18 94 18 66Z M94 55C121 48 121 82 92 79 M10 102H107"/>
+        <path d="M41 37C51 27 30 23 42 12 M57 37C68 24 45 20 58 5 M73 37C83 27 62 23 74 12"/></g></svg></section><section class="think" id="p6" hidden>
+    <div class="tag">02　/　虚数 i　·　提出问题</div>
+    <h1>实数中没有平方等于 −1 的数 <span lang="en">Imaginary unit</span></h1>
+<div class="duo"><div>
+<p>正数乘正数、负数乘负数，结果都为正。零的平方是零。</p>
+<p class="math gap">对一切实数 x，x² ≥ 0。</p>
+<p>所以方程 x² = −1 在实数中无解。</p>
+<div class="box"><p>试着加入一个新数 <i>i</i>，要求 <i>i</i>² = −1，同时保留原来的加法、乘法和分配律。</p></div>
+<p>要证明这样做可行，可以用已有的实数把它构造出来。</p></div>
+<figure><svg id="square" viewBox="0 0 420 320" role="img" aria-label="实数上抛物线 y 等于 x 的平方始终在直线 y 等于负一的上方"></svg>
+<figcaption>两条图线没有交点。</figcaption></figure></div></section><section class="think" id="p7" hidden>
+    <div class="tag">02　/　虚数 i　·　构造</div>
+    <h1>用两个实数构造一个复数 <span lang="en">Complex numbers</span></h1>
+<p>用 (a, b) 表示 a + b<i>i</i>。原来的实数 a 写成 (a, 0)，新数 <i>i</i> 写成 (0, 1)。</p>
+<div class="pair">
+<div><h3>保留分配律，乘法就得这样算</h3>
+<p class="math">(a + b<i>i</i>)(c + d<i>i</i>)</p>
+<p class="math">= ac + (ad + bc)<i>i</i> + bd<i>i</i>²</p>
+<p class="math">= (ac − bd) + (ad + bc)<i>i</i></p></div>
+<div><h3>把它用作实数对的乘法定义</h3>
+<p class="math">(a, b) · (c, d)</p><p class="math">= (ac − bd, ad + bc)</p>
+<p>加法只需把对应的坐标相加。</p></div></div>
+<div class="box"><p>检验原来的数　 (a, 0) · (c, 0) = (ac, 0)</p>
+<p>检验新加入的数　 (0, 1) · (0, 1) = (−1, 0)，正好就是 −1。</p></div></section><section class="think" id="p8" hidden>
+    <div class="tag">02　/　虚数 i　·　演示</div>
+    <h1>乘一次 i，逆时针转 90° <span lang="en">Quarter turn</span></h1>
+<div class="duo"><div>
+<p>由刚才的乘法定义，</p>
+<p class="math">(a, b) · (0, 1) = (−b, a)。</p>
+<p>这正是把平面上的点绕原点逆时针转 90° 的坐标变化。</p>
+<p class="gap">从 1 出发，连续乘两次 <i>i</i>。</p>
+<p class="big">1　→　<i>i</i>　→　−1</p>
+<div class="box">两次转 90°，合起来转 180°。<br>代数上，同一个事实写成 <i>i</i>² = −1。</div></div>
+<figure><svg id="quarter" viewBox="0 0 420 320" role="img"></svg>
+<figcaption id="product" aria-live="polite"></figcaption>
+<div class="controls"><button id="restart">回到 1</button><button id="multiply">再乘一次 i</button></div></figure></div></section><section id="p9" data-num="" hidden class="tea"><svg viewBox="0 0 122 120" width="112" role="img" aria-label="休息">
+        <g fill="none" stroke="#719586" stroke-width="3" stroke-linecap="round">
+        <path d="M18 48H94V66Q94 94 66 94H46Q18 94 18 66Z M94 55C121 48 121 82 92 79 M10 102H107"/>
+        <path d="M41 37C51 27 30 23 42 12 M57 37C68 24 45 20 58 5 M73 37C83 27 62 23 74 12"/></g></svg></section><section class="think" id="p10" hidden>
+    <div class="tag">03　/　幂函数与黎曼曲面　·　辨析</div>
+    <h1>指数约分，定义域会变吗？ <span lang="en">Rational powers</span></h1>
+<p>考察幂函数 <i>f</i>(x) = x<sup>2/6</sup>。因为 2/6 与 1/3 是同一个数，约分本身不能改变定义域。</p>
+<p>容易混淆的是下面三个式子。取 x = −8，逐个按实数根式计算。</p>
+<div class="trio roots">
+<div><small>先开六次方，再平方</small><p class="big"><math><msup><mrow><mo>(</mo><mroot><mi>x</mi><mn>6</mn></mroot><mo>)</mo></mrow><mn>2</mn></msup></math></p><p>x ≥ 0</p><strong>没有实数值</strong></div>
+<div><small>先平方，再取非负六次根</small><p class="big"><math><mroot><msup><mi>x</mi><mn>2</mn></msup><mn>6</mn></mroot></math></p><p>x ∈ ℝ</p><strong><math><mroot><mn>64</mn><mn>6</mn></mroot><mo>=</mo><mn>2</mn></math></strong></div>
+<div><small>直接取实立方根</small><p class="big"><math><mroot><mi>x</mi><mn>3</mn></mroot></math></p><p>x ∈ ℝ</p><strong><math><mroot><mrow><mo>−</mo><mn>8</mn></mrow><mn>3</mn></mroot><mo>=</mo><mo>−</mo><mn>2</mn></math></strong></div>
+</div>
+<div class="box">按最简分数的实根约定，x<sup>2/6</sup> = x<sup>1/3</sup> = <math><mroot><mi>x</mi><mn>3</mn></mroot></math>。<br>若原式是 <math><msup><mrow><mo>(</mo><mroot><mi>x</mi><mn>6</mn></mroot><mo>)</mo></mrow><mn>2</mn></msup></math>，化简成 <math><mroot><mi>x</mi><mn>3</mn></mroot></math> 时仍须保留 x ≥ 0。</div></section><section class="think" id="p11" hidden>
+    <div class="tag">03　/　幂函数与黎曼曲面　·　反例</div>
+    <h1>换成复数，能让开方总是撤销平方吗？ <span lang="en">Counterexample</span></h1>
+<p>要求每个数只选一个平方根，同时希望对所有 z 都有 (z²)<sup>1/2</sup> = z。</p>
+<div class="pair">
+<div><h3>从 1 出发</h3><p class="big">1² = 1</p><p>要回到起点，就得选 <b class="x">1</b>。</p></div>
+<div><h3>从 −1 出发</h3><p class="big">(−1)² = 1</p><p>要回到起点，就得选 <b class="y">−1</b>。</p></div>
+</div>
+<p>两次开方拿到的输入都是 1。单看 1，无法判断平方前用的是哪个数。</p>
+<div class="box">平方把两个不同的输入变成了同一个结果。即使允许复数，也没有单值函数能把这两次平方都倒回去。</div></section><section class="think" id="p12" hidden>
+    <div class="tag">03　/　幂函数与黎曼曲面　·　推导</div>
+    <h1>终点相同，角度除以二以后呢？ <span lang="en">Argument</span></h1>
+<div class="duo"><div>
+<p>复数到原点的距离叫模长，从正实轴转过的角度叫辐角。</p>
+<p>乘以 <i>i</i> 会转 90°。一般地，乘以单位圆上辐角为 θ 的数，就会转 θ。</p>
+<p>所以平方时角度加倍，求平方根时角度减半。</p>
+<div class="box"><p class="x">60° ÷ 2 = 30°</p><p class="y">420° ÷ 2 = 210°</p></div>
+<p>少记一圈，开平方后就差了半圈。</p>
+<details><summary>为什么乘以单位圆上的数会旋转？</summary>
+<div class="work"><p>设 z 在单位圆上，辐角为 θ。乘以 z，把 1 变成 z，把 <i>i</i> 变成 <i>i</i>z。</p>
+<p>由上节可知，<i>i</i>z 就是 z 再转 90°。所以两根单位轴向量都转了 θ，长度仍为 1。</p>
+<p>由分配律，(a + b<i>i</i>)z = az + b(<i>i</i>z)。沿这两个新方向仍分别走 a 和 b，整个点也就转了 θ。</p></div></details></div>
+<figure><svg id="halves" viewBox="0 0 420 320" role="img" aria-label="六十度和四百二十度终点相同。角度减半后三十度和二百一十度是对径点"></svg>
+<figcaption>两个对径点平方后，都会到达同一个点。</figcaption></figure></div></section><section class="think" id="p13" hidden>
+    <div class="tag">03　/　幂函数与黎曼曲面　·　演示</div>
+    <h1>在黎曼曲面上，转一圈就上升一层 <span lang="en">Riemann surface</span></h1>
+<div class="duo"><div>
+<p>把许多张去掉原点的复平面沿正实轴剪开。每张的末边接到下一张的起边。</p>
+<p>在这个<b>对数黎曼曲面</b>上，用 (r, θ) 记录到原点的距离和累计角度。角度不再对 360° 取余。</p>
+<p class="gap">固定 r = 1，试着多转一圈。对照曲面上的点和下方的投影。</p>
+<div class="box" id="liftReadout" aria-live="polite"></div>
+</div>
+<figure><svg id="helix" viewBox="0 0 440 410" role="img"></svg>
+<div class="controls"><button id="down">−360°</button><button id="up">+360°</button></div>
+<figcaption>高度表示累计角度。图中只画出有限的几层。</figcaption></figure></div></section><section class="think" id="p14" hidden>
+    <div class="tag">03　/　幂函数与黎曼曲面　·　推导</div>
+    <h1>保留累计角度，再算一次 <span lang="en">Powers on the surface</span></h1>
+<p>把曲面上的点记为 Z = (r, θ)，其中 r &gt; 0。对实数 a，规定 Z<sup>a</sup> = (r<sup>a</sup>, aθ)。</p>
+<p>选 Z = (8, 540°)，它在复平面上的投影是 −8。比较两种算法。</p>
+<div class="pair">
+<div><h3>先平方，再开六次方</h3>
+<p class="math">Z² = (64, <b class="y">1080°</b>)</p>
+<p class="math">(Z²)<sup>1/6</sup> = (2, 180°)</p></div>
+<div><h3>直接把指数约成 1/3</h3>
+<p class="math">Z<sup>1/3</sup> = (8<sup>1/3</sup>, 540° ÷ 3)</p>
+<p class="math">　　 = (2, 180°)</p></div></div>
+<div class="box">两条路线都投影到 −2。如果中途把 1080° 换成 0°，再除以 6 就只剩 0°，投影变成了 +2。</div></section><section class="think" id="p15" hidden>
+    <div class="tag">03　/　幂函数与黎曼曲面　·　演示</div>
+    <h1>为什么刚才特意选了 540°？ <span lang="en">Choosing a lift</span></h1>
+<p>同一个 −8，对应曲面上许多不同的起点。每多记一整圈，开立方后就多转 120°。</p>
+<div class="duo"><div>
+<div class="controls pick"><button data-start="-180">−180°</button><button data-start="180">180°</button><button data-start="540">540°</button></div>
+<div id="branch" class="box" aria-live="polite"></div>
+<p>选 540° 时，角度除以 3 后正好是 180°，终点落在负实轴上。</p>
+<p>给定曲面上的起点，结果唯一。只给复数 −8，就有三个不同的复立方根。</p></div>
+<figure><svg id="cube" viewBox="0 0 420 320" role="img"></svg>
+<figcaption>三个立方根的模长都是 2。</figcaption></figure></div></section><section class="think" id="p16" hidden>
+    <div class="tag">第 11 章　/　数学技巧　·　回顾</div>
+    <h1>三个例子，同一种追问 <span lang="en">What stays the same?</span></h1>
+<div class="compare">
+<div><strong>原来的限制</strong><strong>要保留的规律</strong><strong>怎样扩展</strong></div>
+<div><b>三角函数</b><span>两个锐角的和可能超出锐角范围。</span><span>先后转两次，等于一次转过两角之和。</span><span>用单位圆的坐标定义任意角的正弦、余弦。</span></div>
+<div><b>虚数 <i>i</i></b><span>实数的平方不可能为负。</span><span>实数的加法、乘法和分配律仍然成立。</span><span>用实数对构造复数，让乘以 <i>i</i> 表示转 90°。</span></div>
+<div><b>幂函数</b><span>只看平方后的终点，无法恢复起点。</span><span>先平方再开平方，能回到原来的点。</span><span>对非零复数，在对数黎曼曲面上保留累计角度。</span></div>
+</div>
+<div class="box">觉得一条例外“不够美”，可以从这里开始追问。最后还要用构造说明什么做得到，用反例说明什么做不到。</div></section></main>
+    <footer><select aria-label="跳转到页面"><option value="1">01　数学家是如何思考问题的</option><option value="2">02　两个 60°，转出了锐角的范围</option><option value="3">03　把角度相加，就等于接着转</option><option value="4">04　为什么定义域可以取遍实数？</option><option value="5">05　休息</option><option value="6">06　实数中没有平方等于 −1 的数</option><option value="7">07　用两个实数构造一个复数</option><option value="8">08　乘一次 i，逆时针转 90°</option><option value="9">09　休息</option><option value="10">10　指数约分，定义域会变吗？</option><option value="11">11　换成复数，能让开方总是撤销平方吗？</option><option value="12">12　终点相同，角度除以二以后呢？</option><option value="13">13　在黎曼曲面上，转一圈就上升一层</option><option value="14">14　保留累计角度，再算一次</option><option value="15">15　为什么刚才特意选了 540°？</option><option value="16">16　三个例子，同一种追问</option></select>
+    <span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></footer>
+    <div class="progress"></div></div><article id="teacher" hidden><a href="03-how-mathematicians-think.html">← 学生课件</a>
+    <h1>数学家是如何思考问题的 · 教学提示</h1><nav><a href="#n2">三角函数</a><a href="#n6">虚数 i</a><a href="#n10">幂函数与黎曼曲面</a></nav><article id="n1"><small>第 1 页</small><h3>数学家是如何思考问题的</h3><p>这是一种常见的数学思路。三个例子分别改变函数的定义域、数的运算对象、计算中保留的信息。按数学上的动机讲解，不把它当作发现史。</p><div class="ref"><a href="03-how-mathematicians-think.html#p1">返回本页演示</a><a href="#teacher">目录 ↑</a></div></article><article id="n2"><small>第 2 页</small><h3>两个 60°，转出了锐角的范围</h3><p>先在 60° 处看斜边为 1 的直角三角形。再切到 120°，强调长度始终非负，而横坐标可以为负。420° 与 60° 的终点相同，给第三个例子留一个线索。</p><div class="ref"><a href="03-how-mathematicians-think.html#p2">返回本页演示</a><a href="#teacher">目录 ↑</a></div></article><article id="n3"><small>第 3 页</small><h3>把角度相加，就等于接着转</h3><p>先从对称关系得到结果，不用尚未推广的和角公式。若已学公式，可交叉验证 cos(60° + 60°) = (1/2)² − (√3/2)² = −1/2。</p><div class="ref"><a href="03-how-mathematicians-think.html#p3">返回本页演示</a><a href="#teacher">目录 ↑</a></div></article><article id="n4"><small>第 4 页</small><h3>为什么定义域可以取遍实数？</h3><p>这里用度数表示角。改用弧度时一圈为 2π。单位圆给出了扩展的存在性。要求保持旋转的复合规律，就能用锐角的重复旋转和逆旋转确定所有新值。正切仍须排除余弦为零的角。</p><div class="ref"><a href="03-how-mathematicians-think.html#p4">返回本页演示</a><a href="#teacher">目录 ↑</a></div></article><article id="n6"><small>第 6 页</small><h3>实数中没有平方等于 −1 的数</h3><p>把“在实数中无解”说完整。写下 i² = −1 只提出了要求。下一页用实数对给出具体模型来验证。</p><div class="ref"><a href="03-how-mathematicians-think.html#p6">返回本页演示</a><a href="#teacher">目录 ↑</a></div></article><article id="n7"><small>第 7 页</small><h3>用两个实数构造一个复数</h3><p>左边是假定所需性质后推导候选规则，右边才是独立的定义。用实数的运算律展开可以验证结合律和分配律。非零数 (a,b) 的乘法逆元是 (a,−b)/(a²+b²)。也可指出 (0,−1) 的平方同样是 (−1,0)。</p><div class="ref"><a href="03-how-mathematicians-think.html#p7">返回本页演示</a><a href="#teacher">目录 ↑</a></div></article><article id="n8"><small>第 8 页</small><h3>乘一次 i，逆时针转 90°</h3><p>从 1 开始按四次。到 −1 时强调两次乘法的合成，到 1 时强调四次旋转回到原点右侧的起点。新数系保留了域运算，却不可能有和这些运算相容的全序，因为有序域中的平方都非负。</p><div class="ref"><a href="03-how-mathematicians-think.html#p8">返回本页演示</a><a href="#teacher">目录 ↑</a></div></article><article id="n10"><small>第 10 页</small><h3>指数约分，定义域会变吗？</h3><p>先让学生说清原式究竟是有理数幂，还是明确写了先后次序的根式。最简分数约定对负底数只允许奇分母。若教材只在正底数上讨论幂运算法则，约分也不能擅自扩大教材所设的范围。</p><div class="ref"><a href="03-how-mathematicians-think.html#p10">返回本页演示</a><a href="#teacher">目录 ↑</a></div></article><article id="n11"><small>第 11 页</small><h3>换成复数，能让开方总是撤销平方吗？</h3><p>同一个输入必须有唯一的函数值。这里排除了在整个复平面上为平方构造左逆的可能性。实数上的算术平方根满足 √(x²) = |x|。</p><div class="ref"><a href="03-how-mathematicians-think.html#p11">返回本页演示</a><a href="#teacher">目录 ↑</a></div></article><article id="n12"><small>第 12 页</small><h3>终点相同，角度除以二以后呢？</h3><p>复数的模长是到原点的距离。把 (cos θ, sin θ) 与自身相乘，得 (cos²θ − sin²θ, 2 sin θ cos θ)，由倍角公式即为 (cos 2θ, sin 2θ)。相差 360° 的角度除以 n 后相差 360°/n。</p><div class="ref"><a href="03-how-mathematicians-think.html#p12">返回本页演示</a><a href="#teacher">目录 ↑</a></div></article><article id="n13"><small>第 13 页</small><h3>在黎曼曲面上，转一圈就上升一层</h3><p>图是对数黎曼曲面局部的示意。曲面上下无限延伸，中心轴不在曲面上。图中用角度制便于阅读，数学上常用弧度。上一例的 (a,b) 是直角坐标，这里的 (r,θ) 是带累计角度的极坐标。各层之间连续相接。</p><div class="ref"><a href="03-how-mathematicians-think.html#p13">返回本页演示</a><a href="#teacher">目录 ↑</a></div></article><article id="n14"><small>第 14 页</small><h3>保留累计角度，再算一次</h3><p>选 540° 是为了得到熟悉的实立方根。两条路径的起点必须是曲面上的同一个点。对任意实数 a,b，(Zᵃ)ᵇ = ((rᵃ)ᵇ,b(aθ)) = (rᵃᵇ,abθ)，因为 r 始终为正。中间不能先投影再任意选层。</p><div class="ref"><a href="03-how-mathematicians-think.html#p14">返回本页演示</a><a href="#teacher">目录 ↑</a></div></article><article id="n15"><small>第 15 页</small><h3>为什么刚才特意选了 540°？</h3><p>三个根分别是 1 − √3 i、1 + √3 i 和 −2。相差 1080° 的两个起始角除以 3 后恰好相差 360°，所以不会有第四个不同的投影。引入曲面没有给普通复平面上的幂指定唯一的分支。</p><div class="ref"><a href="03-how-mathematicians-think.html#p15">返回本页演示</a><a href="#teacher">目录 ↑</a></div></article><article id="n16"><small>第 16 页</small><h3>三个例子，同一种追问</h3><p>三种限制性质不同。锐角函数的原定义有范围限制，实数域缺少某些方程的根，平方映射则丢失了信息。不要把它们都说成逻辑矛盾，也不要把“完备性”当成这些问题的统一术语。</p><div class="ref"><a href="03-how-mathematicians-think.html#p16">返回本页演示</a><a href="#teacher">目录 ↑</a></div></article></article><script>'use strict';
+const one = s => document.querySelector(s);
+const pages = [...document.querySelectorAll('main section')];
+const pageMenu = one('footer select');
+let page = 1;
+function showPage() {
+  const target = Number(location.hash.match(/^#p(\d+)$/)?.[1]);
+  page = pages[target-1] ? target : 1;
+  const current = pages[page-1];
+  pages.forEach(p => p.hidden = p !== current);
+  pageMenu.value = page;
+  one('#prev').disabled = page === 1;
+  one('#next').disabled = page === pages.length;
+  one('#count').textContent = page + ' / ' + pages.length;
+  one('.progress').style.width = page / pages.length * 100 + '%';
+  one('main').scrollTop = 0;
+  one('#guide').href = '?teacher#' + (current.dataset.num ? 'q' + current.dataset.num : document.getElementById('n'+page) ? 'n'+page : 'teacher');
+}
+function turn(to) {
+  if (pages[to-1]) location.hash = 'p' + to;
+}
+
+const green = '#087967', grey = '#59766e', orange = '#bc4c24', ink = '#143f38';
+const fmt = v => String(Number(v.toFixed(4))).replace('-','−');
+const path = (d,c,w=2,attrs='') => '<path d="'+d+'" stroke="'+c+'" fill="none" stroke-width="'+w+'" stroke-linecap="round" '+attrs+'/>';
+const line = (x,y,u,v,c=grey,w=1.6,dash=false) =>
+  path('M'+x+' '+y+'L'+u+' '+v,c,w,dash?'stroke-dasharray="6 6"':'');
+const label = (x,y,t,c=ink,size=19) =>
+  '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-family="Cambria, Microsoft YaHei, serif" text-anchor="middle">'+t+'</text>';
+const dot = (x,y,c=orange,r=6) =>
+  '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#fbfaf5" stroke-width="2"/>';
+function draw(fig) {
+  const svg = fig.querySelector('svg'), mode = fig.dataset.plot;
+  function render(desc,html) {
+    svg.setAttribute('aria-label',desc);
+    svg.innerHTML = html;
+  }
+  if (mode === 'opening') {
+    let html = '';
+    for (let i=0;i<2;i++) {
+      const x = 114+232*i, y=i?65:229, c=i?orange:green;
+      html += line(x-100,147,x+100,147)+line(x,32,x,255,grey,1.5,true)
+        +path(i?'M256 234Q346 -104 436 234':'M24 60Q114 398 204 60',c,4)
+        +dot(x,y,c)+label(x,298,i?'a < 0':'a > 0',c,25);
+    }
+    render('左图开口向上，顶点最低。右图开口向下，顶点最高。',html);
+  } else if (mode === 'cover') {
+    // Pixel coordinates X=155+64x, Y=156-32y. The quadratic Bézier is exact.
+    let html = '';
+    for(let x=27;x<=420;x+=64) html+=line(x,18,x,315,'#dfe9e0',1);
+    for(let y=28;y<=315;y+=32) html+=line(18,y,424,y,'#dfe9e0',1);
+    html += line(12,156,439,156) + path('M429 150L439 156L429 162',grey)
+      + line(155,319,155,9) + path('M149 20L155 9L161 20',grey)
+      + label(447,178,'x') + label(137,21,'y') + label(139,178,'O')
+      + line(219,17,219,321,orange,1.7,true)
+      + path('M39.8 33.12Q219 534.88 398.2 33.12',green,4)
+      + dot(91,156,green) + dot(347,156,green) + dot(219,284);
+    render('开口向上的抛物线',html);
+  } else {
+    const input = fig.querySelector('input');
+    function update() {
+      const v=Number(input.value), fixed = mode==='axis';
+      const h=fixed?v:0, l=fixed?-1:v, r=fixed?3:v+2;
+      const near=Math.max(l,Math.min(h,r));
+      const far=h===(l+r)/2 ? [l,r] : [h<(l+r)/2?r:l];
+      const f=x=>(x-h)**2, X=x=>230+55*(x-(fixed?1:0)), Y=x=>226-f(x)*(fixed?7.7:21);
+      const curve=(a,b,c,w)=>path('M'+X(a)+' '+Y(a)+'Q'+X((a+b)/2)+' '+(2*Y((a+b)/2)-(Y(a)+Y(b))/2)+' '+X(b)+' '+Y(b),c,w);
+      let html=line(14,226,446,226)+label(448,247,'x')
+        +line(X(h),34,X(h),235,grey,1.7,true)+label(X(h),22,'x = '+fmt(h),ink,18)
+        +curve(h-(fixed?5:3),h+(fixed?5:3),'#c4d4ce',3)
+        +curve(l,r,green,5)+line(X(l),268,X(r),268,green,4);
+      for (const x of [l,r]) html+=line(X(x),Y(x),X(x),232,green,1.2,true)
+        +dot(X(x),268,green,5)+label(X(x),255,fmt(x),green,18)+dot(X(x),Y(x),green,5);
+      html+=dot(X(near),Y(near),green,7);
+      for (const x of far) html+=dot(X(x),Y(x),orange,7);
+      const readout = '<b>最大值 '+fmt(f(far[0]))+'，x = '+far.map(fmt).join(' 或 ')+'</b><br>最小值 '+fmt(f(near))+'，x = '+fmt(near);
+      fig.querySelector('output').value=fmt(v);
+      fig.querySelector('figcaption').innerHTML=readout;
+      render('区间 ['+fmt(l)+', '+fmt(r)+']，对称轴 x = '+fmt(h),html);
+    }
+    input.oninput=update;
+    for(const btn of fig.querySelectorAll('button')) btn.onclick=()=>{input.value=btn.dataset.val;update()};
+    update();
+  }
+}
+if (new URLSearchParams(location.search).has('teacher')) {
+  one('#deck').hidden = true;
+  one('#teacher').hidden = false;
+  document.title = one('#teacher h1').textContent;
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+} else {
+  document.querySelectorAll('figure[data-plot]').forEach(draw);
+  pageMenu.onchange = e=>turn(Number(e.target.value));
+  one('#prev').onclick=()=>turn(page-1);
+  one('#next').onclick=()=>turn(page+1);
+  window.addEventListener('hashchange',showPage);
+  window.addEventListener('keydown',e=>{
+    if (e.target.matches('input,select,textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key==='ArrowLeft' || e.key==='ArrowRight') {
+      e.preventDefault();
+      turn(page+(e.key==='ArrowLeft'?-1:1));
+    }
+  });
+  showPage();
+}
+
+// The shared deck supplies navigation and SVG primitives.
+(() => {
+  if (one('#deck').hidden) return;
+  const rad = deg => deg * Math.PI / 180;
+  const degree = a => fmt(a)+'°';
+  const pale='#bdd5ca';
+  const polar = (deg,r=118) => [210 + r*Math.cos(rad(deg)),160 - r*Math.sin(rad(deg))];
+  const put = (sel,html,desc) => {
+    const svg=one(sel);
+    svg.innerHTML=html;
+    if(desc) svg.setAttribute('aria-label',desc);
+  };
+  function axes(names=true){
+    return line(34,160,389,160,grey,1.35)+line(210,302,210,17,grey,1.35)
+      +path('M381 156L389 160L381 164M206 25L210 17L214 25',grey,1.35)
+      +(names?label(399,165,'x')+label(226,22,'y'):'');
+  }
+  const unit = () => '<circle cx="210" cy="160" r="118" fill="#eaf3ec" stroke="#91b6a8" stroke-width="1.8"/>'+axes(false);
+  function arc(from,to,r,color,width=3){
+    if(from===to)return '';
+    const pts=[], n=Math.ceil(Math.abs(to-from)/4);
+    for (let k=0;k<=n;k++) pts.push(polar(from+(to-from)*k/n,r));
+    const end=pts[n], dir=rad(to)+(to>from?Math.PI/2:-Math.PI/2);
+    const wing=a=>[end[0]-9*Math.cos(dir+a),end[1]+9*Math.sin(dir+a)];
+    return path('M'+pts.join('L'),color,width)+(Math.abs(from-to)<15?'':path('M'+wing(.52)+'L'+end+'L'+wing(-.52),color,width));
+  }
+  const ray=(a,c,w=2.6)=>line(210,160,...polar(a),c,w)+dot(...polar(a),c,6.5);
+  const selectValue=(attr,n)=>document.querySelectorAll('['+attr+']').forEach(b=>b.setAttribute('aria-pressed',Number(b.getAttribute(attr))===n));
+  function angle(){
+    const a=+one('#angle').value, [x,y]=polar(a), c=Math.cos(rad(a)),s=Math.sin(rad(a));
+    const first=a%360===60||a===420, second=a===120;
+    const sign = Math.abs(c)<1e-9 ? '终点在纵轴上，横坐标为 0。' :
+      (c<0?'终点在纵轴左侧，余弦为负。':'终点在纵轴右侧，余弦为正。');
+    one('#sign').textContent = a===420?'比 60° 多转一圈，终点没有变化。':a===-60?'顺时针转 60°，纵坐标变成负数。':sign;
+    const exact=first||second||a===-60;
+    const pair=exact?(second?'−1/2':'1/2')+'，'+(a<0?'−':'')+'√3/2':fmt(c)+'，'+fmt(s);
+    const desc='P '+(exact||a%90===0?'=':'≈')+' ('+pair+')';
+    one('#coords').textContent=desc;
+    one('#degrees').value=degree(a);
+    selectValue('data-angle',a);
+    let html=unit()+'<path d="M210 160L'+x+' 160L'+x+' '+y+'Z" fill="#b5dcc8" opacity=".65"/>';
+    if (Math.min(Math.abs(x-210),Math.abs(y-160))>17){
+      const dx=10*Math.sign(210-x), dy=10*Math.sign(y-160);
+      html+=path('M'+(x+dx)+' 160v'+dy+'h'+(-dx),grey,1.5);
+    }
+    if(Math.abs(a)>=360)html+=arc(0,360,48,green,1.8);
+    html+=arc(0,a%360,33,orange,2.3)+line(210,160,x,160,green,5)+line(x,160,x,y,orange,5)
+      +ray(a,ink)+label(...polar(a,141).map((v,k)=>v+6*k),'P',ink,20);
+    put('#circle',html,degree(a)+'，'+desc);
+  }
+  one('#angle').oninput=angle;
+  document.querySelectorAll('[data-angle]').forEach(b=>b.onclick=()=>{one('#angle').value=b.dataset.angle;angle()});
+  angle();
+  put('#twice',unit()+line(...polar(120),...polar(60),grey,1.6,true)+ray(60,green)+ray(120,orange)
+    +arc(0,60,65,green)+arc(60,120,65,orange)+label(291,45,'P',green,24)+label(128,45,'Q',orange,24)
+    +label(291,119,'60°',green)+label(210,81,'60°',orange)+label(343,184,'(1, 0)'));
+  put('#square',axes()+path('M90 16 Q210 304 330 16',green,3.5)+line(36,216,386,216,orange,3.2)
+    +label(345,64,'y = x²',green,22)+label(330,244,'y = −1',orange,22)+dot(210,160,green)+label(191,184,'0'));
+  let count=0;
+  function quarter(){
+    const names=['1','i','−1','−i'],k=count%4;
+    let html=unit();
+    for(let j=0;j<4;j++){
+      const [x,y]=polar(90*j,142);
+      html+=dot(...polar(90*j),grey,5)+label(x,y+7,names[j],j===k?orange:ink,24);
+      if(j<Math.min(4,count)) html+=arc(j*90,j*90+85,90,j===(count-1)%4?orange:green,2.5);
+    }
+    const msg='已乘 '+count+' 次，当前为 '+names[k];
+    put('#quarter',html+ray(k*90,orange,3.6),msg);
+    one('#product').textContent=msg;
+  }
+  one('#multiply').onclick=()=>{count++;quarter()};
+  one('#restart').onclick=()=>{count=0;quarter()};
+  quarter();
+  put('#halves',unit()+ray(60,ink)+ray(30,green)+ray(210,orange)+label(307,39,'60° / 420°',ink,20)
+    +label(345,92,'30°',green,22)+label(74,244,'210°',orange,22));
+  // Oblique projection of (r cos θ, r sin θ, θ). Draw strips from bottom to top.
+  function surface(id,active){
+    const front=id==='#hero', base=352, cx=184;
+    const point=(t,r=1,flat=false)=>[cx+134*r*Math.cos(rad(t)),(flat?base:279-(t-60)*.239)-37*r*Math.sin(rad(t))];
+    const curve=(a,b,r,flat=false)=>{
+      const pts=[];
+      for(let j=0;j<=60;j++)pts.push(point(a+(b-a)*j/60,r,flat).map(x=>x.toFixed(2)));
+      return pts.join('L');
+    };
+    const turns=[60,420,780], bottom=point(60,1,true);
+    let html='<ellipse cx="184" cy="352" rx="144" ry="39.76" fill="#edf2ea" stroke="#94aa9f"/>'+
+      line(23,base,345,base,pale)+line(cx,399,cx,10,grey,1.1,true)+line(cx,base,...bottom,ink,2);
+    for(let a=-90;a<990;a+=15){
+      const hue=(1+Math.sin(rad(a+35)))/2;
+      const color='hsl(163 39% '+(65+hue*19)+'%)';
+      html+='<path d="M'+curve(a,a+15,1.06)+'L'+curve(a+15,a,.085)+'Z" fill="'+color+'" stroke="'+color+'" stroke-width=".65"/>';
+      if(a%30===0)html+=line(...point(a,.085),...point(a,1.06),'#549e8c',.65);
+      for(const r of [.085,.36,.68,1.06])html+=path('M'+curve(a,a+15,r),r>1?green:'#589987',r>1?1.8:.7);
+    }
+    html+=line(...point(780),...bottom,ink,1.7,true);
+    for(const a of turns){
+      const [x,y]=point(a), accent=a===active||front;
+      html+=line(x+8,y,332,y,grey,1.2)+dot(x,y,accent?orange:green,accent?8:5)+label(375,y+7,degree(a),accent?orange:ink,22);
+    }
+    html+=dot(...bottom,ink,7)+label(366,base-4,'投影',grey,16);
+    put(id,html,'累计角度为 60°、420° 和 780° 的三个点投影在同一位置。');
+  }
+  surface('#hero',60);
+  let level=0;
+  function lift(){
+    const a=60+360*level;
+    one('#up').disabled=level===2;one('#down').disabled=level===0;
+    one('#liftReadout').innerHTML='<p>曲面上的点　(1, <b class="y">'+degree(a)+'</b>)</p><p>平面上的投影　(1/2, √3/2)</p>';
+    surface('#helix',a);
+  }
+  one('#up').onclick=()=>{level++;lift()};
+  one('#down').onclick=()=>{level--;lift()};
+  lift();
+  const roots=[[-180,'1 − √3 i'],[180,'1 + √3 i'],[540,'−2']];
+  function branch(a){
+    let html=unit();
+    selectValue('data-start',a);
+    for(const [start,value] of roots){
+      const deg=start/3,c=start===a?orange:grey;
+      const caption=degree(deg);
+      html+=ray(deg,c,start===a?4:1.6)+label(deg===180?52:305,deg===180?149:deg>0?42:292,caption,c,21);
+      if(a===start)one('#branch').innerHTML='<p>'+degree(a)+' ÷ 3 = '+caption+'</p><p>立方根　<b class="y">'+value+'</b></p>';
+    }
+    put('#cube',html,'当前选中的立方根辐角为'+degree(a/3));
+  }
+  document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>branch(Number(b.dataset.start)));
+  branch(540);
+})();
+
+(() => {
+// Canonical fractions keep recurring decimals distinct from exact answers.
+function scalar(s) {
+  if(s==='inf' || s==='+inf') return 'inf';
+  if(s==='-inf') return s;
+  const m=/^([+-]?)(\d+(?:\.\d*)?|\.\d+)(?:\/([+-]?\d+))?$/.exec(s);
+  if(!m) return null;
+  let n=BigInt(m[1]+m[2].replace('.',''));
+  let d=10n**BigInt(m[2].split('.')[1]?.length || 0)*BigInt(m[3] || 1);
+  if(!d) return null;
+  if(d<0n) {n=-n; d=-d;}
+  let a=n<0n?-n:n, b=d;
+  while(b) [a,b]=[b,a%b];
+  return (n/a)+'/'+(d/a);
+}
+function canonical(s) {
+  s=s.normalize('NFKC').toLowerCase().replace(/[−–]/g,'-').replace(/⁄/g,'/')
+    .replace(/∞|infinity|oo|无穷大?/g,'inf').replace(/≤/g,'<=').replace(/≥/g,'>=');
+  if(s.length>120 || /\d\s+\d/.test(s)) return null;
+  s=s.replace(/\s/g,'').replace(/^[xab]∈/,'').replace(/^\{x[|:](.*)\}$/,'$1');
+  if (/^[a-z]∈/.test(s)) s=s.slice(2);
+  if (/[<>]/.test(s)) s=s.replace(/(?<![a-z])[ukypvm](?![a-z])/g,'x');
+  if(['r','实数集','全体实数','所有实数','实数'].includes(s)) return '(-inf,inf)';
+  if(['∅','无解','空集','{}','empty','ø','不存在'].includes(s)) return 'empty';
+  if (/^\{[^{}]+\}$/.test(s)) {
+    const values=s.slice(1,-1).split(/[,、]/).map(scalar);
+    if (values.some(v=>v===null || v.endsWith('inf'))) return null;
+    return '{'+[...new Set(values)].sort().join(',')+'}';
+  }
+  const except=/^(?:x(?:!=|≠)|r[\\∖-]\{([^{}]+)\}$)/.exec(s);
+  if(except) {
+    const v=scalar(except[1] || s.slice(except[0].length));
+    return v && ['(-inf,'+v+')','('+v+',inf)'].sort().join('U');
+  }
+  if(!/[()[\]<>]/.test(s)) return scalar(s);
+  const parts=[];
+  for(let part of s.split(/∪|u|或/)) {
+    // Convert a chained comparison or a single ray into interval notation.
+    const m=/^(?:([^<>]+)([<>]=?))?[xab](?:([<>]=?)([^<>]+))?$/.exec(part);
+    if(m && (m[2] || m[3])) {
+      if(m[2] && m[3] && m[2][0]!==m[3][0]) return null;
+      const lt=(m[2] || m[3])[0]==='<';
+      const [a,l,r,b]=lt?m.slice(1):m.slice(1).reverse();
+      part=(l?.endsWith('=')?'[':'(')+(a || '-inf')+','+(b || 'inf')+(r?.endsWith('=')?']':')');
+    }
+    const range=/^([[(])([^,]+),([^,]+)([\])])$/.exec(part);
+    if(!range) return null;
+    const left=scalar(range[2]),right=scalar(range[3]);
+    if(!left || !right) return null;
+    parts.push(range[1]+left+','+right+range[4]);
+  }
+  return [...new Set(parts)].sort().join('U');
+}
+function expected(input) {
+  return input.dataset.key ?? input.dataset.answer ?? input.dataset.solution;
+}
+function matches(value,key) {
+  const raw=value.normalize('NFKC').trim();
+  if (!raw) return false;
+  if (/^[A-D]$/.test(key)) return raw.toUpperCase()===key;
+  if (/^[是否]$/.test(key)) return raw===key;
+  if (/^[<>≤≥=]$/.test(key)) return raw.replace('>=','≥').replace('<=','≤')===key;
+  const answer=canonical(key);
+  return answer!==null && canonical(raw)===answer;
+}
+function checkAnswer(input,value,key) {
+  return input.checkAnswer ? input.checkAnswer(value,key,matches) : matches(value,key);
+}
+for (const form of document.forms) {
+  const fields=[...form.querySelectorAll('input')], status=form.querySelector('[role=status]');
+  const choices=form.querySelectorAll('.choice-table button,.options button,[data-order]');
+  let active=fields[0];
+  for (const i of fields) {
+    const key=expected(i);
+    const interval=/^[(\[]/.test(key)||key==='∅'||key==='empty';
+    i.dataset.kind=interval?'区间':/^[A-D是否<>≤≥=]$/.test(key)?'符号':'数值';
+    if (/[U∪]/.test(key)) i.dataset.union='';
+    i.maxLength=120;
+    i.onfocus=()=>active=i;
+    i.oninput=()=>{
+      delete i.parentElement.dataset.mark;
+      i.parentElement.classList.remove('ok','bad');
+      i.nextElementSibling.textContent='';
+      i.removeAttribute('aria-invalid');
+      for (const b of choices) b.setAttribute('aria-pressed',String(checkAnswer(i,i.value,b.dataset.order||b.value)));
+      status.textContent='';
+    };
+  }
+  for (const b of choices) (b.closest('tr')||b).onclick=()=>{
+    active=fields[0];
+    active.value=b.dataset.order||b.value;
+    active.focus({preventScroll:true});
+    active.dispatchEvent(new Event('input',{bubbles:true}));
+  };
+  for(const btn of form.querySelectorAll('[data-insert]')){
+    btn.onmousedown=e=>e.preventDefault();
+    btn.onclick=()=>{
+      const value=btn.dataset.insert;
+      active.focus({preventScroll:true});
+      if(active.dataset.kind==='符号')active.value=value;
+      else active.setRangeText(value,active.selectionStart,active.selectionEnd,'end');
+      active.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+  }
+  form.onsubmit=e=>{
+    e.preventDefault();
+    let correct=0;
+    for(const i of fields){
+      const ok=checkAnswer(i,i.value,expected(i));
+      const mark=!i.value.trim()?'pending':ok?'right':'wrong';
+      i.parentElement.dataset.mark=mark;
+      i.parentElement.classList.toggle('ok',ok);
+      i.parentElement.classList.toggle('bad',mark==='wrong');
+      i.setAttribute('aria-invalid',String(mark==='wrong'));
+      i.nextElementSibling.textContent={right:'✓',wrong:'×',pending:'未填'}[mark];
+      if(ok) correct++;
+    }
+    status.textContent=correct===fields.length?'回答正确':fields.length===1?'请再检查一下。':'答对 '+correct+' / '+fields.length+' 空';
+    const feedback=correct===fields.length?form.dataset.rightFeedback:form.dataset.wrongFeedback;
+    if(feedback && fields.some(i=>i.value.trim())) status.textContent+=' '+feedback;
+  };
+}
+})();
+
+// The deck keeps the hidden link's destination in sync with the current slide.
+document.addEventListener('keydown', event => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.code !== 'KeyT' || event.isComposing || event.defaultPrevented) return;
+  const link = document.querySelector('#guide, #teacher-link');
+  if (!link || link.parentElement.closest('[hidden]')) return;
+  event.preventDefault();
+  if (!event.repeat) link.click();
+});
+</script></body></html>

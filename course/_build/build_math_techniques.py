@@ -1,8 +1,9 @@
-"""生成第 11 章数学技巧、换元法和相消及课程目录。"""
+"""生成第 11 章数学技巧课件及课程目录。"""
 from build_inequalities import COURSE, build_catalog, build_deck, build_index, link, source_rows, write
 from inequality_sources import openstax
 from linear_practice import LinearDeck
 from cancellation import deck as cancellation
+from mathematical_thinking import deck as thinking
 
 OUT = COURSE / '11-math-techniques'
 cover = """<figure><svg viewBox="0 0 400 250" role="img" aria-label="令 t 等于 x 平方，将四次式写成二次式">
@@ -166,7 +167,7 @@ deck.ask('变式 5 第 2 题', '由函数值域限制新变量', """已知 f(x) 
 
 def build():
     OUT.mkdir(exist_ok=True)
-    lessons = [deck, cancellation]
+    lessons = [deck, cancellation, thinking]
     for lesson in lessons:
         build_deck(lesson, out=OUT)
     rows = ''.join(f'<div class="row"><a href="{cancellation.slug}#p{q["id"]}">{q["title"]}</a>'
@@ -176,7 +177,7 @@ def build():
     write('sources.html', '数学技巧题源索引', f"""<article class="catalog">
     <a href="index.html">← 数学技巧</a><h1>数学技巧 · 题源索引</h1>
     <p>共 {sum(len(lesson.questions) for lesson in lessons)} 题。点击题号打开课件，有链接的出处可点击查看原题。</p>
-    <nav><a href="#substitution">01　换元法</a>　<a href="#cancellation">02　相消</a></nav>
+    <nav><a href="#substitution">01　换元法</a>　<a href="#cancellation">02　相消</a>　<a href="#thinking">03　{thinking.title}</a></nav>
     <h2 id="substitution">01　换元法</h2>
     <p>第 01–06 题译自 OpenStax《Intermediate Algebra》第一版 §9.5E，经 LibreTexts 发布
     （<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。只求实数解，解析另写。原题链接需联网。</p>
@@ -185,7 +186,11 @@ def build():
     <h2 id="cancellation">02　相消</h2>
     <p>第 06、07 题取自 Academic Algebra 印刷第 65 页，按原题第 36、35 题排列。第 4 页展开第 02 题，不另计题量。</p>
     <p>第 22、23 题的原卷链接可能失效，题目和解析均已保存在课件中。</p>
-    {rows}</article>""", styles=('inequalities.css','cancellation.css'), out=OUT)
+    {rows}
+    <h2 id="thinking">03　{thinking.title}</h2>
+    <p><a href="{thinking.slug}">专题讲解</a>以三角函数、虚数和分数指数的讨论为例，不计入练习题量。
+    <a href="{thinking.slug}?teacher#teacher">教学提示</a>说明推导、定义约定和适用范围。</p>
+    </article>""", styles=('inequalities.css','cancellation.css'), out=OUT)
     build_index()
 
 

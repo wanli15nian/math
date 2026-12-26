@@ -7,12 +7,14 @@ import re
 from build_index import build_index
 
 import arithmetic_properties
+import infinite_series
 import textbook3_lesson6
 from sequences_data import LESSONS as INTRO_LESSONS
 from sequence_training import citation, make_review, make_training
 
 
-LESSONS = [*INTRO_LESSONS, arithmetic_properties.LESSON]
+BASIC_LESSONS = [*INTRO_LESSONS, infinite_series.LESSON]
+LESSONS = [*BASIC_LESSONS, arithmetic_properties.LESSON]
 PRACTICE = [textbook3_lesson6.LESSON, *make_training()]
 REVIEW = make_review()
 ALL_LESSONS = [*LESSONS, *PRACTICE, REVIEW]
@@ -460,6 +462,7 @@ def make_deck(lesson):
               extra_css=PROGRESSION_CSS + PAIR_CSS + ANSWER_CSS + arithmetic_properties.CSS)
         return lesson
     book = slug == textbook3_lesson6.LESSON['slug']
+    series = slug == infinite_series.SLUG
     interactive = slug in ('01-sequences-and-terms', '02-arithmetic-progressions', '03-geometric-progressions')
     exercises = [p for p in lesson['pages'] if p['kind'] == '练习']
     thinking_count = sum(p['kind'] == '思考题' for p in lesson['pages'])
@@ -478,6 +481,8 @@ def make_deck(lesson):
         '<p class="small">左右方向键、下方按钮与页面目录均可用来翻页。</p>'))
     if book:
         cover.update(kind='A1 教材第三册 · 设计稿', body=lesson['cover'])
+    elif series:
+        cover['body'] = lesson['cover']
     elif 'section' in lesson:
         cover['body'] += group_links(lesson)
     pages, qnum = [cover], 0
@@ -487,13 +492,19 @@ def make_deck(lesson):
             original['qnum'] = qnum
             blanks = original['text'].count('___')
             assert blanks == len(original['keys']), (slug, qnum)
-            page = dict(kind='练习', title=f'第 {qnum:02d} 题', qnum=qnum, text=math_text(original['text']))
+            prompt = original['text'] if series else math_text(original['text'])
+            page = dict(kind='练习', title=f'第 {qnum:02d} 题', qnum=qnum, text=prompt)
+            if series:
+                page['series'] = original['series'].copy()
+                if page['series']['example']:
+                    page['series']['solution'] = original['solution_html']
             if 'section' in lesson:
                 stage = original['level'] if original['level'] != '综合题' else original['purpose']
                 if stage:
                     page['title'] += f' · {stage}'
             source = original.get('source')
-            if original['level'] == '难题' and (not source or source.startswith(('自编', '新增题')) or '改编' in source):
+            if original['level'] == '难题' and (not source or (
+                    isinstance(source, str) and (source.startswith(('自编', '新增题')) or '改编' in source))):
                 raise ValueError(f'{slug} 第 {qnum} 题须注明教材或题库原题出处')
             page['keys'] = [interactive_key(k) if interactive else student_key(k) for k in original['keys']]
             if interactive and 'prefix' in original:
@@ -520,12 +531,19 @@ def make_deck(lesson):
             '<button id="cover">封面</button>'
             f'<a hidden id="teacher-link" href="{teacher}#{slug}" target="_blank" rel="noopener"></a></nav></header>'
             '<main id="page" tabindex="-1" aria-label="当前页面"></main>'
-            '<footer><nav aria-label="翻页"><button id="prev">← 上一页</button><button id="next">下一页 →</button></nav>'
+            f'<footer{" class=series-footer" if series else ""}><nav aria-label="翻页">'
+            '<button id="prev">← 上一页</button><button id="next">下一页 →</button></nav>'
             '<div class="controls"><select id="jump" aria-label="选择页面"></select><span id="count" aria-live="polite"></span></div></footer>'
             '<noscript>请启用浏览器 JavaScript 以使用翻页和逐题检查。</noscript>'
             f'<template id="teacher-answers">{teacher_answers(lesson)}</template>')
-    script = ALGEBRA + '\nconst DATA=' + encoded + ';\n' + ANSWER_VIEW + deck_script(book, interactive) + '\n}'
+    controls = deck_script(book, interactive)
     extra_css = EXERCISE_CSS + ANSWER_CSS
+    if series:
+        controls = (controls.replace(" $('#prev').disabled=index===0;", " seriesPage(p, content, work[index]);\n $('#prev').disabled=index===0;")
+                    .replace("${i+1} · ${p.kind} · ${p.title}", "${i+1} · ${p.kind==='练习'?'':p.kind+' · '}${p.title}"))
+        controls = Path(__file__).with_name('infinite_series.js').read_text('utf8') + '\n' + controls
+        extra_css += Path(__file__).with_name('infinite_series.css').read_text('utf8')
+    script = ALGEBRA + '\nconst DATA=' + encoded + ';\n' + ANSWER_VIEW + controls + '\n}'
     if slug == '02-arithmetic-progressions':
         extra_css += PROGRESSION_CSS + ARITHMETIC_CSS
     if slug == '03-geometric-progressions':
@@ -611,6 +629,8 @@ BOOK_NUMBERS = {'1': '一', '3': '三', '4': '四'}
 
 def source_link(source):
     """Label and PDF link of a question's source; None for questions written for the course."""
+    if isinstance(source, tuple):
+        return source
     if not source or source.startswith(('自编', '新增')):
         return None
     if ':' in source:
@@ -649,11 +669,16 @@ def teacher_answers(lesson):
             if q['purpose'] in sections:
                 lines.append(sections.pop(q['purpose']))
             stage = (q['purpose'] if q['level'] == '综合题' else q['level']) if training else ''
-            keys = [answer_text(key) for key in q['keys']]
-            answer = keys[0] if len(keys) == 1 else '<ol>' + ''.join(f'<li>{k}</li>' for k in keys) + '</ol>'
-            reason = q.get('reason') or q['solution']
+            if 'solution_html' in q:
+                prompt = q['text'].replace('___', '<span class="paper-blank" aria-label="填写答案"></span>')
+                answer, reason = q['answer_html'], q['solution_html']
+            else:
+                keys = [answer_text(key) for key in q['keys']]
+                prompt = math_text(q['text'])
+                answer = keys[0] if len(keys) == 1 else '<ol>' + ''.join(f'<li>{k}</li>' for k in keys) + '</ol>'
+                reason = f'<p>{math_text(q.get("reason") or q["solution"])}</p>'
             lines.append(teacher_card(f'{slug}-q{q["qnum"]}', f'第 {q["qnum"]:02d} 题' + (f' · {stage}' if stage else ''),
-                                      math_text(q['text']), answer, f'<p>{math_text(reason)}</p>', q.get('source')))
+                                      prompt, answer, reason, q.get('source')))
         elif q['kind'] == '思考题':
             lines.append(teacher_card(f'{slug}-p{page}', f'思考题 · 第 {page} 页 · {q["title"]}', math_text(q['text']),
                                       escape(q['short_answer']), math_text(q['solution']), q.get('source')))
@@ -702,7 +727,7 @@ def catalog_and_sources():
     question_count = sum(total.values())
     practice_count = sum(map(count, PRACTICE))
     group_count = sum(len({p['purpose'] for p in l['pages'] if p['kind'] == '练习'}) for l in PRACTICE)
-    basic = INTRO_LESSONS
+    basic = BASIC_LESSONS
     advanced = [arithmetic_properties.LESSON, *PRACTICE]
     property_thoughts = count(arithmetic_properties.LESSON)
     chapter = ('<main class="catalog"><a class="back" href="../index.html">← 新课程总入口</a><header>'
@@ -732,9 +757,9 @@ def catalog_and_sources():
         ratio = c["难题"] / (c["简单题"] + c["难题"])
         return f'<td>{c["简单题"]} / {c["难题"]} / {c["思考题"]}</td><td>{ratio:.0%}</td>'
 
-    rows = ''.join(f'<tr><td><a href="{l["slug"]}.html">{i:02d} {l["title"]}</a></td><td>{l["ids"]}</td>'
+    rows = ''.join(f'<tr><td><a href="{l["slug"]}.html">{l["slug"][:2]} {l["title"]}</a></td><td>{l["ids"]}</td>'
                    f'{breakdown(c)}</tr>'
-                   for i, (l, c) in enumerate(zip(LESSONS, counts), 1))
+                   for l, c in zip(LESSONS, counts))
     handouts = '../../reference/高考教材/07-数列/'
     body = ('<main class="catalog guide"><a class="back" href="index.html">← 本章目录</a>'
             '<h1>数列 · 考纲覆盖与教材来源</h1>'
@@ -754,6 +779,7 @@ def catalog_and_sources():
             '<a href="04-arithmetic-properties.html#page=13">第 13 页</a>由奇数项求和公式推导项比与和比的关系，'
             '<a href="04-arithmetic-properties.html#page=16">第 16 页</a>由求和公式推导前 n 项平均数的通项公式，'
             '<a href="04-arithmetic-properties.html#page=19">第 19 页</a>用阶梯图说明前 n 项和的最大值。</p>'
+            f'{infinite_series.source_index()}'
             '<h2>分类题型与综合题</h2>'
             f'<p>分类训练 {practice_count} 题，综合题 {count(REVIEW)} 题。点击题号进入课件，点击出处查看原题。'
             '查阅 PDF 需要保留仓库中的 reference 目录。</p>'
@@ -774,7 +800,7 @@ def catalog_and_sources():
             f'<a href="{handouts}第5讲　高效演练分层突破.pdf#page=2">第 5 讲</a>，'
             '练习由和还原项、分组求和与实际应用。</li></ul>'
             '<p>全章以 A1 教材为基础，三部分都先从这套教材选题。只有需要补充同类题或降低难度时，才从 tmp/source 中的教材和习题选题。'
-            '深国交真题和模考题留作测试。</p>'
+            '2024–2026 年深国交真题留作摸底，模考题留作测试。</p>'
             '<p>数值及表达式判题使用 Nerdamer。</p></main>')
     write(OUT / 'sources.html', '数列 · 课次规划与资料说明', body, '''
 function showSources(){

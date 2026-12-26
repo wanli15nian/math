@@ -115,6 +115,9 @@ def build_index():
         cancellation = ''
         if (COURSE/'11-math-techniques/02-cancellation.html').is_file():
             cancellation = '<li><span class="code">11.2</span><a href="11-math-techniques/02-cancellation.html">相消</a><span lang="en">Cancellation</span></li>'
+        thinking = ''
+        if (COURSE/'11-math-techniques/03-how-mathematicians-think.html').is_file():
+            thinking = '<li><span class="code">11.3</span><a href="11-math-techniques/03-how-mathematicians-think.html">数学家是如何思考问题的</a><span lang="en">How Mathematicians Think</span></li>'
         cards.append(f'''<section aria-labelledby="ch11">
   <a class="card" href="{href}">
     <small>第 11 章 · 补充专题<span>{lessons} 个课件 · {questions} 题 <b>进入本章 →</b></span></small>
@@ -123,6 +126,7 @@ def build_index():
   <ol class="points" aria-label="数学技巧">
     <li><span class="code">11.1</span><a href="11-math-techniques/01-substitution.html">换元法</a><span lang="en">Substitution</span></li>
     {cancellation}
+      {thinking}
   </ol>
   <div class="original"><p>本章归纳跨章节的解题方法。换元法把重复出现的式子看成整体，相消让长算式中相反的项互相抵消。</p></div>
 </section>''')

@@ -51,7 +51,7 @@ def axes(x, y, origin='O'):
             f'<text x="{x+12}" y="16">y</text><text x="{x-11}" y="{y+15}">{origin}</text>')
 
 
-def monotone_graph(increasing):
+def monotone_graph(increasing, *, later_first):
     # In SVG coordinates X = 60 + 48x and Y = 84 ∓ 6x².
     # The quadratic Bézier traces the parabola exactly on the displayed range.
     sign = -1 if increasing else 1
@@ -75,10 +75,43 @@ def monotone_graph(increasing):
                     f'<text x="23" y="{y+5:g}">f(x{index})</text>')
     drawing += ('<path class="property-interval" d="M60 84H226l-7 -4m7 4l-7 4"/>'
                 '<circle class="property-interval-start" cx="60" cy="84" r="4"/>')
-    comparison = '低于' if increasing else '高于'
     direction = '单调递增' if increasing else '单调递减'
-    label = f'{equation} 在区间 D = [0, +∞) 上{direction}。横轴含 0 并向右延伸，f(x₁) {comparison} f(x₂)。'
+    if later_first:
+        comparison = '高于' if increasing else '低于'
+        values = f'当 x₂ > x₁ 时，f(x₂) {comparison} f(x₁)'
+    else:
+        comparison = '低于' if increasing else '高于'
+        values = f'f(x₁) {comparison} f(x₂)'
+    label = f'{equation} 在区间 D = [0, +∞) 上{direction}。横轴含 0 并向右延伸，{values}。'
     return figure(label, 240, 166, drawing)
+
+
+def monotone_example_graph(highlight=None):
+    # X = 94 + 48x and Y = 165 − 17y. The Béziers meet at the exact vertex (142, 131).
+    left = 'M22 24.75Q82 131 142 131 M23 32L22 24.75L28.5 29'
+    right = 'M142 131Q202 131 262 24.75 M255.5 29L262 24.75L261 32'
+    label = '抛物线 y = (x − 1)² + 2。顶点是 (1, 2)，横轴上标出 1。'
+    if highlight is None:
+        branches = (f'<path class="property-curve monotone-example-falling" d="{left}"/>'
+                    f'<path class="property-curve" d="{right}"/>')
+        vertex = 'monotone-example-vertex'
+        label += '从左往右，棕色的左支下降，绿色的右支上升。'
+    else:
+        muted, red = (right, left) if highlight == 'left' else (left, right)
+        branches = (f'<path class="property-curve monotone-branch-muted" d="{muted}"/>'
+                    f'<path class="property-curve monotone-branch-red" d="{red}"/>')
+        vertex = 'monotone-example-vertex monotone-vertex-red'
+        label += ('红色部分是包含顶点的左支，从左往右下降。' if highlight == 'left'
+                  else '红色部分是包含顶点的右支，从左往右上升。')
+    drawing = (
+        '<path class="property-axis" d="M12 165H275l-6 -3m6 3l-6 3 M94 179V12l-3 6m3 -6l3 6"/>'
+        '<path class="grid" d="M94 131H142V165"/>'
+        '<path class="property-axis" d="M90 131H98 M142 161V169"/>'
+        f'{branches}<circle class="{vertex}" cx="142" cy="131" r="4"/>'
+        '<text x="282" y="172">x</text><text x="106" y="21">y</text><text x="84" y="181">0</text>'
+        '<text x="82" y="136">2</text><text x="142" y="185">1</text><text x="173" y="148">(1, 2)</text>'
+    )
+    return figure(label, 290, 192, drawing)
 
 
 def parity_graph(even):
@@ -117,23 +150,72 @@ def panels(*entries):
         f'<div>{lines(rule)}{graph}</div>' for rule, graph in entries)+'</div>'
 
 
-section('单调性')
-monotone_page = lecture('单调性',
+def monotone_definition(*, later_first):
+    first, second = ('₂', '₁') if later_first else ('₁', '₂')
+    increasing, decreasing = ('&gt;', '&lt;') if later_first else ('&lt;', '&gt;')
+    graphs = ''.join(monotone_graph(is_increasing, later_first=later_first) for is_increasing in (True, False))
+    return (
         '<div class="property-monotone">'
         +lines('观察一个函数 f(x) 在区间 **D = [0, +∞)** 上的性质。')
-        +'<div class="property-panels monotone-graphs">'+monotone_graph(True)+monotone_graph(False)+'</div>'
+        +f'<div class="property-panels monotone-graphs">{graphs}</div>'
         +lines('在区间 D 内任取两个数 x₁、x₂。')
         +'<div class="property-panels monotone-rules">'
         +''.join(f'<div class="box"><p>如果：</p>'
-                 f'<p class="monotone-equivalence"><span>x₁ &lt; x₂</span> ⇔ '
-                 f'<span>f(x₁) {comparison} f(x₂)</span></p>'
+                 f'<p class="monotone-equivalence"><span>x{first} {increasing} x{second}</span> ⇔ '
+                 f'<span>f(x{first}) {comparison} f(x{second})</span></p>'
                  f'<p>那么说函数 f(x) 在区间 D 上是<strong>{name}函数</strong>，</p>'
                  f'<p>或者说 f(x) 在区间 D 上<strong>单调递{name}</strong>。</p></div>'
-                 for name,comparison in (('增','&lt;'),('减','&gt;')))
+                 for name, comparison in (('增', increasing), ('减', decreasing)))
         +'</div>'
         +lines('函数在定义域内严格递增或严格递减的区间，叫作**单调区间**。')+'</div>')
-monotone_page.update(teacher_body=monotone_page['body'],
+
+
+section('单调性')
+monotone_page = lecture('单调性', monotone_definition(later_first=True))
+monotone_page.update(teacher_body=monotone_definition(later_first=False),
                      reference=dict(gaokao(2,'函数的单调性与最值',1), source='函数单调性的定义与等价结论'))
+
+def monotone_example_conclusion(student=False):
+    increase = '在区间 [1, +∞) 上是<strong>增函数</strong>。'
+    decrease = '在区间 (−∞, 1] 上单调递减。'
+    if student:
+        increase = f'<span>{increase}</span>'
+        decrease = f'<span>{decrease}</span>'
+    return ('<div class="box"><p>f(x) 在区间 (−∞, 1] 上是<strong>减函数</strong>，'
+            f'{increase}</p></div>'
+            '<p class="monotone-example-note">另一种表达方式是：f(x) 在区间 [1, +∞) 上单调递增，'
+            f'{decrease}</p>')
+
+
+monotone_example = lecture('单调性例子',
+        '<div class="monotone-example monotone-example-comparison">'
+        f'<p class="monotone-example-formula">{formula("f(x)=(x−1)²+2，x∈ℝ")}</p>'
+        f'<p class="monotone-example-intro">观察函数 {formula("f(x)")} 的图像，<span>从左向右看，</span>'
+        f'<span>随着 {formula("x")} 的增大，</span><span>图像在顶点左侧下降，</span><span>在顶点右侧上升。</span></p>'
+        '<div class="monotone-example-panels">'
+        +''.join(f'<div>{monotone_example_graph(side)}'
+                 '<p class="monotone-example-judgment"><span class="monotone-example-setup">'
+                 f'<span>在区间 <span class="monotone-example-math">{interval}</span> 内，</span>'
+                 '<span>任取两个实数 x₁、x₂，</span></span>'
+                 '<span class="monotone-example-result">若 <span class="monotone-example-math">x₂&gt;x₁</span>，'
+                 f'则都有 <span class="monotone-example-math">f(x₂){comparison}f(x₁)。</span></span></p></div>'
+                 for side, interval, comparison in (('left', '(−∞,1]', '&lt;'), ('right', '[1,+∞)', '&gt;')))
+        +'</div>'+monotone_example_conclusion(student=True)+'</div>')
+monotone_example.update(teacher_body=(
+        '<div class="monotone-example">'
+        f'<p class="monotone-example-formula">{formula("f(x)=(x−1)²+2")}<span>定义域是 ℝ。</span></p>'
+        '<div class="monotone-example-view">'+monotone_example_graph()+'<div class="monotone-example-reading">'
+        '<p>从左向右看，x 增大时，图像在顶点<span class="monotone-example-falling">左侧下降</span>、'
+        '<span class="monotone-example-rising">右侧上升</span>。</p>'
+        '<h2>增减的判定</h2>'
+        '<p>任取两个实数 x₁、x₂，且 x₁ &lt; x₂。</p>'
+        '<p>若 <span class="monotone-example-math">x₁ &lt; x₂ ≤ 1</span>，'
+        '则 <span class="monotone-example-math">f(x₁) &gt; f(x₂)</span>。</p>'
+        '<p>若 <span class="monotone-example-math">1 ≤ x₁ &lt; x₂</span>，'
+        '则 <span class="monotone-example-math">f(x₁) &lt; f(x₂)</span>。</p>'
+        '</div></div>'
+        +monotone_example_conclusion()+'</div>'),
+                        reference=dict(local_book(42), source='知识点一 · 单调性定义，本页图例为教学示例'))
 question('用顶点式找单调减区间', '函数 y = x² − 2x + 5 的单调减区间为\n=?',
         '''~y = (x − 1)² + 4
 在 x ≤ 1 时，x 越大就越接近 1，平方项越小。
@@ -313,11 +395,11 @@ def add_review_exercises():
 
     # The previous lesson's topic boundaries and all five worked examples stay intact.
     slides[:] = [
-        *slides[:4], *practice(1, 6, 7, 8),
+        *slides[:5], *practice(1, 6, 7, 8),
         *practice(1, 1, 2, 3, 4, 5, 9, 10, 30, 31, 32, 33, 34, 35, 40),
-        *slides[4:7], *practice(2, 11, 12, 13, 14, 15),
+        *slides[5:8], *practice(2, 11, 12, 13, 14, 15),
         *practice(2, 16, 17, 18, 19, 20, 36, 37, 38, 39, 41),
-        *slides[7:11], *practice(3, 21, 23, 22, 25, 26, 27), *slides[13:],
+        *slides[8:12], *practice(3, 21, 23, 22, 25, 26, 27), *slides[14:],
         *practice(3, 42, 46, 43, 44, 45),
     ]
     questions.clear()
