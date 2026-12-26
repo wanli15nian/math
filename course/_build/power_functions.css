@@ -1,22 +1,77 @@
 /* Graphs, print-source options, and worked examples for the third functions lesson. */
 #deck>main:has(>section:not([hidden],.cover,.tea)){
- --power-page-top:clamp(14px,2vh,20px);
- padding-block:var(--power-page-top);scrollbar-gutter:stable both-edges;overflow-anchor:none
+ --power-page-top:clamp(14px,calc(16dvh - 96px),132px);
+ padding-block:var(--power-page-top) clamp(12px,1.6dvh,24px);
+ scrollbar-gutter:stable both-edges;overflow-anchor:none
 }
 #deck>main>section:not(.cover,.tea){
  margin-block:0;flex-shrink:0;scroll-margin-block-start:var(--power-page-top,0px)
 }
 #deck>main>section:not(.cover,.tea)>.tag{
- margin:0;font-size:clamp(14px,1.1vw,16px);line-height:1.4
+ margin:0;font-size:clamp(14px,1.05vw,19px);line-height:1.4
 }
 #deck>main>section:not(.cover,.tea)>h1{
- margin:.17em 0 .44em;font-size:clamp(24px,2.9vw,42px);line-height:1.25
+ margin:.17em 0 .44em;font-size:clamp(24px,min(2.9vw,calc(2.6dvh + 18px)),55px);line-height:1.25
 }
 #deck>main>section:not(.cover,.tea)>h1>span[lang="en"]{
- display:inline-block;margin:0;font-size:clamp(14px,1.4vw,19px)
+ display:inline-block;margin:0;font-size:clamp(14px,1.4vw,23px)
 }
+.power-page-body{display:flow-root;min-inline-size:0}
 @media(max-width:820px){
- #deck>main:has(>section:not([hidden],.cover,.tea)){scrollbar-gutter:stable}
+ #deck>main:has(>section:not([hidden],.cover,.tea)){
+  --power-page-top:clamp(14px,2dvh,20px);scrollbar-gutter:stable
+ }
+}
+@media(min-width:821px){
+ #deck>main>section:not(.cover,.tea){
+  --power-body-lead:clamp(0px,calc(8dvh - 55px),62px);
+  display:flex;flex-direction:column;align-items:stretch;min-block-size:100%;
+  max-inline-size:clamp(1120px,72vw,1560px)
+ }
+ #deck>main>section:not(.cover,.tea)::before,
+ #deck>main>section:not(.cover,.tea)::after{content:"";flex:2 0 0}
+ #deck>main>section:not(.cover,.tea)::before{order:1;max-block-size:var(--power-body-lead)}
+ #deck>main>section:not(.cover,.tea)::after{order:3;flex-grow:3}
+ #deck>main>section>.power-page-body{order:2}
+ #deck #p2,#deck #p4{--power-body-lead:clamp(4px,calc(11dvh - 67px),92px)}
+ #deck #p3,#deck section:has(.power-explorer){--power-body-lead:clamp(0px,calc(6dvh - 42px),40px)}
+ #deck>main>.example:not(:has(details[open])){--power-body-lead:clamp(8px,calc(13dvh - 72px),116px)}
+ #deck>main>:is(#p15,#p23,#p24,#p26,#p28):not(:has(details[open])){
+  --power-body-lead:clamp(16px,calc(24dvh - 131px),214px)
+ }
+ #deck>main>:is(#p17,#p18,#p19,#p20,#p21):not(:has(details[open])){
+  --power-body-lead:clamp(8px,calc(13dvh - 68px),120px)
+ }
+ #deck>main>section:has(details[open]){--power-body-lead:0px}
+ #deck>main>.example:has(details[open])>.power-page-body{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+  gap:0 clamp(1.2em,3.6vw,2.65em);font-size:clamp(18px,min(1.47vw,2.65dvh),29px)
+ }
+ #deck>main>.example .power-page-body>details[open]{padding-inline-start:clamp(16px,2vw,34px)}
+ #deck>main>.example:not(:has(details[open]))>.power-page-body{inline-size:min(100%,43em)}
+ #deck>main .power-hook-row figure{max-width:clamp(395px,min(31vw,48dvh),675px)}
+ #deck :is(#p17,#p18) .power-hook-general{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+ #deck #p22>.power-page-body{inline-size:min(100%,clamp(800px,63vw,1180px));align-self:center}
+ #deck #p22:not(:has(details[open])){--power-body-lead:clamp(0px,calc(12dvh - 73px),114px)}
+ #deck #p22 .power-hook-compare{max-width:none;column-gap:clamp(.7em,2.5vw,1.55em)}
+ #deck .example .work:has(.property-curve) figure{max-width:clamp(300px,29vw,570px)}
+ #deck .example .work:has(.property-curve) svg{max-height:min(29vh,290px)}
+}
+@media(min-width:821px) and (max-height:1020px){
+ #deck #p13 .power-source-figure{width:min(100%,clamp(180px,21dvh,212px))}
+}
+@media(min-width:821px) and (max-height:820px){
+ #deck #p3 .power-rules{gap:.42em}
+ #deck #p3 .power-rule>.box{padding-block:.17em}
+ #deck #p3 .power-exponent-combined{margin-top:.42em}
+}
+@media(min-width:1600px) and (min-height:960px){
+ #deck>main>section:not(.cover,.tea){font-size:clamp(29px,calc(2dvh + 10px),38px)}
+ #deck .power-examples>.eq+.eq{margin-top:.23em}
+ #deck .power-examples .eq math{font-size:clamp(30px,2.1vw,47px)}
+ #deck .example>.power-page-body>.practice-paper{padding-block:.3em}
+ #deck .example .practice-options button{padding-block:.55em}
+ #deck .example .power-graph-options img{height:clamp(100px,15vh,185px)}
 }
 .power-examples>.eq{margin:0;padding:0;line-height:1.2;text-align:left}
 .power-examples>.eq+.eq{margin-top:.18em}
@@ -25,7 +80,7 @@
 }
 .power-examples msup mfrac>mrow{math-depth:1;font-size:max(19px,1em)}
 @media(max-width:800px) and (max-height:680px){
- #p2>.box{margin:.6em 0}
+ #p2 .power-page-body>.box{margin:.6em 0}
 }
 .power-rules{display:grid;gap:.55em;max-width:32em}
 .power-rule>.box{margin:0;padding:.24em .65em}
@@ -88,12 +143,15 @@
 .power-facts{display:grid;grid-template-rows:2em auto;align-content:start;gap:.15em}
 .power-facts p.power-facts-scope{margin:0;align-content:center}
 .power-facts-table{grid-row:2;width:100%;table-layout:fixed;border-collapse:collapse}
-.power-facts-table :is(th,td){padding:.38em .5em;text-align:left;vertical-align:top;line-height:1.35}
+.power-facts-table :is(th,td){padding:.42em .64em;text-align:center;vertical-align:middle;line-height:1.5}
 .power-facts-table tbody td{text-wrap:pretty}
 .power-whole-phrase{white-space:nowrap}
-.power-facts-table tr>:first-child{width:3.4em;padding-inline:.18em}
-.power-facts-table tr>:not(:first-child){border-inline-start:1px solid var(--rule)}
+.power-facts-table tr>:first-child{width:19%;padding-inline:.5em}
+.power-facts-table thead{color:var(--green)}
 .power-facts-table tr:not(:last-child)>*,.power-facts-table thead tr>*{border-bottom:1px solid var(--rule)}
+.power-facts-table thead tr>*{border-bottom-color:#a6bdb0}
+.power-facts-table tbody tr:first-child{height:3em}
+.power-facts-table tbody tr:last-child{height:4.1em}
 .power-quadrant-facts li{line-height:1.4;text-wrap:pretty}
 .power-quadrant-facts ol{margin:0;padding-inline-start:1.55em}
 .power-quadrant-facts li::marker{content:counter(list-item) "）"}
@@ -106,7 +164,51 @@
 .power-point-label{font-size:14px;paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
 .power-hook-row .box{margin:.5em 0;min-width:0}
 .power-hook-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7em;max-width:770px}
+.power-hook-compare:has(.power-hook-cases){row-gap:.4em}
+.power-hook-cases{
+ display:grid;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:inherit;
+ border-inline-end:5px solid transparent;padding:.42em 0;margin:0;text-align:center
+}
+.power-hook-cases p{line-height:1.4}
+@media(max-width:420px){.power-hook-cases{font-size:.92em}}
 .power-hook-row>div:first-child .eq,.power-hook-compare .eq{font-size:.9em;text-align:center;padding-inline:0;margin:0}
+.power-hook-diagram .eq{font-size:.9em;text-align:center;padding-inline:0;margin:0}
+.power-hook-copy{line-break:strict;text-wrap:pretty}
+.power-range-heading{font-size:.9em;color:var(--green);margin:.7em 0 .22em}
+.power-hook-range .power-range-heading+.box{margin-top:0;padding-inline:.72em}
+.power-hook-identity math{font-size:.9em}
+.power-hook-axis-formula{display:flex;align-items:center;height:100%;font-size:14px;color:var(--ink)}
+.power-hook-axis-formula.align-end{justify-content:flex-end}
+.power-hook-axis-formula math,#teacher .power-hook-axis-formula math{font-size:inherit}
+.power-hook-explorer .power-hook-diagram svg{display:block;width:100%;font-size:14px;fill:#35574e}
+.power-hook-controls{display:grid;gap:.38em;font-size:clamp(16px,1.22vw,25px)}
+.power-hook-signs{display:flex;gap:.45em}
+.power-hook-signs button{font:inherit;line-height:1.2;padding:.4em .8em;min-height:38px}
+.power-hook-signs button[aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}
+.power-hook-slider{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:.45em}
+.power-hook-slider span{font-variant-numeric:tabular-nums}
+.power-hook-slider input{width:100%;margin:0;min-height:34px;accent-color:var(--green);touch-action:none;cursor:pointer}
+@media(min-width:701px){
+ .power-hook-general{grid-template-areas:"diagram copy"}
+ .power-hook-general .power-hook-diagram{grid-area:diagram}
+ .power-hook-general .power-hook-copy{grid-area:copy}
+ :is(.power-hook-range,.power-hook-asymptotes){grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
+ .power-hook-explorer{grid-template-areas:"diagram copy" "diagram controls";grid-template-rows:repeat(2,minmax(0,1fr))}
+ .power-hook-explorer .power-hook-copy{align-self:end}
+ .power-hook-controls{grid-area:controls;align-self:start;max-width:25em}
+ #deck .power-hook-explorer .power-hook-diagram figure{max-width:clamp(350px,53dvh,600px)}
+}
+@media(max-width:700px){
+ #deck .power-hook-explorer .power-hook-diagram figure svg{max-height:36dvh}
+ .power-hook-explorer .power-hook-copy>.box{margin-block:.3em}
+ .power-hook-controls{margin-top:.25em;padding-bottom:.4em}
+}
+@media(max-width:380px){
+ .power-hook-general .power-hook-copy{font-size:.94em}
+}
+@media(max-width:350px){
+ #p19 .power-hook-copy .box{font-size:16px;padding-inline:.55em}
+}
 .power-hook-compare figure{margin:0}
 .power-source-layout{display:grid;grid-template-columns:minmax(0,225px) minmax(0,1fr);gap:1em;align-items:center}
 .power-source-figure{width:min(100%,225px);margin:.35em 0}
@@ -129,17 +231,22 @@
 #teacher .power-hook-row figure:has(.property-curve){max-width:380px;margin:auto}
 section:has(.power-hook-row) .eq{padding-left:0}
 @media(min-width:821px){
- .power-explorer-comparison .power-coordinate{max-width:380px}
- .power-facts{font-size:.88em}
+ #deck .power-explorer{max-width:clamp(940px,69vw,1360px)}
+ #deck .power-coordinate{max-width:clamp(326px,calc(40dvh + 16px),520px)}
+ #deck .power-facts{
+  width:min(93%,clamp(705px,46vw,880px));margin-inline:auto;
+  font-size:clamp(17px,2dvh,22px)
+ }
 }
-@media(min-width:821px) and (max-height:800px){
- .power-explorer-comparison .power-coordinate{max-width:350px}
+@media(min-width:821px) and (max-height:820px){
+ #deck .power-explorer-comparison .power-coordinate{max-width:clamp(290px,40dvh,325px)}
 }
 @media(max-width:820px){
  .power-explorer{grid-template-columns:minmax(0,1fr);
   grid-template-areas:"current" "graph" "controls" "observation";font-size:16px}
  .power-explorer-comparison{grid-template-rows:auto auto auto auto}
  .power-coordinate{max-width:min(340px,38vh)}
+ #deck .power-explorer-comparison .power-coordinate{max-width:min(340px,35dvh)}
  .power-current{font-size:1.35em;margin:0;justify-items:center}
  .power-observation{margin-top:.45em;padding:.3em .6em}
 }
@@ -147,7 +254,10 @@ section:has(.power-hook-row) .eq{padding-left:0}
  .power-facts{padding:0}
  .power-facts-table{font-size:.94em}
  .power-facts-table :is(th,td){padding-inline:.27em}
- .power-facts-table tbody tr:first-child{height:3.8em}
+ .power-facts-table tr>:first-child{width:22%}
+ .power-facts-table td:last-child{word-break:keep-all;overflow-wrap:anywhere}
+ .power-facts-table tbody tr:first-child{height:4em}
+ .power-facts-table tbody tr:last-child{height:7em}
 }
 @media(max-width:700px){
  .power-hook-row{grid-template-columns:1fr;gap:.2em}
@@ -159,6 +269,8 @@ section:has(.power-hook-row) .eq{padding-left:0}
  .example .power-graph-options,#teacher .power-graph-options{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:350px){
- .power-facts-table tbody tr:first-child{height:4.9em}
+ .power-facts-table{font-size:.9em}
+ .power-facts-table tbody tr:first-child{height:5.45em}
+ .power-facts-table tbody tr:last-child{height:7.25em}
  .example .practice-form>p>math{font-size:.92em}
 }

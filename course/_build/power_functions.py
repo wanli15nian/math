@@ -15,7 +15,7 @@ title = '幂函数与对勾函数'
 description = '从熟悉的幂函数图像出发，学习对勾函数的走势、值域和最值'
 styles = ('inequalities.css', 'functions.css', 'function_properties.css', 'power_functions.css')
 script = ('inequalities.js', 'cancellation.js', 'function_property_inputs.js',
-          'power_functions_inputs.js', 'power_explorer.js')
+          'power_functions_inputs.js', 'power_explorer.js', 'power_hook_explorer.js')
 slides = [dict(id=1, title=title, kind='封面')]
 groups = []
 questions = []
@@ -35,8 +35,13 @@ def section(name):
 
 def expression(text):
     """Keep cube roots in native MathML alongside the shared power and fraction notation."""
-    if text in ('[0,+∞)', '(−∞,0]'):
+    if (text[:1], text[-1:]) in (('[', ')'), ('(', ']')):
         endpoints = model_math(text[1:-1])[6:-7]
+        if 'x_0' in text or '√{ab}' in text:
+            endpoints = re.sub(r'<mo>([−+])</mo><mo>∞</mo>',
+                               r'<mo lspace="0em" rspace="0em">\g<1>∞</mo>', endpoints)
+            endpoints = endpoints.replace('<mo>−</mo>', '<mo lspace="0em" rspace="0em">−</mo>')
+            endpoints = endpoints.replace('<mo>,</mo>', '<mo lspace="0em" rspace=".15em">,</mo>')
         return f'<math><mo>{text[0]}</mo>{endpoints}<mo>{text[-1]}</mo></math>'
     roots = []
 
@@ -79,14 +84,16 @@ def rule_examples(pairs):
     )+'</div>'
 
 
-def lecture(name, text, reference, *, en='', graphic='', note='', condition=''):
+def lecture(name, text, reference, *, en='', graphic='', teacher_graphic=None, note='', condition=''):
     title_html = ''
     if condition:
         title_html = name+'：'+math_markup(condition, expression, escape)
         name += '：'+condition.replace('$', '')
+    body = prose(text)
     slides.append(dict(id=len(slides)+1, title=name, kind='讲解', group=len(groups),
                        menu=escape(name), title_html=title_html,
-                       en=en, body=prose(text)+graphic, reference=reference, note=note))
+                       en=en, body=body+graphic, reference=reference, note=note,
+                       teacher_body=body+(graphic if teacher_graphic is None else teacher_graphic)))
 
 
 def example(target, stem, reasoning, answer, reference, *, key='', options=(), feedback='',
@@ -101,7 +108,7 @@ def example(target, stem, reasoning, answer, reference, *, key='', options=(), f
     slides.append(page)
 
 
-def plot(label, bounds, curves, *, dots=(), dashed=(), guides=()):
+def plot(label, bounds, curves, *, dots=(), dashed=(), guides=(), axis_labels=(), math_labels=()):
     """Draw true coordinate plots with the line and point styles of 《函数性质》."""
     left, right, bottom, top = bounds
 
@@ -132,8 +139,16 @@ def plot(label, bounds, curves, *, dots=(), dashed=(), guides=()):
         drawing += f'<path class="property-curve {color}" d="{path}"/>'
     for x, y, name, dx, dy in dots:
         u, v = X(x), Y(y)
-        drawing += (f'<circle class="property-point" cx="{u:g}" cy="{v:g}" r="3.6"/>'
-                    f'<text class="power-point-label" x="{u+dx:g}" y="{v+dy:g}">{name}</text>')
+        drawing += f'<circle class="property-point" cx="{u:g}" cy="{v:g}" r="3.6"/>'
+        if name:
+            drawing += f'<text class="power-point-label" x="{u+dx:g}" y="{v+dy:g}">{name}</text>'
+    for x, y, name, dx, dy, anchor in axis_labels:
+        drawing += (f'<text class="power-point-label" x="{X(x)+dx:g}" y="{Y(y)+dy:g}" '
+                    f'text-anchor="{anchor}">{name}</text>')
+    for x, y, formula, dx, align in math_labels:
+        drawing += (f'<foreignObject x="{X(x)+dx:g}" y="{Y(y)-11:g}" width="66" height="22">'
+                    f'<div xmlns="http://www.w3.org/1999/xhtml" class="power-hook-axis-formula {align}">'
+                    f'{expression(formula)}</div></foreignObject>')
     return figure(label, 320, 183, drawing)
 
 
@@ -229,7 +244,7 @@ def exponent_explorer(default, *, sign=0, integers=False, first_quadrant=False):
     )
 
 
-def hook_plot(b, label, *, a=1, annotate=True, focus=''):
+def hook_plot(b, label, *, a=1, annotate=True):
     def evaluate(x):
         return a*x+b/x
 
@@ -239,29 +254,83 @@ def hook_plot(b, label, *, a=1, annotate=True, focus=''):
     curves = ((evaluate, -5.1, -.08, ''), (evaluate, .08, 5.1, ''))
     dots = ((-1, 0, '−1', 2, -8), (1, 0, '1', -2, 16)) if b == -1 and a == 1 else ()
     dashed = ()
-    guides = ()
     if a*b > 0:
         x0 = (b/a)**.5
         y0 = evaluate(x0)
         dots = ((-x0, -y0, f'({number(-x0)}, {number(-y0)})', -57, 27 if y0 < 0 else -8),
                 (x0, y0, f'({number(x0)}, {number(y0)})', 9, -12 if y0 < 0 else 17))
-        if focus == 'intervals':
-            curves = ((evaluate, -5.1, -x0, ''), (evaluate, -x0, -.08, 'power-decreasing'),
-                      (evaluate, .08, x0, 'power-decreasing'), (evaluate, x0, 5.1, ''))
-            guides = ((-x0, 0, -x0, -y0), (x0, 0, x0, y0))
-        if focus == 'range':
-            guides = ((-x0, -y0, 0, -y0), (0, y0, x0, y0))
         if not annotate:
             dashed = ((-5.1, -5.1*a, 5.1, 5.1*a),)
-        if focus == 'asymptotes':
-            dashed = ((-5.1, -5.1*a, 5.1, 5.1*a), (0, -7, 0, 7))
     return plot(label, (-5.1, 5.1, -7, 7), curves,
-                dots=dots if annotate else (), dashed=dashed, guides=guides)
+                dots=dots if annotate else (), dashed=dashed)
 
 
 def hook_panel(graphic, text):
     caption = prose('~$y=x+{4/x}$')
     return f'<div class="power-hook-row"><div>{caption}{graphic}</div><div>{prose(text)}</div></div>'
+
+
+def positive_hook_panel(content, *, mark_points=False, intervals=False, range_limits=False, asymptotes=False):
+    # Normalize x by √(b/a) and y by √(ab). The positive scales preserve both branches.
+    def shape(t):
+        return t+1/t
+
+    label = 'a、b 都为正时，y=ax+b/x 的图像在第一、第三象限。'
+    dots = ()
+    if mark_points:
+        label += 'P 是右支最低点，Q 是左支最高点。'
+        dots = ((-1, -2, 'Q', -17, -8), (1, 2, 'P', 9, 17))
+    curves = ((shape, -2.55, -.04, ''), (shape, .04, 2.55, ''))
+    guides = ()
+    axis_labels = ()
+    math_labels = ()
+    dashed = ()
+    extra_class = ''
+    if intervals:
+        label += '绿色段递增，棕色段递减。两个勾点向坐标轴投影，标出 x₀、−x₀ 和 y₀、−y₀。'
+        curves = ((shape, -2.55, -1, ''), (shape, -1, -.04, 'power-decreasing'),
+                  (shape, .04, 1, 'power-decreasing'), (shape, 1, 2.55, ''))
+        dots = ((-1, -2, '', 0, 0), (1, 2, '', 0, 0))
+        guides = ((-1, -2, -1, 0), (-1, -2, 0, -2), (1, 2, 1, 0), (1, 2, 0, 2))
+        axis_labels = ((-1, 0, '−x₀', 0, -6, 'middle'), (1, 0, 'x₀', 0, 17, 'middle'),
+                       (0, -2, '−y₀', 7, 4, 'start'), (0, 2, 'y₀', -7, 4, 'end'))
+    if range_limits:
+        extra_class = ' power-hook-range'
+        label += '水平虚线标出右支最低值 2√(ab) 和左支最高值 −2√(ab)。'
+        dots = ((-1, -2, '', 0, 0), (1, 2, '', 0, 0))
+        guides = ((-1, -2, 0, -2), (1, 2, 0, 2))
+        math_labels = ((0, 2, '2√{ab}', -73, 'align-end'), (0, -2, '−2√{ab}', 7, ''))
+    if asymptotes:
+        extra_class = ' power-hook-asymptotes'
+        label += '两条虚线是 y 轴 x=0 和直线 y=ax。'
+        dashed = ((0, -3.5, 0, 3.5), (-2.55, -2.55, 2.55, 2.55))
+        math_labels = ((0, 2.3, 'x=0', -75, 'align-end'), (1.7, 1.05, 'y=ax', 0, ''))
+    graphic = plot(label, (-2.55, 2.55, -3.5, 3.5), curves, dots=dots, dashed=dashed, guides=guides,
+                   axis_labels=axis_labels, math_labels=math_labels)
+    caption = prose('~$y=ax+{b/x}$（$a>0$，$b>0$）')
+    return (f'<div class="power-hook-row power-hook-general{extra_class}">'
+            f'<div class="power-hook-copy">{content}</div>'
+            f'<div class="power-hook-diagram">{caption}{graphic}</div></div>')
+
+
+def hook_explorer(text):
+    caption = expression('y=ax+{b/x}')
+    condition = expression('a>0,b>0').replace('<mo>&gt;</mo>', '<mo data-hook-inequality>&gt;</mo>')
+    diagram = figure('对勾函数的图像', 400, 290, '')
+    sliders = ''.join(
+        f'<label class="power-hook-slider"><span>{expression(name+"=")}'
+        f'<span data-hook-value>{value}</span></span>'
+        f'<input type="range" aria-label="系数 {name}" min="1" max="3" step="0.25" value="{value}"></label>'
+        for name, value in (('a', 1), ('b', 2))
+    )
+    return ('<div class="power-hook-row power-hook-general power-hook-explorer">'
+            f'<div class="power-hook-copy">{prose(text)}</div>'
+            f'<div class="power-hook-diagram"><p class="eq">{caption}（{condition}）</p>{diagram}</div>'
+            '<div class="power-hook-controls">'
+            '<div class="power-hook-signs" role="group" aria-label="系数符号">'
+            '<button type="button" data-hook-sign="1" aria-pressed="true">同正</button>'
+            '<button type="button" data-hook-sign="-1" aria-pressed="false">同负</button></div>'
+            f'{sliders}</div></div>')
 
 
 def source_figure(filename, label):
@@ -328,9 +397,16 @@ def task(page, teacher=False):
 def render(page):
     if page.get('title_html'):
         page = dict(page, title=page['title_html'])
-    return render_slide(page, slides=slides, groups=groups, slug=slug, title=title,
-                        category='基础', artwork=hook_plot(4, '对勾函数的两支曲线', annotate=False)
-                        if page['kind'] == '封面' else '', render_task=task)
+    cover = page['kind'] == '封面'
+    markup = render_slide(page, slides=slides, groups=groups, slug=slug, title=title,
+                          category='基础', artwork=hook_plot(4, '对勾函数的两支曲线', annotate=False)
+                          if cover else '', render_task=task)
+    if cover:
+        return markup
+    heading, end, body = markup.partition('</h1>')
+    if 'power-facts-table' in body:
+        body = re.sub(r'<mo>([−+])</mo><mo>∞</mo>', r'<mo lspace="0em" rspace="0em">\g<1>∞</mo>', body)
+    return f'{heading}{end}<div class="power-page-body">{body.removesuffix("</section>")}</div></section>'
 
 
 def lecture_sources(source_link):
@@ -344,7 +420,7 @@ def teacher(book, source_link):
     notes = ''.join(
         f'<article id="n{page["id"]}"><small>课件第 {page["id"]} 页</small>'
         f'<h3>{page["title_html"] or escape(page["title"])}</h3>'
-        f'{page["body"].replace("<details>", "<details open>")}'
+        f'{page["teacher_body"].replace("<details>", "<details open>")}'
         f'{prose(page["note"]) if page["note"] else ""}'
         f'<div class="ref">{reference}<a href="{slug}#p{page["id"]}">返回本页</a></div></article>'
         for page, reference in lecture_sources(source_link)
@@ -482,55 +558,59 @@ $m=2$ 时，指数为 $1$，图像过原点。所以只有 $m=1$ 符合题意。
         '$m=1$。', source(60, '变式 2（1）'), key='1')
 
 section('对勾函数')
+hook_definition = '>形如 $y=ax+{b/x}$（$a,b$ 是常数，且 $ab>0$）的函数，叫作**对勾函数**。|定义域为全体非零实数。'
 lecture('对勾函数', '',
         source(62, '知识点二 · 对勾函数的定义和图像'), en='Hook-shaped function',
-        graphic=hook_panel(
-            hook_plot(4, 'y=x+4/x。右支先下降，在 (2,4) 处最低，再上升。左支的最高点是 (−2,−4)。'),
-            '''在同一个 $x$ 下，把 $x$ 和 ${4/x}$ 相加。
-右边这支先降后升，最低点是 $(2,4)$。
->形如 $y=ax+{b/x}$（$a,b$ 是常数，且 $ab>0$）的函数，叫作**对勾函数**。|分母里的 $x$ 不能为 0，定义域是 $x≠0$。'''))
+        graphic=hook_explorer(hook_definition),
+        teacher_graphic=positive_hook_panel(prose(hook_definition)),
+        note='学生页可先固定一个系数，只拖动另一个系数。切换同正、同负时，两个系数的绝对值保持不变。')
 
 lecture('对勾函数的勾点', '',
         source(62, '知识点二 · 勾点坐标；基本不等式见第一册第 4 讲'),
-        graphic=hook_panel(
-            hook_plot(4, 'y=x+4/x 的右支最低点是 (2,4)，左支最高点是 (−2,−4)。'),
-            '''当 $x=2$ 时，两项同为 2，右支在 $(2,4)$ 处最低。
->当 $a,b>0$ 时，右支最低点为 $(√{b/a},2√{ab})$。|左支最高点为 $(−√{b/a},−2√{ab})$。|横坐标说明在哪儿取到，纵坐标说明取到多少。''')
-        + '<details><summary>最低点的公式怎样得到？</summary>'
+        graphic=positive_hook_panel(
+            prose('''$y=ax+{b/x}$（$a>0$，$b>0$，$x≠0$）。
+>右支最低点为 $P(√{b/a},2√{ab})$。|左支最高点为 $Q(−√{b/a},−2√{ab})$。'''), mark_points=True)
+        + '<details><summary>右支最低点的坐标怎样得到？</summary>'
         + prose('''在 $x>0$ 时，$ax$ 和 ${b/x}$ 都为正，乘积是 $ab$。基本不等式给出 $ax+{b/x}≥2√{ab}$。
-当 $ax={b/x}$ 时取等。由 $x^2={b/a}$ 且 $x>0$，得 $x=√{b/a}$。把右支绕原点转半圈，可得左支最高点。''')
+当且仅当 $ax={b/x}$ 时取等。由 $x^2={b/a}$ 且 $x>0$，得 $x=√{b/a}$，此时右支取到最低值 $2√{ab}$。
+把右支绕原点转半圈，可得左支最高点。''')
         + '</details>')
 
 lecture('对勾函数的单调区间', '',
         source(62, '知识点二 · 单调性'),
-        graphic=hook_panel(
-            hook_plot(4, 'y=x+4/x。绿色为递增段，棕色为递减段，虚线把勾点对到 x 轴。',
-                      focus='intervals'),
-            '''从左往右，绿色段上升，棕色段下降。两支分别在 $x=−2$ 和 $x=2$ 转向。
->当 $a,b>0$ 时，记 $x_0=√{b/a}$。|在 (−∞, $−x_0$] 和 [$x_0$, +∞) 上各自递增。|在 [$−x_0$, 0) 和 (0, $x_0$] 上各自递减。''')
+        graphic=positive_hook_panel(
+            prose('''$y=ax+{b/x}$（$a>0$，$b>0$，$x≠0$）。
+$x_0=√{b/a}$，$y_0=2√{ab}$。
+>在区间 $(−∞,−x_0]$ 上是增函数。|在区间 $[−x_0,0)$ 上是减函数。|在区间 $(0,x_0]$ 上是减函数。|在区间 $[x_0,+∞)$ 上是增函数。'''),
+            intervals=True)
         + '<details><summary>为什么在勾点两边升降？</summary>'
         + prose('''取右支上两个输入 $0<x_1<x_2$，比较函数值。
 ~$f(x_2)−f(x_1)$
 ~$=(x_2−x_1)(a−{b/(x_1x_2)})$
-两点都在勾点左侧（$x_2≤x_0$）时，$x_1x_2<x_0^2={b/a}$，第二个括号为负。两点都在右侧（$x_1≥x_0$）时，乘积大于 $x_0^2$，第二个括号为正。左支按原点对称得到。''')
+两点都在勾点左侧（$x_2≤x_0$）时，$x_1x_2<x_0²={b/a}$，第二个括号为负。两点都在右侧（$x_1≥x_0$）时，乘积大于 $x_0²$，第二个括号为正。左支按原点对称得到。''')
         + '</details>',
         note='印刷第 62 页把纵坐标 $±2√{ab}$ 写进了单调区间。区间端点应为横坐标 $±√{b/a}$。')
 
 lecture('对勾函数的奇偶性和值域', '',
         source(62, '知识点二 · 奇偶性和值域'),
-        graphic=hook_panel(
-            hook_plot(4, 'y=x+4/x。两支关于原点对称。虚线把勾点对到 y 轴，标出能取到的高度 4 和 −4。',
-                      focus='range'),
-            '''把 $x$ 换成 $−x$，两项都变号，所以 $f(−x)=−f(x)$。它是奇函数，两支关于原点对称。
->当 $a,b>0$ 时，左支从 $−2√{ab}$ 向下取值，右支从 $2√{ab}$ 向上取值。值域是 (−∞, $−2√{ab}$] ∪ [$2√{ab}$, +∞)。两个边界值都能在勾点取到。'''),
+        graphic=positive_hook_panel(
+            prose('$y=f(x)=ax+{b/x}$（$x≠0$）。')
+            + (f'<p class="power-hook-identity">因为：{expression("f(−x)=−ax+{b/(−x)}")}'
+               f'<wbr>{expression("=−(ax+{b/x})=−f(x)")}</p>')
+            + prose('所以：$f(x)$ 是奇函数，两支关于原点对称。')
+            + '<h2 class="power-range-heading">值域</h2>'
+            + prose('''>右支从 $2√{ab}$ 向上取值，|值域是 $[2√{ab},+∞)$。|左支从 $−2√{ab}$ 向下取值，|值域是 $(−∞,−2√{ab}]$。|$f(x)$ 的值域是 $(−∞,−2√{ab}]$ $∪$ $[2√{ab},+∞)$。'''),
+            range_limits=True),
         note='印刷第 62 页的值域漏了可取的两个端点。数学上，右支从最低点向右连续上升且无上界，左支由奇性得到。')
 
 lecture('对勾函数的渐近线', '',
         source(62, '知识点二 · 渐近线'),
-        graphic=hook_panel(
-            hook_plot(4, 'y=x+4/x 的两支曲线分别靠近虚线 x=0 和 y=x。', focus='asymptotes'),
-            '''看图中的两条虚线。$x$ 越靠近 0，倒数项的绝对值越大，曲线向上或向下贴近 $y$ 轴。$x$ 离 0 越远，${4/x}$ 越接近 0，曲线越贴近直线 $y=x$。
->对勾函数的两条渐近线是 $x=0$ 和 $y=ax$。'''))
+        graphic=positive_hook_panel(
+            prose('''看图中的两条虚线：
+$x$ 越靠近 $0$，$ax$ 项越接近 $0$，曲线贴近 $y$ 轴。
+$x$ 越远离 $0$，${b/x}$ 项越接近 $0$，曲线贴近直线 $y=ax$。'''), asymptotes=True),
+        note='当 $x$ 趋近 $0$ 时，$ax$ 趋近 $0$，而 $|{b/x}|$ 越来越大。'
+             '从正半轴趋近 $0$，右支向上贴近 $y$ 轴；从负半轴趋近 $0$，左支向下贴近 $y$ 轴。')
 
 lecture('两种同号系数的图像', '',
         source(62, '知识点二 · 两种同号系数'),
@@ -539,15 +619,17 @@ lecture('两种同号系数的图像', '',
         + hook_plot(4, '系数都为正，曲线在第一和第三象限。')
         + '</div><div>' + prose('~$y=−x−{4/x}$')
         + hook_plot(-4, '系数都为负，曲线在第二和第四象限。', a=-1)
+        + '</div><div class="box power-hook-cases">'
+        + '<div>' + prose('两个系数都为正\n第一、第三象限') + '</div>'
+        + '<div>' + prose('两个系数都为负\n第二、第四象限') + '</div>'
         + '</div></div>'
-        + prose('''>两个系数都为正，图像在第一、第三象限。两个系数都为负，图像在第二、第四象限。
-图中右式是左式的相反数。同一个 $x$ 对应的函数值变号，图像关于 $x$ 轴翻过去。''')
         + '<details><summary>系数同为负时，性质怎样变？</summary>'
-        + prose('''把两个负系数各取相反数，可先看对应的正系数图像。翻回去时，右支最低点变成最高点，左支最高点变成最低点。
-右支最高点为 $(√{b/a},−2√{ab})$，左支最低点为 $(−√{b/a},2√{ab})$。升降方向互换，区间分界的横坐标不变。两支能取到的值合在一起，值域也不变。''')
+        + prose('''右支最高点为 $(√{b/a},−2√{ab})$。
+左支最低点为 $(−√{b/a},2√{ab})$。
+与系数绝对值相同的同正情形相比，升降方向互换。
+单调区间的分界横坐标和整体值域都不变。''')
         + '</details>',
-        note='印刷第 62 页把第二、第四象限的条件也写作 $a,b>0$，应为 $a,b<0$。'
-             '只有两系数同时取原来各自的相反数，才得到原图关于 $x$ 轴的精确镜像。')
+        note='印刷第 62 页把第二、第四象限的条件也写作 $a,b>0$，应为 $a,b<0$。')
 
 example('画出同号式的图像并写出性质',
         '画出 $y=x+{1/x}$ 的图像，并指出它的定义域、值域、奇偶性、单调区间',
