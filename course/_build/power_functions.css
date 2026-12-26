@@ -39,19 +39,69 @@
  #p3 .power-rule>.box{padding-block:.14em}
  #p3 .power-exponent-combined{margin-top:.35em}
 }
-.power-plots,.power-hook-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55em 1.25em;align-items:center}
-.power-plots{margin:.65em auto 0;max-width:760px;align-items:start}
-.power-plot figure,.power-hook-row figure{max-width:380px;margin:auto}
-.power-plot p{text-align:center;margin:0;padding:0;font-size:.94em}
-.power-legend{display:flex;justify-content:center;gap:.8em;color:var(--green)}
-.power-straight{stroke:#52699a;stroke-dasharray:5 3}
-.power-label-straight{color:#52699a}
-.power-square{stroke:#9e5927}
-.power-label-square{color:#9e5927}
-.power-dash{stroke:#778f88;stroke-width:1.2;stroke-dasharray:4 4;fill:none}
+.power-explorer{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+ grid-template-areas:"graph current" "graph controls" "observation observation";
+ align-items:center;column-gap:clamp(.75em,3vw,2em);margin-inline:auto;max-width:940px;font-size:.82em}
+section:has(>.power-explorer-comparison){margin-block:0}
+.power-explorer-comparison{grid-template-rows:repeat(2,minmax(0,1fr)) auto}
+.power-coordinate{grid-area:graph;display:block;width:100%;max-width:410px;justify-self:center;
+ font:12px "Cambria Math","Microsoft YaHei",serif;fill:#35574e}
+.power-grid{stroke:#dce8df;stroke-width:1}
+.power-unit-guide{stroke:#87a8a0;stroke-width:1.3;stroke-dasharray:4 4}
+.power-axis{stroke:#4e7168;stroke-width:1.2;fill:none}
+.power-curve{stroke:var(--green);stroke-width:2.8;fill:none}
+.power-origin{fill:var(--green)}
+.power-hole{fill:var(--paper);stroke:var(--green);stroke-width:2}
+.power-fixed-point{fill:#a44926;stroke:var(--paper);stroke-width:1.5}
+.power-fixed-label{fill:#913b21;font-size:13px;font-weight:700;paint-order:stroke;
+ stroke:var(--paper);stroke-width:3.5;stroke-linejoin:round}
+.power-current{grid-area:current;align-self:end;display:grid;align-items:center;justify-items:start;
+ min-block-size:2em;margin:.15em 0;font-size:1.55em}
+.power-current math,.power-choices math{math-style:normal}
+.power-controls{grid-area:controls;align-self:start;min-width:0}
+.power-controls input[type="range"]{width:100%;margin:.45em 0;accent-color:var(--green);
+ cursor:pointer;touch-action:none}
+.power-choices{display:grid;gap:4px}
+.power-choices button{
+ display:grid;place-items:center;min-width:0;padding:0
+}
+.power-choices button math,#teacher .power-choices button math{font-size:inherit}
+.power-choices-overview{grid-template-columns:repeat(16,minmax(0,1fr))}
+.power-choices-overview button{grid-column:span 2;min-height:37px;font-size:clamp(13px,3.6vw,15px)}
+.power-choices-overview button:nth-child(17){grid-column:2/span 2}
+.power-choices-comparison{grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}
+.power-choices-comparison button{min-height:44px;font-size:clamp(13px,3.9vw,17px)}
+.power-choices button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:white}
+.power-observation{grid-area:observation;margin:.3em 0 0}
+.power-facts{display:grid;grid-template-rows:2em auto;align-content:start;gap:.15em}
+.power-facts p.power-facts-scope{margin:0;align-content:center}
+.power-facts-table{grid-row:2;width:100%;table-layout:fixed;border-collapse:collapse}
+.power-facts-table :is(th,td){padding:.38em .5em;text-align:left;vertical-align:top;line-height:1.35}
+.power-facts-table tbody td{text-wrap:pretty}
+.power-whole-phrase{white-space:nowrap}
+.power-facts-table tr>:first-child{width:3.4em;padding-inline:.18em}
+.power-facts-table tr>:not(:first-child){border-inline-start:1px solid var(--rule)}
+.power-facts-table tr:not(:last-child)>*,.power-facts-table thead tr>*{border-bottom:1px solid var(--rule)}
+.power-quadrant-facts li{line-height:1.4;text-wrap:pretty}
+.power-quadrant-facts ol{margin:0;padding-inline-start:1.55em}
+.power-quadrant-facts li::marker{content:counter(list-item) "）"}
+.power-hook-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55em 1.25em;align-items:center}
+.power-hook-row figure{max-width:380px;margin:auto}
+.power-dash{stroke:#80634b;stroke-width:1.45;stroke-dasharray:4 4;fill:none}
+.cover .power-dash{stroke:#778f88;stroke-width:1.2}
+.power-guide{stroke:#597a6b;stroke-width:1.1;stroke-dasharray:3 3;fill:none}
+.property-curve.power-decreasing{stroke:#a44926}
 .power-point-label{font-size:14px;paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
-.power-hook-row>.box{margin:.4em 0;min-width:0}
+.power-hook-row .box{margin:.5em 0;min-width:0}
+.power-hook-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7em;max-width:770px}
+.power-hook-row>div:first-child .eq,.power-hook-compare .eq{font-size:.9em;text-align:center;padding-inline:0;margin:0}
+.power-hook-compare figure{margin:0}
+.power-source-layout{display:grid;grid-template-columns:minmax(0,225px) minmax(0,1fr);gap:1em;align-items:center}
+.power-source-figure{width:min(100%,225px);margin:.35em 0}
+.power-source-figure img{display:block;width:100%;height:auto}
 .example .practice-options{margin:.5em 0}
+.example .power-multiple-choice>.fields{display:none}
+.example .power-multiple-choice .practice-options:not(.power-graph-options) button{padding-inline:.55em}
 .example .power-graph-options,#teacher .power-graph-options{
  grid-template-columns:repeat(4,minmax(0,1fr));max-width:830px;gap:.55em;margin:.5em 0
 }
@@ -65,10 +115,44 @@
 .practice-form[data-positive-radical] input{width:8.5em}
 .example .work .property-curve{stroke-width:2.3}
 #teacher .power-hook-row figure:has(.property-curve){max-width:380px;margin:auto}
-section:has(.power-hook-row) .eq,section:has(.power-plots) .eq{padding-left:0}
+section:has(.power-hook-row) .eq{padding-left:0}
+@media(min-width:821px){
+ main:has(>section:not([hidden])>.power-explorer-comparison){padding-block:10px;scrollbar-gutter:stable both-edges}
+ section:has(>.power-explorer-comparison) h1{margin:.16em 0 .24em}
+ .power-explorer-comparison .power-coordinate{max-width:380px}
+ .power-facts{font-size:.88em}
+}
+@media(min-width:821px) and (max-height:800px){
+ .power-explorer-comparison .power-coordinate{max-width:350px}
+ main:has(>section:not([hidden]) [data-first-quadrant]){padding-block:10px}
+ section:has([data-first-quadrant]) h1{margin:.12em 0 .3em}
+}
+@media(max-width:820px){
+ main:has(>section:not([hidden])>.power-explorer){padding-block:10px}
+ section:has(>.power-explorer) h1{margin:.15em 0 .3em}
+ .power-explorer{grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"current" "graph" "controls" "observation";font-size:16px}
+ .power-explorer-comparison{grid-template-rows:auto auto auto auto}
+ .power-coordinate{max-width:min(340px,38vh)}
+ .power-current{font-size:1.35em;margin:0;justify-items:center}
+ .power-observation{margin-top:.45em;padding:.3em .6em}
+}
+@media(max-width:540px){
+ .power-facts{padding:0}
+ .power-facts-table{font-size:.94em}
+ .power-facts-table :is(th,td){padding-inline:.27em}
+ .power-facts-table tbody tr:first-child{height:3.8em}
+}
 @media(max-width:700px){
- .power-plots{gap:.3em .55em}
  .power-hook-row{grid-template-columns:1fr;gap:.2em}
- .power-hook-row figure svg{max-height:27vh}
+ .power-hook-row figure svg{max-height:23vh}
+ .power-source-layout{grid-template-columns:1fr;gap:0}
+ .power-source-figure{width:min(75%,185px)}
+ .power-source-layout .practice-options{gap:.28em;margin-block:.25em}
+ .power-source-layout .practice-options button{padding-block:.18em}
  .example .power-graph-options,#teacher .power-graph-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:350px){
+ .power-facts-table tbody tr:first-child{height:4.9em}
+ .example .practice-form>p>math{font-size:.92em}
 }

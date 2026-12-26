@@ -14,13 +14,18 @@
 .duo,.pair,.trio{display:grid;align-items:center;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:4%}
 .think figure{max-width:485px;justify-self:center}
 .think figure svg{max-height:min(45vh,395px)}
-.think .front svg,.think #helix{max-height:min(49vh,455px)}
-#p1 h1{font-size:clamp(36px,min(4vw,6.8vh),58px);margin-bottom:.06em}
-.front .lead{font-size:1.13em;line-height:1.75;max-width:25em}
-.front nav{margin-top:1.4em}
-.front nav a{display:block;border-top:1px solid var(--rule);padding:.55em 0;font-weight:600}
-.front nav b{color:var(--rust);margin-right:.7em;font:italic 1em Cambria,serif}
-.front nav span{font-size:.78em;float:right;font-weight:400;color:var(--dim);margin-top:.28em}
+.think #helix{max-height:min(49vh,455px)}
+#p1 .opening{
+ width:fit-content;
+ max-width:100%;
+ margin:0 auto;
+ font-size:clamp(15px,5.3vw,46px);
+ font-weight:700;
+ line-height:1.65;
+ line-break:strict;
+ word-break:keep-all;
+ text-wrap:wrap;
+}
 .pair,.trio{align-items:stretch;gap:1em;grid-template-columns:repeat(2,minmax(0,1fr));margin:1em 0}
 .trio{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pair>div,.trio>div{border-top:2px solid #86b4a5;background:#fffefa;padding:.8em 1em}
@@ -43,19 +48,16 @@
 .compare b{color:var(--rust)}
 @media(max-width:900px){
  .think{font-size:18px}
- .front nav span{font-size:.74em}
  .trio,.pair{gap:.6em}
  .trio>div,.pair>div{padding:.6em}
 }
 @media(max-width:800px){
  .duo{grid-template-columns:1fr;gap:1em}
- .think .front svg{max-height:270px}
  .think h1 span{margin-left:0;font-size:.59em}
  .think figure{max-width:400px}
  .think .math{font-size:1.15em}
  .think .controls{font-size:16px}
  #sign{min-height:0}
- .front nav{margin-top:1em}
  .compare>div{grid-template-columns:1fr;gap:.38em}
  .compare>div:first-child{display:none}
  .compare span:before{color:var(--dim);font-size:.89em;margin-right:.65em}
@@ -65,8 +67,6 @@
 }
 @media(max-width:640px){
  .pair,.trio{grid-template-columns:1fr}
- .front .lead{font-size:1.05em}
- #p1 h1{font-size:clamp(24px,8vw,36px)}
  .think h1{font-size:1.36em}
  .trio>div{display:flex;align-items:center;flex-wrap:wrap;gap:.25em .85em}
  .trio .big{font-size:1.32em}
@@ -76,7 +76,6 @@
  .think .slider input{width:60%}
 }
 @media(max-width:380px){
- .front nav span{float:none;display:block;margin-left:2.55em}
  .think{font-size:17px}
 }
 @media print{

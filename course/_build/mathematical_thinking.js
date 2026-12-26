@@ -75,8 +75,8 @@
   put('#halves',unit()+ray(60,ink)+ray(30,green)+ray(210,orange)+label(307,39,'60° / 420°',ink,20)
     +label(345,92,'30°',green,22)+label(74,244,'210°',orange,22));
   // Oblique projection of (r cos θ, r sin θ, θ). Draw strips from bottom to top.
-  function surface(id,active){
-    const front=id==='#hero', base=352, cx=184;
+  function surface(active){
+    const base=352, cx=184;
     const point=(t,r=1,flat=false)=>[cx+134*r*Math.cos(rad(t)),(flat?base:279-(t-60)*.239)-37*r*Math.sin(rad(t))];
     const curve=(a,b,r,flat=false)=>{
       const pts=[];
@@ -95,19 +95,18 @@
     }
     html+=line(...point(780),...bottom,ink,1.7,true);
     for(const a of turns){
-      const [x,y]=point(a), accent=a===active||front;
+      const [x,y]=point(a), accent=a===active;
       html+=line(x+8,y,332,y,grey,1.2)+dot(x,y,accent?orange:green,accent?8:5)+label(375,y+7,degree(a),accent?orange:ink,22);
     }
     html+=dot(...bottom,ink,7)+label(366,base-4,'投影',grey,16);
-    put(id,html,'累计角度为 60°、420° 和 780° 的三个点投影在同一位置。');
+    put('#helix',html,'累计角度为 60°、420° 和 780° 的三个点投影在同一位置。');
   }
-  surface('#hero',60);
   let level=0;
   function lift(){
     const a=60+360*level;
     one('#up').disabled=level===2;one('#down').disabled=level===0;
     one('#liftReadout').innerHTML='<p>曲面上的点　(1, <b class="y">'+degree(a)+'</b>)</p><p>平面上的投影　(1/2, √3/2)</p>';
-    surface('#helix',a);
+    surface(a);
   }
   one('#up').onclick=()=>{level++;lift()};
   one('#down').onclick=()=>{level--;lift()};

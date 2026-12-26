@@ -7,7 +7,6 @@ deck = SimpleNamespace(
     styles=('inequalities.css', 'mathematical_thinking.css'),
     script=('inequalities.js', 'mathematical_thinking.js'),
     slides=[], questions=[], catalog_sections=[])
-intro = '遇到旧定义的局限，数学家会先想清楚要保留哪些规律，再尝试扩展定义、检验边界。'
 
 
 def page(title, en, body, note, kind='推导'):
@@ -23,6 +22,8 @@ def topic(name):
 
 def render(p):
     n = p['id']
+    if n == 1:
+        return f'<section class="think" id="p1" hidden>{p["body"]}</section>'
     label = '第 11 章　/　数学技巧' if not p['group'] else (
         f'0{p["group"]}　/　{deck.catalog_sections[p["group"]-1]["name"]}')
     return f"""<section class="think" id="p{n}" hidden>
@@ -42,14 +43,11 @@ def teacher(*_):
 
 
 deck.render, deck.teacher = render, teacher
-page(deck.title, '', f"""
-<div class="duo front"><div><p class="lead">{intro}</p>
-<nav aria-label="三个例子">
-<a href="#p2"><b>01</b> 三角函数 <span>从锐角到任意角</span></a>
-<a href="#p6"><b>02</b> 虚数 <i>i</i> <span>从一条数轴到一个平面</span></a>
-<a href="#p10"><b>03</b> 幂函数与黎曼曲面 <span>把圈数记下来</span></a>
-</nav></div>
-<figure><svg id="hero" role="img" viewBox="0 0 440 410" aria-label="螺旋曲面上不同高度的点，投影在同一位置"></svg></figure></div>""",
+page(deck.title, '',
+    '<p class="opening">数学家在已有的数学规律中<br>'
+    '发现有限制或者有洞<wbr>这种不优美的地方，<br>'
+    '就会深度思考“为什么会不优美”？<br>'
+    '能不能给整优美了？</p>',
 '这是一种常见的数学思路。三个例子分别改变函数的定义域、数的运算对象、计算中保留的信息。按数学上的动机讲解，不把它当作发现史。', '专题')
 
 topic('三角函数')

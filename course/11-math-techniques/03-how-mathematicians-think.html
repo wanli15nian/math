@@ -207,13 +207,18 @@ article,.box,h2{scroll-margin:1em}
 .duo,.pair,.trio{display:grid;align-items:center;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:4%}
 .think figure{max-width:485px;justify-self:center}
 .think figure svg{max-height:min(45vh,395px)}
-.think .front svg,.think #helix{max-height:min(49vh,455px)}
-#p1 h1{font-size:clamp(36px,min(4vw,6.8vh),58px);margin-bottom:.06em}
-.front .lead{font-size:1.13em;line-height:1.75;max-width:25em}
-.front nav{margin-top:1.4em}
-.front nav a{display:block;border-top:1px solid var(--rule);padding:.55em 0;font-weight:600}
-.front nav b{color:var(--rust);margin-right:.7em;font:italic 1em Cambria,serif}
-.front nav span{font-size:.78em;float:right;font-weight:400;color:var(--dim);margin-top:.28em}
+.think #helix{max-height:min(49vh,455px)}
+#p1 .opening{
+ width:fit-content;
+ max-width:100%;
+ margin:0 auto;
+ font-size:clamp(15px,5.3vw,46px);
+ font-weight:700;
+ line-height:1.65;
+ line-break:strict;
+ word-break:keep-all;
+ text-wrap:wrap;
+}
 .pair,.trio{align-items:stretch;gap:1em;grid-template-columns:repeat(2,minmax(0,1fr));margin:1em 0}
 .trio{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pair>div,.trio>div{border-top:2px solid #86b4a5;background:#fffefa;padding:.8em 1em}
@@ -236,19 +241,16 @@ article,.box,h2{scroll-margin:1em}
 .compare b{color:var(--rust)}
 @media(max-width:900px){
  .think{font-size:18px}
- .front nav span{font-size:.74em}
  .trio,.pair{gap:.6em}
  .trio>div,.pair>div{padding:.6em}
 }
 @media(max-width:800px){
  .duo{grid-template-columns:1fr;gap:1em}
- .think .front svg{max-height:270px}
  .think h1 span{margin-left:0;font-size:.59em}
  .think figure{max-width:400px}
  .think .math{font-size:1.15em}
  .think .controls{font-size:16px}
  #sign{min-height:0}
- .front nav{margin-top:1em}
  .compare>div{grid-template-columns:1fr;gap:.38em}
  .compare>div:first-child{display:none}
  .compare span:before{color:var(--dim);font-size:.89em;margin-right:.65em}
@@ -258,8 +260,6 @@ article,.box,h2{scroll-margin:1em}
 }
 @media(max-width:640px){
  .pair,.trio{grid-template-columns:1fr}
- .front .lead{font-size:1.05em}
- #p1 h1{font-size:clamp(24px,8vw,36px)}
  .think h1{font-size:1.36em}
  .trio>div{display:flex;align-items:center;flex-wrap:wrap;gap:.25em .85em}
  .trio .big{font-size:1.32em}
@@ -269,7 +269,6 @@ article,.box,h2{scroll-margin:1em}
  .think .slider input{width:60%}
 }
 @media(max-width:380px){
- .front nav span{float:none;display:block;margin-left:2.55em}
  .think{font-size:17px}
 }
 @media print{
@@ -339,16 +338,7 @@ form :is(.entry,.slot) input{height:2em}
 <nav aria-label="课程导航"><a href="index.html">本章目录</a>
 <button type="button" id="cover" onclick="location.hash='p1'">封面</button>
 <a hidden id="guide" href="?teacher#teacher" target="_blank" rel="noopener"></a></nav></header>
-    <main><section class="think" id="p1" hidden>
-    <div class="tag">第 11 章　/　数学技巧　·　专题</div>
-    <h1>数学家是如何思考问题的 <span lang="en"></span></h1>
-<div class="duo front"><div><p class="lead">遇到旧定义的局限，数学家会先想清楚要保留哪些规律，再尝试扩展定义、检验边界。</p>
-<nav aria-label="三个例子">
-<a href="#p2"><b>01</b> 三角函数 <span>从锐角到任意角</span></a>
-<a href="#p6"><b>02</b> 虚数 <i>i</i> <span>从一条数轴到一个平面</span></a>
-<a href="#p10"><b>03</b> 幂函数与黎曼曲面 <span>把圈数记下来</span></a>
-</nav></div>
-<figure><svg id="hero" role="img" viewBox="0 0 440 410" aria-label="螺旋曲面上不同高度的点，投影在同一位置"></svg></figure></div></section><section class="think" id="p2" hidden>
+    <main><section class="think" id="p1" hidden><p class="opening">数学家在已有的数学规律中<br>发现有限制或者有洞<wbr>这种不优美的地方，<br>就会深度思考“为什么会不优美”？<br>能不能给整优美了？</p></section><section class="think" id="p2" hidden>
     <div class="tag">01　/　三角函数　·　演示</div>
     <h1>两个 60°，转出了锐角的范围 <span lang="en">Unit circle</span></h1>
 <div class="duo"><div>
@@ -686,8 +676,8 @@ if (new URLSearchParams(location.search).has('teacher')) {
   put('#halves',unit()+ray(60,ink)+ray(30,green)+ray(210,orange)+label(307,39,'60° / 420°',ink,20)
     +label(345,92,'30°',green,22)+label(74,244,'210°',orange,22));
   // Oblique projection of (r cos θ, r sin θ, θ). Draw strips from bottom to top.
-  function surface(id,active){
-    const front=id==='#hero', base=352, cx=184;
+  function surface(active){
+    const base=352, cx=184;
     const point=(t,r=1,flat=false)=>[cx+134*r*Math.cos(rad(t)),(flat?base:279-(t-60)*.239)-37*r*Math.sin(rad(t))];
     const curve=(a,b,r,flat=false)=>{
       const pts=[];
@@ -706,19 +696,18 @@ if (new URLSearchParams(location.search).has('teacher')) {
     }
     html+=line(...point(780),...bottom,ink,1.7,true);
     for(const a of turns){
-      const [x,y]=point(a), accent=a===active||front;
+      const [x,y]=point(a), accent=a===active;
       html+=line(x+8,y,332,y,grey,1.2)+dot(x,y,accent?orange:green,accent?8:5)+label(375,y+7,degree(a),accent?orange:ink,22);
     }
     html+=dot(...bottom,ink,7)+label(366,base-4,'投影',grey,16);
-    put(id,html,'累计角度为 60°、420° 和 780° 的三个点投影在同一位置。');
+    put('#helix',html,'累计角度为 60°、420° 和 780° 的三个点投影在同一位置。');
   }
-  surface('#hero',60);
   let level=0;
   function lift(){
     const a=60+360*level;
     one('#up').disabled=level===2;one('#down').disabled=level===0;
     one('#liftReadout').innerHTML='<p>曲面上的点　(1, <b class="y">'+degree(a)+'</b>)</p><p>平面上的投影　(1/2, √3/2)</p>';
-    surface('#helix',a);
+    surface(a);
   }
   one('#up').onclick=()=>{level++;lift()};
   one('#down').onclick=()=>{level--;lift()};
