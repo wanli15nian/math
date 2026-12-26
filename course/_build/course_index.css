@@ -18,6 +18,8 @@ a.card:hover{background:#e3efe4}
 [lang=en],.card.pending{color:var(--muted)}
 .card p{font-size:15px;margin-top:4px}
 .card.pending{background:#f2f2ed;color:#5f6965}
+.lesson-links{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 24px;border-top:1px solid var(--line)}
+.lesson-links a{display:inline-flex;align-items:baseline;gap:.45em;padding:4px 0}
 .pending small,.pending [lang=en]{color:inherit}
 .points{list-style:none;padding:0 24px;margin:0}
 .points li{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:baseline;padding:11px 0;line-height:1.55}
@@ -33,6 +35,7 @@ sup,sub{line-height:0}
 .catalog:has(#original:checked) .original{display:block}
 .catalog:has(#original:checked,#compact:checked) .points{display:none}
 .catalog:has(#compact:checked) .card{border-radius:12px;height:100%}
+.catalog:has(#compact:checked) section:has(.lesson-links) .card{border-radius:12px 12px 0 0;height:auto}
 @media(min-width:850px){
  .catalog:has(#compact:checked) .chapters{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 }
@@ -46,6 +49,7 @@ sup,sub{line-height:0}
  .card h2 span{display:block;margin-top:4px;font-size:15px}
  .card b{margin-left:6px}
  .points{padding:0 16px}
+ .lesson-links{padding-inline:16px}
  .points li{grid-template-columns:2.35em minmax(0,1fr);gap:3px 6px}
  .points [lang=en]{grid-column:2;font-size:14px}
 }

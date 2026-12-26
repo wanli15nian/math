@@ -57,6 +57,8 @@ a.card:hover{background:#e3efe4}
 [lang=en],.card.pending{color:var(--muted)}
 .card p{font-size:15px;margin-top:4px}
 .card.pending{background:#f2f2ed;color:#5f6965}
+.lesson-links{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 24px;border-top:1px solid var(--line)}
+.lesson-links a{display:inline-flex;align-items:baseline;gap:.45em;padding:4px 0}
 .pending small,.pending [lang=en]{color:inherit}
 .points{list-style:none;padding:0 24px;margin:0}
 .points li{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:baseline;padding:11px 0;line-height:1.55}
@@ -72,6 +74,7 @@ sup,sub{line-height:0}
 .catalog:has(#original:checked) .original{display:block}
 .catalog:has(#original:checked,#compact:checked) .points{display:none}
 .catalog:has(#compact:checked) .card{border-radius:12px;height:100%}
+.catalog:has(#compact:checked) section:has(.lesson-links) .card{border-radius:12px 12px 0 0;height:auto}
 @media(min-width:850px){
  .catalog:has(#compact:checked) .chapters{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 }
@@ -85,6 +88,7 @@ sup,sub{line-height:0}
  .card h2 span{display:block;margin-top:4px;font-size:15px}
  .card b{margin-left:6px}
  .points{padding:0 16px}
+ .lesson-links{padding-inline:16px}
  .points li{grid-template-columns:2.35em minmax(0,1fr);gap:3px 6px}
  .points [lang=en]{grid-column:2;font-size:14px}
 }
@@ -129,9 +133,10 @@ sup,sub{line-height:0}
 </section>
 <section aria-labelledby="ch2">
   <a class="card" href="02-functions/index.html">
-    <small>第 2 章 · 15 个知识点<span>3 个课件 · 80 题 <b>进入本章 →</b></span></small>
+    <small>第 2 章 · 15 个知识点<span>5 个课件 · 102 题 <b>进入本章 →</b></span></small>
     <h2 id="ch2">函数 <span lang="en">Functions</span></h2>
     <p>函数、函数性质、幂函数与对勾函数</p></a>
+  <nav class="lesson-links" aria-label="指数课件直达"><a href="02-functions/04-exponent-operations.html"><span class="code">2.9</span>指数运算</a><a href="02-functions/05-exponential-functions.html"><span class="code">2.10</span>指数函数</a></nav>
   <ol class="points" aria-label="考纲知识点">
     <li><span class="code">2.1</span><span>函数的概念、定义域和值域</span><span lang="en">Definition of functions, domain, range</span></li>
     <li><span class="code">2.2</span><span>映射</span><span lang="en">Mapping</span></li>

@@ -5,6 +5,8 @@ import re
 
 COURSE = Path(__file__).resolve().parents[1]
 SYLLABUS = COURSE.parent / 'course-prompts/scie-a1-math-syllabus.md'
+EXPONENT_LESSONS = (('2.9', '指数运算', '02-functions/04-exponent-operations.html'),
+                    ('2.10', '指数函数', '02-functions/05-exponential-functions.html'))
 
 
 def published_chapter(number):
@@ -87,11 +89,20 @@ def build_index():
         section = syllabus.split(f'## {number}. {title}\n')[1].split('\n## ')[0]
         points += int(count)
         chapter = published_chapter(int(number))
+        shortcuts = ''
         if chapter:
             available += 1
             href, summary, lessons, questions = chapter
             start, end = f'<a class="card" href="{href}">', '</a>'
             status = f'{lessons} 个课件 · {questions} 题 <b>进入本章 →</b>'
+            if number == '2':
+                links = [(code, name, path) for code, name, path in EXPONENT_LESSONS if (COURSE / path).is_file()]
+                if links:
+                    linked = {name for _, name, _ in links}
+                    summary = '、'.join(name for name in summary.split('、') if name not in linked)
+                    items = ''.join(f'<a href="{path}"><span class="code">{code}</span>{name}</a>'
+                                    for code, name, path in links)
+                    shortcuts = f'\n  <nav class="lesson-links" aria-label="指数课件直达">{items}</nav>'
         else:
             start, end = '<div class="card pending" aria-disabled="true">', '</div>'
             status, summary = '暂无课件', ''
@@ -100,7 +111,7 @@ def build_index():
   {start}
     <small>第 {number} 章 · {count} 个知识点<span>{status}</span></small>
     <h2 id="ch{number}">{escape(title)} <span lang="en">{escape(english)}</span></h2>
-    {description}{end}
+    {description}{end}{shortcuts}
   {point_list(section, number, count)}
   {original_text(section)}
 </section>''')
